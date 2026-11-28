@@ -1,0 +1,44 @@
+{
+  "name": "uberexile",
+  "private": true,
+  "type": "module",
+  "license": "GPL-3.0-or-later",
+  "description": "Desktop toolbox for Path of Exile 1 & 2",
+  "homepage": "https://uberexile.dubsky.dev",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/DubskySteam/uberexile.git"
+  },
+  "bugs": "https://github.com/DubskySteam/uberexile/issues",
+  "packageManager": "pnpm@10.26.1",
+  "engines": {
+    "node": ">=26"
+  },
+  "uberexile": {
+    "repo": "DubskySteam/uberexile",
+    "site": "https://uberexile.dubsky.dev",
+    "discord": "https://discord.gg/sPABykE3js",
+    "legacyReleasesRepo": "DubskySteam/uberexile-releases"
+  },
+  "scripts": {
+    "dev": "pnpm -F @uberexile/desktop tauri dev",
+    "build": "pnpm -F @uberexile/desktop tauri build",
+    "check": "pnpm lint && pnpm lint:boundaries && pnpm gen:check && pnpm typecheck && pnpm test",
+    "lint": "biome check --max-diagnostics=30 .",
+    "lint:boundaries": "node scripts/check-boundaries.mjs",
+    "format": "biome check --write .",
+    "typecheck": "pnpm -r typecheck",
+    "test": "pnpm -r test && pnpm test:scripts",
+    "test:scripts": "node --test --test-reporter=dot \"scripts/**/*.test.mjs\"",
+    "check:rust": "cargo fmt --manifest-path apps/desktop/src-tauri/Cargo.toml --check && cargo clippy --manifest-path apps/desktop/src-tauri/Cargo.toml --all-targets -q -- -D warnings && cargo test --manifest-path apps/desktop/src-tauri/Cargo.toml -q",
+    "check:overlay-bundle": "node scripts/check-overlay-bundle.mjs",
+    "gen:bindings": "cargo test --manifest-path apps/desktop/src-tauri/Cargo.toml --lib -q export_bindings",
+    "gen:project": "node scripts/gen-project.mjs",
+    "gen:check": "node scripts/gen-project.mjs --check",
+    "version:set": "node scripts/version.mjs"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.8",
+    "typescript": "7.0.2"
+  }
+}

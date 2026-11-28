@@ -1,0 +1,4 @@
+# Default reviewer for everything. Rules that protect players and installs get an explicit line.
+*                                         @DubskySteam
+/apps/desktop/src-tauri/tauri.conf.json   @DubskySteam
+/apps/desktop/src-tauri/src/identity.rs   @DubskySteam

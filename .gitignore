@@ -1,0 +1,12 @@
+node_modules/
+dist/
+*.tsbuildinfo
+apps/desktop/src-tauri/target/
+apps/desktop/src-tauri/gen/
+.dev/
+*.log
+.env*
+test-results/
+playwright-report/
+.DS_Store
+Thumbs.db

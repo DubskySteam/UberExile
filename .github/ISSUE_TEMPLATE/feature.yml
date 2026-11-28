@@ -1,0 +1,26 @@
+name: Feature idea
+description: Suggest a new tool or an improvement.
+labels: [idea]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        UberExile follows GGG's rules strictly: no automation and at most **one** server action per key press or click (see "Plays by the rules" in the README). Ideas that need more than that can't be built, but a close alternative often can.
+
+        Ideas are very welcome. I build features myself, so please don't open a pull request for one.
+  - type: textarea
+    id: problem
+    attributes:
+      label: What do you want to do in the game, and what gets in the way today?
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: Your idea
+  - type: dropdown
+    id: game
+    attributes:
+      label: Game
+      multiple: true
+      options: [Path of Exile, Path of Exile 2]

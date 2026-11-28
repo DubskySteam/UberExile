@@ -1,0 +1,6 @@
+* text=auto eol=lf
+*.ico binary
+*.png binary
+*.icns binary
+# Game text fixtures must keep their exact bytes (CRLF, BOM, trailing spaces)
+packages/domain/fixtures/** -text

@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Questions and chat
+    url: https://discord.gg/sPABykE3js
+    about: Ask on Discord.
+  - name: Security vulnerability
+    url: https://github.com/DubskySteam/uberexile/security/advisories/new
+    about: Report privately, never in a public issue.

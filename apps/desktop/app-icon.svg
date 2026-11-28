@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <title>UberExile</title>
+  <rect width="1024" height="1024" rx="200" fill="#16130f"/>
+  <path d="M512 120 852 316v392L512 904 172 708V316z" fill="none" stroke="#c8a45a" stroke-width="48"/>
+  <path d="M352 330v250c0 96 64 160 160 160s160-64 160-160V330" fill="none" stroke="#e9d3a0" stroke-width="72" stroke-linecap="round"/>
+</svg>

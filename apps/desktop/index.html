@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="dark" />
+    <title>UberExile</title>
+    <!-- Boot screen: inline so it paints with the first frame, before any JS or CSS
+         bundle loads. Ember colours are hard-coded (themes load later). src/shells/main/bootstrap/boot-splash.ts
+         moves the bar and fades it out. -->
+    <style>
+      html,
+      body {
+        margin: 0;
+        background: #0f0d0b;
+        color-scheme: dark;
+      }
+      #boot {
+        --boot-progress: 0;
+        position: fixed;
+        inset: 0;
+        z-index: 2147483647;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 22px;
+        background: radial-gradient(ellipse at 50% 44%, #1e1913 0%, #0f0d0b 65%);
+        font-family: "Segoe UI", system-ui, sans-serif;
+        transition: opacity 250ms ease-out;
+      }
+      #boot.boot-done {
+        opacity: 0;
+        pointer-events: none;
+      }
+      #boot svg {
+        width: 112px;
+        height: 112px;
+        overflow: visible;
+        animation: boot-glow 1.8s ease-in-out 850ms infinite;
+      }
+      #boot .hex,
+      #boot .u {
+        fill: none;
+        stroke-dasharray: 1;
+        stroke-dashoffset: 1;
+      }
+      #boot .hex {
+        stroke: #c8a45a;
+        stroke-width: 40;
+        stroke-linejoin: round;
+        animation: boot-draw 700ms cubic-bezier(0.6, 0, 0.2, 1) forwards;
+      }
+      #boot .u {
+        stroke: #e9d3a0;
+        stroke-width: 64;
+        stroke-linecap: round;
+        animation: boot-draw 550ms cubic-bezier(0.6, 0, 0.2, 1) 300ms forwards;
+      }
+      #boot .name {
+        margin: 0;
+        font-size: 13px;
+        font-weight: 600;
+        letter-spacing: 0.5em;
+        text-indent: 0.5em;
+        color: #c8a45a;
+        opacity: 0;
+        animation: boot-name 600ms ease-out 450ms forwards;
+      }
+      #boot .bar {
+        width: 160px;
+        height: 2px;
+        border-radius: 2px;
+        background: #2a241d;
+        overflow: hidden;
+        opacity: 0;
+        animation: boot-show 300ms ease-out 500ms forwards;
+      }
+      #boot .bar > i {
+        display: block;
+        height: 100%;
+        background: linear-gradient(90deg, #c8a45a, #e2bf70);
+        transform-origin: left;
+        transform: scaleX(max(0.06, var(--boot-progress)));
+        transition: transform 250ms ease-out;
+      }
+      @keyframes boot-draw {
+        to {
+          stroke-dashoffset: 0;
+        }
+      }
+      @keyframes boot-name {
+        from {
+          opacity: 0;
+          letter-spacing: 0.9em;
+        }
+        to {
+          opacity: 1;
+          letter-spacing: 0.5em;
+        }
+      }
+      @keyframes boot-show {
+        to {
+          opacity: 1;
+        }
+      }
+      @keyframes boot-glow {
+        0%,
+        100% {
+          filter: drop-shadow(0 0 6px rgb(200 164 90 / 0.25));
+        }
+        50% {
+          filter: drop-shadow(0 0 18px rgb(226 191 112 / 0.55));
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        #boot svg,
+        #boot .hex,
+        #boot .u,
+        #boot .name,
+        #boot .bar {
+          animation: none;
+        }
+        #boot .hex,
+        #boot .u {
+          stroke-dashoffset: 0;
+        }
+        #boot .name,
+        #boot .bar {
+          opacity: 1;
+        }
+        #boot,
+        #boot .bar > i {
+          transition: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="boot"
+      role="progressbar"
+      aria-label="Starting UberExile"
+      aria-valuemin="0"
+      aria-valuemax="100"
+      aria-valuenow="0"
+    >
+      <svg viewBox="132 92 760 840" aria-hidden="true">
+        <path class="hex" pathLength="1" d="M512 120 852 316v392L512 904 172 708V316z" />
+        <path class="u" pathLength="1" d="M352 330v250c0 96 64 160 160 160s160-64 160-160V330" />
+      </svg>
+      <p class="name">UBEREXILE</p>
+      <div class="bar"><i></i></div>
+    </div>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

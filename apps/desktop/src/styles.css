@@ -1,0 +1,152 @@
+@import "tailwindcss";
+
+/* Design tokens. Use the semantic utilities (bg-panel, text-muted, border-border, text-accent, ...)
+   instead of raw colours so every feature looks consistent. */
+@theme {
+  --color-bg: #0f0d0b;
+  --color-panel: #1a1714;
+  --color-panel-2: #241f1a;
+  --color-border: #382f26;
+  --color-text: #ebe3d5;
+  --color-muted: #9b8f7f;
+  --color-accent: #c8a45a;
+  --color-accent-strong: #e2bf70;
+  --color-success: #72b05e;
+  --color-danger: #d0573f;
+  --color-chaos: #d9b24c;
+  --color-divine: #bcd3ea;
+  /* Item socket colours (R/G/B/W), e.g. bg-socket-r. */
+  --color-socket-r: #c9493c;
+  --color-socket-g: #6aad48;
+  --color-socket-b: #4f82d6;
+  --color-socket-w: #e6e1d6;
+  /* Item tooltip text, e.g. text-rarity-unique, text-mod-crafted. */
+  --color-rarity-normal: #d4d0c8;
+  --color-rarity-magic: #8f8fff;
+  --color-rarity-rare: #f2e66f;
+  --color-rarity-unique: #c7773a;
+  --color-rarity-gem: #2fb3a8;
+  --color-rarity-currency: #b9ab8a;
+  --color-rarity-card: #d6e3ea;
+  --color-mod: #8f8fff;
+  --color-mod-crafted: #b8b8ff;
+  --color-mod-fractured: #b5a26c;
+  --color-corrupted: #d23a2a;
+  /* Light motion: use as `motion-safe:animate-fade-in` / `motion-safe:animate-pop`. */
+  --animate-fade-in: fade-in 180ms ease-out;
+  --animate-pop: pop 160ms ease-out;
+  /* Attention (update prompt): slide in from the right, then a slow accent glow pulse. */
+  --animate-slide-in: slide-in 320ms cubic-bezier(0.2, 0.9, 0.3, 1.15) both;
+  --animate-slide-in-attention:
+    slide-in 320ms cubic-bezier(0.2, 0.9, 0.3, 1.15) both, attention 1.6s ease-in-out 400ms infinite;
+  --animate-nudge: nudge 900ms ease-in-out 400ms 3;
+  @keyframes slide-in {
+    from {
+      opacity: 0;
+      transform: translateX(32px) scale(0.97);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  @keyframes attention {
+    0%,
+    100% {
+      box-shadow: 0 0 0 0 color-mix(in srgb, var(--color-accent) 50%, transparent);
+    }
+    50% {
+      box-shadow:
+        0 0 0 6px color-mix(in srgb, var(--color-accent) 0%, transparent),
+        0 0 28px 4px color-mix(in srgb, var(--color-accent) 35%, transparent);
+    }
+  }
+  @keyframes nudge {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    30% {
+      transform: translateY(-3px) rotate(-8deg);
+    }
+    60% {
+      transform: translateY(1px) rotate(4deg);
+    }
+  }
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+      transform: translateY(4px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  @keyframes pop {
+    0% {
+      transform: scale(0.85);
+    }
+    60% {
+      transform: scale(1.06);
+    }
+    100% {
+      transform: scale(1);
+    }
+  }
+  --font-sans: "Segoe UI", system-ui, sans-serif;
+  --font-mono: "Cascadia Mono", Consolas, monospace;
+}
+
+/* Themes: `data-theme` on <html> (core/theme), or on any element to preview a theme
+   inside it (Settings). "ember" repeats the @theme defaults above so it can be scoped too; keep
+   the two in sync. Themes override only the UI chrome tokens; game colours (sockets, rarity,
+   mods, chaos/divine, success/danger) stay fixed so items read the same in every theme. Keep
+   `accent` light enough for `text-bg` on top of it (Segmented, primary Button). */
+[data-theme="ember"] {
+  --color-bg: #0f0d0b;
+  --color-panel: #1a1714;
+  --color-panel-2: #241f1a;
+  --color-border: #382f26;
+  --color-text: #ebe3d5;
+  --color-muted: #9b8f7f;
+  --color-accent: #c8a45a;
+  --color-accent-strong: #e2bf70;
+}
+
+[data-theme="abyss"] {
+  --color-bg: #0a0e15;
+  --color-panel: #111722;
+  --color-panel-2: #18202e;
+  --color-border: #253246;
+  --color-text: #dfe6f1;
+  --color-muted: #8593a9;
+  --color-accent: #5eb0d8;
+  --color-accent-strong: #8ccdee;
+}
+
+[data-theme="void"] {
+  --color-bg: #0d0b13;
+  --color-panel: #15121e;
+  --color-panel-2: #1e1929;
+  --color-border: #322a44;
+  --color-text: #e7e1f2;
+  --color-muted: #978daa;
+  --color-accent: #a98ae0;
+  --color-accent-strong: #c6adf5;
+}
+
+html:not(.overlay) body {
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  color-scheme: dark;
+}
+
+html.overlay,
+html.overlay body {
+  background: transparent;
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  overflow: hidden;
+}

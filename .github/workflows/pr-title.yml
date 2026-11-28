@@ -1,0 +1,21 @@
+name: PR title
+
+# Pull requests are squash-merged, so the title becomes the commit on master.
+on:
+  pull_request:
+    types: [opened, edited, reopened, synchronize]
+
+permissions:
+  contents: read
+
+jobs:
+  title:
+    name: PR title
+    runs-on: ubuntu-latest
+    # Dependabot titles are already typed (see dependabot.yml) but can run past the length limit.
+    if: github.event.pull_request.user.login != 'dependabot[bot]'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - run: node scripts/check-commit-subject.mjs
+        env:
+          SUBJECT: ${{ github.event.pull_request.title }}
