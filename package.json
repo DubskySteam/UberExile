@@ -38,7 +38,7 @@
     "version:set": "node scripts/version.mjs"
   },
   "devDependencies": {
-    "@biomejs/biome": "2.6.8",
+    "@biomejs/biome": "2.6.9",
     "typescript": "7.0.2"
   }
 }
