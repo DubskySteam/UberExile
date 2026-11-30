@@ -12,7 +12,10 @@
     "test": "vitest run"
   },
   "dependencies": {
+    "@tanstack/react-query": "5.108.2",
     "@tauri-apps/api": "2.12.5",
+    "@tauri-apps/plugin-http": "2.9.0",
+    "@tauri-apps/plugin-opener": "2.7.2",
     "@tauri-apps/plugin-store": "2.5.1",
     "@uberexile/domain": "workspace:*",
     "lucide-react": "1.81.0",

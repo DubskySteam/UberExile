@@ -8,7 +8,15 @@ const DOMAIN = 'packages/domain/src/';
 const EXTS = ['.ts', '.tsx', '/index.ts', '/index.tsx'];
 
 /** Core groups the overlay window may load. Everything else in core/ is main-window only. */
-export const OVERLAY_SAFE_CORE = ['ipc', 'project', 'sync', 'theme', 'widgets', 'stash-highlight'];
+export const OVERLAY_SAFE_CORE = [
+  'ipc',
+  'net',
+  'project',
+  'sync',
+  'theme',
+  'widgets',
+  'stash-highlight',
+];
 /** Module that owns the HTTP plugin and the shared rate limiter. */
 export const HTTP_OWNER = `${SRC}core/net/`;
 export const OVERLAY_ENTRY = `${SRC}overlay.tsx`;
