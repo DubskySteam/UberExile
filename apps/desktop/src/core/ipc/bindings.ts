@@ -42,6 +42,11 @@ export const commands = {
 	 */
 	gameKill: (options?: InvokeOptions) => __TAURI_INVOKE<null>("game_kill", undefined, options),
 	/**
+	 *  Replaces all global hotkeys. They are registered only while the game or overlay is in front;
+	 *  presses arrive as `HotkeyPressed`. Returns the accelerators that could not be parsed.
+	 */
+	hotkeysSetBindings: (accelerators: string[], options?: InvokeOptions) => __TAURI_INVOKE<string[]>("hotkeys_set_bindings", { accelerators }, options),
+	/**
 	 *  Best-guess Client.txt for `game`: `<exe dir>/logs/Client.txt` first (pass the running game's
 	 *  exe path if known), then Steam/standalone defaults. `None` if none exists.
 	 */
@@ -54,13 +59,26 @@ export const commands = {
 	logTailStop: (options?: InvokeOptions) => __TAURI_INVOKE<void>("log_tail_stop", undefined, options),
 	/**  Current tail state (same shape as the `LogTailState` event). */
 	logTailStatus: (options?: InvokeOptions) => __TAURI_INVOKE<LogTailState>("log_tail_status", undefined, options),
+	/**  User toggle. Even when enabled, the overlay only shows while the game (or overlay) is focused. */
+	overlaySetEnabled: (enabled: boolean, options?: InvokeOptions) => __TAURI_INVOKE<null>("overlay_set_enabled", { enabled }, options),
+	/**  Flips the user toggle and returns the new value. */
+	overlayToggle: (options?: InvokeOptions) => __TAURI_INVOKE<boolean>("overlay_toggle", undefined, options),
+	/**  Widget rects (physical px, relative to the overlay). The mouse is captured only inside them. */
+	overlaySetHitRegions: (regions: HitRegion[], options?: InvokeOptions) => __TAURI_INVOKE<null>("overlay_set_hit_regions", { regions }, options),
+	/**
+	 *  Keeps the main window 16:9 (corner-only resize) or lets it resize freely. Turning it on
+	 *  reshapes the window to the largest 16:9 inside its current size.
+	 */
+	windowSetAspectLock: (enabled: boolean, options?: InvokeOptions) => __TAURI_INVOKE<null>("window_set_aspect_lock", { enabled }, options),
 };
 
 /** Events */
 export const events = {
 	gameWindow: makeEvent<GameWindow, GameWindow>("game-window"),
+	hotkeyPressed: makeEvent<HotkeyPressed, HotkeyPressed>("hotkey-pressed"),
 	logLines: makeEvent<LogLines, LogLines>("log-lines"),
 	logTailState: makeEvent<LogTailState, LogTailState>("log-tail-state"),
+	overlayVisibility: makeEvent<OverlayVisibility, OverlayVisibility>("overlay-visibility"),
 };
 
 /* Types */
@@ -100,6 +118,22 @@ export type GameWindow = {
 
 export type GameWindowStatus = "notRunning" | "background" | "focused";
 
+/**  A widget rect in physical px, relative to the overlay's top-left corner. */
+export type HitRegion = {
+	x: number,
+	y: number,
+	width: number,
+	height: number,
+};
+
+/**
+ *  A registered hotkey was pressed while the game or overlay was in front.
+ *  `accelerator` is exactly the string TS passed to `hotkeys_set_bindings`.
+ */
+export type HotkeyPressed = {
+	accelerator: string,
+};
+
 /**  New complete lines appended to Client.txt since the last poll (batched, in file order). */
 export type LogLines = {
 	lines: string[],
@@ -118,6 +152,11 @@ export type LogTailState = {
 export type LogTailStatus = "stopped" | "watching" | 
 /**  The tail runs but the file does not exist (yet); it is picked up once it appears. */
 "missing" | "error";
+
+/**  Emitted whenever the overlay window is actually shown or hidden (the overlay host decides). */
+export type OverlayVisibility = {
+	visible: boolean,
+};
 
 /* Tauri Specta runtime */
 type EventEmit<T> = [T] extends [null] ? () => Promise<void> : (payload: T) => Promise<void>;

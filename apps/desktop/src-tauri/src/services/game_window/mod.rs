@@ -12,7 +12,6 @@ mod win32;
 pub(crate) use find::find_game;
 
 /// Is `hwnd` (raw) the game's window? Live check used by the overlay host.
-#[expect(dead_code, reason = "used by the overlay host, which is ported next")]
 #[cfg(windows)]
 pub(crate) fn is_game_hwnd(hwnd: isize) -> bool {
     let fake_exe = std::env::var(FAKE_GAME_ENV).ok();
@@ -131,6 +130,8 @@ pub fn publish(
         if let Err(e) = changed.clone().emit(app) {
             log::warn!("game window: emit failed: {e}");
         }
+        crate::services::overlay::schedule(app, false);
+        crate::services::hotkeys::wake(app);
     }
 }
 
