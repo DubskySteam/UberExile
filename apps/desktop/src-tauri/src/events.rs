@@ -1,0 +1,77 @@
+//! Every Rust → TS event. Register new ones in `ipc.rs` (`collect_events!`), then `pnpm gen:bindings`.
+//! Convention: every IPC struct has `#[serde(rename_all = "camelCase")]`.
+//! TS listens via `events.<camelCaseName>.listen(...)` from `@/core/ipc`.
+
+use serde::{Deserialize, Serialize};
+use specta::Type;
+use tauri_specta::Event;
+
+use crate::types::{ClientRect, GameId};
+
+/// New complete lines appended to Client.txt since the last poll (batched, in file order).
+#[derive(Debug, Clone, Serialize, Deserialize, Type, Event)]
+#[serde(rename_all = "camelCase")]
+pub struct LogLines {
+    pub lines: Vec<String>,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, Type)]
+#[serde(rename_all = "camelCase")]
+pub enum LogTailStatus {
+    Stopped,
+    Watching,
+    /// The tail runs but the file does not exist (yet); it is picked up once it appears.
+    Missing,
+    Error,
+}
+
+/// Log tail state. Emitted only on change; also returned by `log_tail_status`.
+/// `error` is set only while `state` is `error`.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, Type, Event)]
+#[serde(rename_all = "camelCase")]
+pub struct LogTailState {
+    pub state: LogTailStatus,
+    pub path: Option<String>,
+    pub error: Option<String>,
+}
+
+impl LogTailState {
+    pub const STOPPED: Self = Self {
+        state: LogTailStatus::Stopped,
+        path: None,
+        error: None,
+    };
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, Type)]
+#[serde(rename_all = "camelCase")]
+pub enum GameWindowStatus {
+    NotRunning,
+    Background,
+    Focused,
+}
+
+/// Emitted only when something changes. `clientRect` is null while not running or minimized.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, Type, Event)]
+#[serde(rename_all = "camelCase")]
+pub struct GameWindow {
+    pub state: GameWindowStatus,
+    pub game: Option<GameId>,
+    pub client_rect: Option<ClientRect>,
+    pub exe_path: Option<String>,
+}
+
+impl GameWindow {
+    pub const NOT_RUNNING: Self = Self {
+        state: GameWindowStatus::NotRunning,
+        game: None,
+        client_rect: None,
+        exe_path: None,
+    };
+}
+
+impl Default for GameWindow {
+    fn default() -> Self {
+        Self::NOT_RUNNING
+    }
+}

@@ -3,3 +3,5 @@
 //! and is registered in `ipc.rs`.
 
 pub mod app;
+pub mod game;
+pub mod log;
