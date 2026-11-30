@@ -18,6 +18,7 @@ tauri-build = { version = "2.7.6", features = [] }
 
 [dependencies]
 tauri = { version = "2.12.7", features = ["tray-icon"] }
+tauri-plugin-clipboard-manager = "2.5.0"
 tauri-plugin-log = "2.10.2"
 tauri-plugin-single-instance = "2.5.5"
 # Typed IPC (tauri-specta). RC versions are pinned exactly; bump all three together.
@@ -27,6 +28,25 @@ tauri-specta = { version = "=2.0.0-rc.29", features = ["derive", "typescript"] }
 serde = { version = "1.0.229", features = ["derive"] }
 serde_json = "1.0.154"
 log = "0.4.35"
+thiserror = "2.0.21"
+
+# Game window tracking (Win32 event hooks, process exe lookup), SendInput with the token
+# elevation check, clipboard sequence numbers and the Steam registry path. Same version Tauri uses.
+[target.'cfg(windows)'.dependencies]
+windows = { version = "0.62.2", features = [
+  "Win32_Foundation",
+  "Win32_Graphics_Gdi",
+  "Win32_Security",
+  "Win32_System_DataExchange",
+  "Win32_System_Registry",
+  "Win32_System_Threading",
+  "Win32_UI_Accessibility",
+  "Win32_UI_Input_KeyboardAndMouse",
+  "Win32_UI_WindowsAndMessaging",
+] }
+
+[dev-dependencies]
+tempfile = "3.27.0"
 
 [profile.release]
 codegen-units = 1

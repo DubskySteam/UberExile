@@ -1,14 +1,31 @@
 //! Typed IPC registry (tauri-specta). Adding a command or event = add it here, then `pnpm gen:bindings`.
 
-use crate::commands;
-use tauri_specta::{Builder, collect_commands};
+use crate::{commands, events};
+use tauri_specta::{Builder, collect_commands, collect_events};
 
 pub fn builder() -> Builder<tauri::Wry> {
     Builder::<tauri::Wry>::new()
         // One TS type per Rust type (no _Serialize/_Deserialize split). IPC types must not use
         // direction-specific serde attributes (skip_serializing_if, default, ...).
         .disable_serde_phases()
-        .commands(collect_commands![commands::app::app_info])
+        .commands(collect_commands![
+            commands::app::app_info,
+            commands::game::game_window_state,
+            commands::game::game_send_chat,
+            commands::game::game_copy_item,
+            commands::game::clipboard_sequence,
+            commands::game::game_launch,
+            commands::game::game_kill,
+            commands::log::log_detect_path,
+            commands::log::log_tail_start,
+            commands::log::log_tail_stop,
+            commands::log::log_tail_status,
+        ])
+        .events(collect_events![
+            events::LogLines,
+            events::LogTailState,
+            events::GameWindow
+        ])
 }
 
 #[cfg(test)]

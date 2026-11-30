@@ -1,0 +1,230 @@
+//! Win32 side of the chat sender: find + focus the game, elevation check, SendInput.
+
+use std::time::{Duration, Instant};
+
+use windows::Win32::Foundation::{CloseHandle, E_ACCESSDENIED, HANDLE, HWND};
+use windows::Win32::Security::{GetTokenInformation, TOKEN_ELEVATION, TOKEN_QUERY, TokenElevation};
+use windows::Win32::System::DataExchange::GetClipboardSequenceNumber;
+use windows::Win32::System::Threading::{
+    GetCurrentProcess, OpenProcess, OpenProcessToken, PROCESS_QUERY_LIMITED_INFORMATION,
+};
+use windows::Win32::UI::Input::KeyboardAndMouse::{
+    GetAsyncKeyState, INPUT, INPUT_0, INPUT_KEYBOARD, KEYBD_EVENT_FLAGS, KEYBDINPUT,
+    KEYEVENTF_KEYUP, SendInput, VIRTUAL_KEY, VK_A, VK_C, VK_CONTROL, VK_LCONTROL, VK_LMENU,
+    VK_LSHIFT, VK_LWIN, VK_MENU, VK_RCONTROL, VK_RETURN, VK_RMENU, VK_RSHIFT, VK_RWIN, VK_V,
+};
+use windows::Win32::UI::WindowsAndMessaging::{
+    GetForegroundWindow, GetWindowThreadProcessId, IsIconic, SW_RESTORE, SetForegroundWindow,
+    ShowWindow,
+};
+
+use crate::error::{AppError, AppResult};
+use crate::services::game_window::find_game;
+
+const FOCUS_TIMEOUT: Duration = Duration::from_millis(500);
+/// Lets the game process the focus change before the first key.
+const FOCUS_SETTLE: Duration = Duration::from_millis(50);
+/// The game polls input once per frame; gaps keep the steps in separate frames.
+const STEP_GAP: Duration = Duration::from_millis(25);
+
+pub struct Target {
+    hwnd: HWND,
+}
+
+/// Finds the game and makes sure our input won't be silently dropped by UIPI.
+pub fn prepare(fake_exe: Option<&str>) -> AppResult<Target> {
+    let (hwnd, _, _) = find_game(fake_exe)
+        .ok_or_else(|| AppError::GameUnavailable("the game is not running".into()))?;
+    if !current_process_token().is_some_and(|t| is_elevated(&t)) {
+        let mut pid = 0u32;
+        // SAFETY: pid is a valid out-pointer.
+        unsafe { GetWindowThreadProcessId(hwnd, Some(&mut pid)) };
+        let elevated = match process_token(pid) {
+            Ok(token) => is_elevated(&token),
+            // Access denied on the token is the usual sign of an elevated process.
+            Err(e) if e.code() == E_ACCESSDENIED => true,
+            Err(e) => {
+                return Err(AppError::GameUnavailable(format!(
+                    "could not inspect the game process: {e}"
+                )));
+            }
+        };
+        if elevated {
+            return Err(AppError::GameElevated(
+                "The game runs as administrator, so Windows blocks input to it. Run UberExile as administrator too, or start the game normally".into(),
+            ));
+        }
+    }
+    Ok(Target { hwnd })
+}
+
+/// Focuses the game, then Enter → Ctrl+A → Ctrl+V → Enter. The text must already be in the clipboard.
+pub fn focus_and_paste(target: &Target) -> AppResult<()> {
+    focus(target.hwnd)?;
+    release_held_modifiers()?;
+    send(&[key(VK_RETURN, false), key(VK_RETURN, true)])?;
+    std::thread::sleep(STEP_GAP);
+    send(&chord(VK_A))?;
+    std::thread::sleep(STEP_GAP);
+    send(&chord(VK_V))?;
+    std::thread::sleep(STEP_GAP);
+    send(&[key(VK_RETURN, false), key(VK_RETURN, true)])
+}
+
+/// True if the game window is the foreground window right now.
+pub fn is_foreground(target: &Target) -> bool {
+    // SAFETY: GetForegroundWindow has no preconditions.
+    unsafe { GetForegroundWindow() == target.hwnd }
+}
+
+/// Ctrl+C, or Ctrl+Alt+C for the advanced description. The game must already be focused.
+pub fn press_copy(advanced: bool) -> AppResult<()> {
+    release_held_modifiers()?;
+    let mut inputs = vec![key(VK_CONTROL, false)];
+    if advanced {
+        inputs.push(key(VK_MENU, false));
+    }
+    inputs.extend([key(VK_C, false), key(VK_C, true)]);
+    if advanced {
+        inputs.push(key(VK_MENU, true));
+    }
+    inputs.push(key(VK_CONTROL, true));
+    send(&inputs)
+}
+
+pub fn clipboard_sequence() -> u32 {
+    // SAFETY: GetClipboardSequenceNumber has no preconditions.
+    unsafe { GetClipboardSequenceNumber() }
+}
+
+fn focus(hwnd: HWND) -> AppResult<()> {
+    // SAFETY: plain window calls on a handle we just found; failures are handled below.
+    unsafe {
+        if GetForegroundWindow() == hwnd {
+            return Ok(());
+        }
+        if IsIconic(hwnd).as_bool() {
+            let _ = ShowWindow(hwnd, SW_RESTORE);
+        }
+        let _ = SetForegroundWindow(hwnd);
+    }
+    let start = Instant::now();
+    // SAFETY: GetForegroundWindow has no preconditions.
+    while unsafe { GetForegroundWindow() } != hwnd {
+        if start.elapsed() > FOCUS_TIMEOUT {
+            return Err(AppError::GameUnavailable(
+                "could not focus the game window".into(),
+            ));
+        }
+        std::thread::sleep(Duration::from_millis(10));
+    }
+    std::thread::sleep(FOCUS_SETTLE);
+    Ok(())
+}
+
+/// A hotkey's modifiers may still be held; without this, Enter would arrive as e.g. Ctrl+Enter.
+fn release_held_modifiers() -> AppResult<()> {
+    let held: Vec<INPUT> = [
+        VK_LSHIFT,
+        VK_RSHIFT,
+        VK_LCONTROL,
+        VK_RCONTROL,
+        VK_LMENU,
+        VK_RMENU,
+        VK_LWIN,
+        VK_RWIN,
+    ]
+    .into_iter()
+    // SAFETY: GetAsyncKeyState has no preconditions; the high bit means "down".
+    .filter(|vk| unsafe { GetAsyncKeyState(i32::from(vk.0)) } < 0)
+    .map(|vk| key(vk, true))
+    .collect();
+    if held.is_empty() { Ok(()) } else { send(&held) }
+}
+
+fn chord(vk: VIRTUAL_KEY) -> [INPUT; 4] {
+    [
+        key(VK_CONTROL, false),
+        key(vk, false),
+        key(vk, true),
+        key(VK_CONTROL, true),
+    ]
+}
+
+fn key(vk: VIRTUAL_KEY, up: bool) -> INPUT {
+    INPUT {
+        r#type: INPUT_KEYBOARD,
+        Anonymous: INPUT_0 {
+            ki: KEYBDINPUT {
+                wVk: vk,
+                wScan: 0,
+                dwFlags: if up {
+                    KEYEVENTF_KEYUP
+                } else {
+                    KEYBD_EVENT_FLAGS(0)
+                },
+                time: 0,
+                dwExtraInfo: 0,
+            },
+        },
+    }
+}
+
+fn send(inputs: &[INPUT]) -> AppResult<()> {
+    // SAFETY: the slice and the struct size describe valid INPUT records.
+    let sent = unsafe { SendInput(inputs, std::mem::size_of::<INPUT>() as i32) };
+    if sent as usize != inputs.len() {
+        return Err(AppError::GameUnavailable(format!(
+            "Windows rejected the key input ({}/{} sent)",
+            sent,
+            inputs.len()
+        )));
+    }
+    Ok(())
+}
+
+/// Owns a token handle and closes it on drop.
+struct Token(HANDLE);
+
+impl Drop for Token {
+    fn drop(&mut self) {
+        // SAFETY: the handle came from OpenProcessToken and is closed once.
+        let _ = unsafe { CloseHandle(self.0) };
+    }
+}
+
+fn current_process_token() -> Option<Token> {
+    let mut token = HANDLE::default();
+    // SAFETY: the pseudo handle needs no closing; `token` is a valid out-pointer.
+    unsafe { OpenProcessToken(GetCurrentProcess(), TOKEN_QUERY, &mut token) }.ok()?;
+    Some(Token(token))
+}
+
+fn process_token(pid: u32) -> windows::core::Result<Token> {
+    // SAFETY: the process handle is closed before returning; `token` is a valid out-pointer.
+    unsafe {
+        let process = OpenProcess(PROCESS_QUERY_LIMITED_INFORMATION, false, pid)?;
+        let mut token = HANDLE::default();
+        let res = OpenProcessToken(process, TOKEN_QUERY, &mut token);
+        let _ = CloseHandle(process);
+        res?;
+        Ok(Token(token))
+    }
+}
+
+/// `false` if the token can't be queried.
+fn is_elevated(token: &Token) -> bool {
+    let mut elevation = TOKEN_ELEVATION::default();
+    let mut len = 0u32;
+    // SAFETY: buffer pointer and size describe `elevation`; `len` is a valid out-pointer.
+    let res = unsafe {
+        GetTokenInformation(
+            token.0,
+            TokenElevation,
+            Some(&mut elevation as *mut TOKEN_ELEVATION as *mut _),
+            std::mem::size_of::<TOKEN_ELEVATION>() as u32,
+            &mut len,
+        )
+    };
+    res.is_ok() && elevation.TokenIsElevated != 0
+}

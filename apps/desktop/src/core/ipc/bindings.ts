@@ -4,15 +4,143 @@
 
 import { invoke as __TAURI_INVOKE } from "@tauri-apps/api/core";
 import type { InvokeOptions } from "@tauri-apps/api/core";
+import * as __TAURI_EVENT from "@tauri-apps/api/event";
 
 /** Commands */
 export const commands = {
 	appInfo: (options?: InvokeOptions) => __TAURI_INVOKE<AppInfo>("app_info", undefined, options),
+	/**  Current game window snapshot (same shape as the `GameWindow` event). */
+	gameWindowState: (options?: InvokeOptions) => __TAURI_INVOKE<GameWindow>("game_window_state", undefined, options),
+	/**
+	 *  Sends ONE single-line chat command to the game. Call only from a user
+	 *  keypress/click. Errors: `InvalidInput`, `Busy` (a send is still running), `GameUnavailable`,
+	 *  `GameElevated`.
+	 */
+	gameSendChat: (text: string, options?: InvokeOptions) => __TAURI_INVOKE<null>("game_send_chat", { text }, options),
+	/**
+	 *  Copies the hovered item's text: ONE Ctrl+C (`advanced`: Ctrl+Alt+C) per
+	 *  call, only while the game is focused. Call only from a user hotkey. Returns `None` if the
+	 *  clipboard did not change within 300 ms (nothing hovered). Restores the old clipboard text if
+	 *  `restoreClipboard`. Errors: `Busy`, `GameUnavailable` (also: not focused), `GameElevated`.
+	 */
+	gameCopyItem: (advanced: boolean, restoreClipboard: boolean, options?: InvokeOptions) => __TAURI_INVOKE<string | null>("game_copy_item", { advanced, restoreClipboard }, options),
+	/**
+	 *  Clipboard sequence number (cheap; no clipboard read). TS polls it while the game is focused and
+	 *  reads the text only when it changed. Sends no input.
+	 */
+	clipboardSequence: (options?: InvokeOptions) => __TAURI_INVOKE<number>("clipboard_sequence", undefined, options),
+	/**
+	 *  Starts the game. Call only from a user click; one launch per call. Uses `exeHint`
+	 *  (the last exe the tracker saw) if it still is `game`'s exe, else the exe in the install folder
+	 *  holding `logPath` (`<install>/logs/Client.txt`). Returns the launched exe path. Errors:
+	 *  `InvalidInput` (already running), `GameUnavailable` (no exe found), `GameElevated`, `Io`.
+	 */
+	gameLaunch: (game: GameId, exeHint: string | null, logPath: string | null, options?: InvokeOptions) => __TAURI_INVOKE<string>("game_launch", { game, exeHint, logPath }, options),
+	/**
+	 *  Terminates the running game process. Call only from a confirmed user click.
+	 *  Errors: `GameUnavailable` (not running), `GameElevated` (access denied), `Io`.
+	 */
+	gameKill: (options?: InvokeOptions) => __TAURI_INVOKE<null>("game_kill", undefined, options),
+	/**
+	 *  Best-guess Client.txt for `game`: `<exe dir>/logs/Client.txt` first (pass the running game's
+	 *  exe path if known), then Steam/standalone defaults. `None` if none exists.
+	 */
+	logDetectPath: (exePath: string | null, game: GameId, options?: InvokeOptions) => __TAURI_INVOKE<string | null>("log_detect_path", { exePath, game }, options),
+	/**
+	 *  Starts tailing Client.txt at `path` (from the end; only new lines are emitted as `LogLines`).
+	 *  Replaces any running tail.
+	 */
+	logTailStart: (path: string, options?: InvokeOptions) => __TAURI_INVOKE<null>("log_tail_start", { path }, options),
+	logTailStop: (options?: InvokeOptions) => __TAURI_INVOKE<void>("log_tail_stop", undefined, options),
+	/**  Current tail state (same shape as the `LogTailState` event). */
+	logTailStatus: (options?: InvokeOptions) => __TAURI_INVOKE<LogTailState>("log_tail_status", undefined, options),
+};
+
+/** Events */
+export const events = {
+	gameWindow: makeEvent<GameWindow, GameWindow>("game-window"),
+	logLines: makeEvent<LogLines, LogLines>("log-lines"),
+	logTailState: makeEvent<LogTailState, LogTailState>("log-tail-state"),
 };
 
 /* Types */
+/**  Error type for every command. Serialized as `{ kind, message }`; commands reject with it in TS. */
+export type AppError = { kind: "Io"; message: string } | { kind: "Tauri"; message: string } | { kind: "WindowNotFound"; message: string } | { kind: "InvalidInput"; message: string } | 
+/**  Another game input (chat command, item copy) is still running. Not queued: one input per user action. */
+{ kind: "Busy"; message: string } | 
+/**  The game is not running or could not be focused. */
+{ kind: "GameUnavailable"; message: string } | 
+/**  The game runs elevated and we don't, so Windows (UIPI) would drop our input. */
+{ kind: "GameElevated"; message: string };
+
 export type AppInfo = {
 	version: string,
 	/**  True for `pnpm dev` builds (enables the Dev panel). */
 	debug: boolean,
 };
+
+/**  Client area in physical screen pixels (tao makes the process per-monitor DPI aware). */
+export type ClientRect = {
+	x: number,
+	y: number,
+	width: number,
+	height: number,
+};
+
+/**  Mirrors the domain `GameId` ('poe1' | 'poe2'). */
+export type GameId = "poe1" | "poe2";
+
+/**  Emitted only when something changes. `clientRect` is null while not running or minimized. */
+export type GameWindow = {
+	state: GameWindowStatus,
+	game: GameId | null,
+	clientRect: ClientRect | null,
+	exePath: string | null,
+};
+
+export type GameWindowStatus = "notRunning" | "background" | "focused";
+
+/**  New complete lines appended to Client.txt since the last poll (batched, in file order). */
+export type LogLines = {
+	lines: string[],
+};
+
+/**
+ *  Log tail state. Emitted only on change; also returned by `log_tail_status`.
+ *  `error` is set only while `state` is `error`.
+ */
+export type LogTailState = {
+	state: LogTailStatus,
+	path: string | null,
+	error: string | null,
+};
+
+export type LogTailStatus = "stopped" | "watching" | 
+/**  The tail runs but the file does not exist (yet); it is picked up once it appears. */
+"missing" | "error";
+
+/* Tauri Specta runtime */
+type EventEmit<T> = [T] extends [null] ? () => Promise<void> : (payload: T) => Promise<void>;
+
+type EventEmitTo<T> = [T] extends [null] ? (target: __TAURI_EVENT.EventTarget | string) => Promise<void> : (target: __TAURI_EVENT.EventTarget | string, payload: T) => Promise<void>;
+
+function makeEvent<TListen, TEmit = TListen>(name: string, serialize?: (payload: TEmit) => unknown, deserialize?: (payload: any) => TListen) {
+    const mapEvent = (cb: __TAURI_EVENT.EventCallback<TListen>) => (event: __TAURI_EVENT.Event<any>) => cb({ ...event, payload: deserialize ? deserialize(event.payload) : event.payload });
+    const mapPayload = (payload: TEmit) => serialize ? serialize(payload) : payload;
+
+    const base = {
+        listen: (cb: __TAURI_EVENT.EventCallback<TListen>) => __TAURI_EVENT.listen(name, mapEvent(cb)),
+        once: (cb: __TAURI_EVENT.EventCallback<TListen>) => __TAURI_EVENT.once(name, mapEvent(cb)),
+        emit: ((payload: TEmit) => __TAURI_EVENT.emit(name, mapPayload(payload)) as unknown) as EventEmit<TEmit>,
+        emitTo: ((to: __TAURI_EVENT.EventTarget | string, payload: TEmit) => __TAURI_EVENT.emitTo(to, name, mapPayload(payload)) as unknown) as EventEmitTo<TEmit>
+    };
+
+    const fn = (target: import("@tauri-apps/api/webview").Webview | import("@tauri-apps/api/window").Window) => ({
+        listen: (cb: __TAURI_EVENT.EventCallback<TListen>) => target.listen(name, mapEvent(cb)),
+        once: (cb: __TAURI_EVENT.EventCallback<TListen>) => target.once(name, mapEvent(cb)),
+        emit: ((payload: TEmit) => target.emit(name, mapPayload(payload)) as unknown) as EventEmit<TEmit>,
+        emitTo: ((to: __TAURI_EVENT.EventTarget | string, payload: TEmit) => target.emitTo(to, name, mapPayload(payload)) as unknown) as EventEmitTo<TEmit>
+    });
+
+    return Object.assign(fn, base);
+}
