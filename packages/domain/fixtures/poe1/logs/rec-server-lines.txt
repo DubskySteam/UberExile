@@ -1,4 +1,4 @@
 2026/11/27 15:19:05 106908515 ca3a5550 [DEBUG Client 25708] Connect time to instance server was 16ms
 2026/11/27 19:13:02 120945609 890d9d12 [INFO Client 26804] Connected to mil.login.pathofexile.com in 16ms.
-2026/11/27 19:13:06 120949500 ca3a6b79 [INFO Client 26804] Connecting to instance server at 109.200.198.75:6112 
+2026/11/27 19:13:06 120949500 ca3a6b79 [INFO Client 26804] Connecting to instance server at 203.0.113.75:6112 
 2026/11/27 19:13:06 120949531 ca3a5550 [DEBUG Client 26804] Connect time to instance server was 31ms
