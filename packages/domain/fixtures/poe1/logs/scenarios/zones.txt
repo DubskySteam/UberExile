@@ -1,0 +1,10 @@
+# sim-log scenario (synthetic): a short campaign + map session.
+: You have entered The Twilight Strand.
+: Exile (Witch) is now level 2
+: You have entered Lioneye's Watch.
+: You have entered The Coast.
+: Exile has been slain.
+: You have entered Your Hideout.
+[DEBUG] Generating level 83 area "MapWorldsStrand" with seed 12345
+: You have entered Strand.
+: You have entered Your Hideout.

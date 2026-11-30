@@ -1,0 +1,612 @@
+{
+  "result": [
+    {
+      "id": "21b9e18f99c6360e967e4f35796f6b63ed82f4aeb759f53893c29c9ee83e7109",
+      "listing": {
+        "method": "psapi",
+        "indexed": "2026-09-09T18:02:23Z",
+        "stash": {
+          "name": "Stash1",
+          "x": 12,
+          "y": 4
+        },
+        "price": {
+          "type": "~price",
+          "amount": 2,
+          "currency": "chaos"
+        },
+        "account": {
+          "name": "Seller1#0000",
+          "online": {
+            "league": "Standard"
+          },
+          "lastCharacterName": "SellerChar1",
+          "language": "en_US",
+          "realm": "pc"
+        },
+        "whisper": "@SellerChar1 Hi, I would like to buy your Mind Whorl Two-Stone Ring listed for 2 chaos in Standard (stash tab \"Stash1\"; position: left 13, top 5)"
+      },
+      "item": {
+        "verified": true,
+        "w": 1,
+        "h": 1,
+        "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvUmluZ3MvU2FwcGhpcmVSdWJ5IiwidyI6MSwiaCI6MSwic2NhbGUiOjEsImZyYWN0dXJlZCI6dHJ1ZX1d/b85e278935/SapphireRuby.png",
+        "league": "Standard",
+        "id": "21b9e18f99c6360e967e4f35796f6b63ed82f4aeb759f53893c29c9ee83e7109",
+        "fractured": true,
+        "name": "Mind Whorl",
+        "typeLine": "Two-Stone Ring",
+        "baseType": "Two-Stone Ring",
+        "rarity": "Rare",
+        "ilvl": 83,
+        "identified": true,
+        "note": "~price 2 chaos",
+        "requirements": [
+          {
+            "name": "Level",
+            "values": [
+              [
+                "48",
+                0
+              ]
+            ],
+            "displayMode": 0,
+            "type": 62
+          }
+        ],
+        "implicitMods": [
+          {
+            "description": "+14% to Fire and Cold Resistances",
+            "domain": "implicit",
+            "hash": "stat.implicit.stat_2915988346",
+            "mods": [
+              {
+                "level": 25,
+                "magnitudes": [
+                  {
+                    "min": "12",
+                    "max": "16"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "explicitMods": [
+          {
+            "description": "+105 to maximum Life",
+            "flags": {
+              "fractured": true
+            },
+            "domain": "fractured",
+            "hash": "stat.fractured.stat_3299347043",
+            "mods": [
+              {
+                "name": "Virile",
+                "tier": "P1",
+                "level": 44,
+                "magnitudes": [
+                  {
+                    "min": "100",
+                    "max": "114"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "description": "+14 to Strength",
+            "domain": "explicit",
+            "hash": "stat.explicit.stat_4080418644",
+            "mods": [
+              {
+                "name": "of the Wrestler",
+                "tier": "S8",
+                "level": 11,
+                "magnitudes": [
+                  {
+                    "min": "13",
+                    "max": "17"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "description": "+75 to Evasion Rating",
+            "domain": "explicit",
+            "hash": "stat.explicit.stat_2144192055",
+            "mods": [
+              {
+                "name": "Fleet",
+                "tier": "P4",
+                "level": 42,
+                "magnitudes": [
+                  {
+                    "min": "61",
+                    "max": "80"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "description": "+41% to Cold Resistance",
+            "domain": "explicit",
+            "hash": "stat.explicit.stat_4220027924",
+            "mods": [
+              {
+                "name": "of the Polar Bear",
+                "tier": "S3",
+                "level": 60,
+                "magnitudes": [
+                  {
+                    "min": "36",
+                    "max": "41"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "frameType": 2,
+        "frameTypeId": "Rare",
+        "extended": {
+          "hashes": {
+            "explicit": [
+              [
+                "explicit.stat_4080418644",
+                [
+                  0
+                ]
+              ],
+              [
+                "explicit.stat_2144192055",
+                [
+                  2
+                ]
+              ],
+              [
+                "explicit.stat_4220027924",
+                [
+                  1
+                ]
+              ]
+            ],
+            "implicit": [
+              [
+                "implicit.stat_2915988346",
+                [
+                  0
+                ]
+              ]
+            ],
+            "fractured": [
+              [
+                "fractured.stat_3299347043",
+                [
+                  0
+                ]
+              ]
+            ]
+          },
+          "text": "SXRlbSBDbGFzczogUmluZ3MNClJhcml0eTogUmFyZQ0KTWluZCBXaG9ybA0KVHdvLVN0b25lIFJpbmcNCi0tLS0tLS0tDQpSZXF1aXJlbWVudHM6DQpMZXZlbDogNDgNCi0tLS0tLS0tDQpJdGVtIExldmVsOiA4Mw0KLS0tLS0tLS0NCisxNCUgdG8gRmlyZSBhbmQgQ29sZCBSZXNpc3RhbmNlcw0KLS0tLS0tLS0NCisxMDUgdG8gbWF4aW11bSBMaWZlDQorMTQgdG8gU3RyZW5ndGgNCis3NSB0byBFdmFzaW9uIFJhdGluZw0KKzQxJSB0byBDb2xkIFJlc2lzdGFuY2UNCi0tLS0tLS0tDQpGcmFjdHVyZWQgSXRlbQ0KLS0tLS0tLS0NCk5vdGU6IH5wcmljZSAyIGNoYW9zDQo="
+        }
+      }
+    },
+    {
+      "id": "b3fc622c3e5b8101772f965445e692e7035a7411f660f9281c03295e0bcf08df",
+      "listing": {
+        "method": "psapi",
+        "indexed": "2022-11-15T07:47:43Z",
+        "stash": {
+          "name": "Stash2",
+          "x": 1,
+          "y": 11
+        },
+        "price": {
+          "type": "~price",
+          "amount": 4,
+          "currency": "chaos"
+        },
+        "account": {
+          "name": "Seller2#0000",
+          "online": {
+            "league": "Covens"
+          },
+          "lastCharacterName": "SellerChar2",
+          "language": "ru_RU",
+          "realm": "pc"
+        },
+        "whisper": "@SellerChar2 Здравствуйте, хочу купить у вас Крутящий захват Кольцо с двумя камнями за 4 chaos в лиге Standard (секция \"Stash2\"; позиция: 2 столбец, 12 ряд)"
+      },
+      "item": {
+        "verified": true,
+        "w": 1,
+        "h": 1,
+        "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvUmluZ3MvVG9wYXpSdWJ5IiwidyI6MSwiaCI6MSwic2NhbGUiOjF9XQ/8878077651/TopazRuby.png",
+        "league": "Standard",
+        "id": "b3fc622c3e5b8101772f965445e692e7035a7411f660f9281c03295e0bcf08df",
+        "name": "Maelström Hold",
+        "typeLine": "Two-Stone Ring",
+        "baseType": "Two-Stone Ring",
+        "rarity": "Rare",
+        "ilvl": 84,
+        "identified": true,
+        "note": "~price 4 chaos",
+        "requirements": [
+          {
+            "name": "Level",
+            "values": [
+              [
+                "54",
+                0
+              ]
+            ],
+            "displayMode": 0,
+            "type": 62
+          }
+        ],
+        "implicitMods": [
+          {
+            "description": "+13% to Fire and Lightning Resistances",
+            "domain": "implicit",
+            "hash": "stat.implicit.stat_3441501978",
+            "mods": [
+              {
+                "level": 25,
+                "magnitudes": [
+                  {
+                    "min": "12",
+                    "max": "16"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "explicitMods": [
+          {
+            "description": "Adds 5 to 9 Physical Damage to Attacks",
+            "domain": "explicit",
+            "hash": "stat.explicit.stat_3032590688",
+            "mods": [
+              {
+                "name": "Honed",
+                "tier": "P3",
+                "level": 28,
+                "magnitudes": [
+                  {
+                    "min": "4",
+                    "max": "6"
+                  },
+                  {
+                    "min": "9",
+                    "max": "10"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "description": "47% increased Mana Regeneration Rate",
+            "domain": "explicit",
+            "hash": "stat.explicit.stat_789117908",
+            "mods": [
+              {
+                "name": "of Bliss",
+                "tier": "S3",
+                "level": 42,
+                "magnitudes": [
+                  {
+                    "min": "40",
+                    "max": "49"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "description": "+12% to all Elemental Resistances",
+            "domain": "explicit",
+            "hash": "stat.explicit.stat_2901986750",
+            "mods": [
+              {
+                "name": "of Variegation",
+                "tier": "S2",
+                "level": 48,
+                "magnitudes": [
+                  {
+                    "min": "12",
+                    "max": "14"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "description": "+55 to maximum Life",
+            "flags": {
+              "crafted": true
+            },
+            "domain": "crafted",
+            "hash": "stat.crafted.stat_3299347043",
+            "mods": [
+              {
+                "name": "Upgraded",
+                "tier": "R3",
+                "level": 68,
+                "magnitudes": [
+                  {
+                    "min": "41",
+                    "max": "55"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "frameType": 2,
+        "frameTypeId": "Rare",
+        "extended": {
+          "hashes": {
+            "explicit": [
+              [
+                "explicit.stat_3032590688",
+                [
+                  1
+                ]
+              ],
+              [
+                "explicit.stat_789117908",
+                [
+                  0
+                ]
+              ],
+              [
+                "explicit.stat_2901986750",
+                [
+                  2
+                ]
+              ]
+            ],
+            "implicit": [
+              [
+                "implicit.stat_3441501978",
+                [
+                  0
+                ]
+              ]
+            ],
+            "crafted": [
+              [
+                "crafted.stat_3299347043",
+                [
+                  0
+                ]
+              ]
+            ]
+          },
+          "text": "SXRlbSBDbGFzczogUmluZ3MNClJhcml0eTogUmFyZQ0KTWFlbHN0csO2bSBIb2xkDQpUd28tU3RvbmUgUmluZw0KLS0tLS0tLS0NClJlcXVpcmVtZW50czoNCkxldmVsOiA1NA0KLS0tLS0tLS0NCkl0ZW0gTGV2ZWw6IDg0DQotLS0tLS0tLQ0KKzEzJSB0byBGaXJlIGFuZCBMaWdodG5pbmcgUmVzaXN0YW5jZXMNCi0tLS0tLS0tDQpBZGRzIDUgdG8gOSBQaHlzaWNhbCBEYW1hZ2UgdG8gQXR0YWNrcw0KNDclIGluY3JlYXNlZCBNYW5hIFJlZ2VuZXJhdGlvbiBSYXRlDQorMTIlIHRvIGFsbCBFbGVtZW50YWwgUmVzaXN0YW5jZXMNCis1NSB0byBtYXhpbXVtIExpZmUNCi0tLS0tLS0tDQpOb3RlOiB+cHJpY2UgNCBjaGFvcw0K"
+        }
+      }
+    },
+    {
+      "id": "a6f0db40ab5369b7a874acfe18aa0a0c7c902e18af57f2b59718a8fe52d210f0",
+      "listing": {
+        "method": "psapi",
+        "indexed": "2026-06-09T20:43:29Z",
+        "stash": {
+          "name": "Stash3",
+          "x": 6,
+          "y": 23
+        },
+        "price": {
+          "type": "~price",
+          "amount": 4,
+          "currency": "chaos"
+        },
+        "account": {
+          "name": "Seller3#0000",
+          "online": {
+            "league": "Standard"
+          },
+          "lastCharacterName": "SellerChar3",
+          "language": "en_US",
+          "realm": "pc"
+        },
+        "whisper": "@SellerChar3 Hi, I would like to buy your Blood Grip Two-Stone Ring listed for 4 chaos in Standard (stash tab \"Stash3\"; position: left 7, top 24)"
+      },
+      "item": {
+        "verified": true,
+        "w": 1,
+        "h": 1,
+        "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvUmluZ3MvVG9wYXpSdWJ5IiwidyI6MSwiaCI6MSwic2NhbGUiOjF9XQ/8878077651/TopazRuby.png",
+        "league": "Standard",
+        "id": "a6f0db40ab5369b7a874acfe18aa0a0c7c902e18af57f2b59718a8fe52d210f0",
+        "name": "Blood Grip",
+        "typeLine": "Two-Stone Ring",
+        "baseType": "Two-Stone Ring",
+        "rarity": "Rare",
+        "ilvl": 82,
+        "identified": true,
+        "note": "~price 4 chaos",
+        "requirements": [
+          {
+            "name": "Level",
+            "values": [
+              [
+                "64",
+                0
+              ]
+            ],
+            "displayMode": 0,
+            "type": 62
+          }
+        ],
+        "implicitMods": [
+          {
+            "description": "+14% to Fire and Lightning Resistances",
+            "domain": "implicit",
+            "hash": "stat.implicit.stat_3441501978",
+            "mods": [
+              {
+                "level": 25,
+                "magnitudes": [
+                  {
+                    "min": "12",
+                    "max": "16"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "explicitMods": [
+          {
+            "description": "+25 to Evasion Rating",
+            "domain": "explicit",
+            "hash": "stat.explicit.stat_2144192055",
+            "mods": [
+              {
+                "name": "Dancer's",
+                "tier": "P6",
+                "level": 18,
+                "magnitudes": [
+                  {
+                    "min": "11",
+                    "max": "35"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "description": "+112 to maximum Life",
+            "domain": "explicit",
+            "hash": "stat.explicit.stat_3299347043",
+            "mods": [
+              {
+                "name": "Virile",
+                "tier": "P1",
+                "level": 44,
+                "magnitudes": [
+                  {
+                    "min": "100",
+                    "max": "114"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "description": "+70 to maximum Mana",
+            "domain": "explicit",
+            "hash": "stat.explicit.stat_1050105434",
+            "mods": [
+              {
+                "name": "Zaffre",
+                "tier": "P2",
+                "level": 81,
+                "magnitudes": [
+                  {
+                    "min": "69",
+                    "max": "73"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "description": "+22% to Cold Resistance",
+            "domain": "explicit",
+            "hash": "stat.explicit.stat_4220027924",
+            "mods": [
+              {
+                "name": "of the Penguin",
+                "tier": "S6",
+                "level": 26,
+                "magnitudes": [
+                  {
+                    "min": "18",
+                    "max": "23"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "description": "+16% to Fire and Lightning Resistances",
+            "flags": {
+              "crafted": true
+            },
+            "domain": "crafted",
+            "hash": "stat.crafted.stat_3441501978",
+            "mods": [
+              {
+                "name": "of Craft",
+                "tier": "R2",
+                "level": 50,
+                "magnitudes": [
+                  {
+                    "min": "13",
+                    "max": "16"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "frameType": 2,
+        "frameTypeId": "Rare",
+        "extended": {
+          "hashes": {
+            "explicit": [
+              [
+                "explicit.stat_2144192055",
+                [
+                  3
+                ]
+              ],
+              [
+                "explicit.stat_3299347043",
+                [
+                  2
+                ]
+              ],
+              [
+                "explicit.stat_1050105434",
+                [
+                  1
+                ]
+              ],
+              [
+                "explicit.stat_4220027924",
+                [
+                  0
+                ]
+              ]
+            ],
+            "implicit": [
+              [
+                "implicit.stat_3441501978",
+                [
+                  0
+                ]
+              ]
+            ],
+            "crafted": [
+              [
+                "crafted.stat_3441501978",
+                [
+                  0
+                ]
+              ]
+            ]
+          },
+          "text": "SXRlbSBDbGFzczogUmluZ3MNClJhcml0eTogUmFyZQ0KQmxvb2QgR3JpcA0KVHdvLVN0b25lIFJpbmcNCi0tLS0tLS0tDQpSZXF1aXJlbWVudHM6DQpMZXZlbDogNjQNCi0tLS0tLS0tDQpJdGVtIExldmVsOiA4Mg0KLS0tLS0tLS0NCisxNCUgdG8gRmlyZSBhbmQgTGlnaHRuaW5nIFJlc2lzdGFuY2VzDQotLS0tLS0tLQ0KKzI1IHRvIEV2YXNpb24gUmF0aW5nDQorMTEyIHRvIG1heGltdW0gTGlmZQ0KKzcwIHRvIG1heGltdW0gTWFuYQ0KKzIyJSB0byBDb2xkIFJlc2lzdGFuY2UNCisxNiUgdG8gRmlyZSBhbmQgTGlnaHRuaW5nIFJlc2lzdGFuY2VzDQotLS0tLS0tLQ0KTm90ZTogfnByaWNlIDQgY2hhb3MNCg=="
+        }
+      }
+    }
+  ]
+}

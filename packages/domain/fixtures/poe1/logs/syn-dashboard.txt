@@ -1,0 +1,11 @@
+2026/11/21 15:00:00 2000 cff94598 [INFO Client 4242] : You have entered The Twilight Strand.
+2026/11/21 15:01:10 72000 cff94598 [INFO Client 4242] : Exile (Witch) is now level 2
+2026/11/21 15:20:00 1200000 cff94598 [INFO Client 4242] : Exile (Necromancer) is now level 92
+2026/11/21 15:21:00 1260000 cff94598 [INFO Client 4242] : Exile has been slain.
+2026/11/21 15:21:30 1290000 cff94598 [INFO Client 4242] : You have died 3 times.
+2026/11/21 15:22:00 1320000 cff94598 [DEBUG Client 4242] Generating level 83 area "MapWorldsStrand" with seed 4111618261
+2026/11/21 15:22:01 1321000 cff94598 [INFO Client 4242] : You have entered Strand.
+2026/11/21 15:30:00 1800000 cff94598 [DEBUG Client 4242] Generating level 1 area "HideoutFelled" with seed 1
+2026/11/21 15:30:01 1801000 cff94598 [INFO Client 4242] : You have entered Felled Hideout.
+2026/11/21 15:31:00 1860000 cff94598 [INFO Client 4242] : Exile (Witch) is now level 92.
+2026/11/21 15:31:05 1865000 cff94598 [INFO Client 4242] : Some Name has been slain.

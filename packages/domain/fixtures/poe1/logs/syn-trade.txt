@@ -1,0 +1,6 @@
+2026/11/21 15:00:01 1000 cff94598 [INFO Client 4242] : SomeBuyer has joined the area.
+2026/11/21 15:00:02 2000 cff94598 [INFO Client 4242] : Trade accepted.
+2026/11/21 15:00:03 3000 cff94598 [INFO Client 4242] : Trade cancelled.
+2026/11/21 15:00:04 4000 cff94598 [INFO Client 4242] : SomeBuyer has left the area.
+2026/11/21 15:00:05 5000 cff94598 [INFO Client 4242] : Some Buyer has joined the area.
+2026/11/21 15:00:06 6000 cff94598 [INFO Client 4242] @From SomeBuyer: : Trade accepted.

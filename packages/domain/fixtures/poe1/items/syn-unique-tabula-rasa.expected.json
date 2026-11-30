@@ -1,0 +1,29 @@
+{
+  "game": "poe1",
+  "itemClass": "Body Armours",
+  "rarity": "Unique",
+  "name": "Tabula Rasa",
+  "baseType": "Simple Robe",
+  "itemLevel": 70,
+  "quality": null,
+  "gemLevel": null,
+  "stackSize": null,
+  "requirements": {},
+  "sockets": [
+    [
+      "W",
+      "W",
+      "W",
+      "W",
+      "W",
+      "W"
+    ]
+  ],
+  "modifiers": [],
+  "flags": {
+    "corrupted": false,
+    "mirrored": false,
+    "unidentified": false
+  },
+  "note": "~price 10 chaos"
+}

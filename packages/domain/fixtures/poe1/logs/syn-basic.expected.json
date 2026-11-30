@@ -1,0 +1,18 @@
+[
+  { "type": "area.entered", "area": "Lioneye's Watch" },
+  {
+    "type": "whisper.received",
+    "player": "SomeBuyer",
+    "guild": null,
+    "text": "Hi, I would like to buy your Tabula Rasa Simple Robe listed for 10 chaos in Standard (stash tab \"~price 10 chaos\"; position: left 1, top 2)"
+  },
+  {
+    "type": "whisper.received",
+    "player": "GuildBuyer",
+    "guild": "GLD",
+    "text": "Hi, I'd like to buy your 100 Chaos Orb for my 1 Divine Orb in Standard."
+  },
+  { "type": "whisper.sent", "player": "SomeBuyer", "guild": null, "text": "sure, inviting" },
+  null,
+  null
+]

@@ -1,0 +1,6 @@
+2026/11/21 14:00:01 1000 cff94598 [INFO Client 4242] : You have entered Lioneye's Watch.
+2026/11/21 14:00:05 5000 cff94598 [INFO Client 4242] @From SomeBuyer: Hi, I would like to buy your Tabula Rasa Simple Robe listed for 10 chaos in Standard (stash tab "~price 10 chaos"; position: left 1, top 2)
+2026/11/21 14:00:07 7000 cff94598 [INFO Client 4242] @From <GLD> GuildBuyer: Hi, I'd like to buy your 100 Chaos Orb for my 1 Divine Orb in Standard.
+2026/11/21 14:00:09 9000 cff94598 [INFO Client 4242] @To SomeBuyer: sure, inviting
+2026/11/21 14:00:10 10000 cff94598 [DEBUG Client 4242] Got Instance Details from login server
+***** LOG FILE OPENING *****

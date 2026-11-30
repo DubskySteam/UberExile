@@ -1,0 +1,5 @@
+# sim-log scenario (synthetic): the client connects to a game server. 127.0.0.1 so the latency
+# monitor can ping it without the game. The real instance line ends with a space.
+Connecting to instance server at 127.0.0.1:6112 
+[DEBUG] Connect time to instance server was 16ms
+: You have entered Lioneye's Watch.
