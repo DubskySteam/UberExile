@@ -1,5 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
+import { migrateAppSettings } from '@/core/settings';
 import { applyTheme, DEFAULT_THEME, isThemeId, THEME_IDS, THEMES } from './themes';
 
 const fakeRoot = () => ({ dataset: {} as DOMStringMap }) as HTMLElement;
@@ -25,10 +26,18 @@ describe('themes', () => {
   it('defines a palette block in styles.css for every theme', () => {
     const css = readFileSync(new URL('../../styles.css', import.meta.url), 'utf8');
     for (const id of THEME_IDS) {
-      const block = css.match(new RegExp(`[data-theme="${id}"] {([^}]*)}`))?.[1] ?? '';
+      const block = css.match(new RegExp(`\\[data-theme="${id}"\\] \\{([^}]*)\\}`))?.[1] ?? '';
       for (const token of ['bg', 'panel', 'panel-2', 'border', 'text', 'muted', 'accent']) {
         expect(block, `${id} --color-${token}`).toContain(`--color-${token}:`);
       }
     }
+  });
+});
+
+describe('theme setting', () => {
+  it('defaults when missing (older settings) or invalid, keeps a valid value', () => {
+    expect(migrateAppSettings({ game: 'poe2' }).theme).toBe(DEFAULT_THEME);
+    expect(migrateAppSettings({ theme: 'neon' }).theme).toBe(DEFAULT_THEME);
+    expect(migrateAppSettings({ theme: 'void' }).theme).toBe('void');
   });
 });
