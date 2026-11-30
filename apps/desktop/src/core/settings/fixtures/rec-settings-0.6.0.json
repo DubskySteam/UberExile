@@ -1,0 +1,280 @@
+{
+  "leagueCache": {
+    "poe1": {
+      "fetchedAt": 1795867704231,
+      "leagues": [
+        {
+          "id": "Covens",
+          "text": "Covens"
+        },
+        {
+          "id": "Hardcore Covens",
+          "text": "Hardcore Covens"
+        },
+        {
+          "id": "Ruthless Covens",
+          "text": "Ruthless Covens"
+        },
+        {
+          "id": "HC Ruthless Covens",
+          "text": "HC Ruthless Covens"
+        },
+        {
+          "id": "Standard",
+          "text": "Standard"
+        },
+        {
+          "id": "Hardcore",
+          "text": "Hardcore"
+        },
+        {
+          "id": "Ruthless",
+          "text": "Ruthless"
+        },
+        {
+          "id": "Hardcore Ruthless",
+          "text": "Hardcore Ruthless"
+        }
+      ]
+    }
+  },
+  "features": {
+    "dashboard": {
+      "value": {
+        "activityTab": "runs",
+        "characterName": "",
+        "hideHideouts": true,
+        "hideTowns": true,
+        "trackerPeriod": "league"
+      },
+      "version": 1
+    },
+    "discord-presence": {
+      "value": {
+        "clientId": "",
+        "enabled": true,
+        "show": {
+          "areaLevel": true,
+          "character": true,
+          "characterName": false,
+          "deaths": true,
+          "league": true,
+          "leagueStyle": "short",
+          "ssf": false,
+          "timer": "session",
+          "zone": true
+        }
+      },
+      "version": 1
+    },
+    "hotkeys": {
+      "value": {
+        "commands": [
+          {
+            "command": "/hideout",
+            "id": "o169yv7r",
+            "label": "Hideout"
+          },
+          {
+            "command": "&hi guild",
+            "id": "polbexqf",
+            "label": "Guild hi"
+          },
+          {
+            "command": "%gg",
+            "id": "lhwp4gur",
+            "label": "GG"
+          }
+        ]
+      },
+      "version": 1
+    },
+    "item-inspector": {
+      "value": {
+        "display": "page-focus",
+        "popupSeconds": 15,
+        "watchAction": "inspect",
+        "watchClipboard": false
+      },
+      "version": 1
+    },
+    "regex-generator": {
+      "value": {
+        "custom": {
+          "terms": []
+        },
+        "maps": {
+          "avoid": [
+            "MapPlayerReducedRegenMapWorlds",
+            "MapPlayerNoLifeESRegenMapWorlds",
+            "MapPlayersBlockAndArmourMapWorlds"
+          ],
+          "minQuantity": 0,
+          "set": "map",
+          "want": [
+            "MapMonsterLifeMapWorlds",
+            "MapPlayersGainReducedFlaskChargesMapWorlds"
+          ],
+          "wantMode": "all"
+        },
+        "presets": [
+          {
+            "id": "e03173ee-455c-49ab-94f1-d5541ad1b625",
+            "name": "Farming",
+            "state": {
+              "avoid": [
+                "MapPlayerReducedRegenMapWorlds",
+                "MapPlayerNoLifeESRegenMapWorlds",
+                "MapPlayersBlockAndArmourMapWorlds"
+              ],
+              "minQuantity": 0,
+              "set": "map",
+              "want": [
+                "MapMonsterLifeMapWorlds",
+                "MapPlayersGainReducedFlaskChargesMapWorlds"
+              ],
+              "wantMode": "all"
+            },
+            "tab": "maps"
+          },
+          {
+            "id": "4151e410-7cf3-469c-8fbf-311bf9bc5112",
+            "name": "NO GO",
+            "state": {
+              "avoid": [
+                "MapMonsterColdDamageMapWorlds",
+                "MapMonsterChaosDamage2MapWorlds",
+                "MapMonsterCannotBeStunnedMapWorlds"
+              ],
+              "minQuantity": 0,
+              "set": "map",
+              "want": [],
+              "wantMode": "all"
+            },
+            "tab": "maps"
+          }
+        ],
+        "tab": "vendor",
+        "vendor": {
+          "colours": "bgrr",
+          "gemLevel": 0,
+          "links": 0,
+          "movementSpeed": 0
+        }
+      },
+      "version": 2
+    },
+    "socket-helper": {
+      "value": {
+        "lastInput": {
+          "desired": {
+            "blue": 0,
+            "green": 5,
+            "red": 1
+          },
+          "requirements": {
+            "dex": 0,
+            "int": 55,
+            "str": 210
+          },
+          "socketCount": 6
+        }
+      },
+      "version": 1
+    },
+    "trade-manager": {
+      "value": {
+        "characterName": "SellerChar1",
+        "notify": {
+          "flash": true,
+          "sound": true,
+          "volume": 0.7
+        },
+        "replies": [
+          {
+            "id": "sold",
+            "label": "Sold",
+            "text": "Sorry, {item} is already sold."
+          },
+          {
+            "id": "interested",
+            "label": "Still interested?",
+            "text": "Still interested in {item} for {price}?"
+          },
+          {
+            "id": "one-min",
+            "label": "1 min",
+            "text": "One minute please, {player}."
+          }
+        ],
+        "thanksTemplate": "Thanks, good luck!"
+      },
+      "version": 1
+    }
+  },
+  "app": {
+    "clientLogPath": null,
+    "game": "poe1",
+    "gameExePaths": {
+      "poe1": "D:\\SteamLibrary\\steamapps\\common\\Path of Exile\\PathOfExileSteam.exe",
+      "poe2": null
+    },
+    "hotkeys": {
+      "hotkeys.cmd.o169yv7r": "F6",
+      "hotkeys.cmd.polbexqf": "F7",
+      "item-inspector.inspect": "Alt+D",
+      "item-inspector.price-check": "Alt+Shift+D",
+      "overlays.edit-mode": "F5"
+    },
+    "leagues": {
+      "poe1": "Hardcore Covens",
+      "poe2": null
+    },
+    "lockAspectRatio": true,
+    "overlayHotkey": "Ctrl+Shift+Space",
+    "overlayWidgets": {
+      "dashboard.zone-timer": {
+        "at": {
+          "2560x1440": {
+            "scale": 1.5,
+            "x": 0.36171875,
+            "y": 0.9513888888888888
+          }
+        },
+        "enabled": true
+      },
+      "item-inspector.popup": {
+        "at": {
+          "2560x1440": {
+            "scale": 1.25,
+            "x": 0.44140625,
+            "y": 0.4256944444444444
+          }
+        }
+      },
+      "overlays.stash-grid": {
+        "at": {
+          "2560x1440": {
+            "scale": 1.46,
+            "x": 0.00859375,
+            "y": 0.12430555555555556
+          }
+        }
+      },
+      "trade-manager.panel": {
+        "at": {
+          "2560x1440": {
+            "scale": 1.2,
+            "x": 0.24296875,
+            "y": 0.39305555555555555
+          }
+        }
+      }
+    },
+    "restoreClipboard": true,
+    "stashQuadTabs": [],
+    "theme": "ember",
+    "updateCheckOnStart": true,
+    "version": 1
+  }
+}
