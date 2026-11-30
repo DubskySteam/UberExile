@@ -10,6 +10,8 @@ pub fn builder() -> Builder<tauri::Wry> {
         .disable_serde_phases()
         .commands(collect_commands![
             commands::app::app_info,
+            commands::discord::discord_set_activity,
+            commands::discord::discord_clear,
             commands::game::game_window_state,
             commands::game::game_send_chat,
             commands::game::game_copy_item,
@@ -21,6 +23,8 @@ pub fn builder() -> Builder<tauri::Wry> {
             commands::log::log_tail_start,
             commands::log::log_tail_stop,
             commands::log::log_tail_status,
+            commands::net::net_probe_start,
+            commands::net::net_probe_stop,
             commands::overlay::overlay_set_enabled,
             commands::overlay::overlay_toggle,
             commands::overlay::overlay_set_hit_regions,
@@ -31,7 +35,10 @@ pub fn builder() -> Builder<tauri::Wry> {
             events::LogTailState,
             events::OverlayVisibility,
             events::GameWindow,
-            events::HotkeyPressed
+            events::HotkeyPressed,
+            events::DiscordRpcStatus,
+            events::NetProbeSample,
+            events::NetProbeDone
         ])
 }
 

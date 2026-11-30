@@ -136,7 +136,7 @@ Every tool from 0.6 is coming over. 0.7 will be the first release built from thi
 
 - [x] **Foundation:** app shell, build tooling, checks and CI
 - [x] **Game logic:** log lines, item text, prices, trade, search strings and socket odds
-- [ ] **Windows layer:** log tailing, game window tracking, the overlay window, tray and global hotkeys
+- [x] **Windows layer:** log tailing, game window tracking, the overlay window, tray and global hotkeys
 - [ ] **App services:** settings, storage, notifications and widgets
 - [ ] **The tools**, one at a time:
   - [ ] Discord Presence

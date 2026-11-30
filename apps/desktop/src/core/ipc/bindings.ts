@@ -9,6 +9,14 @@ import * as __TAURI_EVENT from "@tauri-apps/api/event";
 /** Commands */
 export const commands = {
 	appInfo: (options?: InvokeOptions) => __TAURI_INVOKE<AppInfo>("app_info", undefined, options),
+	/**
+	 *  Shows `activity` as the Discord Rich Presence of application `client_id`.
+	 *  Only queues it: the worker connects, keeps the latest request and rate-limits.
+	 *  Progress arrives as `DiscordRpcStatus` events.
+	 */
+	discordSetActivity: (clientId: string, activity: DiscordActivity, options?: InvokeOptions) => __TAURI_INVOKE<null>("discord_set_activity", { clientId, activity }, options),
+	/**  Removes the presence and closes the connection to Discord. */
+	discordClear: (options?: InvokeOptions) => __TAURI_INVOKE<void>("discord_clear", undefined, options),
 	/**  Current game window snapshot (same shape as the `GameWindow` event). */
 	gameWindowState: (options?: InvokeOptions) => __TAURI_INVOKE<GameWindow>("game_window_state", undefined, options),
 	/**
@@ -59,6 +67,14 @@ export const commands = {
 	logTailStop: (options?: InvokeOptions) => __TAURI_INVOKE<void>("log_tail_stop", undefined, options),
 	/**  Current tail state (same shape as the `LogTailState` event). */
 	logTailStatus: (options?: InvokeOptions) => __TAURI_INVOKE<LogTailState>("log_tail_status", undefined, options),
+	/**
+	 *  Starts a latency probe run to an IPv4 `target` for `seconds` (1..=900, at most 1 probe per second).
+	 *  Replaces a running one. Returns the run id carried by `NetProbeSample` / `NetProbeDone`.
+	 *  Async so stopping a previous run (≤ 1 s) never blocks the main thread.
+	 */
+	netProbeStart: (target: string, seconds: number, options?: InvokeOptions) => __TAURI_INVOKE<number>("net_probe_start", { target, seconds }, options),
+	/**  Stops the running probe, if any (a `NetProbeDone` with `completed: false` follows). */
+	netProbeStop: (options?: InvokeOptions) => __TAURI_INVOKE<null>("net_probe_stop", undefined, options),
 	/**  User toggle. Even when enabled, the overlay only shows while the game (or overlay) is focused. */
 	overlaySetEnabled: (enabled: boolean, options?: InvokeOptions) => __TAURI_INVOKE<null>("overlay_set_enabled", { enabled }, options),
 	/**  Flips the user toggle and returns the new value. */
@@ -74,10 +90,13 @@ export const commands = {
 
 /** Events */
 export const events = {
+	discordRpcStatus: makeEvent<DiscordRpcStatus, DiscordRpcStatus>("discord-rpc-status"),
 	gameWindow: makeEvent<GameWindow, GameWindow>("game-window"),
 	hotkeyPressed: makeEvent<HotkeyPressed, HotkeyPressed>("hotkey-pressed"),
 	logLines: makeEvent<LogLines, LogLines>("log-lines"),
 	logTailState: makeEvent<LogTailState, LogTailState>("log-tail-state"),
+	netProbeDone: makeEvent<NetProbeDone, NetProbeDone>("net-probe-done"),
+	netProbeSample: makeEvent<NetProbeSample, NetProbeSample>("net-probe-sample"),
 	overlayVisibility: makeEvent<OverlayVisibility, OverlayVisibility>("overlay-visibility"),
 };
 
@@ -103,6 +122,30 @@ export type ClientRect = {
 	y: number,
 	width: number,
 	height: number,
+};
+
+/**  Presence built in TS (`@uberexile/domain/presence`, `PresenceActivity`). `None` = line hidden. */
+export type DiscordActivity = {
+	details: string | null,
+	state: string | null,
+	/**  Unix ms the "elapsed" timer counts from. */
+	startMs: number | null,
+	largeImageKey: string,
+	largeText: string,
+};
+
+export type DiscordRpcState = 
+/**  No presence requested (feature off, game closed, or cleared). */
+"off" | "connecting" | "connected" | 
+/**  No Discord pipe, or the connection broke; retried while a presence is wanted. */
+"discordNotRunning" | 
+/**  Discord refused (e.g. invalid application id) or the platform is unsupported. */
+"error";
+
+/**  Discord presence connection. Emitted only on change; `message` explains errors. */
+export type DiscordRpcStatus = {
+	state: DiscordRpcState,
+	message: string | null,
 };
 
 /**  Mirrors the domain `GameId` ('poe1' | 'poe2'). */
@@ -152,6 +195,19 @@ export type LogTailState = {
 export type LogTailStatus = "stopped" | "watching" | 
 /**  The tail runs but the file does not exist (yet); it is picked up once it appears. */
 "missing" | "error";
+
+/**  A net probe run ended: `completed` = every probe ran, false = stopped early. */
+export type NetProbeDone = {
+	run: number,
+	completed: boolean,
+};
+
+/**  One latency probe of a net probe run. `rtt_ms` None = no reply within the timeout. */
+export type NetProbeSample = {
+	run: number,
+	seq: number,
+	rttMs: number | null,
+};
 
 /**  Emitted whenever the overlay window is actually shown or hidden (the overlay host decides). */
 export type OverlayVisibility = {

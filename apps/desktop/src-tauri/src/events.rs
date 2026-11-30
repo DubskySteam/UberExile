@@ -90,3 +90,48 @@ impl Default for GameWindow {
         Self::NOT_RUNNING
     }
 }
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, Type)]
+#[serde(rename_all = "camelCase")]
+pub enum DiscordRpcState {
+    /// No presence requested (feature off, game closed, or cleared).
+    Off,
+    Connecting,
+    Connected,
+    /// No Discord pipe, or the connection broke; retried while a presence is wanted.
+    DiscordNotRunning,
+    /// Discord refused (e.g. invalid application id) or the platform is unsupported.
+    Error,
+}
+
+/// Discord presence connection. Emitted only on change; `message` explains errors.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, Type, Event)]
+#[serde(rename_all = "camelCase")]
+pub struct DiscordRpcStatus {
+    pub state: DiscordRpcState,
+    pub message: Option<String>,
+}
+
+impl DiscordRpcStatus {
+    pub const OFF: Self = Self {
+        state: DiscordRpcState::Off,
+        message: None,
+    };
+}
+
+/// One latency probe of a net probe run. `rtt_ms` None = no reply within the timeout.
+#[derive(Debug, Clone, Serialize, Deserialize, Type, Event)]
+#[serde(rename_all = "camelCase")]
+pub struct NetProbeSample {
+    pub run: u32,
+    pub seq: u32,
+    pub rtt_ms: Option<u32>,
+}
+
+/// A net probe run ended: `completed` = every probe ran, false = stopped early.
+#[derive(Debug, Clone, Serialize, Deserialize, Type, Event)]
+#[serde(rename_all = "camelCase")]
+pub struct NetProbeDone {
+    pub run: u32,
+    pub completed: bool,
+}

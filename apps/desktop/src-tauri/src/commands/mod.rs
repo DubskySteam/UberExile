@@ -3,8 +3,10 @@
 //! and is registered in `ipc.rs`.
 
 pub mod app;
+pub mod discord;
 pub mod game;
 pub mod hotkeys;
 pub mod log;
+pub mod net;
 pub mod overlay;
 pub mod window;

@@ -39,6 +39,7 @@ pub fn run() {
             overlay.start()?;
             app.manage(overlay);
             app.manage(services::log_tail::LogTail::default());
+            app.manage(services::net_probe::NetProbe::default());
             let tracker = services::game_window::GameWindowTracker::default();
             tracker.start(app.handle().clone())?;
             app.manage(tracker);
@@ -46,6 +47,9 @@ pub fn run() {
             let hotkeys = services::hotkeys::HotkeyHost::default();
             hotkeys.start(app.handle().clone())?;
             app.manage(hotkeys);
+            let discord = services::discord_rpc::DiscordRpc::default();
+            discord.start(app.handle().clone())?;
+            app.manage(discord);
             services::tray::init(app.handle())?;
             Ok(())
         })
