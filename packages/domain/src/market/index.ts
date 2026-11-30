@@ -50,6 +50,7 @@ export {
   pickDefaultLeague,
   resolveLeague,
   STANDARD_LEAGUE,
+  stripHardcorePrefix,
   TRADE_API_BASE,
   type TradeLeague,
 } from './trade-site/leagues';
