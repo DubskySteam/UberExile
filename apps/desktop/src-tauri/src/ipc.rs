@@ -16,15 +16,22 @@ pub fn builder() -> Builder<tauri::Wry> {
             commands::game::clipboard_sequence,
             commands::game::game_launch,
             commands::game::game_kill,
+            commands::hotkeys::hotkeys_set_bindings,
             commands::log::log_detect_path,
             commands::log::log_tail_start,
             commands::log::log_tail_stop,
             commands::log::log_tail_status,
+            commands::overlay::overlay_set_enabled,
+            commands::overlay::overlay_toggle,
+            commands::overlay::overlay_set_hit_regions,
+            commands::window::window_set_aspect_lock,
         ])
         .events(collect_events![
             events::LogLines,
             events::LogTailState,
-            events::GameWindow
+            events::OverlayVisibility,
+            events::GameWindow,
+            events::HotkeyPressed
         ])
 }
 

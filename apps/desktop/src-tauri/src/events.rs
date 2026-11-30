@@ -43,6 +43,21 @@ impl LogTailState {
     };
 }
 
+/// Emitted whenever the overlay window is actually shown or hidden (the overlay host decides).
+#[derive(Debug, Clone, Serialize, Deserialize, Type, Event)]
+#[serde(rename_all = "camelCase")]
+pub struct OverlayVisibility {
+    pub visible: bool,
+}
+
+/// A registered hotkey was pressed while the game or overlay was in front.
+/// `accelerator` is exactly the string TS passed to `hotkeys_set_bindings`.
+#[derive(Debug, Clone, Serialize, Deserialize, Type, Event)]
+#[serde(rename_all = "camelCase")]
+pub struct HotkeyPressed {
+    pub accelerator: String,
+}
+
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, Type)]
 #[serde(rename_all = "camelCase")]
 pub enum GameWindowStatus {

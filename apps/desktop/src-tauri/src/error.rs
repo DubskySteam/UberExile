@@ -8,7 +8,6 @@ pub enum AppError {
     Io(String),
     #[error("Tauri error: {0}")]
     Tauri(String),
-    #[expect(dead_code, reason = "used by the overlay host, which is ported next")]
     #[error("window not found: {0}")]
     WindowNotFound(String),
     #[error("invalid input: {0}")]

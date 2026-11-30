@@ -4,4 +4,7 @@
 
 pub mod app;
 pub mod game;
+pub mod hotkeys;
 pub mod log;
+pub mod overlay;
+pub mod window;
