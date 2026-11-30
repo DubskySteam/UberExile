@@ -10,7 +10,8 @@
     "./log": "./src/log/index.ts",
     "./chat": "./src/chat/index.ts",
     "./item": "./src/item/index.ts",
-    "./net": "./src/net/index.ts"
+    "./net": "./src/net/index.ts",
+    "./market": "./src/market/index.ts"
   },
   "scripts": {
     "typecheck": "tsc -p tsconfig.json",
