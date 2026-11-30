@@ -1,0 +1,8 @@
+[
+  { "type": "area.player-joined", "player": "SomeBuyer" },
+  { "type": "trade.accepted" },
+  { "type": "trade.cancelled" },
+  { "type": "area.player-left", "player": "SomeBuyer" },
+  null,
+  { "type": "whisper.received", "player": "SomeBuyer", "guild": null, "text": ": Trade accepted." }
+]

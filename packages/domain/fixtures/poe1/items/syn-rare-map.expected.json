@@ -1,0 +1,37 @@
+{
+  "game": "poe1",
+  "itemClass": "Maps",
+  "rarity": "Rare",
+  "name": "Grim Haven",
+  "baseType": "Strand Map",
+  "itemLevel": 83,
+  "quality": null,
+  "gemLevel": null,
+  "stackSize": null,
+  "requirements": {},
+  "sockets": null,
+  "modifiers": [
+    {
+      "source": "explicit",
+      "text": "Monsters reflect 18% of Physical Damage"
+    },
+    {
+      "source": "explicit",
+      "text": "Players have 60% less Recovery Rate of Life and Energy Shield"
+    },
+    {
+      "source": "explicit",
+      "text": "Monsters have 30% increased Area of Effect"
+    },
+    {
+      "source": "explicit",
+      "text": "Area has patches of Burning Ground"
+    }
+  ],
+  "flags": {
+    "corrupted": false,
+    "mirrored": false,
+    "unidentified": false
+  },
+  "note": null
+}

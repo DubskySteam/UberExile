@@ -1,0 +1,18 @@
+Item Class: Maps
+Rarity: Rare
+Grim Haven
+Strand Map
+--------
+Map Tier: 16
+Item Quantity: +72% (augmented)
+Item Rarity: +40% (augmented)
+Monster Pack Size: +25% (augmented)
+--------
+Item Level: 83
+--------
+Monsters reflect 18% of Physical Damage
+Players have 60% less Recovery Rate of Life and Energy Shield
+Monsters have 30% increased Area of Effect
+Area has patches of Burning Ground
+--------
+Travel to this Map by using it in a personal Map Device. Maps can only be used once.

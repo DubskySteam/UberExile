@@ -1,0 +1,23 @@
+{
+  "game": "poe1",
+  "itemClass": "Skill Gems",
+  "rarity": "Gem",
+  "name": null,
+  "baseType": "Arc",
+  "itemLevel": null,
+  "quality": 20,
+  "gemLevel": 20,
+  "stackSize": null,
+  "requirements": {
+    "level": 70,
+    "int": 155
+  },
+  "sockets": null,
+  "modifiers": [],
+  "flags": {
+    "corrupted": false,
+    "mirrored": false,
+    "unidentified": false
+  },
+  "note": null
+}

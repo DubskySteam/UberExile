@@ -1,0 +1,39 @@
+{
+  "game": "poe1",
+  "itemClass": "Helmets",
+  "rarity": "Unique",
+  "name": "Goldrim",
+  "baseType": "Leather Cap",
+  "itemLevel": 70,
+  "quality": null,
+  "gemLevel": null,
+  "stackSize": null,
+  "requirements": {
+    "level": 45
+  },
+  "sockets": null,
+  "modifiers": [
+    {
+      "source": "explicit",
+      "text": "+33 to Evasion Rating"
+    },
+    {
+      "source": "explicit",
+      "text": "10% increased Rarity of Items found"
+    },
+    {
+      "source": "explicit",
+      "text": "+35% to all Elemental Resistances"
+    },
+    {
+      "source": "explicit",
+      "text": "Reflects 4 Physical Damage to Melee Attackers"
+    }
+  ],
+  "flags": {
+    "corrupted": false,
+    "mirrored": false,
+    "unidentified": false
+  },
+  "note": null
+}

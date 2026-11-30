@@ -1,0 +1,10 @@
+# sim-log scenario (synthetic). One message per line WITHOUT the timestamp prefix;
+# scripts/sim-log.mjs adds "<date> <uptime> <hash> [INFO Client <pid>] " and the delay.
+# Lines starting with # are comments.
+: You have entered Your Hideout.
+@From SomeBuyer: Hi, I would like to buy your Tabula Rasa Simple Robe listed for 10 chaos in Standard (stash tab "~price 10 chaos"; position: left 1, top 2)
+@From <GLD> GuildBuyer: Hi, I'd like to buy your 100 Chaos Orb for my 1 Divine Orb in Standard.
+@To SomeBuyer: sure, one moment
+: SomeBuyer has joined the area.
+: Trade accepted.
+: SomeBuyer has left the area.

@@ -1,0 +1,13 @@
+[
+  { "type": "area.entered", "area": "The Twilight Strand" },
+  { "type": "character.level-up", "character": "Exile", "characterClass": "Witch", "level": 2 },
+  { "type": "character.level-up", "character": "Exile", "characterClass": "Necromancer", "level": 92 },
+  { "type": "character.died", "character": "Exile" },
+  null,
+  { "type": "area.generated", "level": 83, "areaId": "MapWorldsStrand", "seed": 4111618261 },
+  { "type": "area.entered", "area": "Strand" },
+  { "type": "area.generated", "level": 1, "areaId": "HideoutFelled", "seed": 1 },
+  { "type": "area.entered", "area": "Felled Hideout" },
+  null,
+  null
+]

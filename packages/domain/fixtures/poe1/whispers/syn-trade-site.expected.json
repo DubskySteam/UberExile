@@ -1,0 +1,12 @@
+[
+  { "kind": "item", "item": "Tabula Rasa Simple Robe", "price": { "amount": 10, "currency": "chaos" }, "league": "Standard", "stash": { "tab": "~price 10 chaos", "left": 1, "top": 2 }, "note": null },
+  { "kind": "item", "item": "Headhunter Leather Belt", "price": { "amount": 1.5, "currency": "divine" }, "league": "Hardcore Settlers", "stash": { "tab": "Sale", "left": 12, "top": 3 }, "note": "is it still available?" },
+  { "kind": "item", "item": "Pandemonium Ward Steel Circlet", "price": null, "league": "Standard", "stash": { "tab": "dump", "left": 5, "top": 10 }, "note": null },
+  { "kind": "item", "item": "Goldrim Leather Cap", "price": { "amount": 1, "currency": "chaos" }, "league": "Standard", "stash": null, "note": null },
+  { "kind": "bulk", "want": { "amount": 100, "item": "Chaos Orb", "currency": "chaos" }, "offer": { "amount": 1, "currency": "divine" }, "league": "Standard", "note": null },
+  { "kind": "bulk", "want": { "amount": 20, "item": "Orb of Alchemy", "currency": "alch" }, "offer": { "amount": 3.5, "currency": "chaos" }, "league": "Standard", "note": "thanks!" },
+  { "kind": "bulk", "want": { "amount": null, "item": "Divine Vessel", "currency": null }, "offer": { "amount": 2, "currency": "chaos" }, "league": "Standard", "note": null },
+  { "kind": "bulk", "want": { "amount": 5, "item": "Awakened Sextant", "currency": null }, "offer": { "amount": 10, "currency": "shiny thing" }, "league": "Standard", "note": null },
+  null,
+  null
+]

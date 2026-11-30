@@ -1,0 +1,59 @@
+{
+  "game": "poe1",
+  "itemClass": "Body Armours",
+  "rarity": "Rare",
+  "name": "Doom Shell",
+  "baseType": "Astral Plate",
+  "itemLevel": 84,
+  "quality": 20,
+  "gemLevel": null,
+  "stackSize": null,
+  "requirements": {
+    "level": 62,
+    "str": 180
+  },
+  "sockets": [
+    [
+      "R",
+      "R",
+      "B",
+      "G",
+      "R"
+    ],
+    [
+      "R"
+    ]
+  ],
+  "modifiers": [
+    {
+      "source": "implicit",
+      "text": "+12% to all Elemental Resistances"
+    },
+    {
+      "source": "explicit",
+      "text": "+95 to maximum Life"
+    },
+    {
+      "source": "explicit",
+      "text": "+40% to Fire Resistance"
+    },
+    {
+      "source": "explicit",
+      "text": "+38% to Cold Resistance"
+    },
+    {
+      "source": "explicit",
+      "text": "+25% to Lightning Resistance"
+    },
+    {
+      "source": "explicit",
+      "text": "82% increased Armour"
+    }
+  ],
+  "flags": {
+    "corrupted": true,
+    "mirrored": false,
+    "unidentified": false
+  },
+  "note": null
+}

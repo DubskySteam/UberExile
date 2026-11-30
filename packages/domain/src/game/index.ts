@@ -8,6 +8,8 @@ export const GAME_LABEL: Record<GameId, string> = {
   poe2: 'Path of Exile 2',
 };
 
+export { GAME_PROFILES, type GameProfile, gameProfile } from './profiles';
+
 export function isGameId(value: unknown): value is GameId {
   return value === 'poe1' || value === 'poe2';
 }

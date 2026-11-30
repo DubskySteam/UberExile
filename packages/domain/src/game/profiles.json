@@ -1,0 +1,28 @@
+{
+  "poe1": {
+    "installFolder": "Path of Exile",
+    "exePrefix": "PathOfExile",
+    "exes": [
+      "PathOfExileSteam.exe",
+      "PathOfExile.exe",
+      "PathOfExile_x64Steam.exe",
+      "PathOfExile_KG.exe",
+      "PathOfExile_EGS.exe",
+      "PathOfExile_x64EGS.exe"
+    ],
+    "stubExes": ["pathofexile_x64.exe", "client.exe"]
+  },
+  "poe2": {
+    "installFolder": "Path of Exile 2",
+    "exePrefix": "PathOfExile",
+    "exes": [
+      "PathOfExileSteam.exe",
+      "PathOfExile.exe",
+      "PathOfExile_x64Steam.exe",
+      "PathOfExile_KG.exe",
+      "PathOfExile_EGS.exe",
+      "PathOfExile_x64EGS.exe"
+    ],
+    "stubExes": ["pathofexile_x64.exe", "client.exe"]
+  }
+}

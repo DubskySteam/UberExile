@@ -1,0 +1,18 @@
+Item Class: Helmets
+Rarity: Unique
+Goldrim
+Leather Cap
+--------
+Evasion Rating: 33
+--------
+Requirements:
+Level: 45
+--------
+Item Level: 70
+--------
++33 to Evasion Rating
+10% increased Rarity of Items found
++35% to all Elemental Resistances
+Reflects 4 Physical Damage to Melee Attackers
+--------
+No metal slips as easily through the fingers as gold.

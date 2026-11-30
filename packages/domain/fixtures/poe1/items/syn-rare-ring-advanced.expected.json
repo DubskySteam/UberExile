@@ -1,0 +1,50 @@
+{
+  "game": "poe1",
+  "itemClass": "Rings",
+  "rarity": "Rare",
+  "name": "Gale Loop",
+  "baseType": "Two-Stone Ring",
+  "itemLevel": 84,
+  "quality": null,
+  "gemLevel": null,
+  "stackSize": null,
+  "requirements": {
+    "level": 61
+  },
+  "sockets": null,
+  "modifiers": [
+    {
+      "source": "implicit",
+      "text": "+14% to Fire and Cold Resistances"
+    },
+    {
+      "source": "explicit",
+      "text": "+64 to maximum Life",
+      "tier": 3,
+      "name": "Rotund"
+    },
+    {
+      "source": "explicit",
+      "text": "Adds 3 to 10 Physical Damage to Attacks",
+      "tier": 6,
+      "name": "Glinting"
+    },
+    {
+      "source": "explicit",
+      "text": "+12% to all Elemental Resistances",
+      "tier": 5,
+      "name": "of the Rainbow"
+    },
+    {
+      "source": "crafted",
+      "text": "+28% to Lightning Resistance",
+      "name": "of Craft"
+    }
+  ],
+  "flags": {
+    "corrupted": false,
+    "mirrored": true,
+    "unidentified": false
+  },
+  "note": null
+}
