@@ -1,0 +1,784 @@
+{
+  "source": "RePoE fork export (https://repoe-fork.github.io/) mods.min.json + base_items.min.json",
+  "gameVersion": "3.30.0.4",
+  "generated": "2026-11-21",
+  "note": "Numbers replaced by #. Reward lines removed from mods and listed in rewardLines.",
+  "sets": {
+    "map": [
+      {
+        "id": "MapBurningGroundMapWorlds",
+        "kind": "suffix",
+        "lines": ["Area has patches of Burning Ground"]
+      },
+      {
+        "id": "MapChilledGroundMapWorlds",
+        "kind": "suffix",
+        "lines": ["Area has patches of Chilled Ground"]
+      },
+      {
+        "id": "MapConsecratedGround",
+        "kind": "suffix",
+        "lines": ["Area has patches of Consecrated Ground"]
+      },
+      {
+        "id": "MapDangerousBossMapWorlds",
+        "kind": "prefix",
+        "lines": [
+          "Unique Boss deals #% increased Damage",
+          "Unique Boss has #% increased Attack and Cast Speed"
+        ]
+      },
+      {
+        "id": "MapDesecratedGroundMapWorlds",
+        "kind": "suffix",
+        "lines": ["Area has patches of desecrated ground"]
+      },
+      {
+        "id": "MapHexproofMapWorlds",
+        "kind": "prefix",
+        "lines": ["Monsters are Hexproof"]
+      },
+      {
+        "id": "MapMassiveBossMapWorlds",
+        "kind": "prefix",
+        "lines": [
+          "Unique Boss has #% increased Life",
+          "Unique Boss has #% increased Area of Effect"
+        ]
+      },
+      {
+        "id": "MapMonsterAccuracyPlayersUnlockyDodgeMapWorlds",
+        "kind": "suffix",
+        "lines": [
+          "Players have #% to amount of Suppressed Spell Damage Prevented",
+          "Monsters have #% increased Accuracy Rating"
+        ]
+      },
+      {
+        "id": "MapMonsterAreaOfEffectMapWorlds",
+        "kind": "suffix",
+        "lines": ["Monsters have #% increased Area of Effect"]
+      },
+      {
+        "id": "MapMonsterCannotBeStunnedMapWorlds",
+        "kind": "prefix",
+        "lines": ["Monsters cannot be Stunned", "#% more Monster Life"]
+      },
+      {
+        "id": "MapMonsterChaosDamage2MapWorlds",
+        "kind": "prefix",
+        "lines": [
+          "Monsters gain #% of their Physical Damage as Extra Chaos Damage",
+          "Monsters Inflict Withered for # seconds on Hit"
+        ]
+      },
+      {
+        "id": "MapMonsterColdDamageMapWorlds",
+        "kind": "prefix",
+        "lines": ["Monsters deal #% extra Physical Damage as Cold"]
+      },
+      {
+        "id": "MapMonsterCriticalStrikesAndDamageMapWorlds",
+        "kind": "suffix",
+        "lines": [
+          "Monsters have #% increased Critical Strike Chance",
+          "#% to Monster Critical Strike Multiplier"
+        ]
+      },
+      {
+        "id": "MapMonsterDamageMapWorlds",
+        "kind": "prefix",
+        "lines": ["#% increased Monster Damage"]
+      },
+      {
+        "id": "MapMonsterElementalReflectionMapWorlds",
+        "kind": "prefix",
+        "lines": ["Rare Monsters have Elemental Thorns reflecting # Elemental Damage"]
+      },
+      {
+        "id": "MapMonsterFastMapWorlds",
+        "kind": "prefix",
+        "lines": [
+          "#% increased Monster Movement Speed",
+          "#% increased Monster Attack Speed",
+          "#% increased Monster Cast Speed"
+        ]
+      },
+      {
+        "id": "MapMonsterFireDamageMapWorlds",
+        "kind": "prefix",
+        "lines": ["Monsters deal #% extra Physical Damage as Fire"]
+      },
+      {
+        "id": "MapMonsterLifeLeechImmunityMapWorlds",
+        "kind": "suffix",
+        "lines": ["Monsters cannot be Leeched from"]
+      },
+      {
+        "id": "MapMonsterLifeMapWorlds",
+        "kind": "prefix",
+        "lines": ["#% more Monster Life"]
+      },
+      {
+        "id": "MapMonsterLightningDamageMapWorlds",
+        "kind": "prefix",
+        "lines": ["Monsters deal #% extra Physical Damage as Lightning"]
+      },
+      {
+        "id": "MapMonsterPhysicalReflectionMapWorlds",
+        "kind": "prefix",
+        "lines": ["Rare Monsters have Physical Thorns reflecting # Physical Damage"]
+      },
+      {
+        "id": "MapMonsterPhysicalResistanceMapWorlds",
+        "kind": "prefix",
+        "lines": ["#% Monster Physical Damage Reduction"]
+      },
+      {
+        "id": "MapMonstersAllResistancesMapWorlds",
+        "kind": "prefix",
+        "lines": ["#% Monster Chaos Resistance", "#% Monster Elemental Resistances"]
+      },
+      {
+        "id": "MapMonstersAvoidPoisonBleedBlindMapWorlds",
+        "kind": "prefix",
+        "lines": ["Monsters have a #% chance to avoid Poison, Impale, and Bleeding"]
+      },
+      {
+        "id": "MapMonstersBaseSelfCriticalMultiplierMapWorlds",
+        "kind": "suffix",
+        "lines": ["Monsters take #% reduced Extra Damage from Critical Strikes"]
+      },
+      {
+        "id": "MapMonstersChanceToInflictStatusAilmentsMapWorlds",
+        "kind": "prefix",
+        "lines": ["Monsters have a #% chance to Ignite, Freeze and Shock on Hit"]
+      },
+      {
+        "id": "MapMonstersChanceToSuppressSpells",
+        "kind": "prefix",
+        "lines": ["Monsters have #% chance to Suppress Spell Damage"]
+      },
+      {
+        "id": "MapMonstersCurseEffectOnSelfFinalMapWorlds",
+        "kind": "prefix",
+        "lines": ["#% less effect of Curses on Monsters"]
+      },
+      {
+        "id": "MapMonstersImpaleOnHit",
+        "kind": "prefix",
+        "lines": ["Monsters' Attacks have #% chance to Impale on Hit"]
+      },
+      {
+        "id": "MapMonstersMaximumLifeAddedEnergyShield",
+        "kind": "prefix",
+        "lines": ["Monsters gain #% of Maximum Life as Extra Maximum Energy Shield"]
+      },
+      {
+        "id": "MapMonsterStatusAilmentImmunityMapWorlds",
+        "kind": "suffix",
+        "lines": ["Monsters have #% chance to Avoid Elemental Ailments"]
+      },
+      {
+        "id": "MapPlayerCurseElementalWeaknessMapWorlds",
+        "kind": "suffix",
+        "lines": ["Players are Cursed with Elemental Weakness"]
+      },
+      {
+        "id": "MapPlayerCurseEnfeeblementMapWorlds",
+        "kind": "suffix",
+        "lines": ["Players are Cursed with Enfeeble"]
+      },
+      {
+        "id": "MapPlayerCurseTemporalChainsMapWorlds",
+        "kind": "suffix",
+        "lines": ["Players are Cursed with Temporal Chains"]
+      },
+      {
+        "id": "MapPlayerCurseVulnerabilityMapWorlds",
+        "kind": "suffix",
+        "lines": ["Players are Cursed with Vulnerability"]
+      },
+      {
+        "id": "MapPlayerMaxResistsMapWorlds",
+        "kind": "suffix",
+        "lines": ["Players have #% to all maximum Resistances"]
+      },
+      {
+        "id": "MapPlayerNoLifeESRegenMapWorlds",
+        "kind": "suffix",
+        "lines": ["Players cannot Regenerate Life, Mana or Energy Shield"]
+      },
+      {
+        "id": "MapPlayerReducedRegenMapWorlds",
+        "kind": "suffix",
+        "lines": ["Players have #% less Recovery Rate of Life and Energy Shield"]
+      },
+      {
+        "id": "MapPlayersAccuracyRating",
+        "kind": "suffix",
+        "lines": ["Players have #% less Accuracy Rating"]
+      },
+      {
+        "id": "MapPlayersAoERadiusMapWorlds",
+        "kind": "suffix",
+        "lines": ["Players have #% less Area of Effect"]
+      },
+      {
+        "id": "MapPlayersBlockAndArmourMapWorlds",
+        "kind": "suffix",
+        "lines": ["Players have #% reduced Chance to Block", "Players have #% less Armour"]
+      },
+      {
+        "id": "MapPlayersBuffsExpireFaster",
+        "kind": "suffix",
+        "lines": ["Buffs on Players expire #% faster"]
+      },
+      {
+        "id": "MapPlayersGainReducedFlaskChargesMapWorlds",
+        "kind": "suffix",
+        "lines": ["Players gain #% reduced Flask Charges"]
+      },
+      {
+        "id": "MapPlayersLessCooldownRecovery",
+        "kind": "suffix",
+        "lines": ["Players have #% less Cooldown Recovery Rate"]
+      },
+      {
+        "id": "MapPlayersReducedAuraEffect",
+        "kind": "suffix",
+        "lines": ["Players have #% reduced effect of Non-Curse Auras from Skills"]
+      },
+      {
+        "id": "MapShockedGroundMapWorlds",
+        "kind": "suffix",
+        "lines": ["Area has patches of Shocked Ground which increase Damage taken by #%"]
+      }
+    ],
+    "uber": [
+      {
+        "id": "MapUberModAOEPlayer",
+        "kind": "suffix",
+        "lines": ["Players have #% less Area of Effect"]
+      },
+      {
+        "id": "MapUberModBuffExpiry",
+        "kind": "suffix",
+        "lines": ["Buffs on Players expire #% faster"]
+      },
+      {
+        "id": "MapUberModChaining",
+        "kind": "prefix",
+        "lines": [
+          "Monsters' skills Chain # additional times",
+          "Monsters' Projectiles can Chain when colliding with Terrain"
+        ]
+      },
+      {
+        "id": "MapUberModCrit",
+        "kind": "suffix",
+        "lines": [
+          "#% to Monster Critical Strike Multiplier",
+          "Monsters have #% increased Critical Strike Chance"
+        ]
+      },
+      {
+        "id": "MapUberModCritDefence",
+        "kind": "suffix",
+        "lines": ["Monsters take #% reduced Extra Damage from Critical Strikes"]
+      },
+      {
+        "id": "MapUberModCurses",
+        "kind": "suffix",
+        "lines": [
+          "Players are Cursed with Vulnerability",
+          "Players are Cursed with Temporal Chains",
+          "Players are Cursed with Elemental Weakness"
+        ]
+      },
+      {
+        "id": "MapUberModDamageAsChaos",
+        "kind": "prefix",
+        "lines": ["Monsters gain #% of their Physical Damage as Extra Chaos Damage"]
+      },
+      {
+        "id": "MapUberModDamageAsElemental",
+        "kind": "prefix",
+        "lines": ["Monsters gain #% of their Physical Damage as Extra Damage of a random Element"]
+      },
+      {
+        "id": "MapUberModDrowningOrbs",
+        "kind": "prefix",
+        "lines": ["Area contains Drowning Orbs"]
+      },
+      {
+        "id": "MapUberModElderNovas",
+        "kind": "suffix",
+        "lines": ["Area contains Unstable Tentacle Fiends"]
+      },
+      {
+        "id": "MapUberModEleDamagePenetration",
+        "kind": "suffix",
+        "lines": ["Monster Damage Penetrates #% Elemental Resistances"]
+      },
+      {
+        "id": "MapUberModEnduranceCharges",
+        "kind": "suffix",
+        "lines": [
+          "Monsters have # to Maximum Endurance Charges",
+          "Monsters gain an Endurance Charge when hit"
+        ]
+      },
+      {
+        "id": "MapUberModExarch",
+        "kind": "prefix",
+        "lines": ["Area contains Runes of the Searing Exarch"]
+      },
+      {
+        "id": "MapUberModFlaskMeteor",
+        "kind": "suffix",
+        "lines": ["Players are targeted by a Meteor when they use a Flask"]
+      },
+      {
+        "id": "MapUberModFrenzyCharges",
+        "kind": "suffix",
+        "lines": [
+          "Monsters gain a Frenzy Charge on Hit",
+          "Monsters have # to Maximum Frenzy Charges"
+        ]
+      },
+      {
+        "id": "MapUberModGlobalDefences",
+        "kind": "suffix",
+        "lines": ["Players have #% less Defences"]
+      },
+      {
+        "id": "MapUberModJuggernaut",
+        "kind": "suffix",
+        "lines": [
+          "Monsters cannot be Stunned",
+          "Monsters' Action Speed cannot be modified to below Base Value",
+          "Monsters' Movement Speed cannot be modified to below Base Value"
+        ]
+      },
+      {
+        "id": "MapUberModLabyrinthHazards",
+        "kind": "prefix",
+        "lines": ["Area contains Labyrinth Hazards"]
+      },
+      {
+        "id": "MapUberModLessFlaskEffect",
+        "kind": "prefix",
+        "lines": ["Players have #% less effect of Flasks applied to them"]
+      },
+      {
+        "id": "MapUberModLessPlayerLeech",
+        "kind": "suffix",
+        "lines": [
+          "Players have #% reduced Maximum total Life, Mana and Energy Shield Recovery per second from Leech"
+        ]
+      },
+      {
+        "id": "MapUberModLifeAsEnergyShield",
+        "kind": "prefix",
+        "lines": ["Monsters gain #% of Maximum Life as Extra Maximum Energy Shield"]
+      },
+      {
+        "id": "MapUberModMavenFollower",
+        "kind": "suffix",
+        "lines": ["The Maven interferes with Players"]
+      },
+      {
+        "id": "MapUberModMinusMax",
+        "kind": "suffix",
+        "lines": ["Players have #% to all maximum Resistances"]
+      },
+      {
+        "id": "MapUberModMonsterAilments",
+        "kind": "prefix",
+        "lines": [
+          "Monsters Ignite, Freeze and Shock on Hit",
+          "All Monster Damage can Ignite, Freeze and Shock"
+        ]
+      },
+      {
+        "id": "MapUberModMonsterAttackBlock",
+        "kind": "prefix",
+        "lines": ["Monsters have #% Chance to Block Attack Damage"]
+      },
+      {
+        "id": "MapUberModMonsterDamage",
+        "kind": "prefix",
+        "lines": ["#% increased Monster Damage"]
+      },
+      {
+        "id": "MapUberModMonsterDebuffSpeed",
+        "kind": "suffix",
+        "lines": ["Debuffs on Monsters expire #% faster"]
+      },
+      {
+        "id": "MapUberModMonsterLife",
+        "kind": "prefix",
+        "lines": ["#% more Monster Life"]
+      },
+      {
+        "id": "MapUberModMonsterSuppress",
+        "kind": "prefix",
+        "lines": ["Monsters have #% chance to Suppress Spell Damage"]
+      },
+      {
+        "id": "MapUberModPlayerMarks",
+        "kind": "suffix",
+        "lines": ["Area contains patches of moving Marked Ground, inflicting random Marks"]
+      },
+      {
+        "id": "MapUberModPoison",
+        "kind": "suffix",
+        "lines": [
+          "Monsters Poison on Hit",
+          "Monsters have #% increased Poison Duration",
+          "All Damage from Monsters' Hits can Poison"
+        ]
+      },
+      {
+        "id": "MapUberModPossessedBoss",
+        "kind": "prefix",
+        "lines": ["Unique Bosses are Possessed"]
+      },
+      {
+        "id": "MapUberModPowerCharges",
+        "kind": "suffix",
+        "lines": ["Monsters gain a Power Charge on Hit", "Monsters have # to Maximum Power Charges"]
+      },
+      {
+        "id": "MapUberModProjAOE",
+        "kind": "prefix",
+        "lines": [
+          "Monsters fire # additional Projectiles",
+          "Monsters have #% increased Area of Effect"
+        ]
+      },
+      {
+        "id": "MapUberModRareFracture",
+        "kind": "suffix",
+        "lines": ["#% chance for Rare Monsters to Fracture on death"]
+      },
+      {
+        "id": "MapUberModRareMonsters",
+        "kind": "prefix",
+        "lines": [
+          "Rare Monsters each have # additional Modifier",
+          "#% increased number of Rare Monsters"
+        ]
+      },
+      {
+        "id": "MapUberModRaresLastGasp",
+        "kind": "suffix",
+        "lines": ["Rare monsters in area Temporarily Revive on death"]
+      },
+      {
+        "id": "MapUberModReflect",
+        "kind": "prefix",
+        "lines": [
+          "Rare Monsters have Physical Thorns reflecting # Physical Damage",
+          "Rare Monsters have Elemental Thorns reflecting # Elemental Damage"
+        ]
+      },
+      {
+        "id": "MapUberModResistancePDR",
+        "kind": "prefix",
+        "lines": [
+          "#% Monster Physical Damage Reduction",
+          "#% Monster Elemental Resistances",
+          "#% Monster Chaos Resistance"
+        ]
+      },
+      {
+        "id": "MapUberModSawblades",
+        "kind": "prefix",
+        "lines": ["Players are assaulted by Bloodstained Sawblades"]
+      },
+      {
+        "id": "MapUberModShaperTouched",
+        "kind": "prefix",
+        "lines": ["Rare monsters in area are Shaper-Touched"]
+      },
+      {
+        "id": "MapUberModShrineBuff",
+        "kind": "suffix",
+        "lines": ["Unique Monsters have a random Shrine Buff"]
+      },
+      {
+        "id": "MapUberModSynthMiniboss",
+        "kind": "prefix",
+        "lines": ["Map Boss is accompanied by a Synthesis Boss"]
+      },
+      {
+        "id": "MapUberModTreachery",
+        "kind": "suffix",
+        "lines": ["Auras from Player Skills which affect Allies also affect Enemies"]
+      },
+      {
+        "id": "MapUberModTurbo",
+        "kind": "prefix",
+        "lines": [
+          "#% increased Monster Cast Speed",
+          "#% increased Monster Attack Speed",
+          "#% increased Monster Movement Speed"
+        ]
+      },
+      {
+        "id": "MapUberModVines",
+        "kind": "prefix",
+        "lines": ["Monsters inflict # Grasping Vines on Hit"]
+      },
+      {
+        "id": "MapUberModVolatiles",
+        "kind": "prefix",
+        "lines": ["Rare Monsters have Volatile Cores"]
+      }
+    ]
+  },
+  "rewardLines": [
+    "#% increased Atlas Drops in this Area",
+    "#% increased Pack size",
+    "#% increased Rarity of Items found in this Area",
+    "#% more Currency found in Area",
+    "#% more Maps found in Area",
+    "#% more Threads found in Area"
+  ],
+  "mapNames": [
+    "Abomination Map",
+    "Academy Map",
+    "Acid Caverns Map",
+    "Alleyways Map",
+    "Ancient City Map",
+    "Arachnid Nest Map",
+    "Arachnid Tomb Map",
+    "Arcade Map",
+    "Arena Map",
+    "Arid Lake Map",
+    "Armoury Map",
+    "Arsenal Map",
+    "Ashen Wood Map",
+    "Atoll Map",
+    "Barrows Map",
+    "Basilica Map",
+    "Bazaar Map",
+    "Beach Map",
+    "Belfry Map",
+    "Bog Map",
+    "Bone Crypt Map",
+    "Bramble Valley Map",
+    "Burial Chambers Map",
+    "Cage Map",
+    "Caldera Map",
+    "Canyon Map",
+    "Carcass Map",
+    "Castle Ruins Map",
+    "Cells Map",
+    "Cemetery Map",
+    "Chambers of Impurity Map",
+    "Channel Map",
+    "Chateau Map",
+    "Citadel Map",
+    "City Square Map",
+    "Cold River Map",
+    "Colonnade Map",
+    "Colosseum Map",
+    "Conservatory Map",
+    "Coral Ruins Map",
+    "Core Map",
+    "Courthouse Map",
+    "Courtyard Map",
+    "Courtyard of Wasting Map",
+    "Coves Map",
+    "Crater Map",
+    "Crimson Temple Map",
+    "Crimson Township Map",
+    "Crystal Ore Map",
+    "Cursed Crypt Map",
+    "Dark Forest Map",
+    "Defiled Cathedral Map",
+    "Desert Map",
+    "Desert Spring Map",
+    "Dig Map",
+    "Dry Sea Map",
+    "Dunes Map",
+    "Dungeon Map",
+    "Engraved Ultimatum",
+    "Estuary Map",
+    "Excavation Map",
+    "Factory Map",
+    "Fields Map",
+    "Flooded Mine Map",
+    "Forbidden Woods Map",
+    "Forge of the Phoenix Map",
+    "Forking River Map",
+    "Fortress Map",
+    "Foundry Map",
+    "Frozen Cabins Map",
+    "Fungal Hollow Map",
+    "Gardens Map",
+    "Geode Map",
+    "Ghetto Map",
+    "Glacier Map",
+    "Grave Trough Map",
+    "Graveyard Map",
+    "Grotto Map",
+    "Harbinger Map",
+    "Haunted Mansion Map",
+    "Iceberg Map",
+    "Infested Valley Map",
+    "Ivory Temple Map",
+    "Jungle Valley Map",
+    "Laboratory Map",
+    "Lair Map",
+    "Lair of the Hydra Map",
+    "Lava Chamber Map",
+    "Lava Lake Map",
+    "Leyline Map",
+    "Lighthouse Map",
+    "Lookout Map",
+    "Malformation Map",
+    "Marshes Map",
+    "Mausoleum Map",
+    "Maze Map",
+    "Maze of the Minotaur Map",
+    "Mesa Map",
+    "Mineral Pools Map",
+    "Moon Temple Map",
+    "Mud Geyser Map",
+    "Museum Map",
+    "Necropolis Map",
+    "Orchard Map",
+    "Overgrown Ruin Map",
+    "Overgrown Shrine Map",
+    "Palace Map",
+    "Park Map",
+    "Pen Map",
+    "Peninsula Map",
+    "Phantasmagoria Map",
+    "Pier Map",
+    "Pit Map",
+    "Pit of the Chimera Map",
+    "Plateau Map",
+    "Plaza Map",
+    "Port Map",
+    "Precinct Map",
+    "Primordial Blocks Map",
+    "Primordial Pool Map",
+    "Promenade Map",
+    "Racecourse Map",
+    "Ramparts Map",
+    "Reef Map",
+    "Relic Chambers Map",
+    "Residence Map",
+    "Sanctuary Map",
+    "Scriptorium Map",
+    "Sepulchre Map",
+    "Shaped Academy Map",
+    "Shaped Acid Caverns Map",
+    "Shaped Ancient City Map",
+    "Shaped Arachnid Nest Map",
+    "Shaped Arachnid Tomb Map",
+    "Shaped Arcade Map",
+    "Shaped Arena Map",
+    "Shaped Arid Lake Map",
+    "Shaped Armoury Map",
+    "Shaped Arsenal Map",
+    "Shaped Ashen Wood Map",
+    "Shaped Atoll Map",
+    "Shaped Barrows Map",
+    "Shaped Beach Map",
+    "Shaped Bog Map",
+    "Shaped Bone Crypt Map",
+    "Shaped Burial Chambers Map",
+    "Shaped Canyon Map",
+    "Shaped Castle Ruins Map",
+    "Shaped Cells Map",
+    "Shaped Cemetery Map",
+    "Shaped Channel Map",
+    "Shaped Colonnade Map",
+    "Shaped Courtyard Map",
+    "Shaped Coves Map",
+    "Shaped Crystal Ore Map",
+    "Shaped Cursed Crypt Map",
+    "Shaped Desert Map",
+    "Shaped Desert Spring Map",
+    "Shaped Dunes Map",
+    "Shaped Dungeon Map",
+    "Shaped Factory Map",
+    "Shaped Flooded Mine Map",
+    "Shaped Gardens Map",
+    "Shaped Geode Map",
+    "Shaped Ghetto Map",
+    "Shaped Graveyard Map",
+    "Shaped Grotto Map",
+    "Shaped Jungle Valley Map",
+    "Shaped Malformation Map",
+    "Shaped Marshes Map",
+    "Shaped Mesa Map",
+    "Shaped Mud Geyser Map",
+    "Shaped Museum Map",
+    "Shaped Orchard Map",
+    "Shaped Overgrown Shrine Map",
+    "Shaped Peninsula Map",
+    "Shaped Phantasmagoria Map",
+    "Shaped Pier Map",
+    "Shaped Pit Map",
+    "Shaped Port Map",
+    "Shaped Primordial Pool Map",
+    "Shaped Promenade Map",
+    "Shaped Racecourse Map",
+    "Shaped Ramparts Map",
+    "Shaped Reef Map",
+    "Shaped Shore Map",
+    "Shaped Spider Forest Map",
+    "Shaped Spider Lair Map",
+    "Shaped Strand Map",
+    "Shaped Temple Map",
+    "Shaped Thicket Map",
+    "Shaped Tower Map",
+    "Shaped Toxic Sewer Map",
+    "Shaped Tropical Island Map",
+    "Shaped Underground River Map",
+    "Shaped Vaal Pyramid Map",
+    "Shaped Villa Map",
+    "Shaped Waste Pool Map",
+    "Shaped Wharf Map",
+    "Shipyard Map",
+    "Shore Map",
+    "Shrine Map",
+    "Siege Map",
+    "Silo Map",
+    "Spider Forest Map",
+    "Spider Lair Map",
+    "Stagnation Map",
+    "Strand Map",
+    "Sulphur Vents Map",
+    "Summit Map",
+    "Sunken City Map",
+    "Synthesised Map",
+    "Temple Map",
+    "Terrace Map",
+    "The Shaper's Realm",
+    "Theatre of Lies Map",
+    "Thicket Map",
+    "Tower Map",
+    "Toxic Sewer Map",
+    "Tropical Island Map",
+    "Underground River Map",
+    "Underground Sea Map",
+    "Vaal Pyramid Map",
+    "Vaal Temple Map",
+    "Vault Map",
+    "Villa Map",
+    "Volcano Map",
+    "Waste Pool Map",
+    "Wasteland Map",
+    "Waterways Map",
+    "Wharf Map",
+    "Ziggurat Map"
+  ]
+}

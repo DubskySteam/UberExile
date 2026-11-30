@@ -35,6 +35,7 @@
     "check:overlay-bundle": "node scripts/check-overlay-bundle.mjs",
     "gen:bindings": "cargo test --manifest-path apps/desktop/src-tauri/Cargo.toml --lib -q export_bindings",
     "gen:project": "node scripts/gen-project.mjs",
+    "gen:map-mods": "node scripts/gen-map-mods.mjs",
     "gen:check": "node scripts/gen-project.mjs --check",
     "version:set": "node scripts/version.mjs"
   },

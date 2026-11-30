@@ -15,7 +15,9 @@
     "./whisper-trade": "./src/whisper-trade/index.ts",
     "./stash": "./src/stash/index.ts",
     "./session": "./src/session/index.ts",
-    "./presence": "./src/presence/index.ts"
+    "./presence": "./src/presence/index.ts",
+    "./regex": "./src/regex/index.ts",
+    "./sockets": "./src/sockets/index.ts"
   },
   "scripts": {
     "typecheck": "tsc -p tsconfig.json",

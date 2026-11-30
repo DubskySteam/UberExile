@@ -1,0 +1,115 @@
+{
+  "source": "poewiki Chromatic Orb page (https://www.poewiki.net/wiki/Chromatic_Orb) + Siveran calculator recipes (https://github.com/Siveran/siveran.github.io src/Main.ts)",
+  "accessed": "2026-11-21",
+  "note": "Socket-colour bench recipes only; cost in Chromatic Orbs. Non-white recipes are omitted because white sockets are not modelled. Costs can change between leagues; not confirmed against a 2026 patch note.",
+  "recipes": [
+    {
+      "id": "1r",
+      "label": "At least one red",
+      "cost": 4,
+      "min": { "red": 1, "green": 0, "blue": 0 }
+    },
+    {
+      "id": "1g",
+      "label": "At least one green",
+      "cost": 4,
+      "min": { "red": 0, "green": 1, "blue": 0 }
+    },
+    {
+      "id": "1b",
+      "label": "At least one blue",
+      "cost": 4,
+      "min": { "red": 0, "green": 0, "blue": 1 }
+    },
+    {
+      "id": "2r",
+      "label": "At least two red",
+      "cost": 25,
+      "min": { "red": 2, "green": 0, "blue": 0 }
+    },
+    {
+      "id": "2g",
+      "label": "At least two green",
+      "cost": 25,
+      "min": { "red": 0, "green": 2, "blue": 0 }
+    },
+    {
+      "id": "2b",
+      "label": "At least two blue",
+      "cost": 25,
+      "min": { "red": 0, "green": 0, "blue": 2 }
+    },
+    {
+      "id": "3r",
+      "label": "At least three red",
+      "cost": 120,
+      "min": { "red": 3, "green": 0, "blue": 0 }
+    },
+    {
+      "id": "3g",
+      "label": "At least three green",
+      "cost": 120,
+      "min": { "red": 0, "green": 3, "blue": 0 }
+    },
+    {
+      "id": "3b",
+      "label": "At least three blue",
+      "cost": 120,
+      "min": { "red": 0, "green": 0, "blue": 3 }
+    },
+    {
+      "id": "1r1g",
+      "label": "At least one red and one green",
+      "cost": 15,
+      "min": { "red": 1, "green": 1, "blue": 0 }
+    },
+    {
+      "id": "1r1b",
+      "label": "At least one red and one blue",
+      "cost": 15,
+      "min": { "red": 1, "green": 0, "blue": 1 }
+    },
+    {
+      "id": "1g1b",
+      "label": "At least one green and one blue",
+      "cost": 15,
+      "min": { "red": 0, "green": 1, "blue": 1 }
+    },
+    {
+      "id": "2r1g",
+      "label": "At least two red and one green",
+      "cost": 100,
+      "min": { "red": 2, "green": 1, "blue": 0 }
+    },
+    {
+      "id": "2r1b",
+      "label": "At least two red and one blue",
+      "cost": 100,
+      "min": { "red": 2, "green": 0, "blue": 1 }
+    },
+    {
+      "id": "1r2g",
+      "label": "At least one red and two green",
+      "cost": 100,
+      "min": { "red": 1, "green": 2, "blue": 0 }
+    },
+    {
+      "id": "2g1b",
+      "label": "At least two green and one blue",
+      "cost": 100,
+      "min": { "red": 0, "green": 2, "blue": 1 }
+    },
+    {
+      "id": "1r2b",
+      "label": "At least one red and two blue",
+      "cost": 100,
+      "min": { "red": 1, "green": 0, "blue": 2 }
+    },
+    {
+      "id": "1g2b",
+      "label": "At least one green and two blue",
+      "cost": 100,
+      "min": { "red": 0, "green": 1, "blue": 2 }
+    }
+  ]
+}
