@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
-import { checkBoundaries, overlayForbidden, resolveSpec } from './boundaries.mjs';
+import { checkBoundaries, findImportCycles, overlayForbidden, resolveSpec } from './boundaries.mjs';
 
 const S = 'apps/desktop/src/';
 const check = (entries) => checkBoundaries(new Map(Object.entries(entries)));
@@ -131,6 +131,79 @@ describe('checkBoundaries', () => {
       [`${S}core/settings/index.ts`]: '',
     });
     assert.deepEqual(out, []);
+  });
+});
+
+describe('findImportCycles', () => {
+  const cycles = (entries) => findImportCycles(new Map(Object.entries(entries)));
+
+  it('finds a direct cycle once, with its path and line', () => {
+    const found = cycles({
+      [`${S}core/a/index.ts`]: "\nimport { b } from '@/core/b';\nexport const a = 1;",
+      [`${S}core/b/index.ts`]: "import { a } from '@/core/a';\nexport const b = 2;",
+    });
+    assert.deepEqual(found, [
+      { path: [`${S}core/a/index.ts`, `${S}core/b/index.ts`, `${S}core/a/index.ts`], line: 2 },
+    ]);
+  });
+
+  it('finds an indirect cycle through barrels and relative imports', () => {
+    const found = cycles({
+      [`${S}core/game/index.ts`]: "export { x } from './store';",
+      [`${S}core/game/store.ts`]: "import { y } from '@/core/log';\nexport const x = y;",
+      [`${S}core/log/index.ts`]: "export { y } from './path';",
+      [`${S}core/log/path.ts`]: "import { x } from '@/core/game';\nexport const y = () => x;",
+      [`${S}core/net/index.ts`]: "import { x } from '@/core/game';",
+    });
+    assert.equal(found.length, 1);
+    assert.deepEqual(
+      found[0].path.map((p) => p.slice(S.length)),
+      [
+        'core/game/index.ts',
+        'core/game/store.ts',
+        'core/log/index.ts',
+        'core/log/path.ts',
+        'core/game/index.ts',
+      ],
+    );
+  });
+
+  it('ignores type-only and dynamic imports', () => {
+    const found = cycles({
+      [`${S}core/a/index.ts`]: "import type { B } from '@/core/b';\nexport type A = 1;",
+      [`${S}core/b/index.ts`]:
+        "import { type A } from '@/core/a';\nexport const b = () => import('@/core/c');",
+      [`${S}core/c/index.ts`]: "import { b } from '@/core/b';",
+    });
+    assert.deepEqual(found, []);
+  });
+
+  it('counts side-effect imports', () => {
+    const found = cycles({
+      [`${S}core/a/index.ts`]: "import '@/core/b';",
+      [`${S}core/b/index.ts`]: "import { a } from '@/core/a';",
+    });
+    assert.equal(found.length, 1);
+  });
+
+  it('reports a self import', () => {
+    const found = cycles({
+      [`${S}shared/lib/x.ts`]: "import { x } from './x';\nexport const x = 1;",
+    });
+    assert.deepEqual(found, [{ path: [`${S}shared/lib/x.ts`, `${S}shared/lib/x.ts`], line: 1 }]);
+  });
+
+  it('fails the boundary check with the cycle in the message', () => {
+    const out = check({
+      [`${S}core/a/index.ts`]: "import { b } from '@/core/b';",
+      [`${S}core/b/index.ts`]: "import { a } from '@/core/a';",
+    });
+    assert.ok(
+      has(
+        out,
+        /core\/a\/index\.ts:1 runtime import cycle: core\/a\/index\.ts → core\/b\/index\.ts → core\/a\/index\.ts/,
+      ),
+    );
   });
 });
 

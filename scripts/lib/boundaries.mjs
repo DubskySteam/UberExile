@@ -142,6 +142,102 @@ export function runtimeClosure(entry, files) {
   return seen; // path → importer
 }
 
+/**
+ * Import cycles among app files that run at load time. Type-only imports are erased and dynamic
+ * `import()` runs later, so neither can leave a module half-initialised; both are ignored.
+ * Reports one cycle per strongly connected component, so loops that share files show up one at
+ * a time as each is fixed.
+ * @returns {{ path: string[], line: number }[]} the shortest cycle per component, as `a → … → a`
+ *   with the line of the first import
+ */
+export function findImportCycles(files) {
+  /** @type {Map<string, { to: string, line: number }[]>} */
+  const graph = new Map();
+  for (const [f, source] of files) {
+    if (!f.startsWith(SRC)) continue;
+    const edges = [];
+    for (const i of findImports(source)) {
+      if (i.typeOnly || i.kind === 'dynamic') continue;
+      const t = resolveSpec(f, i.spec, files);
+      if (!t.bare && t.path.startsWith(SRC) && files.has(t.path))
+        edges.push({ to: t.path, line: i.line });
+    }
+    graph.set(f, edges);
+  }
+
+  // Tarjan's strongly connected components (iterative, so deep chains can't overflow the stack).
+  const index = new Map();
+  const low = new Map();
+  const onStack = new Set();
+  const stack = [];
+  const components = [];
+  let next = 0;
+  for (const root of graph.keys()) {
+    if (index.has(root)) continue;
+    const work = [{ node: root, edge: 0 }];
+    index.set(root, next);
+    low.set(root, next++);
+    stack.push(root);
+    onStack.add(root);
+    while (work.length) {
+      const frame = work[work.length - 1];
+      const edges = graph.get(frame.node) ?? [];
+      if (frame.edge < edges.length) {
+        const { to } = edges[frame.edge++];
+        if (!index.has(to)) {
+          index.set(to, next);
+          low.set(to, next++);
+          stack.push(to);
+          onStack.add(to);
+          work.push({ node: to, edge: 0 });
+        } else if (onStack.has(to)) {
+          low.set(frame.node, Math.min(low.get(frame.node), index.get(to)));
+        }
+        continue;
+      }
+      work.pop();
+      const parent = work[work.length - 1];
+      if (parent) low.set(parent.node, Math.min(low.get(parent.node), low.get(frame.node)));
+      if (low.get(frame.node) !== index.get(frame.node)) continue;
+      const component = [];
+      let n;
+      do {
+        n = stack.pop();
+        onStack.delete(n);
+        component.push(n);
+      } while (n !== frame.node);
+      const selfLoop = (graph.get(n) ?? []).some((e) => e.to === n);
+      if (component.length > 1 || selfLoop) components.push(new Set(component));
+    }
+  }
+
+  // One concrete cycle per component: the shortest path from its first file back to itself.
+  return components.map((members) => {
+    const start = [...members].sort()[0];
+    const prev = new Map();
+    const queue = [start];
+    let end = null;
+    while (queue.length && end === null) {
+      const from = queue.shift();
+      for (const { to } of graph.get(from) ?? []) {
+        if (!members.has(to)) continue;
+        if (to === start) {
+          end = from;
+          break;
+        }
+        if (prev.has(to)) continue;
+        prev.set(to, from);
+        queue.push(to);
+      }
+    }
+    const path = [start];
+    for (let n = end; n !== start; n = prev.get(n)) path.splice(1, 0, n);
+    path.push(start);
+    const line = (graph.get(start) ?? []).find((e) => e.to === path[1])?.line ?? 0;
+    return { path, line };
+  });
+}
+
 /** @param files Map<repo-relative posix path, source> @returns string[] `file:line message` */
 export function checkBoundaries(files) {
   const out = [];
@@ -159,6 +255,10 @@ export function checkBoundaries(files) {
         out.push(`${f}:${line} no fetch()/XMLHttpRequest in app code; use @/core/net`);
       }
     }
+  }
+  for (const { path, line } of findImportCycles(files)) {
+    const short = path.map((p) => p.slice(SRC.length));
+    out.push(`${path[0]}:${line} runtime import cycle: ${short.join(' → ')}`);
   }
   if (files.has(OVERLAY_ENTRY)) {
     for (const [path, importer] of runtimeClosure(OVERLAY_ENTRY, files)) {
