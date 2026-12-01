@@ -1,9 +1,10 @@
-// Settings → General: game, theme, window shape, trade league.
+// Settings → General: game, character, theme, window shape, trade league.
 import { GAME_IDS, GAME_LABEL, type GameId } from '@uberexile/domain';
 import { useSettings } from '@/core/settings';
 import { Button, Card } from '@/shared/ui';
 import { LeagueSelect } from '../layout/LeagueSelect';
 import { ThemePicker } from '../layout/ThemePicker';
+import { CharacterNameField } from './CharacterNameField';
 
 export function GeneralSection() {
   const { settings, update } = useSettings();
@@ -21,6 +22,10 @@ export function GeneralSection() {
             </Button>
           ))}
         </div>
+      </Card>
+
+      <Card title="Character">
+        <CharacterNameField />
       </Card>
 
       <Card title="Theme">

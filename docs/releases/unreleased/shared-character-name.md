@@ -1,0 +1,1 @@
+- The character name is now a single setting under Settings → General, shared by the dashboard and the trade manager instead of being set in each tool.
