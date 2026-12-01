@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
   DEFAULT_WIDGET_POSITION,
+  gatedFeatures,
   type KeyedWidget,
   keyWidgets,
   patchWidgetPrefs,
@@ -8,6 +9,7 @@ import {
   resolveWidgets,
   sameRegions,
   toHitRegions,
+  widgetFeature,
 } from './layout';
 
 const Noop = () => null;
@@ -136,5 +138,29 @@ describe('sameRegions', () => {
     expect(sameRegions([r], [{ ...r, width: 5 }])).toBe(false);
     expect(sameRegions([r], [])).toBe(false);
     expect(sameRegions([], [])).toBe(true);
+  });
+});
+
+describe('game gating', () => {
+  const features = [
+    { id: 'both', games: ['poe1', 'poe2'] as const },
+    { id: 'socket-helper', games: ['poe1'] as const },
+  ];
+
+  it('lists the features that do not support the game', () => {
+    expect(gatedFeatures(features, 'poe1')).toEqual([]);
+    expect(gatedFeatures(features, 'poe2')).toEqual(['socket-helper']);
+  });
+
+  it('leaves out the widgets of gated features', () => {
+    const widgets = [widget('both.a'), widget('socket-helper.b'), widget('socket-helper-x.c')];
+    const keys = (gated: string[]) =>
+      resolveWidgets(widgets, {}, undefined, gated).map((w) => w.key);
+    expect(keys([])).toEqual(['both.a', 'socket-helper.b', 'socket-helper-x.c']);
+    expect(keys(['socket-helper'])).toEqual(['both.a', 'socket-helper-x.c']);
+  });
+
+  it('takes the feature id from a widget key', () => {
+    expect(widgetFeature('trade-manager.panel')).toBe('trade-manager');
   });
 });

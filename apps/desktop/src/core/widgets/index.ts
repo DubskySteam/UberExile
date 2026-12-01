@@ -13,6 +13,7 @@ export {
 export {
   clampScale,
   DEFAULT_WIDGET_POSITION,
+  gatedFeatures,
   type KeyedWidget,
   keyWidgets,
   MAX_WIDGET_SCALE,
@@ -30,5 +31,6 @@ export {
   toHitRegions,
   type WidgetPlacement,
   type WidgetPrefs,
+  widgetFeature,
 } from './layout';
 export type { OverlayWidgetDefinition, WidgetPosition } from './types';

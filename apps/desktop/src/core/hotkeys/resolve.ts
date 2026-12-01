@@ -1,4 +1,5 @@
 // Pure: hotkey actions (built-in + features) + user overrides → bindings to register + problems.
+import type { GameId } from '@uberexile/domain';
 
 import { normalizeAccelerator } from './accelerator';
 import type { DynamicHotkeyActions, HotkeyActionDefinition } from './types';
@@ -14,6 +15,8 @@ export interface HotkeySource {
   title?: string;
   hotkeyActions?: readonly HotkeyActionDefinition[];
   dynamicHotkeyActions?: DynamicHotkeyActions;
+  /** Games whose hotkeys this source provides; missing = every game. */
+  games?: readonly GameId[];
 }
 
 /** Global id → accelerator; null = unbound. Missing = the action's default binding. */
@@ -42,6 +45,10 @@ export interface HotkeyResolution {
   conflicts: HotkeyConflict[];
   invalid: { actionId: string; accelerator: string }[];
 }
+
+/** The sources whose actions apply while `game` is the current game. */
+export const sourcesFor = <T extends HotkeySource>(features: readonly T[], game: GameId): T[] =>
+  features.filter((f) => f.games?.includes(game) ?? true);
 
 /** Static + current dynamic actions of one source. */
 export const sourceActions = (f: HotkeySource): readonly HotkeyActionDefinition[] => [
