@@ -4,6 +4,7 @@ import type { FeatureDefinition } from '@/core/feature';
 import { dashboard } from '@/features/dashboard';
 import { discordPresence } from '@/features/discord-presence';
 import { hotkeys } from '@/features/hotkeys';
+import { itemInspector } from '@/features/item-inspector';
 import { overlays } from '@/features/overlays';
 import { regexGenerator } from '@/features/regex-generator';
 import { socketHelper } from '@/features/socket-helper';
@@ -12,6 +13,7 @@ import { tradeManager } from '@/features/trade-manager';
 export const FEATURES: readonly FeatureDefinition[] = [
   dashboard,
   tradeManager,
+  itemInspector,
   regexGenerator,
   socketHelper,
   hotkeys,
