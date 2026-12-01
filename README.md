@@ -148,8 +148,8 @@ Every tool from 0.6 is coming over. 0.7 will be the first release built from thi
 - [ ] **The tools**, one at a time:
   - [x] Discord Presence
   - [x] Socket Helper
-  - [ ] Dashboard
-  - [ ] Hotkeys
+  - [x] Dashboard
+  - [x] Hotkeys
   - [ ] Overlays
   - [ ] Regex Generator
   - [ ] Trade Manager
