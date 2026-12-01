@@ -1,0 +1,25 @@
+import { Layers } from 'lucide-react';
+import type { FeatureDefinition } from '@/core/feature';
+import { ID } from './id';
+import { overlay } from './overlay';
+import { activateEditModeEscape, toggleEditMode } from './store';
+import { OverlaysPage } from './ui/Page';
+
+export const overlays: FeatureDefinition = {
+  id: ID,
+  title: 'Overlays',
+  icon: Layers,
+  games: ['poe1', 'poe2'],
+  status: 'beta',
+  Page: OverlaysPage,
+  overlayWidgets: overlay.overlayWidgets,
+  hotkeyActions: [
+    {
+      id: 'edit-mode',
+      title: 'Toggle overlay edit mode',
+      sendsGameInput: false,
+      run: toggleEditMode,
+    },
+  ],
+  activate: () => activateEditModeEscape(),
+};

@@ -4,12 +4,16 @@ import type { FeatureDefinition } from '@/core/feature';
 import { dashboard } from '@/features/dashboard';
 import { discordPresence } from '@/features/discord-presence';
 import { hotkeys } from '@/features/hotkeys';
+import { overlays } from '@/features/overlays';
+import { regexGenerator } from '@/features/regex-generator';
 import { socketHelper } from '@/features/socket-helper';
 
 export const FEATURES: readonly FeatureDefinition[] = [
   dashboard,
+  regexGenerator,
   socketHelper,
   hotkeys,
+  overlays,
   discordPresence,
 ];
 
