@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { normalizeAccelerator } from './accelerator';
-import { collectHotkeyActions, type HotkeyAction, resolveHotkeys } from './resolve';
+import { collectHotkeyActions, type HotkeyAction, resolveHotkeys, sourcesFor } from './resolve';
 
 const action = (id: string, defaultBinding?: string): HotkeyAction => ({
   id,
@@ -102,5 +102,32 @@ describe('dynamic hotkey actions', () => {
     ]);
     list = [];
     expect(collectHotkeyActions([], [source]).map((a) => a.id)).toEqual(['hotkeys.static']);
+  });
+});
+
+describe('sourcesFor', () => {
+  it('keeps sources that support the game or name no games', () => {
+    const sources = [
+      { id: 'any' },
+      { id: 'poe1-only', games: ['poe1'] as const },
+      { id: 'both', games: ['poe1', 'poe2'] as const },
+    ];
+    expect(sourcesFor(sources, 'poe1').map((s) => s.id)).toEqual(['any', 'poe1-only', 'both']);
+    expect(sourcesFor(sources, 'poe2').map((s) => s.id)).toEqual(['any', 'both']);
+  });
+
+  it('a gated source contributes no actions', () => {
+    const run = () => {};
+    const sources = [
+      {
+        id: 'sock',
+        games: ['poe1'] as const,
+        hotkeyActions: [{ id: 'a', title: 'A', sendsGameInput: false, run }],
+      },
+    ];
+    expect(collectHotkeyActions([], sourcesFor(sources, 'poe2'))).toEqual([]);
+    expect(collectHotkeyActions([], sourcesFor(sources, 'poe1')).map((a) => a.id)).toEqual([
+      'sock.a',
+    ]);
   });
 });

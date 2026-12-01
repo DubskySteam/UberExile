@@ -16,6 +16,7 @@ export const OVERLAY_SAFE_CORE = [
   'theme',
   'widgets',
   'stash-highlight',
+  'session',
 ];
 /** Module that owns the HTTP plugin and the shared rate limiter. */
 export const HTTP_OWNER = `${SRC}core/net/`;

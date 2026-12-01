@@ -9,6 +9,7 @@ import {
   type HotkeyAction,
   type HotkeySource,
   resolveHotkeys,
+  sourcesFor,
 } from './resolve';
 
 export { normalizeAccelerator } from './accelerator';
@@ -65,7 +66,9 @@ export function startHotkeys(features: readonly HotkeySource[]): () => void {
   });
 
   const apply = () => {
-    const { overlayHotkey, hotkeys } = useSettings.getState().settings;
+    const { overlayHotkey, hotkeys, game } = useSettings.getState().settings;
+    // Features that don't support the current game neither register nor list their actions.
+    const active = sourcesFor(features, game);
     const builtIns: HotkeyAction[] = [
       {
         id: TOGGLE_OVERLAY_ACTION,
@@ -75,9 +78,9 @@ export function startHotkeys(features: readonly HotkeySource[]): () => void {
         run: () => commands.overlayToggle().then(() => {}),
       },
     ];
-    const actions = collectHotkeyActions(builtIns, features);
+    const actions = collectHotkeyActions(builtIns, active);
     const groups: Record<string, string> = { app: 'App' };
-    for (const f of features)
+    for (const f of active)
       if (f.hotkeyActions || f.dynamicHotkeyActions) groups[f.id] = f.title ?? f.id;
     useHotkeyCatalog.setState({ actions, groups });
     const { bindings, conflicts, invalid } = resolveHotkeys(actions, hotkeys);
@@ -92,7 +95,8 @@ export function startHotkeys(features: readonly HotkeySource[]): () => void {
   const offSettings = useSettings.subscribe((s, prev) => {
     const a = s.settings;
     const b = prev.settings;
-    if (a.overlayHotkey !== b.overlayHotkey || a.hotkeys !== b.hotkeys) apply();
+    if (a.overlayHotkey !== b.overlayHotkey || a.hotkeys !== b.hotkeys || a.game !== b.game)
+      apply();
   });
   // Runtime actions (e.g. custom chat commands) re-resolve when they change.
   const offDynamic = features.flatMap((f) =>

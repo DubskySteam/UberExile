@@ -1,5 +1,6 @@
 // Pure overlay layout: which widgets show, where, and their hit-regions for Rust.
 // Shared by the main window (publishes prefs) and the overlay window (renders them).
+import type { GameId } from '@uberexile/domain';
 import type { ComponentType } from 'react';
 import type { HitRegion } from '@/core/ipc';
 import type { OverlayWidgetDefinition, WidgetPosition } from './types';
@@ -34,6 +35,8 @@ export interface OverlayLayoutState {
   widgets: Record<string, WidgetPrefs>;
   /** Edit mode: the overlay captures the mouse and widgets can be dragged/resized. */
   editing: boolean;
+  /** Feature ids whose widgets are off because they don't support the current game. */
+  gated?: string[];
 }
 
 export const DEFAULT_WIDGET_POSITION: WidgetPosition = { x: 0.02, y: 0.12 };
@@ -68,16 +71,27 @@ export const clampScale = (n: number | undefined) =>
 const clampOpacity = (n: number | undefined) =>
   n === undefined || !Number.isFinite(n) ? 1 : Math.min(1, Math.max(MIN_WIDGET_OPACITY, n));
 
+/** `trade-manager.panel` → `trade-manager`. */
+export const widgetFeature = (key: string) => key.slice(0, key.indexOf('.'));
+
+/** Feature ids among `features` that don't support `game` (their widgets stay hidden). */
+export const gatedFeatures = (
+  features: readonly { id: string; games: readonly GameId[] }[],
+  game: GameId,
+): string[] => features.filter((f) => !f.games.includes(game)).map((f) => f.id);
+
 /**
  * Enabled widgets with their position: the placement saved for `resolution`, else the
- * user's x/y, else the widget default.
+ * user's x/y, else the widget default. Widgets of `gated` features are left out.
  */
 export function resolveWidgets(
   widgets: readonly KeyedWidget[],
   prefs: Readonly<Record<string, WidgetPrefs>>,
   resolution?: string,
+  gated: readonly string[] = [],
 ): PlacedWidget[] {
   return widgets
+    .filter((w) => !gated.includes(widgetFeature(w.key)))
     .filter((w) => prefs[w.key]?.enabled ?? w.defaultEnabled)
     .map((w) => {
       const p = prefs[w.key];
