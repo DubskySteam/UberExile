@@ -150,8 +150,8 @@ Every tool from 0.6 is coming over. 0.7 will be the first release built from thi
   - [x] Socket Helper
   - [x] Dashboard
   - [x] Hotkeys
-  - [ ] Overlays
-  - [ ] Regex Generator
+  - [x] Overlays
+  - [x] Regex Generator
   - [ ] Trade Manager
   - [ ] Item Inspector
 - [ ] **Website and release pipeline** move to this repository
