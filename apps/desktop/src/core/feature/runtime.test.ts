@@ -136,11 +136,16 @@ describe('startFeatures', () => {
       },
     };
     const seen: string[] = [];
-    const rt = startFeatures([broken, tidy('ok', ['poe1'], seen)], f.deps);
+    const failures: unknown[] = [];
+    const rt = startFeatures([broken, tidy('ok', ['poe1'], seen)], {
+      ...f.deps,
+      onStarted: (failed) => failures.push(failed),
+    });
     expect(seen).toEqual(['ok:up:poe1']);
     rt.stop();
     expect(f.logListenerCount()).toBe(0);
     expect(error).toHaveBeenCalledWith('feature broken failed to activate', expect.any(Error));
+    expect(failures).toEqual([[{ id: 'broken', message: 'boom' }]]);
     error.mockRestore();
   });
 
@@ -149,5 +154,15 @@ describe('startFeatures', () => {
     const rt = startFeatures([{ id: 'page-only', games: ['poe1'] }], f.deps);
     expect(rt.active()).toEqual(['page-only']);
     rt.stop();
+  });
+});
+
+describe('start-up report', () => {
+  it('reports after boot and after every game switch, with no failures when all start', () => {
+    const f = fakeDeps();
+    const reports: unknown[] = [];
+    startFeatures([tidy('a', ['poe1', 'poe2'])], { ...f.deps, onStarted: (x) => reports.push(x) });
+    f.setGame('poe2');
+    expect(reports).toEqual([[], []]);
   });
 });

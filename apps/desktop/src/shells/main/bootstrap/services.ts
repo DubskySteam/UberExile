@@ -1,13 +1,81 @@
 // Main-window services, started by runServices() before the first render.
 // Order comes from `after`, not from the position in this list.
-import { loadSettings } from '@/core/settings';
+import { startAppFeatures } from '@/core/feature';
+import { startGameWindowTracking } from '@/core/game';
+import { startGameExeMemory, startLeagueSync } from '@/core/game/main';
+import { startHotkeys } from '@/core/hotkeys';
+import { startLogBus, startLogPathSync, startLogTailState } from '@/core/log';
+import { startHttpStatusSync, startNetMonitor } from '@/core/net/main';
+import { startSessionSync } from '@/core/session/main';
+import { loadSettings, useSettings } from '@/core/settings';
+import { startStashHighlightSync } from '@/core/stash-highlight/main';
+import { createTauriTransport, startSyncHost } from '@/core/sync';
 import { startThemeSync } from '@/core/theme/main';
+import { keyWidgets, useOverlayWidgetCatalog } from '@/core/widgets';
+import { startOverlayLayoutSync } from '@/core/widgets/main';
+import { FEATURES } from '../registry';
+import { startUpdateCheck } from '../update/updater';
 import { loadAppInfo } from './app-info';
 import type { BootService } from './registry';
+import { startWindowLockSync } from './window-lock';
+
+const S = ['settings'];
 
 export const MAIN_SERVICES: readonly BootService[] = [
   { id: 'settings', start: loadSettings },
-  // Applies the theme setting and mirrors it to the overlay window.
-  { id: 'theme', after: ['settings'], start: startThemeSync },
   { id: 'app-info', start: loadAppInfo },
+  // Applies the theme setting and mirrors it to the overlay window.
+  { id: 'theme', after: S, start: startThemeSync },
+  { id: 'window-lock', after: S, start: () => startWindowLockSync() },
+
+  // Synced stores the overlay mirrors; the host starts once they hold their first state.
+  { id: 'overlay-layout', after: S, start: () => startOverlayLayoutSync(FEATURES) },
+  { id: 'stash-highlight', after: S, start: startStashHighlightSync },
+  { id: 'http-status', after: S, start: () => startHttpStatusSync() },
+  { id: 'session', after: S, start: startSessionSync },
+  {
+    id: 'sync-host',
+    after: ['theme', 'overlay-layout', 'stash-highlight', 'http-status', 'session'],
+    start: () => startSyncHost(createTauriTransport('overlay')),
+  },
+
+  { id: 'log-bus', after: S, start: () => startLogBus(() => useSettings.getState().settings.game) },
+  { id: 'net-monitor', after: S, start: startNetMonitor },
+  { id: 'game-window', start: startGameWindowTracking },
+  { id: 'game-exe', after: [...S, 'game-window'], start: startGameExeMemory },
+  { id: 'log-tail', start: startLogTailState },
+  // Detecting the path starts tailing, so the bus and the tail state come first.
+  { id: 'log-path', after: [...S, 'game-window', 'log-bus', 'log-tail'], start: startLogPathSync },
+  { id: 'leagues', after: S, start: () => startLeagueSync() },
+
+  { id: 'hotkeys', after: S, start: () => startHotkeys(FEATURES) },
+  // One check on start (if enabled), then every 6 h; skipped in dev builds.
+  { id: 'update-check', after: S, start: () => startUpdateCheck() },
+  {
+    id: 'widget-catalog',
+    start: () =>
+      useOverlayWidgetCatalog.setState({
+        widgets: keyWidgets(FEATURES),
+        groups: Object.fromEntries(FEATURES.map((f) => [f.id, f.title])),
+      }),
+  },
+  // Last: features subscribe to everything they use here. A game switch restarts them. The
+  // latency monitor and the game exe memory are left out: no feature needs them to run.
+  {
+    id: 'features',
+    after: [
+      ...S,
+      'log-path',
+      'session',
+      'sync-host',
+      'hotkeys',
+      'widget-catalog',
+      'game-window',
+      'leagues',
+    ],
+    start: () => {
+      const runtime = startAppFeatures(FEATURES);
+      return runtime.stop;
+    },
+  },
 ];

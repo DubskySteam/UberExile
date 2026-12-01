@@ -21,3 +21,12 @@ export interface WidgetPosition {
   x: number;
   y: number;
 }
+
+/**
+ * What a feature's `overlay.ts` exports: its widgets under its feature id. The overlay registry
+ * lists these; the feature's main-window definition reuses `overlayWidgets`.
+ */
+export interface FeatureOverlay {
+  id: string;
+  overlayWidgets: readonly OverlayWidgetDefinition[];
+}

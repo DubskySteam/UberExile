@@ -1,25 +1,73 @@
+import { QueryClientProvider } from '@tanstack/react-query';
+import { supportsGame, useFeatureFailures } from '@/core/feature';
 import { BUILTIN_PAGES, useNav } from '@/core/nav';
-import { EmptyState } from '@/shared/ui';
-import { HomePage } from './HomePage';
-import { SettingsPage } from './SettingsPage';
+import { queryClient } from '@/core/net/main';
+import { useSettings } from '@/core/settings';
+import { Badge, EmptyState } from '@/shared/ui';
+import { DevPanel } from '../dev/DevPanel';
+import { OverflowBadge } from '../dev/OverflowBadge';
+import { findFeature } from '../registry';
+import { SettingsPage } from '../settings/SettingsPage';
+import { UpdatePrompt } from '../update/UpdatePrompt';
 import { Sidebar } from './Sidebar';
+
+function FeaturePage({ id }: { id: string }) {
+  const game = useSettings((s) => s.settings.game);
+  const failure = useFeatureFailures((s) => s[id]);
+  const feature = findFeature(id);
+  if (!feature) return <EmptyState title={`Unknown page "${id}"`} />;
+  const { Page } = feature;
+  return (
+    <div className="flex h-full flex-col gap-4">
+      <header className="flex shrink-0 items-center gap-3">
+        <feature.icon className="text-accent" size={22} />
+        <h1 className="text-xl font-semibold">{feature.title}</h1>
+        <Badge>{feature.status}</Badge>
+        {feature.games.map((g) => (
+          <Badge key={g} tone="accent">
+            {g}
+          </Badge>
+        ))}
+        {import.meta.env.DEV && <OverflowBadge />}
+      </header>
+      {!supportsGame(feature, game) ? (
+        <EmptyState title="Not available for the selected game">
+          Switch the game in Settings to use this feature.
+        </EmptyState>
+      ) : failure !== undefined ? (
+        <EmptyState title={`${feature.title} failed to start`}>
+          {failure} Restarting the app or switching the game tries again.
+        </EmptyState>
+      ) : Page ? (
+        <div className="flex min-h-0 flex-1 flex-col">
+          <Page />
+        </div>
+      ) : (
+        <EmptyState title="This feature has no page" />
+      )}
+    </div>
+  );
+}
 
 function ActivePage() {
   const page = useNav((s) => s.page);
-  if (page === BUILTIN_PAGES.home) return <HomePage />;
   if (page === BUILTIN_PAGES.settings) return <SettingsPage />;
-  return <EmptyState title={`Unknown page "${page}"`} />;
+  if (page === BUILTIN_PAGES.dev && import.meta.env.DEV) return <DevPanel />;
+  return <FeaturePage id={page} />;
 }
 
 export function MainShell() {
   return (
-    <div className="flex h-screen overflow-hidden">
-      <Sidebar />
-      {/* Pages fit without scrolling (page-fit rule); the scroll is a small-window fallback.
-          min-w-0 keeps a wide page from pushing <main> past the window, where it would be cut. */}
-      <main className="min-w-0 flex-1 overflow-y-auto p-6">
-        <ActivePage />
-      </main>
-    </div>
+    <QueryClientProvider client={queryClient}>
+      <div className="flex h-screen overflow-hidden">
+        <Sidebar />
+        {/* Pages fit without scrolling (page-fit rule); the scroll is a small-window fallback.
+            min-w-0 keeps a wide page from pushing <main> past the window, where it would be cut. */}
+        <main className="min-w-0 flex-1 overflow-y-auto p-6">
+          <ActivePage />
+        </main>
+        <UpdatePrompt />
+      </div>
+    </QueryClientProvider>
   );
 }
