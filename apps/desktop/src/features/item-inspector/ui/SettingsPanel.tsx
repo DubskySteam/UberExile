@@ -1,0 +1,69 @@
+// Settings → Item Inspector: popup timeout and clipboard-watch mode.
+import { useFeatureSettings } from '@/core/settings';
+import { Checkbox, Segmented } from '@/shared/ui';
+import { type InspectorSettings, inspectorSettingsOwner } from '../settings';
+
+export function InspectorSettingsPanel() {
+  const [settings, update] = useFeatureSettings(inspectorSettingsOwner);
+  return (
+    <div className="flex flex-col gap-2 text-sm">
+      <div className="flex flex-wrap items-center gap-2">
+        Show results in
+        <Segmented<InspectorSettings['display']>
+          aria-label="Where check results show"
+          value={settings.display}
+          onChange={(display) => update({ display })}
+          options={[
+            { value: 'overlay', label: 'Overlay popup' },
+            { value: 'page', label: 'Page only' },
+            {
+              value: 'page-focus',
+              label: 'Page + bring to front',
+              title: 'Takes focus away from the game',
+            },
+          ]}
+        />
+      </div>
+      <p className="text-xs text-muted">
+        "Page only" keeps the game focused; open the Item Inspector page to see the item. "Bring to
+        front" switches to UberExile after each check that found an item (also for items you copy
+        yourself when that option is on).
+      </p>
+      <Checkbox
+        label="Check items I copy in game myself (Ctrl+C)"
+        checked={settings.watchClipboard}
+        onChange={(e) => update({ watchClipboard: e.target.checked })}
+      />
+      <div className="flex items-center gap-2 pl-6">
+        <span className="text-xs text-muted">Copied items:</span>
+        <Segmented<InspectorSettings['watchAction']>
+          aria-label="What a copied item does"
+          value={settings.watchAction}
+          onChange={(watchAction) => update({ watchAction })}
+          options={[
+            { value: 'inspect', label: 'Show item' },
+            { value: 'price', label: 'Show + price' },
+          ]}
+        />
+      </div>
+      <p className="pl-6 text-xs text-muted">
+        Only while the game is focused. Copied text that is not an item is ignored.
+      </p>
+      <label className="flex items-center gap-2">
+        Close the price popup after
+        <input
+          type="number"
+          min={0}
+          max={120}
+          value={settings.popupSeconds}
+          onChange={(e) => {
+            const n = Math.round(Number(e.target.value));
+            if (Number.isFinite(n) && n >= 0 && n <= 120) update({ popupSeconds: n });
+          }}
+          className="w-16 rounded border border-border bg-bg px-2 py-0.5 outline-none focus:border-accent"
+        />
+        seconds (0 = only Esc / ✕)
+      </label>
+    </div>
+  );
+}

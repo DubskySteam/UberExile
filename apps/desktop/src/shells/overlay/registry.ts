@@ -2,6 +2,7 @@
 // (`@/features/<id>/overlay`), never its main-window `index.ts`, so the overlay stays small.
 import { type FeatureOverlay, type KeyedWidget, keyWidgets } from '@/core/widgets';
 import { overlay as dashboard } from '@/features/dashboard/overlay';
+import { overlay as itemInspector } from '@/features/item-inspector/overlay';
 import { overlay as overlays } from '@/features/overlays/overlay';
 import { overlay as socketHelper } from '@/features/socket-helper/overlay';
 import { overlay as tradeManager } from '@/features/trade-manager/overlay';
@@ -9,6 +10,7 @@ import { overlay as tradeManager } from '@/features/trade-manager/overlay';
 export const OVERLAY_FEATURES: readonly FeatureOverlay[] = [
   dashboard,
   tradeManager,
+  itemInspector,
   socketHelper,
   overlays,
 ];

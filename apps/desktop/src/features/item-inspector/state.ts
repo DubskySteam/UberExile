@@ -1,0 +1,119 @@
+// Synced popup state + pure reducers (no store registration, so the overlay may import it).
+import type { ParsedItem } from '@uberexile/domain/item';
+import type {
+  NinjaType,
+  PricePoint,
+  TradeFilterRow,
+  TradeListing,
+  TradePriceSummary,
+  TradeSearchOptions,
+} from '@uberexile/domain/market';
+
+export const INSPECTOR_STORE = 'item-inspector';
+
+export interface PopupQuote {
+  chaos: number;
+  divine: number | null;
+  listings: number | null;
+  confidence: 'high' | 'low';
+  /** Stack size; the price is per unit. */
+  quantity: number;
+  points: PricePoint[];
+  /** poe.ninja page of the matched entry; absent for leagues poe.ninja doesn't list. */
+  ninjaUrl?: string;
+  /** Overview entry for the longer poe.ninja history; absent without a detailsId. */
+  history?: { type: NinjaType; detailsId: string };
+}
+
+/** Rare price from the official trade site: the first listings of one search. */
+export interface PopupTrade {
+  /** Refine rows the search used (mapped mods only). */
+  rows: TradeFilterRow[];
+  /** Mod lines without a trade stat (shown, not searchable). */
+  unmapped: string[];
+  /** Search scope: category, optional base / item level / level req. */
+  options: TradeSearchOptions;
+  total: number;
+  /** First listings, cheapest first (at most 10). */
+  listings: TradeListing[];
+  summary: TradePriceSummary;
+  divineChaos: number | null;
+  /** Trade page with the same search (`?q=`), null for SSF. */
+  tradeUrl: string | null;
+}
+
+export type CheckStatus = 'loading' | 'inspected' | 'priced' | 'unpriced' | 'error';
+
+export interface PopupContent {
+  /** `inspected` = item shown without a price; `loading` = reading or pricing. */
+  status: CheckStatus;
+  title: string;
+  subtitle: string | null;
+  league: string;
+  /** The parsed item, once the copy was an item. */
+  item?: ParsedItem;
+  /** History entry of this check (main window, history.ts). */
+  checkId?: string;
+  quote?: PopupQuote;
+  /** Rare items: trade search result instead of a poe.ninja quote. */
+  trade?: PopupTrade;
+  /** Why there is no price (unpriced / error). */
+  message?: string;
+  /**
+   * The item is priced by a trade search, not poe.ninja. Set by the main window, so the overlay
+   * popup never has to load the market code to work this out.
+   */
+  tradeSearch?: boolean;
+}
+
+export interface InspectorState {
+  popup: (PopupContent & { seq: number }) | null;
+  seq: number;
+  /** Seq of a popup whose "Check price" was clicked in the overlay; the main window runs it. */
+  priceRequest: number | null;
+  /** Seq of a popup whose "Open dashboard" was clicked in the overlay; the main window runs it. */
+  dashboardRequest: number | null;
+}
+
+export const INITIAL_INSPECTOR_STATE: InspectorState = {
+  popup: null,
+  seq: 0,
+  priceRequest: null,
+  dashboardRequest: null,
+};
+
+/** A check with an item can be priced (again, after an error) from the popup or the page. */
+export const canPrice = (c: Pick<PopupContent, 'status' | 'item'>): boolean =>
+  !!c.item && (c.status === 'inspected' || c.status === 'error');
+
+/** True when a poe.ninja price can be looked up again (pins, page "Re-check"; one request per click). */
+export const canRecheck = (c: {
+  status: CheckStatus;
+  item?: ParsedItem | null;
+  quote?: PopupQuote | null;
+}): boolean => !!c.item && c.status === 'priced' && !!c.quote;
+
+export const inspectorReducers = {
+  /** A new check starts (replaces any open popup). */
+  show: (s: InspectorState, content: PopupContent): InspectorState => {
+    const seq = s.seq + 1;
+    return { ...s, seq, popup: { ...content, seq } };
+  },
+  /** Result for check `seq`; ignored if a newer check started or the popup was closed. */
+  update: (s: InspectorState, res: { seq: number; content: PopupContent }): InspectorState =>
+    s.popup?.seq === res.seq ? { ...s, popup: { ...res.content, seq: res.seq } } : s,
+  close: (s: InspectorState): InspectorState => (s.popup ? { ...s, popup: null } : s),
+  /** Overlay "Check price": only for the open popup and only once (repeat clicks are ignored). */
+  requestPrice: (s: InspectorState, seq: number): InspectorState =>
+    s.popup?.seq === seq && canPrice(s.popup)
+      ? { ...s, popup: { ...s.popup, status: 'loading' }, priceRequest: seq }
+      : s,
+  /** The main window picked up the request. */
+  takePriceRequest: (s: InspectorState): InspectorState =>
+    s.priceRequest === null ? s : { ...s, priceRequest: null },
+  /** Overlay "Open dashboard": only for the open popup. */
+  requestDashboard: (s: InspectorState, seq: number): InspectorState =>
+    s.popup?.seq === seq ? { ...s, dashboardRequest: seq } : s,
+  takeDashboardRequest: (s: InspectorState): InspectorState =>
+    s.dashboardRequest === null ? s : { ...s, dashboardRequest: null },
+};
