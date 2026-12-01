@@ -4,8 +4,14 @@ import { type FeatureOverlay, type KeyedWidget, keyWidgets } from '@/core/widget
 import { overlay as dashboard } from '@/features/dashboard/overlay';
 import { overlay as overlays } from '@/features/overlays/overlay';
 import { overlay as socketHelper } from '@/features/socket-helper/overlay';
+import { overlay as tradeManager } from '@/features/trade-manager/overlay';
 
-export const OVERLAY_FEATURES: readonly FeatureOverlay[] = [dashboard, socketHelper, overlays];
+export const OVERLAY_FEATURES: readonly FeatureOverlay[] = [
+  dashboard,
+  tradeManager,
+  socketHelper,
+  overlays,
+];
 
 /** Every widget under its global key `<featureId>.<widgetId>`, in registry order. */
 export const WIDGETS: readonly KeyedWidget[] = keyWidgets(OVERLAY_FEATURES);

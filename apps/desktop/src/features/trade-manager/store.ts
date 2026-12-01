@@ -1,0 +1,73 @@
+// Synced trade list: the main window owns it, the overlay panel mirrors it by name.
+// Main window only: importing this registers the store.
+import { isOpenTrade, logEventToTradeInput } from '@uberexile/domain/whisper-trade';
+import type { FeatureContext } from '@/core/feature';
+import { isStaleHighlight } from '@/core/stash-highlight';
+import { stashHighlight } from '@/core/stash-highlight/main';
+import { createSyncedStore } from '@/core/sync';
+import { type LedgerStore, recordLedger, tradeLedger } from './ledger-store';
+import { type Attention, notifyNewTrades } from './notify';
+import { type SenderDeps, startTradeSender } from './sender';
+import type { TradeSettings } from './settings';
+import { INITIAL_TRADE_STATE, TRADE_STORE, type TradeStoreState, tradeReducers } from './state';
+
+export const tradeStore = createSyncedStore<TradeStoreState, typeof tradeReducers>(
+  TRADE_STORE,
+  INITIAL_TRADE_STATE,
+  tradeReducers,
+);
+
+export interface TradeDeps extends SenderDeps {
+  /** Calls `listener` with the new feature settings after each change. Returns a disposer. */
+  subscribeSettings(listener: (s: TradeSettings) => void): () => void;
+  attention: Attention;
+}
+
+const TRADE_LOG_EVENTS = [
+  'whisper.received',
+  'whisper.sent',
+  'area.player-joined',
+  'area.player-left',
+  'trade.accepted',
+  'trade.cancelled',
+] as const;
+
+/** Feeds log events, reply labels, the send runner and the ledger. Returns a disposer. */
+export function activateTrades(
+  ctx: FeatureContext,
+  deps: TradeDeps,
+  ledger: LedgerStore = tradeLedger,
+): () => void {
+  const offs = TRADE_LOG_EVENTS.map((type) =>
+    ctx.onLogEvent(type, ({ event }) => {
+      const input = logEventToTradeInput(event, deps.now(), ctx.getGame());
+      if (input) tradeStore.dispatch('input', input);
+    }),
+  );
+  const pushReplies = (replies: { id: string; label: string }[]) =>
+    tradeStore.dispatch(
+      'setReplies',
+      replies.map(({ id, label }) => ({ id, label })),
+    );
+  pushReplies(deps.settings().replies);
+  offs.push(deps.subscribeSettings((s) => pushReplies(s.replies)));
+  offs.push(startTradeSender(tradeStore, deps));
+  offs.push(recordLedger(tradeStore, ledger));
+  // A closed trade drops its stash highlight.
+  offs.push(
+    tradeStore.useStore.subscribe((s) => {
+      const id = stashHighlight.getState().target?.tradeId;
+      if (id && isStaleHighlight(s.trades, id, isOpenTrade)) {
+        stashHighlight.dispatch('clear', id);
+      }
+    }),
+  );
+  offs.push(
+    tradeStore.useStore.subscribe((s, prev) => {
+      notifyNewTrades(prev.trades, s.trades, deps.settings().notify, deps.attention);
+    }),
+  );
+  return () => {
+    for (const off of offs) off();
+  };
+}

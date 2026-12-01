@@ -7,9 +7,11 @@ import { hotkeys } from '@/features/hotkeys';
 import { overlays } from '@/features/overlays';
 import { regexGenerator } from '@/features/regex-generator';
 import { socketHelper } from '@/features/socket-helper';
+import { tradeManager } from '@/features/trade-manager';
 
 export const FEATURES: readonly FeatureDefinition[] = [
   dashboard,
+  tradeManager,
   regexGenerator,
   socketHelper,
   hotkeys,
