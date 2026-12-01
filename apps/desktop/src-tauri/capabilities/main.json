@@ -18,6 +18,8 @@
     "clipboard-manager:allow-write-text",
     "store:default",
     "log:default",
+    "updater:allow-check",
+    "updater:allow-download-and-install",
     {
       "identifier": "opener:allow-open-url",
       "allow": [

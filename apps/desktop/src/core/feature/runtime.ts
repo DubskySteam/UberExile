@@ -8,6 +8,13 @@ export interface FeatureRuntimeDeps {
   /** Calls `listener` after the game setting changed. Returns a disposer. */
   onGameChange(listener: () => void): () => void;
   onLogEvent: FeatureContext['onLogEvent'];
+  /** After each start-up (boot and every game switch): the features whose `activate` threw. */
+  onStarted?(failed: readonly FeatureFailure[]): void;
+}
+
+export interface FeatureFailure {
+  id: string;
+  message: string;
 }
 
 export interface FeatureRuntime {
@@ -20,7 +27,11 @@ export interface FeatureRuntime {
 type Activatable = Pick<FeatureDefinition, 'id' | 'games' | 'activate'>;
 
 /** One activation: its own context, so anything it subscribes to is removed with it. */
-function activateOne(f: Activatable, game: GameId, deps: FeatureRuntimeDeps): () => void {
+function activateOne(
+  f: Activatable,
+  game: GameId,
+  deps: FeatureRuntimeDeps,
+): { dispose: () => void; error?: unknown } {
   const subscriptions = new Set<() => void>();
   const ctx: FeatureContext = {
     getGame: () => game,
@@ -34,12 +45,16 @@ function activateOne(f: Activatable, game: GameId, deps: FeatureRuntimeDeps): ()
     },
   };
   let dispose: (() => void) | undefined;
+  let error: unknown;
+  let failed = false;
   try {
     dispose = f.activate?.(ctx);
   } catch (e) {
     console.error(`feature ${f.id} failed to activate`, e);
+    error = e;
+    failed = true;
   }
-  return () => {
+  const teardown = () => {
     try {
       dispose?.();
     } catch (e) {
@@ -48,7 +63,10 @@ function activateOne(f: Activatable, game: GameId, deps: FeatureRuntimeDeps): ()
     // A feature that forgot a listener must not keep receiving events.
     for (const remove of [...subscriptions]) remove();
   };
+  return failed ? { dispose: teardown, error } : { dispose: teardown };
 }
+
+const messageOf = (e: unknown) => (e instanceof Error ? e.message : String(e));
 
 export function startFeatures(
   features: readonly Activatable[],
@@ -64,10 +82,14 @@ export function startFeatures(
   };
   const bringUp = () => {
     game = deps.getGame();
+    const failed: FeatureFailure[] = [];
     for (const f of features) {
       if (!supportsGame(f, game)) continue;
-      running.push({ id: f.id, dispose: activateOne(f, game, deps) });
+      const started = activateOne(f, game, deps);
+      running.push({ id: f.id, dispose: started.dispose });
+      if ('error' in started) failed.push({ id: f.id, message: messageOf(started.error) });
     }
+    deps.onStarted?.(failed);
   };
 
   bringUp();

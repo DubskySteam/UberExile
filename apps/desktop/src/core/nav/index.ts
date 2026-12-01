@@ -2,7 +2,10 @@ import { create } from 'zustand';
 
 /** Main-window navigation. A page is a feature id, or one of the built-in pages. */
 export type PageId = string;
-export const BUILTIN_PAGES = { home: 'home', settings: 'settings', dev: 'dev' } as const;
+export const BUILTIN_PAGES = { settings: 'settings', dev: 'dev' } as const;
+
+/** The page the app opens on, like 0.6. */
+export const START_PAGE: PageId = 'dashboard';
 
 /**
  * Built-in Settings categories. Features with a `SettingsPanel` get a category with their
@@ -24,7 +27,7 @@ interface NavState {
 }
 
 export const useNav = create<NavState>((set) => ({
-  page: BUILTIN_PAGES.home,
+  page: START_PAGE,
   settingsSection: null,
   go: (page, section) => set(section === undefined ? { page } : { page, settingsSection: section }),
 }));

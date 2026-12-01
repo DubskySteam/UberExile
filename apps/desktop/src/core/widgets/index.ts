@@ -33,4 +33,4 @@ export {
   type WidgetPrefs,
   widgetFeature,
 } from './layout';
-export type { OverlayWidgetDefinition, WidgetPosition } from './types';
+export type { FeatureOverlay, OverlayWidgetDefinition, WidgetPosition } from './types';

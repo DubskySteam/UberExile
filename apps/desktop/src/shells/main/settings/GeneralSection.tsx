@@ -1,0 +1,50 @@
+// Settings → General: game, theme, window shape, trade league.
+import { GAME_IDS, GAME_LABEL, type GameId } from '@uberexile/domain';
+import { useSettings } from '@/core/settings';
+import { Button, Card } from '@/shared/ui';
+import { LeagueSelect } from '../layout/LeagueSelect';
+import { ThemePicker } from '../layout/ThemePicker';
+
+export function GeneralSection() {
+  const { settings, update } = useSettings();
+  return (
+    <>
+      <Card title="Game">
+        <div className="flex gap-2">
+          {GAME_IDS.map((g: GameId) => (
+            <Button
+              key={g}
+              variant={settings.game === g ? 'primary' : 'ghost'}
+              onClick={() => void update({ game: g })}
+            >
+              {GAME_LABEL[g]}
+            </Button>
+          ))}
+        </div>
+      </Card>
+
+      <Card title="Theme">
+        <ThemePicker value={settings.theme} onChange={(theme) => void update({ theme })} />
+      </Card>
+
+      <Card title="Window">
+        <label className="flex items-center gap-2 text-sm">
+          <input
+            type="checkbox"
+            checked={settings.lockAspectRatio}
+            onChange={(e) => void update({ lockAspectRatio: e.target.checked })}
+          />
+          Keep the 16:9 shape when resizing
+        </label>
+        <p className="mt-1 text-xs text-muted">
+          Resize from the corners. Turn off to drag any edge freely. Maximize and Windows snapping
+          work either way.
+        </p>
+      </Card>
+
+      <Card title={`Trade league (${GAME_LABEL[settings.game]})`}>
+        <LeagueSelect game={settings.game} />
+      </Card>
+    </>
+  );
+}
