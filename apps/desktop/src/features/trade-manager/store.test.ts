@@ -1,0 +1,95 @@
+import type { LogEvent, ParsedLogEvent } from '@uberexile/domain/log';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
+import type { FeatureContext } from '@/core/feature';
+import { createLedgerStore } from './ledger-store';
+import { DEFAULT_TRADE_SETTINGS } from './settings';
+import { INITIAL_TRADE_STATE } from './state';
+import { activateTrades, type TradeDeps, tradeStore } from './store';
+
+const chime = vi.fn();
+
+function fakeDeps(now: () => number = Date.now): TradeDeps {
+  return {
+    settings: () => DEFAULT_TRADE_SETTINGS,
+    subscribeSettings: () => () => {},
+    ownName: () => '',
+    now,
+    sendChat: async () => {},
+    attention: { chime, flash: () => {} },
+  };
+}
+
+const ledger = () => createLedgerStore({ read: async () => undefined, write: async () => {} });
+
+type Handler = (e: ParsedLogEvent) => void;
+
+function fakeContext() {
+  const handlers = new Map<string, Set<Handler>>();
+  const ctx: FeatureContext = {
+    getGame: () => 'poe1',
+    onLogEvent: (type, handler) => {
+      const set = handlers.get(type) ?? new Set<Handler>();
+      set.add(handler as Handler);
+      handlers.set(type, set);
+      return () => set.delete(handler as Handler);
+    },
+  };
+  const emit = (event: LogEvent) => {
+    const line = { timestamp: '', uptimeMs: 0, hash: '', level: 'INFO', pid: 1, message: '' };
+    for (const h of handlers.get(event.type) ?? []) h({ line, event });
+  };
+  return { ctx, emit, count: () => [...handlers.values()].reduce((n, s) => n + s.size, 0) };
+}
+
+const WHISPER =
+  'Hi, I would like to buy your Goldrim Leather Cap listed for 1 chaos in Standard (stash tab "~price"; position: left 3, top 2)';
+
+describe('trade-manager store', () => {
+  beforeEach(() => tradeStore.useStore.setState(INITIAL_TRADE_STATE, true));
+
+  it('log events drive a trade from whisper to done', () => {
+    const { ctx, emit } = fakeContext();
+    const stop = activateTrades(
+      ctx,
+      fakeDeps(() => 42),
+      ledger(),
+    );
+    emit({ type: 'whisper.received', player: 'Bob', guild: null, text: WHISPER });
+    emit({ type: 'area.player-joined', player: 'Bob' });
+    emit({ type: 'trade.accepted' });
+    stop();
+    const [trade] = tradeStore.getState().trades;
+    expect(trade).toMatchObject({ player: 'Bob', state: 'done', createdAt: 42 });
+  });
+
+  it('a new incoming whisper plays the chime once; a duplicate does not', () => {
+    const { ctx, emit } = fakeContext();
+    const stop = activateTrades(ctx, fakeDeps(), ledger());
+    chime.mockClear();
+    emit({ type: 'whisper.received', player: 'Bob', guild: null, text: WHISPER });
+    emit({ type: 'whisper.received', player: 'Bob', guild: null, text: WHISPER });
+    emit({ type: 'whisper.sent', player: 'Bob', guild: null, text: WHISPER });
+    stop();
+    expect(chime).toHaveBeenCalledOnce();
+  });
+
+  it('the disposer unsubscribes every handler', () => {
+    const { ctx, emit, count } = fakeContext();
+    const stop = activateTrades(ctx, fakeDeps(), ledger());
+    expect(count()).toBe(6);
+    stop();
+    expect(count()).toBe(0);
+    emit({ type: 'whisper.received', player: 'Bob', guild: null, text: WHISPER });
+    expect(tradeStore.getState().trades).toHaveLength(0);
+  });
+
+  it('user actions go through the same reducer', () => {
+    const { ctx, emit } = fakeContext();
+    const stop = activateTrades(ctx, fakeDeps(), ledger());
+    emit({ type: 'whisper.received', player: 'Bob', guild: null, text: WHISPER });
+    stop();
+    const id = tradeStore.getState().trades[0]?.id ?? '';
+    tradeStore.dispatch('input', { type: 'invited', id, at: 1 });
+    expect(tradeStore.getState().trades[0]?.state).toBe('invited');
+  });
+});

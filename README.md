@@ -152,7 +152,7 @@ Every tool from 0.6 is coming over. 0.7 will be the first release built from thi
   - [x] Hotkeys
   - [x] Overlays
   - [x] Regex Generator
-  - [ ] Trade Manager
+  - [x] Trade Manager
   - [ ] Item Inspector
 - [ ] **Website and release pipeline** move to this repository
 - [ ] **0.7.0**, the first release built from here
