@@ -1,25 +1,40 @@
-// Widget manager: every overlay widget from the registry with enabled, opacity and
-// "reset position". Prefs live in app settings (`overlayWidgets`) and reach the overlay
-// live through the synced layout store, so changes apply without restart.
-import { useCallback, useEffect, useState } from 'react';
+// Widget manager: a map of where every overlay widget sits over the game, next to the widgets
+// grouped by tool (on/off, opacity, reset position). Prefs live in app settings
+// (`overlayWidgets`) and reach the overlay live through the synced layout store.
+import { useCallback, useMemo, useState } from 'react';
+import { useGameWindow } from '@/core/game';
+import { formatAccelerator } from '@/core/hotkeys';
 import { useSettings } from '@/core/settings';
-import {
-  type KeyedWidget,
-  MIN_WIDGET_OPACITY,
-  patchWidgetPrefs,
-  useOverlayWidgetCatalog,
-  type WidgetPrefs,
-} from '@/core/widgets';
+import { patchWidgetPrefs, useOverlayWidgetCatalog } from '@/core/widgets';
 import { overlayLayout, setOverlayEditing } from '@/core/widgets/main';
-import { Button, Card, Checkbox, EmptyState, Slider } from '@/shared/ui';
+import { Button, Card, EmptyState } from '@/shared/ui';
+import { ID } from '../id';
+import { mapBoxes, mapResolution } from '../screen-map';
+import { MapKey, ScreenMap } from './ScreenMap';
+import { type Patch, WidgetList } from './WidgetList';
 
-type Patch = { [K in keyof WidgetPrefs]?: WidgetPrefs[K] | undefined };
+const EDIT_HOTKEY = `${ID}.edit-mode`;
+const NO_GATED: string[] = [];
+const EDIT_HINT =
+  'Edit layout lets you drag and resize the widgets on top of the game. Press Esc or Done to save.';
 
 export function OverlaysPage() {
   const widgets = useOverlayWidgetCatalog((s) => s.widgets);
   const groups = useOverlayWidgetCatalog((s) => s.groups);
+  const icons = useOverlayWidgetCatalog((s) => s.icons);
   const editing = overlayLayout.useStore((s) => s.editing);
+  const gated = overlayLayout.useStore((s) => s.gated) ?? NO_GATED;
+  const prefs = useSettings((s) => s.settings.overlayWidgets);
+  const hotkey = useSettings((s) => s.settings.hotkeys[EDIT_HOTKEY]);
+  const clientRect = useGameWindow((s) => s.clientRect);
+  const [selected, setSelected] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
+
+  const resolution = mapResolution(clientRect, prefs);
+  const boxes = useMemo(
+    () => mapBoxes(widgets, prefs, resolution.key, gated),
+    [widgets, prefs, resolution.key, gated],
+  );
 
   const change = useCallback((key: string, patch: Patch) => {
     const { settings, update } = useSettings.getState();
@@ -38,97 +53,64 @@ export function OverlaysPage() {
     );
   }
 
-  // One card with a heading per feature (fits the page; long lists scroll inside).
-  return (
-    <div className="flex min-h-0 flex-1 flex-col gap-4">
-      <div className="flex shrink-0 flex-wrap items-center justify-between gap-2">
-        <p className="text-sm text-muted">
-          Choose which widgets the overlay shows over the game. Changes apply immediately. To move
-          or resize widgets, switch to the game and use edit mode (button or hotkey).
-        </p>
-        <Button variant={editing ? 'primary' : 'ghost'} onClick={() => setOverlayEditing(!editing)}>
-          {editing ? 'Done editing' : 'Edit layout'}
-        </Button>
-      </div>
-      {error && <p className="shrink-0 text-sm text-danger">{error}</p>}
-      <Card fill className="flex-1" title="Widgets">
-        <div className="flex flex-col gap-3">
-          {Object.entries(groups).map(([featureId, title]) => {
-            const rows = widgets.filter((w) => w.key.startsWith(`${featureId}.`));
-            if (rows.length === 0) return null;
-            return (
-              <section key={featureId}>
-                <h3 className="text-xs text-muted uppercase tracking-wide">{title}</h3>
-                <ul className="flex flex-col divide-y divide-border">
-                  {rows.map((w) => (
-                    <WidgetRow key={w.key} widget={w} onChange={change} />
-                  ))}
-                </ul>
-              </section>
-            );
-          })}
-        </div>
-      </Card>
-    </div>
-  );
-}
+  const where = resolution.key?.replace('x', '×');
+  const note = resolution.live
+    ? `Your game window, ${where}.`
+    : where
+      ? `Game not running. Showing your layout for ${where}.`
+      : 'Game not running. Showing the default positions.';
 
-function WidgetRow({
-  widget,
-  onChange,
-}: {
-  widget: KeyedWidget;
-  onChange(key: string, patch: Patch): void;
-}) {
-  const prefs = useSettings((s) => s.settings.overlayWidgets[widget.key]);
-  const enabled = prefs?.enabled ?? widget.defaultEnabled;
-  const saved = prefs?.opacity ?? 1;
-  // Local while dragging; saved (settings write + sync) only when the drag/key press ends.
-  const [opacity, setOpacity] = useState(saved);
-  useEffect(() => setOpacity(saved), [saved]);
-  const commit = () => {
-    if (opacity !== saved) onChange(widget.key, { opacity: opacity >= 1 ? undefined : opacity });
-  };
-  const moved = prefs?.x !== undefined || prefs?.y !== undefined || prefs?.at !== undefined;
   return (
-    <li className="flex flex-wrap items-center gap-4 py-2 text-sm">
-      <Checkbox
-        className="min-w-48 flex-1"
-        label={widget.title}
-        checked={enabled}
-        // Back to `undefined` when it matches the default, so prefs stay minimal.
-        onChange={(e) =>
-          onChange(widget.key, {
-            enabled: e.target.checked === widget.defaultEnabled ? undefined : e.target.checked,
-          })
-        }
-      />
-      <div className="flex items-center gap-2">
-        <span className="text-muted">Opacity</span>
-        <Slider
-          aria-label={`${widget.title} opacity`}
-          min={MIN_WIDGET_OPACITY}
-          max={1}
-          step={0.05}
-          value={opacity}
-          disabled={!enabled}
-          onChange={(e) => setOpacity(Number(e.target.value))}
-          onPointerUp={commit}
-          onKeyUp={commit}
-          onBlur={commit}
-          className="w-32"
-        />
-        <span className="w-10 text-right text-muted tabular-nums">
-          {Math.round(opacity * 100)}%
-        </span>
+    <div className="@container flex min-h-0 flex-1 flex-col gap-4">
+      <p className="shrink-0 text-sm text-muted">
+        Turn widgets on or off and see where they sit over the game. Changes apply right away.
+      </p>
+      {error && <p className="shrink-0 text-sm text-danger">{error}</p>}
+      <div className="grid min-h-0 flex-1 grid-cols-2 gap-4 @4xl:grid-cols-[3fr_2fr]">
+        <Card title="Over the game" className="flex flex-col gap-3">
+          <ScreenMap boxes={boxes} icons={icons} selected={selected} onSelect={setSelected} />
+          <MapKey />
+          <p className="text-xs text-muted">{note}</p>
+          {/* Edit mode sits at the bottom of the card, as the one action of this side. */}
+          <div className="mt-auto flex flex-col gap-2 border-t border-border pt-3">
+            {/* Narrow windows keep the hint in the button's tooltip. */}
+            <p className="hidden text-xs leading-snug text-muted @4xl:block">{EDIT_HINT}</p>
+            <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
+              <span className="text-xs text-muted">
+                {hotkey ? (
+                  <>
+                    Hotkey{' '}
+                    <kbd className="rounded border border-border bg-panel-2 px-1.5 py-0.5 font-sans text-text">
+                      {formatAccelerator(hotkey)}
+                    </kbd>
+                  </>
+                ) : (
+                  'No hotkey yet: set one on the Hotkeys page'
+                )}
+              </span>
+              <Button
+                className="whitespace-nowrap"
+                title={EDIT_HINT}
+                variant={editing ? 'primary' : 'ghost'}
+                onClick={() => setOverlayEditing(!editing)}
+              >
+                {editing ? 'Done editing' : 'Edit layout'}
+              </Button>
+            </div>
+          </div>
+        </Card>
+        <Card fill title="Widgets" className="min-h-0">
+          <WidgetList
+            widgets={widgets}
+            groups={groups}
+            icons={icons}
+            gated={gated}
+            selected={selected}
+            onSelect={(key) => setSelected((k) => (k === key ? null : key))}
+            onChange={change}
+          />
+        </Card>
       </div>
-      <Button
-        className="px-2 py-0.5 text-xs"
-        disabled={!moved}
-        onClick={() => onChange(widget.key, { x: undefined, y: undefined, at: undefined })}
-      >
-        Reset position
-      </Button>
-    </li>
+    </div>
   );
 }
