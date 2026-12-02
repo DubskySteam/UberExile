@@ -1,5 +1,6 @@
-// Commit subject format, described in CONTRIBUTING.md under "Commit messages". Pull requests are
-// squash-merged, so a PR title becomes a commit subject: CI checks titles with the same rules.
+// Commit subject format, described in CONTRIBUTING.md under "Commit messages". Pull requests land
+// as merge commits: every commit of the branch reaches master, and the PR title becomes the merge
+// commit's subject, so CI checks both with the same rules.
 
 export const COMMIT_TYPES = [
   'feat',
@@ -38,4 +39,17 @@ export function checkSubject(subject) {
   if (/[.!]$/.test(summary)) out.push('drop the full stop at the end');
   if (s.length > MAX_SUBJECT) out.push(`keep it to ${MAX_SUBJECT} characters (now ${s.length})`);
   return out;
+}
+
+/** Problems with one commit of a pull request branch: the subject rules, plus nothing unfinished. */
+export function checkBranchCommit(subject) {
+  const s = subject.trim();
+  if (/^(fixup|squash|amend)! /.test(s)) {
+    return ['fold it into its commit first: `git rebase --autosquash master`'];
+  }
+  if (/^Merge /.test(s)) return ['rebase the branch onto master instead of merging master into it'];
+  if (/^Revert "/.test(s)) return [];
+  const summary = s.match(SUBJECT)?.[3] ?? s;
+  if (/^wip\b/i.test(summary)) return ['finish or fold the work-in-progress commit'];
+  return checkSubject(s);
 }

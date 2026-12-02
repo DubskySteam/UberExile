@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { checkSubject, MAX_SUBJECT } from './commits.mjs';
+import { checkBranchCommit, checkSubject, MAX_SUBJECT } from './commits.mjs';
 
 test('accepts typed subjects with or without a scope', () => {
   for (const s of [
@@ -39,4 +39,21 @@ test('flags a full stop, extra spaces and long subjects', () => {
   assert.match(checkSubject('fix:  handle empty logs')[0], /one space/);
   const long = `feat: ${'x'.repeat(MAX_SUBJECT)}`;
   assert.match(checkSubject(long)[0], /characters/);
+});
+
+test('branch commits: subject rules apply, unfinished work does not land', () => {
+  assert.deepEqual(checkBranchCommit('feat(trade-manager): add a choice of sounds'), []);
+  assert.deepEqual(checkBranchCommit('Revert "feat: x"'), []);
+  for (const s of [
+    'fixup! feat: x',
+    'squash! fix: y',
+    'amend! fix: y',
+    "Merge branch 'master' into feat/x",
+    'WIP',
+    'wip: sounds',
+    'feat(trade-manager): wip sounds',
+    'Add sounds',
+  ]) {
+    assert.equal(checkBranchCommit(s).length, 1, s);
+  }
 });

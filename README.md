@@ -223,7 +223,7 @@ Security issues go through [private reporting](SECURITY.md), not public issues.
 
 ### Branches and commits
 
-`master` is always releasable. Work happens on short-lived branches, and each pull request is squash-merged into one commit on `master`, so the pull request title becomes the commit message.
+`master` is always releasable. Work happens on short-lived branches. Each pull request lands as a merge commit titled after the pull request, with its own commits kept inside, so `git log --first-parent` shows one line per pull request.
 
 | | Format | Example |
 |---|---|---|

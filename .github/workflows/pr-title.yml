@@ -1,6 +1,7 @@
-name: PR title
+name: Commit messages
 
-# Pull requests are squash-merged, so the title becomes the commit on master.
+# Pull requests land as merge commits: every commit of the branch reaches master and the title
+# becomes the merge commit's subject. Both are checked here in seconds; the full build runs in ci.yml.
 on:
   pull_request:
     types: [opened, edited, reopened, synchronize]
@@ -19,3 +20,17 @@ jobs:
       - run: node scripts/check-commit-subject.mjs
         env:
           SUBJECT: ${{ github.event.pull_request.title }}
+
+  commits:
+    name: Commits
+    runs-on: ubuntu-latest
+    if: github.event.pull_request.user.login != 'dependabot[bot]'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+      - run: node scripts/check-pr-commits.mjs "$BASE" "$HEAD"
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+          HEAD: ${{ github.event.pull_request.head.sha }}
