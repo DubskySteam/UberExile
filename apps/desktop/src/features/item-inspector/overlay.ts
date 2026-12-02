@@ -9,9 +9,11 @@ export const overlay: FeatureOverlay = {
     {
       id: 'popup',
       title: 'Item check',
+      description: 'The item card and its price after an item check hotkey.',
       Component: PricePopup,
       defaultEnabled: true,
       defaultPosition: { x: 0.42, y: 0.3 },
+      previewSize: { width: 0.18, height: 0.3 },
     },
   ],
 };

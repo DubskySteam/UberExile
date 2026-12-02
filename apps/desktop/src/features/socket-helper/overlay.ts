@@ -9,9 +9,11 @@ export const overlay: FeatureOverlay = {
     {
       id: 'quick-view',
       title: 'Socket colours',
+      description: 'The best way to colour sockets for the hovered item, from its hotkey.',
       Component: QuickView,
       defaultEnabled: true,
       defaultPosition: { x: 0.42, y: 0.55 },
+      previewSize: { width: 0.15, height: 0.11 },
     },
   ],
 };
