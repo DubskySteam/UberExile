@@ -8,6 +8,19 @@ const stores = new Map<string, StoreData>();
 const rids = new Map<number, StoreData>();
 let nextRid = 1;
 let clipboard = '';
+let clipboardSeq = 1;
+
+/** The fake system clipboard: its text and the change counter Windows keeps for it. */
+export const fakeClipboard = {
+  sequence: () => clipboardSeq,
+  /** Something else changed the clipboard (the game's item copy). */
+  touch: () => void clipboardSeq++,
+  /** The user copied `text`, e.g. an item with Ctrl+C in game. */
+  copy(text: string) {
+    clipboard = text;
+    clipboardSeq++;
+  },
+};
 
 /** Pre-fills a store file before the app loads it (scenario settings). */
 export function seedStore(path: string, entries: Record<string, unknown>): void {
@@ -66,13 +79,11 @@ export function handlePluginCall(cmd: string, args: Args): unknown {
       return store(name, a);
     case 'clipboard-manager':
       if (name === 'read_text') return clipboard;
-      if (name === 'write_text') clipboard = String(a.text ?? '');
+      if (name === 'write_text') fakeClipboard.copy(String(a.text ?? ''));
       return null;
     case 'opener':
       if (name === 'open_url') window.open(String(a.url), '_blank', 'noopener');
       return null;
-    case 'http':
-      throw new Error('no network in the browser preview');
     case 'updater':
       return null; // check(): no update available
     case 'global-shortcut':

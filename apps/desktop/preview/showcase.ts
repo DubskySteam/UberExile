@@ -1,0 +1,220 @@
+// The `showcase` scenario: `live` plus every tool in use, for the site and README screenshots
+// (`pnpm shots`). Everything is synthetic: syn-* fixtures, made-up players, prices and runs.
+
+import type { MapHistory } from '@uberexile/domain/session';
+import { type HistoryEntry, parseTradeWhisper } from '@uberexile/domain/whisper-trade';
+import { MAP_RUNS_FILE, MAP_RUNS_KEY } from '@/features/dashboard/map-runs-store';
+import { hotkeysSettingsOwner } from '@/features/hotkeys/settings';
+import { PINS_FILE, PINS_KEY } from '@/features/item-inspector/pins';
+import { inspectorSettingsOwner } from '@/features/item-inspector/settings';
+import { regexSettingsOwner } from '@/features/regex-generator/settings';
+import { socketSettingsOwner } from '@/features/socket-helper/settings';
+import { LEDGER_FILE, LEDGER_KEY } from '@/features/trade-manager/ledger-store';
+import bodyArmour from '../../../packages/domain/fixtures/poe1/items/syn-rare-body-armour.txt?raw';
+import ring from '../../../packages/domain/fixtures/poe1/items/syn-rare-ring-advanced.txt?raw';
+import goldrim from '../../../packages/domain/fixtures/poe1/items/syn-unique-goldrim.txt?raw';
+import tabula from '../../../packages/domain/fixtures/poe1/items/syn-unique-tabula-rasa.txt?raw';
+import whispers from '../../../packages/domain/fixtures/poe1/whispers/syn-trade-site.txt?raw';
+import { fakeClipboard, seedStore } from './plugins';
+import { SHOWCASE_MS } from './scenarios';
+
+const MIN = 60_000;
+const HOUR = 60 * MIN;
+const DAY = 24 * HOUR;
+const lf = (text: string) => text.replace(/\r\n/g, '\n');
+
+/** Feature settings as settings.json stores them (`features.<id>`). */
+const stored = <T>(
+  owner: { id: string; settings: { version: number; defaults: T } },
+  value: Partial<T>,
+) => ({
+  [owner.id]: { version: owner.settings.version, value: { ...owner.settings.defaults, ...value } },
+});
+
+export const showcaseFeatures = {
+  // Copied items are priced and shown on the page (there is no overlay window in the preview).
+  ...stored(inspectorSettingsOwner, {
+    watchClipboard: true,
+    watchAction: 'price',
+    display: 'page',
+  }),
+  ...stored(regexSettingsOwner, {
+    tab: 'maps',
+    maps: {
+      set: 'map',
+      avoid: [
+        'MapMonsterPhysicalReflectionMapWorlds',
+        'MapMonsterElementalReflectionMapWorlds',
+        'MapPlayerNoLifeESRegenMapWorlds',
+        'MapPlayerReducedRegenMapWorlds',
+        'MapPlayerCurseElementalWeaknessMapWorlds',
+      ],
+      want: ['MapMonsterLifeMapWorlds', 'MapMonsterFastMapWorlds'],
+      wantMode: 'any',
+      minQuantity: 70,
+    },
+  }),
+  ...stored(socketSettingsOwner, {
+    lastInput: {
+      requirements: { str: 0, dex: 155, int: 62 },
+      socketCount: 5,
+      desired: { red: 1, green: 3, blue: 1 },
+    },
+  }),
+  ...stored(hotkeysSettingsOwner, {
+    commands: [
+      { id: 'hideout', label: 'Hideout', command: '/hideout' },
+      { id: 'kingsmarch', label: 'Kingsmarch', command: '/kingsmarch' },
+      { id: 'exit', label: 'Exit to character select', command: '/exit' },
+    ],
+  }),
+};
+
+/** Overrides of app settings `hotkeys` (action id → accelerator). */
+export const showcaseHotkeys = {
+  'hotkeys.cmd.hideout': 'F5',
+  'hotkeys.cmd.kingsmarch': 'F6',
+  'hotkeys.cmd.exit': 'F9',
+};
+
+function tradeHistory(now: number): HistoryEntry[] {
+  const players = ['QuietBuyer', 'MapRunner', 'BeltCollector', 'OrbTrader', 'LateNightExile'];
+  return lf(whispers)
+    .split('\n')
+    .flatMap((line) => {
+      const request = parseTradeWhisper(line, 'poe1');
+      return request ? [request] : [];
+    })
+    .slice(0, players.length)
+    .map((request, i) => ({
+      id: `syn-trade-${i + 1}`,
+      direction: i === 3 ? 'outgoing' : 'incoming',
+      player: players[i] ?? 'Exile',
+      request,
+      finishedAt: now - (i * 7 + 2) * HOUR - i * 13 * MIN,
+    }));
+}
+
+/** Map runs of the past six days (today's come from the session the log replays). */
+function mapHistory(now: number): MapHistory {
+  const today = new Date(now).setHours(0, 0, 0, 0);
+  const perDay = [9, 0, 13, 6, 15, 8];
+  const runs: MapHistory['runs'] = [];
+  const spans: MapHistory['spans'] = [];
+  perDay.forEach((count, d) => {
+    const evening = today - (perDay.length - d) * DAY + 19 * HOUR;
+    for (let i = 0; i < count; i++) {
+      const [name, areaId, areaLevel] = SESSION_MAPS[(d + i) % SESSION_MAPS.length] ?? MAP;
+      runs.push({
+        game: 'poe1',
+        league: 'Standard',
+        name,
+        areaId,
+        areaLevel,
+        startedAt: evening + i * 9 * MIN,
+        activeMs: (5 + ((d * 7 + i * 3) % 5)) * MIN,
+      });
+    }
+    if (count > 0)
+      spans.push({
+        game: 'poe1',
+        league: 'Standard',
+        startedAt: evening - 10 * MIN,
+        lastEventAt: evening + count * 9 * MIN,
+      });
+  });
+  return { runs, spans };
+}
+
+/** Maps of the replayed session: name, area id, level, minutes inside. */
+const MAP: [string, string, number, number] = ['Strand', 'MapWorldsStrand', 83, 6];
+const SESSION_MAPS: [string, string, number, number][] = [
+  MAP,
+  ['Crimson Temple', 'MapWorldsCrimsonTemple', 83, 7],
+  ['Toxic Sewer', 'MapWorldsToxicSewer', 83, 5],
+  ['Dunes', 'MapWorldsDunes', 82, 6],
+  ['Cemetery', 'MapWorldsCemetery', 83, 7],
+];
+
+export interface LogStep {
+  /** Delay after the previous step. */
+  afterMs: number;
+  /** `sim:log` scenario format. */
+  msg: string;
+}
+
+const HIDEOUT = ': You have entered Your Hideout.';
+
+/**
+ * The session the log replays: a few maps with hideout stops, a death and a level-up, then trade
+ * whispers while the last map runs. Lasts SHOWCASE_MS; the item copies come at its end.
+ */
+export function showcaseLog(): LogStep[] {
+  const out: LogStep[] = [{ afterMs: 500, msg: HIDEOUT }];
+  const at = (afterMs: number, msg: string) => out.push({ afterMs, msg });
+  SESSION_MAPS.forEach(([name, areaId, level, minutes], i) => {
+    at(MIN, `[DEBUG] Generating level ${level} area "${areaId}" with seed ${1000 + i}`);
+    at(300, `: You have entered ${name}.`);
+    if (i === 1) at(3 * MIN, ': Exile has been slain.');
+    if (i === 2) at(2 * MIN, ': Exile (Witch) is now level 94');
+    const last = i === SESSION_MAPS.length - 1;
+    if (!last) at((i === 1 ? minutes - 3 : i === 2 ? minutes - 2 : minutes) * MIN, HIDEOUT);
+  });
+  at(40_000, `@From QuietBuyer: ${WHISPER_GOLDRIM}`);
+  at(25_000, `@From <GLD> GuildBuyer: ${WHISPER_ORBS}`);
+  at(20_000, `@From MapRunner: ${WHISPER_TABULA}`);
+  return out;
+}
+
+const WHISPER_GOLDRIM =
+  'Hi, I would like to buy your Goldrim Leather Cap listed for 3 chaos in Standard (stash tab "Sale"; position: left 4, top 2)';
+const WHISPER_ORBS = "Hi, I'd like to buy your 100 Chaos Orb for my 1 Divine Orb in Standard.";
+const WHISPER_TABULA =
+  'Hi, I would like to buy your Tabula Rasa Simple Robe listed for 12 chaos in Standard (stash tab "Sale"; position: left 1, top 2)';
+
+function pins(now: number) {
+  const pin = (id: string, title: string, subtitle: string, itemText: string, ago: number) => ({
+    id,
+    game: 'poe1',
+    league: 'Standard',
+    title,
+    subtitle,
+    itemText: lf(itemText),
+    at: now - ago,
+    pricedAt: now - ago,
+    pinnedAt: now - ago,
+  });
+  return [
+    {
+      ...pin('syn-pin-tabula', 'Tabula Rasa', 'Simple Robe', tabula, 40 * MIN),
+      quote: {
+        chaos: 12,
+        divine: 12 / 180,
+        listings: 388,
+        confidence: 'high',
+        quantity: 1,
+        points: [11, 11.4, 11.2, 10.8, 11.5, 12.1, 12].map((chaos, i) => ({
+          date: new Date(now - (6 - i) * DAY).toISOString().slice(0, 10),
+          chaos,
+        })),
+        ninjaUrl: 'https://poe.ninja/poe1/economy/standard/unique-armours/tabula-rasa-simple-robe',
+      },
+      minChaos: null,
+    },
+    {
+      ...pin('syn-pin-plate', 'Doom Shell', 'Astral Plate', bodyArmour, 25 * MIN),
+      quote: null,
+      minChaos: 65,
+    },
+  ];
+}
+
+/** Seeds the data files; the item copies come at the end of the replayed session. */
+export function startShowcase(): void {
+  const now = Date.now();
+  seedStore(LEDGER_FILE, { [LEDGER_KEY]: tradeHistory(now) });
+  seedStore(MAP_RUNS_FILE, { [MAP_RUNS_KEY]: mapHistory(now) });
+  seedStore(PINS_FILE, { [PINS_KEY]: pins(now) });
+  setTimeout(() => fakeClipboard.copy(lf(goldrim)), SHOWCASE_MS - 50_000);
+  setTimeout(() => fakeClipboard.copy(lf(ring)), SHOWCASE_MS - 20_000);
+}

@@ -13,7 +13,7 @@ import { addPins, type InspectedItem, MAX_PINS, pinCount, useInspected } from '.
 import type { PopupQuote } from './state';
 
 export const PINS_FILE = 'inspector-pins.json';
-const PINS_KEY = 'pins';
+export const PINS_KEY = 'pins';
 const SAVE_DEBOUNCE_MS = 500;
 
 const quoteSchema = z.object({
