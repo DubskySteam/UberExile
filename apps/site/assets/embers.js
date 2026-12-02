@@ -1,6 +1,8 @@
 // Embers drifting up behind the whole page. Scrolling stirs them (the bigger, nearer ones move
 // more), and the 'embers:burst' event throws a ring of sparks around a rectangle (deck.js sends it
-// when a card lands). Off for reduced motion; paused while the tab is hidden.
+// when a card lands). 'embers:hold' (true/false) halves the frame rate while a card is in flight,
+// so the flight gets the frames. Each ember is a pre-rendered glow sprite: canvas shadowBlur per
+// dot was the slowest part of the page. Off for reduced motion; paused while the tab is hidden.
 const canvas = document.querySelector('canvas.embers');
 const ctx = canvas?.getContext('2d');
 
@@ -11,7 +13,34 @@ if (ctx && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
   let embers = [];
   let sparks = [];
   let running = false;
+  let hold = false;
+  let odd = false;
   let lastScroll = scrollY;
+
+  // One soft glow per colour, drawn once and stamped for every ember and spark.
+  const SPRITE = 64;
+  const sprites = Object.fromEntries(
+    COLORS.map((c) => {
+      const s = document.createElement('canvas');
+      s.width = s.height = SPRITE;
+      const g = s.getContext('2d');
+      const grad = g.createRadialGradient(
+        SPRITE / 2,
+        SPRITE / 2,
+        0,
+        SPRITE / 2,
+        SPRITE / 2,
+        SPRITE / 2,
+      );
+      grad.addColorStop(0, `rgba(${c},1)`);
+      grad.addColorStop(0.12, `rgba(${c},0.95)`);
+      grad.addColorStop(0.3, `rgba(${c},0.35)`);
+      grad.addColorStop(1, `rgba(${c},0)`);
+      g.fillStyle = grad;
+      g.fillRect(0, 0, SPRITE, SPRITE);
+      return [c, s];
+    }),
+  );
 
   const spawn = (y) => ({
     x: Math.random() * w,
@@ -37,20 +66,25 @@ if (ctx && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
     while (embers.length < count) embers.push(spawn(Math.random() * h));
   };
 
+  // The sprite's bright core is about an eighth of its size, so it is drawn 8r wide.
   const dot = (x, y, r, color, alpha) => {
-    ctx.beginPath();
-    ctx.fillStyle = `rgba(${color},${alpha.toFixed(3)})`;
-    ctx.shadowColor = `rgba(${color},0.8)`;
-    ctx.shadowBlur = r * 6;
-    ctx.arc(x, y, r, 0, Math.PI * 2);
-    ctx.fill();
+    if (alpha <= 0.005) return;
+    ctx.globalAlpha = Math.min(1, alpha);
+    const d = r * 8;
+    ctx.drawImage(sprites[color], x - d / 2, y - d / 2, d, d);
   };
 
   const frame = () => {
     if (!running) return;
+    odd = !odd;
+    if (hold && odd) {
+      requestAnimationFrame(frame);
+      return;
+    }
     // Capped, so a jump to an anchor doesn't send every ember round at once.
     const scrolled = Math.max(-40, Math.min(40, scrollY - lastScroll));
     lastScroll = scrollY;
+    ctx.globalAlpha = 1;
     ctx.clearRect(0, 0, w, h);
     for (const e of embers) {
       e.y -= e.vy + scrolled * (0.08 + e.r * 0.12);
@@ -113,4 +147,7 @@ if (ctx && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
   addEventListener('resize', resize);
   document.addEventListener('visibilitychange', update);
   document.addEventListener('embers:burst', (e) => burst(e.detail));
+  document.addEventListener('embers:hold', (e) => {
+    hold = Boolean(e.detail);
+  });
 }

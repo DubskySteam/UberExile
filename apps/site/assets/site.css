@@ -94,7 +94,6 @@ code {
 .bar {
   position: relative;
   z-index: 2;
-  border-bottom: 1px solid var(--border);
 }
 
 .bar .wrap {
@@ -216,9 +215,9 @@ h3 {
 }
 
 /* Footer */
+/* No rule above it: the page fades out into the footer like the sections fade into each other. */
 .foot {
-  border-top: 1px solid var(--border);
-  padding-block: 2.5rem;
+  padding-block: 3rem 2.5rem;
   color: var(--muted);
   font-size: 0.875rem;
 }
