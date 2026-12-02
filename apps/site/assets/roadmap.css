@@ -1,10 +1,13 @@
-/* Roadmap: one row of stops on a track. Each stop draws its own segment to the next one. */
-.journey {
-  --gap: 1.25rem;
-  display: grid;
-  grid-template-columns: 1.7fr repeat(4, minmax(0, 1fr));
-  gap: var(--gap);
-  margin: 0 0 4rem;
+/* Roadmap: a vertical timeline, past at the top. Each stop has its month, a diamond on the spine
+   and a card; the spine is solid gold through what shipped and dashed after. Filters and the
+   open/close toggles exist only with JS (roadmap.js); without it every stop is shown open.
+   The filter bar is in roadmap-filters.css. */
+
+/* Timeline */
+.timeline {
+  --date: 6.5rem;
+  --rail: 2.5rem;
+  margin: 0 0 3rem;
   padding: 0;
   list-style: none;
 }
@@ -12,10 +15,16 @@
 .stop {
   --c: var(--border);
   position: relative;
-  padding-top: 2.4rem;
+  display: grid;
+  grid-template-columns: var(--date) var(--rail) minmax(0, 1fr);
+  padding-bottom: 1.5rem;
 }
 
-.stop[data-status="done"] {
+.stop[hidden] {
+  display: none;
+}
+
+.stop[data-status="shipped"] {
   --c: var(--accent);
 }
 
@@ -24,45 +33,54 @@
 }
 
 .stop[data-status="planned"] {
-  --c: #6d6253;
+  --c: #7a6c59;
 }
 
 .stop[data-status="blocked"] {
   --c: var(--socket-r);
 }
 
-/* Segment from this node to the next. Done segments are solid gold and draw in; later ones dashed. */
-.stop:not(:last-child)::after {
+/* The spine: a segment from this stop's diamond down to the next one. */
+.stop:not(:last-child)::before {
   content: "";
   position: absolute;
-  top: 0.55rem;
-  left: 1.1rem;
-  width: calc(100% + var(--gap) - 1.1rem);
-  height: 2px;
-  background: repeating-linear-gradient(90deg, #4a3f31 0 6px, transparent 6px 12px);
+  top: 1.6rem;
+  bottom: -0.2rem;
+  left: calc(var(--date) + var(--rail) / 2 - 1px);
+  width: 2px;
+  background: repeating-linear-gradient(180deg, #4a3f31 0 6px, transparent 6px 12px);
 }
 
-.stop[data-status="done"]::after {
-  background: linear-gradient(90deg, var(--accent), var(--accent-strong));
-  box-shadow: 0 0 10px #e2bf7088;
-  transform-origin: left;
+.stop[data-status="shipped"]::before {
+  background: linear-gradient(var(--accent), var(--accent-strong));
+  box-shadow: 0 0 10px #e2bf7066;
+}
+
+.when {
+  grid-column: 1;
+  margin: 0.75rem 0 0;
+  padding-right: 0.5rem;
+  color: var(--muted);
+  font-size: 0.88rem;
+  text-align: right;
+  white-space: nowrap;
 }
 
 .node {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 1.1rem;
-  height: 1.1rem;
+  grid-column: 2;
+  justify-self: center;
+  width: 1rem;
+  height: 1rem;
+  margin-top: 0.95rem;
   transform: rotate(45deg);
   border: 2px solid var(--c);
   background: var(--bg);
   z-index: 1;
 }
 
-.stop[data-status="done"] .node {
+.stop[data-status="shipped"] .node {
   background: var(--accent);
-  box-shadow: 0 0 14px #e2bf7099;
+  box-shadow: 0 0 12px #e2bf7088;
 }
 
 .stop[data-status="next"] .node {
@@ -75,145 +93,191 @@
   }
   70%,
   100% {
-    box-shadow: 0 0 0 14px #e2bf7000;
+    box-shadow: 0 0 0 12px #e2bf7000;
   }
 }
 
-.when {
-  margin: 0 0 0.6rem;
-  color: var(--c);
-  font-size: 0.9rem;
-  font-weight: 600;
-}
-
+/* Card */
 .card {
-  height: calc(100% - 2rem);
-  padding: 1.1rem 1.2rem 1.2rem;
-  background: var(--panel);
+  grid-column: 3;
+  padding: 0.85rem 1.1rem 0.95rem;
   border: 1px solid var(--border);
-  border-top: 2px solid var(--c);
-  transition:
-    transform 220ms var(--ease-out),
-    border-color 220ms,
-    box-shadow 220ms;
+  border-left: 2px solid var(--c);
+  background: var(--panel);
 }
 
-.card:hover {
-  transform: translateY(-3px);
-  border-color: var(--c);
-  box-shadow: 0 1rem 2rem -1.25rem #000;
+.stop[data-current] .card {
+  border-color: var(--frame);
+  border-left-color: var(--accent-strong);
+  background: linear-gradient(100deg, #2a2113, var(--panel) 55%);
+  box-shadow: 0 0 2.5rem -1rem #e2bf7055;
+}
+
+.card-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.25rem 1rem;
 }
 
 .card h2 {
+  font-size: 1.25rem;
+}
+
+.card h2 .icon {
+  width: 1rem;
+  height: 1rem;
+  margin-right: 0.4rem;
+  vertical-align: -0.1em;
+}
+
+.ver {
+  color: var(--accent-strong);
+  font-variant-numeric: tabular-nums;
+}
+
+.stop:not([data-status="shipped"]) .ver {
+  color: var(--text);
+}
+
+.badge {
+  margin: 0;
+  color: var(--c);
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.stop[data-status="planned"] .badge {
+  color: var(--muted);
+}
+
+.summary {
+  margin: 0.2rem 0 0;
+  color: var(--muted);
+}
+
+.tools {
   display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem 0.9rem;
+  margin: 0.55rem 0 0;
+  padding: 0;
+  list-style: none;
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+.tools li {
+  display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
-  font-size: 1.2rem;
-  margin-bottom: 0.6rem;
+  gap: 0.3rem;
+}
+
+.card .tools .icon {
+  width: 0.95rem;
+  height: 0.95rem;
+  color: var(--accent);
 }
 
 .points {
   margin: 0;
-  padding-left: 1.05rem;
-  color: var(--muted);
+  padding: 0 0 0 1.05rem;
+  color: var(--text);
   font-size: 0.93rem;
 }
 
-.points > * + * {
-  margin-top: 0.3rem;
+.points li + li {
+  margin-top: 0.2rem;
 }
 
-.card .note {
-  margin: 0.85rem 0 0;
-  color: var(--muted);
-  font-size: 0.85rem;
+/* Spacing on the first item, not the list: padding would survive the collapse. */
+.points li:first-child {
+  margin-top: 0.7rem;
 }
 
-.chips {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.4rem;
-  margin: 0;
+/* With JS the heading is a button that opens the details (grid rows animate 0fr → 1fr). */
+.toggle {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.35rem;
   padding: 0;
-  list-style: none;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
 }
 
-.chips li {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  padding: 0.4rem 0.55rem;
-  background: var(--panel-deep);
-  border: 1px solid var(--border);
-  color: var(--text);
-  font-size: 0.85rem;
+.toggle::after {
+  content: "";
+  align-self: center;
+  width: 0.45rem;
+  height: 0.45rem;
+  margin-left: 0.35rem;
+  border-right: 2px solid var(--muted);
+  border-bottom: 2px solid var(--muted);
+  transform: rotate(-45deg);
+  transition: transform 220ms var(--ease-out);
 }
 
-.chips .icon {
-  color: var(--accent);
+.is-open .toggle::after {
+  transform: rotate(45deg);
 }
 
-/* Load sequence: the gold track draws, then the cards rise in order. */
-.js .journey .stop[data-status="done"]::after {
-  transform: scaleX(0);
-  transition: transform 1100ms var(--ease-out) 200ms;
+.toggle:hover {
+  color: var(--accent-strong);
 }
 
-.js .journey.is-in .stop[data-status="done"]::after {
-  transform: none;
+.js .details {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 280ms var(--ease-out);
 }
 
-.js .journey .card,
-.js .journey .when {
-  opacity: 0;
-  transform: translateY(12px);
-  transition:
-    opacity 500ms var(--ease-out),
-    transform 500ms var(--ease-out);
-  transition-delay: calc(350ms + var(--i) * 140ms);
+.js .is-open .details {
+  grid-template-rows: 1fr;
 }
 
-.js .journey.is-in .card,
-.js .journey.is-in .when {
-  opacity: 1;
-  transform: none;
-}
-
-.js .journey.is-in .card:hover {
-  transform: translateY(-3px);
-  transition-delay: 0s;
+.js .details > .points {
+  min-height: 0;
+  overflow: hidden;
 }
 
 .ideas {
+  margin: 0 0 4rem;
   color: var(--muted);
-  margin: -2rem 0 4rem;
 }
 
-@media (max-width: 60rem) {
-  .journey {
-    grid-template-columns: 1fr;
+@media (max-width: 40rem) {
+  .timeline {
+    --rail: 1.75rem;
   }
 
   .stop {
-    padding: 0 0 0 2.2rem;
+    grid-template-columns: var(--rail) minmax(0, 1fr);
   }
 
-  .stop:not(:last-child)::after,
-  .stop[data-status="done"]::after {
-    top: 1.1rem;
-    left: 0.5rem;
-    width: 2px;
-    height: calc(100% + var(--gap) - 1.1rem);
-    background: repeating-linear-gradient(180deg, #4a3f31 0 6px, transparent 6px 12px);
-    transform-origin: top;
+  .stop:not(:last-child)::before {
+    left: calc(var(--rail) / 2 - 1px);
   }
 
-  .stop[data-status="done"]::after {
-    background: var(--accent);
+  .when {
+    grid-column: 2;
+    grid-row: 1;
+    margin: 0.55rem 0 0.35rem;
+    text-align: left;
+  }
+
+  .node {
+    grid-column: 1;
+    grid-row: 1;
+    margin-top: 0.75rem;
   }
 
   .card {
-    height: auto;
+    grid-column: 2;
   }
 }
 
@@ -222,16 +286,8 @@
     animation: none;
   }
 
-  .js .journey .card,
-  .js .journey .when,
-  .js .journey .stop[data-status="done"]::after {
-    opacity: 1;
-    transform: none;
+  .js .details,
+  .toggle::after {
     transition: none;
   }
-}
-
-/* Shipped card: release highlights under the tool chips. */
-.chips + .points {
-  margin-top: 0.9rem;
 }

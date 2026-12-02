@@ -65,10 +65,11 @@ export function renderSiteJs(p) {
 const marked = (attr) => new RegExp(`\\s${attr}(?=[\\s>=])`);
 const DISCORD_ATTR = marked('data-discord');
 const DOWNLOAD_ATTR = marked('data-download');
+const REPO_ATTR = marked('data-repo');
 
 /**
- * Sets the href of the site's marked links (`data-discord`, `data-download`), so they work without
- * JS and follow package.json.
+ * Sets the href of the site's marked links (`data-discord`, `data-download`, `data-repo`), so they
+ * work without JS and follow package.json.
  */
 export function withSiteLinks(html, p) {
   return html.replace(/<a\b[^>]*>/g, (tag) => {
@@ -76,7 +77,9 @@ export function withSiteLinks(html, p) {
       ? p.discord
       : DOWNLOAD_ATTR.test(tag)
         ? `${p.releasesUrl}/latest`
-        : undefined;
+        : REPO_ATTR.test(tag)
+          ? p.repoUrl
+          : undefined;
     return url ? tag.replace(/\shref="[^"]*"/, ` href="${url}"`) : tag;
   });
 }

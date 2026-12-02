@@ -78,6 +78,7 @@ describe('generated files', () => {
       '<a class="btn" data-download href="https://old/releases"\n  >Download</a>',
       '<p data-download-meta>Windows</p>',
       '<a href="https://other">x</a>',
+      '<a data-repo href="https://old">Source</a>',
     ].join('\n');
     const out = withSiteLinks(html, p).split('\n');
     assert.equal(out[0], '<a data-discord href="https://discord.gg/abc">Discord</a>');
@@ -87,6 +88,7 @@ describe('generated files', () => {
     );
     assert.equal(out[3], '<p data-download-meta>Windows</p>');
     assert.equal(out[4], '<a href="https://other">x</a>');
+    assert.equal(out[5], '<a data-repo href="https://github.com/someone/fork">Source</a>');
   });
 
   it('includes the site targets only when the site exists', () => {

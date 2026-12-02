@@ -1,4 +1,4 @@
-/* UberExile website: tokens, base, header, buttons, footer, reveal, FAQ.
+/* UberExile website: tokens, base, header, buttons, footer, reveal.
    Colours mirror apps/desktop/src/styles.css (ember theme). */
 :root {
   --bg: #0f0d0b;
@@ -241,41 +241,14 @@ h3 {
   transform: none;
 }
 
-/* FAQ */
-.faq {
-  max-width: var(--measure);
-  padding-bottom: 4rem;
-}
-
-.faq details {
-  border-bottom: 1px solid var(--border);
-  padding: 1.1rem 0;
-}
-
-.faq summary {
-  cursor: pointer;
-  font: 600 1.15rem var(--serif);
-}
-
-.faq summary:hover {
-  color: var(--accent-strong);
-}
-
-.faq details p,
-.faq details ul {
-  color: var(--muted);
-  margin: 0.75rem 0 0;
-}
-
-.faq details[open] > :not(summary) {
-  animation: unfold 260ms var(--ease-out);
-}
-
-@keyframes unfold {
-  from {
-    opacity: 0;
-    transform: translateY(-4px);
-  }
+/* Visually hidden, still read by screen readers. */
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
 @media (prefers-reduced-motion: reduce) {
