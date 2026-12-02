@@ -91,10 +91,10 @@ Every change reaches `master` through a pull request from your fork. Nobody push
 4. **Run the checks:** `pnpm check`, plus `pnpm check:rust` if you touched Rust. CI runs the same.
    - After changing a Rust command or event, run `pnpm gen:bindings` and commit the regenerated `core/ipc/bindings.ts`. Never edit that file by hand.
 5. **Add a release note** for anything players will notice: one line in `docs/releases/unreleased/<short-name>.md`, written for players.
-6. **Commit** in the [commit format](#commit-messages).
-7. **Push to your fork and open a pull request** against `master`. Use the commit subject as its title and fill in the template. A draft is fine if you want early feedback.
-8. **Review.** CI has to pass, and I may ask for changes. Push them to the same branch; if `master` moved on, rebase (`git rebase master`, then `git push --force-with-lease`).
-9. **I squash-merge it.** The whole pull request becomes one commit on `master`, with the pull request title as its subject. That's why the title must follow the commit format; a CI check enforces it.
+6. **Commit** in the [commit format](#commit-messages). Every commit of your branch ends up on `master`, so keep them clean: one commit per logical step, each with a proper message. Fold fixes into the commit they belong to (`git commit --fixup <commit>`, then `git rebase --autosquash master`) instead of adding "fix typo" commits.
+7. **Push to your fork and open a pull request** against `master`. Its title follows the commit format too (for a single commit, use its subject). Fill in the template. A draft is fine if you want early feedback.
+8. **Review.** CI has to pass, and I may ask for changes. Fold them into the right commit and push with `git push --force-with-lease`. If `master` moved on, rebase (`git rebase master`); don't merge `master` into your branch.
+9. **I merge it with a merge commit.** Your commits land on `master` as they are, and the merge commit takes the pull request title as its subject, so `git log --first-parent` reads as one line per pull request. CI checks the title and every commit message, runs the full build on the pull request, and again on `master` after the merge.
 
 ## Commit messages
 
@@ -151,7 +151,7 @@ UberExile uses trunk-based development: `master` is the only long-lived branch.
 
 | Branch | Lives | For |
 |---|---|---|
-| `master` | always | The trunk. Always green and always releasable. It only changes when I merge a pull request that passed CI, and history stays linear. |
+| `master` | always | The trunk. Always green and always releasable. It only changes when I merge a pull request that passed CI and is rebased on the current `master`. Each pull request is one merge commit; its own commits sit inside it. |
 | `<type>/<short-name>` | until merged | Your branch, in your fork: one change each, such as `fix/142-whisper-parse` or `docs/install-typo`. The type is the commit type; an issue number is welcome. |
 | `release/<major>.<minor>` | until the next minor release | Mine, only when a fix has to ship while `master` isn't ready. Created from the release tag and never merged back. |
 
@@ -159,7 +159,7 @@ Releases:
 
 - **A release is a tag on `master`:** an annotated `v<major>.<minor>.<patch>`, right after a `chore(release): <version>` commit that bumps the version and gathers `docs/releases/unreleased/` into `docs/releases/<version>.md` (`pnpm release prepare <patch|minor|major>` makes both). I build and sign the installer from that tag and publish it on GitHub Releases.
 - **Minor versions** bring features, **patch versions** only fixes.
-- **Hotfixes** land on `master` first, as a normal `fix/` pull request. If `master` can't ship yet, I create `release/<major>.<minor>` from the last tag, pick the fix over with `git cherry-pick -x`, and tag the patch release there.
+- **Hotfixes** land on `master` first, as a normal `fix/` pull request. If `master` can't ship yet, I create `release/<major>.<minor>` from the last tag, pick the fix's commits over with `git cherry-pick -x`, and tag the patch release there.
 
 ## Style
 
