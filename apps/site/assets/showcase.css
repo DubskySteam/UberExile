@@ -1,0 +1,380 @@
+/* Home: sections, and the tools showcase. The tools are a hand of cards (the tablist); playing one
+   puts its screenshot on the stage, a large framed view that tilts towards the pointer (deck.js). */
+.section {
+  padding-block: 5rem;
+  border-top: 1px solid var(--border);
+}
+
+.section-intro {
+  color: var(--muted);
+  max-width: var(--measure);
+  margin: 0.75rem 0 2.5rem;
+}
+
+.deck {
+  display: grid;
+  gap: 2rem;
+}
+
+/* The played tool: stage and tooltip. All plays share one grid cell, so switching never changes
+   the height. */
+.plays {
+  display: grid;
+}
+
+.play {
+  grid-area: 1 / 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1.7fr) minmax(16rem, 1fr);
+  gap: 2.75rem;
+  align-items: center;
+}
+
+.js .play {
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 300ms var(--ease-out),
+    visibility 0s 300ms;
+}
+
+.js .play.is-active {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 300ms var(--ease-out);
+}
+
+.play .tip {
+  text-align: center;
+}
+
+/* Stage: double gold frame with corner brackets, a warm glow underneath, pointer tilt and sheen. */
+.stage {
+  --rx: 0deg;
+  --ry: 0deg;
+  --mx: 50%;
+  --my: 50%;
+  --gold: #c8a45a;
+  position: relative;
+  margin: 10px;
+  aspect-ratio: 16 / 10;
+  container-type: inline-size;
+  border: 1px solid var(--frame);
+  outline: 1px solid #c8a45a40;
+  outline-offset: 5px;
+  background: var(--panel-deep);
+  box-shadow:
+    0 2.5rem 5rem -2rem #000,
+    0 1rem 5rem -1rem #c7773a38;
+  transform: perspective(1400px) rotateX(var(--rx)) rotateY(var(--ry));
+  transition:
+    transform 600ms var(--ease-out),
+    box-shadow 600ms;
+}
+
+.stage.is-tilting {
+  transition: transform 90ms linear;
+}
+
+.stage::before {
+  content: "";
+  position: absolute;
+  inset: -11px;
+  pointer-events: none;
+  --l: 1.75rem;
+  background:
+    linear-gradient(var(--gold), var(--gold)) top left / var(--l) 2px,
+    linear-gradient(var(--gold), var(--gold)) top left / 2px var(--l),
+    linear-gradient(var(--gold), var(--gold)) top right / var(--l) 2px,
+    linear-gradient(var(--gold), var(--gold)) top right / 2px var(--l),
+    linear-gradient(var(--gold), var(--gold)) bottom left / var(--l) 2px,
+    linear-gradient(var(--gold), var(--gold)) bottom left / 2px var(--l),
+    linear-gradient(var(--gold), var(--gold)) bottom right / var(--l) 2px,
+    linear-gradient(var(--gold), var(--gold)) bottom right / 2px var(--l);
+  background-repeat: no-repeat;
+}
+
+/* Warm light that follows the pointer across the screenshot. */
+.stage::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(circle at var(--mx) var(--my), #ffdfa02e, transparent 40%);
+  mix-blend-mode: screen;
+  opacity: 0;
+  transition: opacity 400ms;
+}
+
+.stage.is-tilting::after {
+  opacity: 1;
+}
+
+.stage > a,
+.stage img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.stage > a {
+  cursor: zoom-in;
+}
+
+.stage img {
+  object-fit: cover;
+}
+
+/* While a card's art flies in, the stage shows only its frame; then it flares once. */
+.stage.is-landing > * {
+  opacity: 0;
+}
+
+.stage.is-lit {
+  animation: ignite 900ms var(--ease-out);
+}
+
+@keyframes ignite {
+  from {
+    border-color: var(--accent-strong);
+    box-shadow:
+      0 2.5rem 5rem -2rem #000,
+      0 0 0 1px #e2bf7099,
+      0 0 4rem 0.5rem #e2964c66;
+  }
+}
+
+/* Card art and stage show the same element; for a flight, deck.js clones the card's copy. */
+.flight {
+  position: fixed;
+  z-index: 20;
+  margin: 0;
+  pointer-events: none;
+  box-shadow: 0 1.5rem 3rem #000b;
+}
+
+/* Hotkeys have no screenshot: keycaps and the chat line each sends. Sized in container units, so
+   the card art and the stage draw the same scene at their own scale. */
+.keys {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 4.5cqi;
+  height: 100%;
+  padding-inline: 9cqi;
+  background: radial-gradient(80% 90% at 30% 40%, #2a1f14, transparent 70%), var(--panel-deep);
+  color: var(--text);
+  font: 5.2cqi / 1.2 var(--sans);
+}
+
+.keys > span {
+  display: flex;
+  align-items: center;
+  gap: 4cqi;
+}
+
+.keys kbd {
+  display: inline-grid;
+  place-items: center;
+  min-width: 13cqi;
+  padding: 1.6cqi 2cqi;
+  border: 0.35cqi solid #6b5436;
+  border-radius: 1.6cqi;
+  background: linear-gradient(#3a2e20, #241c13);
+  box-shadow: 0 1cqi 0 #120e09;
+  color: var(--accent-strong);
+  font: 600 4.6cqi var(--sans);
+}
+
+/* The hand: cards fanned on an arc. --d is the distance from the middle card. */
+.hand {
+  display: flex;
+  justify-content: center;
+  padding: 2rem 1rem 1rem;
+}
+
+.card {
+  --d: calc(var(--i) - 3.5);
+  --lift: 0rem;
+  position: relative;
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  width: 8.75rem;
+  margin-inline: -0.45rem;
+  padding: 0.35rem 0.35rem 0.65rem;
+  border: 1px solid #6b4c2a;
+  border-radius: 7px;
+  background: linear-gradient(#231b13, #110e0a);
+  box-shadow:
+    inset 0 0 0 1px #000,
+    inset 0 0 0 3px #2c2015,
+    0 0.9rem 1.6rem -0.6rem #000;
+  color: var(--text);
+  font: inherit;
+  text-align: center;
+  cursor: pointer;
+  transform-origin: 50% 160%;
+  transform: translateY(calc(var(--d) * var(--d) * 0.26rem - var(--lift)))
+    rotate(calc(var(--d) * 3deg));
+  transition:
+    transform 340ms var(--ease-out),
+    border-color 340ms,
+    box-shadow 340ms;
+}
+
+.card:hover,
+.card:focus-visible {
+  --lift: 1.9rem;
+  z-index: 2;
+}
+
+.card[aria-selected="true"] {
+  --lift: 1.1rem;
+  z-index: 1;
+  border-color: var(--accent);
+  box-shadow:
+    inset 0 0 0 1px #000,
+    inset 0 0 0 3px #3d2c18,
+    0 0 1.75rem -0.25rem #e2bf7070,
+    0 0.9rem 1.6rem -0.6rem #000;
+}
+
+.card-name {
+  display: grid;
+  place-items: center;
+  min-height: 2.6em;
+  padding: 0.15rem 0.3rem;
+  border: 1px solid #4a3520;
+  border-radius: 4px 4px 0 0;
+  background: linear-gradient(#3b2a18, #22180e);
+  color: #ecd8ae;
+  font: 600 0.85rem / 1.1 var(--serif);
+  font-variant: small-caps;
+  letter-spacing: 0.02em;
+}
+
+.card-art {
+  display: block;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  container-type: inline-size;
+  border: 1px solid #000;
+  background: var(--panel-deep);
+  transition: filter 340ms;
+}
+
+.card-art img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* The tools not in play sit a little darker. */
+.card:not([aria-selected="true"]):not(:hover):not(:focus-visible) .card-art {
+  filter: saturate(0.55) brightness(0.7);
+}
+
+.card-sigil {
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  margin: -1rem auto 0;
+  position: relative;
+  border: 1px solid #6b4c2a;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 35%, #2e2216, #100c08);
+  color: var(--accent);
+}
+
+.card-sigil .icon {
+  width: 1.1rem;
+  height: 1.1rem;
+}
+
+.card[aria-selected="true"] .card-sigil {
+  border-color: var(--accent);
+  color: var(--accent-strong);
+}
+
+.card-text {
+  margin-top: 0.4rem;
+  color: var(--mod);
+  font-size: 0.8rem;
+}
+
+/* The deal: when the showcase scrolls into view, the cards fan out from the middle. */
+.js .deck .card {
+  animation: deal 650ms var(--ease-out) backwards;
+  animation-delay: calc(150ms + var(--i) * 70ms);
+  animation-play-state: paused;
+}
+
+.js .deck.is-in .card {
+  animation-play-state: running;
+}
+
+@keyframes deal {
+  from {
+    opacity: 0;
+    transform: translateY(5rem) rotate(0deg);
+  }
+}
+
+/* Without JS: no hand, every tool shown one after another. */
+html:not(.js) .hand {
+  display: none;
+}
+
+html:not(.js) .plays {
+  gap: 4rem;
+}
+
+html:not(.js) .play {
+  grid-area: auto;
+}
+
+@media (max-width: 56rem) {
+  .play {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  /* A straight row that scrolls sideways instead of a fan. */
+  .hand {
+    justify-content: flex-start;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    padding-inline: 0.25rem;
+  }
+
+  .card {
+    width: 7rem;
+    margin-inline: 0.2rem;
+    scroll-snap-align: center;
+    transform: translateY(calc(-1 * var(--lift)));
+  }
+
+  .card:hover,
+  .card:focus-visible {
+    --lift: 0.6rem;
+  }
+
+  .card[aria-selected="true"] {
+    --lift: 0.6rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card,
+  .stage,
+  .js .play {
+    transition: none;
+  }
+
+  .js .deck .card {
+    animation: none;
+  }
+}

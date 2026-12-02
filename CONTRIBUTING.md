@@ -57,6 +57,7 @@ pnpm dev
 | `apps/desktop/src/shared/ui/` | UI primitives built on the design tokens in `styles.css` |
 | `apps/desktop/src-tauri/` | Rust: only what a webview can't do (files, windows, input, tray) |
 | `packages/domain/` | everything that understands the game, in pure TypeScript with fixture tests |
+| `apps/site/` | the website: static pages with no build step, deployed by the Pages workflow. Its links come from `package.json` via `pnpm gen:project` |
 | `docs/releases/` | release notes, plus `unreleased/` for changes since the last release |
 
 Not sure where something belongs? Ask in the issue or on [Discord](https://discord.gg/sPABykE3js) before you write a lot of code.

@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>FAQ: UberExile</title>
+    <meta name="description" content="Common questions about UberExile: game rules, installing, privacy." />
+    <link rel="icon" href="assets/icon-32.png" />
+    <link rel="stylesheet" href="assets/site.css" />
+    <script src="assets/project.js" defer></script>
+    <script src="assets/site.js" defer></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="bar">
+      <div class="wrap">
+        <a class="brand" href="./"><img src="assets/icon-128.png" alt="" />UberExile</a>
+        <nav class="nav" aria-label="Main">
+          <a href="./#tools">Tools</a>
+          <a href="roadmap.html">Roadmap</a>
+          <a href="faq.html" aria-current="page">FAQ</a>
+          <a href="credits.html">Credits</a>
+          <a data-discord href="https://discord.gg/sPABykE3js">Discord</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main" class="wrap">
+      <div class="page-head">
+        <h1>Questions and answers</h1>
+        <p>Installing, staying within the game's rules, and where your data goes.</p>
+      </div>
+      <div class="faq">
+
+        <details open>
+          <summary>Is UberExile allowed by the game's rules?</summary>
+          <p>
+            UberExile is built to stay inside the rules Grinding Gear Games sets for third-party
+            tools. It only:
+          </p>
+          <ul>
+            <li>reads the game's log file (Client.txt) and your clipboard,</li>
+            <li>draws its own window over the game,</li>
+            <li>sends at most one chat command per key press or click, and only when you press it.</li>
+          </ul>
+          <p>
+            It never reads game memory, never looks at network traffic, and never automates
+            gameplay. No macros, no timers, no automatic replies. The optional ping test in
+            Settings → Network sends its own pings to the game server while you run it; it never
+            reads the game's traffic.
+          </p>
+        </details>
+
+        <details>
+          <summary>Windows warns me when I run the installer. Is it safe?</summary>
+          <p>
+            The installer isn't code-signed yet, so Windows SmartScreen shows "Windows protected
+            your PC" for new apps like this one. Click <b>More info</b>, then <b>Run anyway</b>.
+            Only download UberExile from this website or its GitHub releases page.
+          </p>
+        </details>
+
+        <details>
+          <summary>Which systems and games does it support?</summary>
+          <p>
+            Windows 10 and 11. Path of Exile 1 is the focus today; Path of Exile 2 support is
+            <a href="roadmap.html">on the roadmap</a>. There are no macOS or
+            Linux builds.
+          </p>
+        </details>
+
+        <details>
+          <summary>I can't see the overlay over the game.</summary>
+          <p>
+            Set the game's display mode to <b>Windowed</b> or <b>Windowed Fullscreen</b>.
+            Exclusive fullscreen hides other windows. Press <code>Ctrl+Shift+Space</code> to
+            show or hide the overlay; you can change the key in Settings.
+          </p>
+        </details>
+
+        <details>
+          <summary>Does it need my account, password or POESESSID?</summary>
+          <p>
+            No, and it will never ask. Everything it shows comes from your log file, your
+            clipboard and public price data.
+          </p>
+        </details>
+
+        <details>
+          <summary>What data leaves my PC?</summary>
+          <p>
+            Price lookups go to poe.ninja, and league lists come from pathofexile.com. If you
+            turn on Discord Presence, your chosen activity goes to the Discord app on your PC.
+            There is no tracking or analytics.
+          </p>
+        </details>
+
+        <details>
+          <summary>It can't find my Client.txt.</summary>
+          <p>
+            UberExile looks in the usual Steam and standalone install folders, including Steam
+            installed outside Program Files. If your game lives somewhere else, set the path to
+            <code>logs\Client.txt</code> in Settings.
+          </p>
+        </details>
+
+        <details>
+          <summary>How do I update?</summary>
+          <p>
+            UberExile checks for a new version when it starts and every few hours while it runs.
+            When one is out, a popup in the app offers Install and restart. Your settings stay. You
+            can also download the latest installer here and run it.
+          </p>
+        </details>
+
+        <details>
+          <summary>Where do I report a bug or suggest a feature?</summary>
+          <p>
+            On <a data-discord href="https://discord.gg/sPABykE3js">Discord</a>. Copied items (Ctrl+C and
+            Ctrl+Alt+C in game) and a few lines of your Client.txt help us fix things fast.
+          </p>
+        </details>
+      </div>
+    </main>
+
+    <footer class="foot">
+      <div class="wrap">
+        <p>
+          UberExile is a fan-made tool. It is not affiliated with or endorsed by Grinding Gear
+          Games. Path of Exile is a trademark of Grinding Gear Games.
+        </p>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,292 @@
+/* UberExile website: tokens, base, header, buttons, footer, reveal, FAQ.
+   Colours mirror apps/desktop/src/styles.css (ember theme). */
+:root {
+  --bg: #0f0d0b;
+  --panel: #1a1714;
+  --panel-deep: #13110e;
+  --border: #382f26;
+  --frame: #5a3a20;
+  --text: #ebe3d5;
+  --muted: #9b8f7f;
+  --accent: #c8a45a;
+  --accent-strong: #e2bf70;
+  --unique: #c7773a;
+  --unique-band: #2a1c11;
+  --mod: #8f8fff;
+  --corrupted: #d23a2a;
+  --socket-r: #c9493c;
+  --socket-g: #6aad48;
+  --socket-b: #4f82d6;
+  --serif: "Palatino Linotype", "Book Antiqua", Palatino, "URW Palladio L", Georgia, serif;
+  --sans: "Segoe UI", system-ui, -apple-system, sans-serif;
+  --mono: "Cascadia Mono", Consolas, monospace;
+  --measure: 68ch;
+  --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
+  color-scheme: dark;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 400 1rem / 1.6 var(--sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: var(--accent-strong);
+  text-underline-offset: 0.18em;
+}
+
+a:hover {
+  color: var(--text);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent-strong);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+code {
+  font: 0.9em var(--mono);
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  padding: 0.05em 0.35em;
+}
+
+.icon {
+  width: 1.25em;
+  height: 1.25em;
+  flex: none;
+}
+
+.wrap {
+  width: min(72rem, 100% - 2.5rem);
+  margin-inline: auto;
+}
+
+.skip {
+  position: absolute;
+  left: -999px;
+}
+
+.skip:focus {
+  left: 1rem;
+  top: 1rem;
+  z-index: 10;
+  background: var(--panel);
+  padding: 0.5rem 0.75rem;
+}
+
+/* Header */
+.bar {
+  position: relative;
+  z-index: 2;
+  border-bottom: 1px solid var(--border);
+}
+
+.bar .wrap {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem 1.5rem;
+  min-height: 4rem;
+  flex-wrap: wrap;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: var(--text);
+  text-decoration: none;
+  font: 600 1.2rem var(--serif);
+}
+
+.brand img {
+  width: 28px;
+  height: 28px;
+}
+
+.nav {
+  display: flex;
+  gap: 1.25rem;
+  margin-left: auto;
+  flex-wrap: wrap;
+}
+
+.nav a {
+  color: var(--muted);
+  text-decoration: none;
+  padding-block: 0.25rem;
+  background: linear-gradient(var(--accent), var(--accent)) left bottom / 0 1px no-repeat;
+  transition:
+    background-size 200ms var(--ease-out),
+    color 200ms;
+}
+
+.nav a:hover,
+.nav a[aria-current="page"] {
+  color: var(--text);
+  background-size: 100% 1px;
+}
+
+/* Type */
+h1,
+h2,
+h3 {
+  font-family: var(--serif);
+  font-weight: 600;
+  line-height: 1.15;
+  margin: 0;
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: clamp(2.6rem, 5.6vw, 4.4rem);
+  letter-spacing: -0.01em;
+}
+
+h2 {
+  font-size: clamp(1.7rem, 3vw, 2.3rem);
+}
+
+h3 {
+  font-size: 1.2rem;
+}
+
+.page-head {
+  padding-block: 3.5rem 2rem;
+}
+
+.page-head p {
+  color: var(--muted);
+  max-width: 40rem;
+  margin: 0.75rem 0 0;
+  font-size: 1.1rem;
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.8rem 1.3rem;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  color: var(--text);
+  background: var(--panel);
+  font: 600 1rem var(--sans);
+  text-decoration: none;
+  transition:
+    border-color 160ms,
+    background-color 160ms,
+    transform 160ms var(--ease-out);
+}
+
+.btn:hover {
+  border-color: var(--accent);
+  color: var(--text);
+  transform: translateY(-1px);
+}
+
+.btn-primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #1a1308;
+  box-shadow: 0 0 0 0 #e2bf7055;
+}
+
+.btn-primary:hover {
+  background: var(--accent-strong);
+  border-color: var(--accent-strong);
+  color: #1a1308;
+  box-shadow: 0 0.5rem 1.75rem -0.5rem #e2bf7088;
+}
+
+/* Footer */
+.foot {
+  border-top: 1px solid var(--border);
+  padding-block: 2.5rem;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.foot p {
+  margin: 0.25rem 0;
+  max-width: var(--measure);
+}
+
+/* Reveal on scroll: only hidden when JS is running (html.js), see ui.js. */
+.js [data-reveal] {
+  opacity: 0;
+  transform: translateY(14px);
+  transition:
+    opacity 600ms var(--ease-out),
+    transform 600ms var(--ease-out);
+}
+
+.js [data-reveal].is-in {
+  opacity: 1;
+  transform: none;
+}
+
+/* FAQ */
+.faq {
+  max-width: var(--measure);
+  padding-bottom: 4rem;
+}
+
+.faq details {
+  border-bottom: 1px solid var(--border);
+  padding: 1.1rem 0;
+}
+
+.faq summary {
+  cursor: pointer;
+  font: 600 1.15rem var(--serif);
+}
+
+.faq summary:hover {
+  color: var(--accent-strong);
+}
+
+.faq details p,
+.faq details ul {
+  color: var(--muted);
+  margin: 0.75rem 0 0;
+}
+
+.faq details[open] > :not(summary) {
+  animation: unfold 260ms var(--ease-out);
+}
+
+@keyframes unfold {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .js [data-reveal] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}

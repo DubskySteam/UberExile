@@ -1,0 +1,129 @@
+/* Item tooltip: centred like in game. Name band, property lines, mod lines, flavour. */
+.tip {
+  position: relative;
+  background: var(--panel-deep);
+  border: 1px solid var(--frame);
+  text-align: center;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  box-shadow: 0 1.5rem 3rem -1.5rem #000;
+}
+
+/* Corner studs on the frame. */
+.tip::before,
+.tip::after {
+  content: "";
+  position: absolute;
+  top: -4px;
+  width: 7px;
+  height: 7px;
+  background: var(--unique);
+  transform: rotate(45deg);
+}
+
+.tip::before {
+  left: -4px;
+}
+
+.tip::after {
+  right: -4px;
+}
+
+.tip-head {
+  background:
+    linear-gradient(180deg, #33221400, var(--unique-band) 30%, var(--unique-band) 70%, #33221400),
+    var(--unique-band);
+  border-bottom: 1px solid var(--frame);
+  padding: 0.55rem 1rem 0.6rem;
+  color: var(--unique);
+  font-family: var(--serif);
+  font-variant: small-caps;
+  letter-spacing: 0.02em;
+}
+
+.tip-head h2,
+.tip-head h3 {
+  font-size: 1.35rem;
+  font-weight: 600;
+}
+
+.tip-head p {
+  margin: 0;
+  font-size: 1.05rem;
+}
+
+.tip-body {
+  padding: 0.8rem 1.2rem 1rem;
+}
+
+.tip-body p {
+  margin: 0.1rem 0;
+}
+
+.tip-body hr {
+  width: 55%;
+  height: 1px;
+  margin: 0.7rem auto;
+  border: 0;
+  background: linear-gradient(90deg, transparent, var(--frame), transparent);
+}
+
+.prop {
+  color: var(--muted);
+}
+
+.prop b {
+  color: var(--text);
+  font-weight: 400;
+}
+
+.mod {
+  color: var(--mod);
+}
+
+.corrupted {
+  color: var(--corrupted);
+}
+
+.flavour {
+  color: var(--unique);
+  font-family: var(--serif);
+  font-style: italic;
+}
+
+.tip-link {
+  display: inline-block;
+  margin-top: 0.35rem;
+  font-size: 0.9rem;
+}
+
+/* Panels stack in one grid cell so switching never changes the height. */
+.panels {
+  display: grid;
+}
+
+.js .panels > * {
+  grid-area: 1 / 1;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(6px);
+  transition:
+    opacity 280ms var(--ease-out),
+    transform 280ms var(--ease-out),
+    visibility 0s 280ms;
+}
+
+.js .panels > .is-active {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition:
+    opacity 280ms var(--ease-out),
+    transform 280ms var(--ease-out);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .js .panels > * {
+    transition: none;
+  }
+}

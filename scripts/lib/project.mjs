@@ -1,7 +1,7 @@
 // Project constants: `package.json#uberexile` is the single source for the repo slug
 // and public URLs. `pnpm gen:project` writes them where they are used; `--check` fails on drift,
 // so a fork changes one place and regenerates.
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 const REQUIRED = ['repo', 'site', 'discord', 'legacyReleasesRepo'];
@@ -56,9 +56,29 @@ export function renderSiteJs(p) {
     `  site: '${p.site}',`,
     `  discord: '${p.discord}',`,
     `  releasesUrl: '${p.releasesUrl}',`,
+    `  legacyReleasesRepo: '${p.legacyReleasesRepo}',`,
     '};',
     '',
   ].join('\n');
+}
+
+const marked = (attr) => new RegExp(`\\s${attr}(?=[\\s>=])`);
+const DISCORD_ATTR = marked('data-discord');
+const DOWNLOAD_ATTR = marked('data-download');
+
+/**
+ * Sets the href of the site's marked links (`data-discord`, `data-download`), so they work without
+ * JS and follow package.json.
+ */
+export function withSiteLinks(html, p) {
+  return html.replace(/<a\b[^>]*>/g, (tag) => {
+    const url = DISCORD_ATTR.test(tag)
+      ? p.discord
+      : DOWNLOAD_ATTR.test(tag)
+        ? `${p.releasesUrl}/latest`
+        : undefined;
+    return url ? tag.replace(/\shref="[^"]*"/, ` href="${url}"`) : tag;
+  });
 }
 
 const ENDPOINTS_RE = /("endpoints"\s*:\s*\[)([^\]]*)(\])/;
@@ -98,6 +118,13 @@ export function targets(root) {
       expected: () => renderSiteJs(p),
       same: (cur, exp) => cur === exp,
     });
+    for (const name of readdirSync(join(root, 'apps/site')).filter((f) => f.endsWith('.html'))) {
+      out.push({
+        path: `apps/site/${name}`,
+        expected: (cur) => withSiteLinks(cur, p),
+        same: (cur, exp) => cur === exp,
+      });
+    }
   }
   return out;
 }

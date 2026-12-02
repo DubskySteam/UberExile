@@ -5,9 +5,11 @@ import { join } from 'node:path';
 import { describe, it } from 'node:test';
 import {
   readProject,
+  renderSiteJs,
   renderTs,
   targets,
   updaterEndpoints,
+  withSiteLinks,
   withUpdaterEndpoint,
 } from './project.mjs';
 
@@ -61,10 +63,42 @@ describe('generated files', () => {
     assert.ok(next.startsWith('{\n  "a": [1, 2],'));
   });
 
-  it('includes the site target only when the site exists', () => {
+  it('renders the site constants as a browser global', () => {
+    const js = renderSiteJs(readProject(repo()));
+    assert.match(js, /^\/\/ GENERATED/);
+    assert.match(js, /window\.UBEREXILE = \{/);
+    assert.match(js, /repo: 'someone\/fork',/);
+    assert.match(js, /legacyReleasesRepo: 'someone\/old',/);
+  });
+
+  it('rewrites only the marked links of a page', () => {
+    const p = readProject(repo());
+    const html = [
+      '<a data-discord href="https://old">Discord</a>',
+      '<a class="btn" data-download href="https://old/releases"\n  >Download</a>',
+      '<p data-download-meta>Windows</p>',
+      '<a href="https://other">x</a>',
+    ].join('\n');
+    const out = withSiteLinks(html, p).split('\n');
+    assert.equal(out[0], '<a data-discord href="https://discord.gg/abc">Discord</a>');
+    assert.equal(
+      out[1],
+      '<a class="btn" data-download href="https://github.com/someone/fork/releases/latest"',
+    );
+    assert.equal(out[3], '<p data-download-meta>Windows</p>');
+    assert.equal(out[4], '<a href="https://other">x</a>');
+  });
+
+  it('includes the site targets only when the site exists', () => {
     const root = repo();
     assert.equal(targets(root).length, 2);
     mkdirSync(join(root, 'apps/site/assets'), { recursive: true });
-    assert.equal(targets(root).at(-1).path, 'apps/site/assets/project.js');
+    writeFileSync(join(root, 'apps/site/index.html'), '');
+    assert.deepEqual(
+      targets(root)
+        .slice(2)
+        .map((t) => t.path),
+      ['apps/site/assets/project.js', 'apps/site/index.html'],
+    );
   });
 });
