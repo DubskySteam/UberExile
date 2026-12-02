@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>UberExile: time-saving tools for Path of Exile</title>
+    <meta
+      name="description"
+      content="Price checks, search strings, chromatic odds, trade cards and session stats for Path of Exile, in one Windows app beside the game."
+    />
+    <link rel="icon" href="assets/icon-32.png" />
+    <link rel="stylesheet" href="assets/site.css" />
+    <link rel="stylesheet" href="assets/tooltip.css" />
+    <link rel="stylesheet" href="assets/home.css" />
+    <link rel="stylesheet" href="assets/showcase.css" />
+    <script>
+      document.documentElement.classList.add('js');
+    </script>
+    <script src="assets/project.js" defer></script>
+    <script src="assets/site.js" defer></script>
+    <script src="assets/ui.js" defer></script>
+    <script src="assets/deck.js" defer></script>
+    <script src="assets/embers.js" defer></script>
+  </head>
+  <body>
+    <canvas class="embers" aria-hidden="true"></canvas>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="bar">
+      <div class="wrap">
+        <a class="brand" href="./"><img src="assets/icon-128.png" alt="" />UberExile</a>
+        <nav class="nav" aria-label="Main">
+          <a href="./#tools">Tools</a>
+          <a href="roadmap.html">Roadmap</a>
+          <a href="faq.html">FAQ</a>
+          <a href="credits.html">Credits</a>
+          <a data-discord href="https://discord.gg/sPABykE3js">Discord</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="hero">
+        <div class="wrap hero-grid">
+          <div>
+            <ul class="tabs" aria-hidden="true" style="--n: 5">
+              <li style="--i: 0; --fav: #6aad48">Item prices</li>
+              <li style="--i: 1; --fav: #4f82d6">Stash search</li>
+              <li style="--i: 2; --fav: #c9493c">Socket colours</li>
+              <li style="--i: 3; --fav: #c8a45a">Trade whispers</li>
+              <li style="--i: 4; --fav: #9b8f7f">Map times</li>
+              <li class="keep">UberExile</li>
+            </ul>
+            <h1><span>Fewer browser tabs.</span><span>More maps.</span></h1>
+            <p class="lede">
+              UberExile is one Windows app for the small jobs around Path of Exile: price
+              checks, search strings, chromatic odds, trade cards and session stats. Each one is
+              a key press away, right beside the game.
+            </p>
+            <div class="actions">
+              <a class="btn btn-primary" data-download href="https://github.com/DubskySteam/uberexile/releases/latest"
+                ><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#download" /></svg>Download for Windows</a
+              >
+              <a class="btn" href="#tools">See the tools</a>
+            </div>
+            <p class="meta" data-download-meta>Windows 10 and 11. Path of Exile 1 now, Path of Exile 2 is on the roadmap.</p>
+          </div>
+          <div class="tip" role="img" aria-label="UberExile shown as an in-game item tooltip">
+            <div class="tip-head"><h2>UberExile</h2><p>Exile's Toolbox</p></div>
+            <div class="tip-body">
+              <p class="prop">Tools: <b>8</b></p>
+              <p class="prop">Reads: <b>Client.txt, clipboard</b></p>
+              <hr />
+              <p class="mod">Prices the item under your cursor in one key press</p>
+              <p class="mod">Writes map and vendor search strings for you</p>
+              <p class="mod">Works out chromatic odds before you spend</p>
+              <p class="mod">Turns trade whispers into one-click cards</p>
+              <hr />
+              <p class="flavour">Every minute out of the game is a minute out of the map.</p>
+              <hr />
+              <p class="corrupted">Never touches game memory or network traffic</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="tools" aria-labelledby="tools-title">
+        <div class="wrap">
+          <h2 id="tools-title">Eight tools, one window</h2>
+          <p class="section-intro">
+            Pick a card to see the tool at work. Each tool has its own page in the app, and most
+            can also put a small widget over the game.
+          </p>
+          <div class="deck" data-switcher data-activate="click" data-reveal>
+            <div class="plays">
+              <article class="play" id="p-ins" role="tabpanel" aria-labelledby="t-ins">
+                <figure class="stage"><a href="assets/shots/inspector.webp" target="_blank" rel="noopener" title="Open full size"><img src="assets/shots/inspector.webp" alt="Item Inspector page: a rare belt with its mods, the trade filters with minimum values, and the cheapest listings" width="1200" height="750" loading="lazy" decoding="async" /></a></figure>
+                <div class="tip">
+                  <div class="tip-head"><h3>Item Inspector</h3><p>Price Check</p></div>
+                  <div class="tip-body">
+                    <p class="prop">Saves: <b>an alt-tab for every price check</b></p>
+                    <p class="prop">Hotkeys: <b>Ctrl+D inspect, Ctrl+Shift+D price</b></p>
+                    <hr />
+                    <p class="mod">Value in chaos and divine, right next to the item</p>
+                    <p class="mod">7-day sparkline and a full price history chart</p>
+                    <p class="mod">Rares and magic items: trade listings by item class, filters you can tweak</p>
+                    <p class="mod">Clipboard watch: copy an item, see it priced</p>
+                    <hr />
+                    <p class="flavour">Uniques, gems, currency, cards, scarabs, maps, rares and magic items.</p>
+                  </div>
+                </div>
+              </article>
+              <article class="play" id="p-rgx" role="tabpanel" aria-labelledby="t-rgx">
+                <figure class="stage"><a href="assets/shots/regex.webp" target="_blank" rel="noopener" title="Open full size"><img src="assets/shots/regex.webp" alt="Regex Generator map tab: wanted mods in green, avoided mods in red, and the 20-character search string with a Copy button" width="1200" height="750" loading="lazy" decoding="async" /></a></figure>
+                <div class="tip">
+                  <div class="tip-head"><h3>Regex Generator</h3><p>Search Strings</p></div>
+                  <div class="tip-body">
+                    <p class="prop">Saves: <b>writing stash regex by hand</b></p>
+                    <p class="prop">Paste into: <b>stash, vendor, map device</b></p>
+                    <hr />
+                    <p class="mod">Maps: tick the mods you want and the ones to avoid</p>
+                    <p class="mod">Vendor: links, colours, movement speed, gem levels</p>
+                    <p class="mod">Live length meter against the search box limit</p>
+                    <p class="mod">Saved presets, copied in one click</p>
+                    <hr />
+                    <p class="flavour">Short enough for the search box, readable enough to edit.</p>
+                  </div>
+                </div>
+              </article>
+              <article class="play" id="p-sck" role="tabpanel" aria-labelledby="t-sck">
+                <figure class="stage"><a href="assets/shots/sockets.webp" target="_blank" rel="noopener" title="Open full size"><img src="assets/shots/sockets.webp" alt="Socket Helper: item requirements, wanted colours and the expected chromatic cost of every bench recipe, cheapest first" width="1200" height="750" loading="lazy" decoding="async" /></a></figure>
+                <div class="tip">
+                  <div class="tip-head"><h3>Socket Helper</h3><p>Chromatic Odds</p></div>
+                  <div class="tip-body">
+                    <p class="prop">Saves: <b>chromatics spent on the wrong method</b></p>
+                    <p class="prop">Game: <b>Path of Exile 1</b></p>
+                    <hr />
+                    <p class="mod">Chance per Chromatic Orb from the item's requirements</p>
+                    <p class="mod">Expected orbs, compared with every bench recipe</p>
+                    <p class="mod">Highlights the cheapest way to your colours</p>
+                    <p class="mod">Paste the item, or use the overlay quick view</p>
+                    <hr />
+                    <p class="flavour">Three blue on a strength base. Here is what it costs.</p>
+                  </div>
+                </div>
+              </article>
+              <article class="play" id="p-trd" role="tabpanel" aria-labelledby="t-trd">
+                <figure class="stage"><a href="assets/shots/trade.webp" target="_blank" rel="noopener" title="Open full size"><img src="assets/shots/trade.webp" alt="Trade Manager: whisper cards with Invite, Trade, Kick and Reply buttons, the stash position, and the trade history" width="1200" height="750" loading="lazy" decoding="async" /></a></figure>
+                <div class="tip">
+                  <div class="tip-head"><h3>Trade Manager</h3><p>Whisper Cards</p></div>
+                  <div class="tip-body">
+                    <p class="prop">Saves: <b>typing /invite and /tradewith</b></p>
+                    <p class="prop">Shows in: <b>overlay panel, main window</b></p>
+                    <hr />
+                    <p class="mod">Buyer, item, price and stash position on one card</p>
+                    <p class="mod">Invite, trade, kick and reply with one click each</p>
+                    <p class="mod">Highlights the stash cell the buyer asked for</p>
+                    <p class="mod">History and stats of finished trades</p>
+                    <hr />
+                    <p class="flavour">One click, one command. You stay in control of every trade.</p>
+                  </div>
+                </div>
+              </article>
+              <article class="play" id="p-dsh" role="tabpanel" aria-labelledby="t-dsh">
+                <figure class="stage"><a href="assets/shots/dashboard.webp" target="_blank" rel="noopener" title="Open full size"><img src="assets/shots/dashboard.webp" alt="Dashboard: current zone, deaths, maps and level-ups, the map tracker with maps per hour, and recent zones" width="1200" height="750" loading="lazy" decoding="async" /></a></figure>
+                <div class="tip">
+                  <div class="tip-head"><h3>Dashboard</h3><p>Session Tracker</p></div>
+                  <div class="tip-body">
+                    <p class="prop">Saves: <b>timing your maps yourself</b></p>
+                    <p class="prop">Needs: <b>Client.txt only, no account</b></p>
+                    <hr />
+                    <p class="mod">Character, level, zone and area level at a glance</p>
+                    <p class="mod">Session time, deaths and recent zones</p>
+                    <p class="mod">Map tracker with saved run history and averages</p>
+                    <p class="mod">Compact overlay widget</p>
+                    <hr />
+                    <p class="flavour">How long was that map? Now you know.</p>
+                  </div>
+                </div>
+              </article>
+              <article class="play" id="p-hky" role="tabpanel" aria-labelledby="t-hky">
+                <figure class="stage" role="img" aria-label="Hotkeys sending chat commands: F5 /hideout, F6 @last thanks!, F7 /menagerie">
+                  <span class="keys" aria-hidden="true">
+                    <span><kbd>F5</kbd>/hideout</span>
+                    <span><kbd>F6</kbd>@last thanks!</span>
+                    <span><kbd>F7</kbd>/menagerie</span>
+                  </span>
+                </figure>
+                <div class="tip">
+                  <div class="tip-head"><h3>Hotkeys</h3><p>Key Bindings</p></div>
+                  <div class="tip-body">
+                    <p class="prop">Saves: <b>typing /hideout a hundred times a day</b></p>
+                    <p class="prop">Active: <b>only while the game has focus</b></p>
+                    <hr />
+                    <p class="mod">Bind any app action to a key</p>
+                    <p class="mod">Custom chat commands like /hideout or @last thanks</p>
+                    <p class="mod">Messages to global, party, trade or guild chat</p>
+                    <p class="mod">Conflict warnings, import and export</p>
+                    <hr />
+                    <p class="flavour">One key, one command. Never a macro.</p>
+                  </div>
+                </div>
+              </article>
+              <article class="play" id="p-ovl" role="tabpanel" aria-labelledby="t-ovl">
+                <figure class="stage"><a href="assets/shots/overlays.webp" target="_blank" rel="noopener" title="Open full size"><img src="assets/shots/overlays.webp" alt="Overlays over the game: a trade card in the top left, a price check popup in the middle and the session bar at the bottom" width="1200" height="750" loading="lazy" decoding="async" /></a></figure>
+                <div class="tip">
+                  <div class="tip-head"><h3>Overlays</h3><p>Widget Layout</p></div>
+                  <div class="tip-body">
+                    <p class="prop">Saves: <b>alt-tabbing out of the game</b></p>
+                    <p class="prop">Needs: <b>windowed or windowed fullscreen</b></p>
+                    <hr />
+                    <p class="mod">Choose which widgets appear over the game</p>
+                    <p class="mod">Drag and resize them in edit mode</p>
+                    <p class="mod">Positions saved per game resolution</p>
+                    <hr />
+                    <p class="flavour">Ctrl+Shift+Space shows and hides it all.</p>
+                  </div>
+                </div>
+              </article>
+              <article class="play" id="p-drp" role="tabpanel" aria-labelledby="t-drp">
+                <figure class="stage"><a href="assets/shots/presence.webp" target="_blank" rel="noopener" title="Open full size"><img src="assets/shots/presence.webp" alt="Discord Presence settings: what to show, with a live preview of the Discord activity card" width="1200" height="750" loading="lazy" decoding="async" /></a></figure>
+                <div class="tip">
+                  <div class="tip-head"><h3>Discord Presence</h3><p>Rich Presence</p></div>
+                  <div class="tip-body">
+                    <p class="prop">Shows: <b>what you choose, nothing more</b></p>
+                    <hr />
+                    <p class="mod">Zone and area level, class and level</p>
+                    <p class="mod">League, including SSF</p>
+                    <p class="mod">Zone or session timer, with a live preview</p>
+                    <hr />
+                    <p class="flavour">Your friends will know you're in a T16. Again.</p>
+                  </div>
+                </div>
+              </article>
+            </div>
+            <div class="hand" role="tablist" aria-label="Tools">
+              <button type="button" class="card" role="tab" id="t-ins" aria-controls="p-ins" aria-selected="true" style="--i: 0">
+                <span class="card-name">Item Inspector</span>
+                <span class="card-art" aria-hidden="true"><img src="assets/shots/inspector.webp" alt="" width="1200" height="750" loading="lazy" decoding="async" /></span>
+                <span class="card-sigil"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#inspector" /></svg></span>
+                <span class="card-text">Price Check</span>
+              </button>
+              <button type="button" class="card" role="tab" id="t-rgx" aria-controls="p-rgx" style="--i: 1">
+                <span class="card-name">Regex Generator</span>
+                <span class="card-art" aria-hidden="true"><img src="assets/shots/regex.webp" alt="" width="1200" height="750" loading="lazy" decoding="async" /></span>
+                <span class="card-sigil"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#regex" /></svg></span>
+                <span class="card-text">Search Strings</span>
+              </button>
+              <button type="button" class="card" role="tab" id="t-sck" aria-controls="p-sck" style="--i: 2">
+                <span class="card-name">Socket Helper</span>
+                <span class="card-art" aria-hidden="true"><img src="assets/shots/sockets.webp" alt="" width="1200" height="750" loading="lazy" decoding="async" /></span>
+                <span class="card-sigil"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#sockets" /></svg></span>
+                <span class="card-text">Chromatic Odds</span>
+              </button>
+              <button type="button" class="card" role="tab" id="t-trd" aria-controls="p-trd" style="--i: 3">
+                <span class="card-name">Trade Manager</span>
+                <span class="card-art" aria-hidden="true"><img src="assets/shots/trade.webp" alt="" width="1200" height="750" loading="lazy" decoding="async" /></span>
+                <span class="card-sigil"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#trade" /></svg></span>
+                <span class="card-text">Whisper Cards</span>
+              </button>
+              <button type="button" class="card" role="tab" id="t-dsh" aria-controls="p-dsh" style="--i: 4">
+                <span class="card-name">Dashboard</span>
+                <span class="card-art" aria-hidden="true"><img src="assets/shots/dashboard.webp" alt="" width="1200" height="750" loading="lazy" decoding="async" /></span>
+                <span class="card-sigil"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#dashboard" /></svg></span>
+                <span class="card-text">Session Tracker</span>
+              </button>
+              <button type="button" class="card" role="tab" id="t-hky" aria-controls="p-hky" style="--i: 5">
+                <span class="card-name">Hotkeys</span>
+                <span class="card-art" aria-hidden="true"
+                  ><span class="keys"
+                    ><span><kbd>F5</kbd>/hideout</span><span><kbd>F6</kbd>@last thanks!</span
+                    ><span><kbd>F7</kbd>/menagerie</span></span
+                  ></span
+                >
+                <span class="card-sigil"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#hotkeys" /></svg></span>
+                <span class="card-text">Key Bindings</span>
+              </button>
+              <button type="button" class="card" role="tab" id="t-ovl" aria-controls="p-ovl" style="--i: 6">
+                <span class="card-name">Overlays</span>
+                <span class="card-art" aria-hidden="true"><img src="assets/shots/overlays.webp" alt="" width="1200" height="750" loading="lazy" decoding="async" /></span>
+                <span class="card-sigil"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#overlays" /></svg></span>
+                <span class="card-text">Widget Layout</span>
+              </button>
+              <button type="button" class="card" role="tab" id="t-drp" aria-controls="p-drp" style="--i: 7">
+                <span class="card-name">Discord Presence</span>
+                <span class="card-art" aria-hidden="true"><img src="assets/shots/presence.webp" alt="" width="1200" height="750" loading="lazy" decoding="async" /></span>
+                <span class="card-sigil"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#presence" /></svg></span>
+                <span class="card-text">Rich Presence</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="help" aria-labelledby="help-title">
+        <div class="wrap help" data-reveal>
+          <div>
+            <h2 id="help-title">Help and bug reports</h2>
+            <p>
+              Stuck on setup, found a bug, or seeing a log line UberExile misreads? Ask on
+              Discord. A copied item (Ctrl+Alt+C in game) or a few lines of Client.txt help us fix
+              it fast.
+            </p>
+          </div>
+          <a class="btn btn-primary" data-discord href="https://discord.gg/sPABykE3js">Open the Discord</a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <div class="wrap">
+        <p>
+          UberExile is a fan-made tool. It is not affiliated with or endorsed by Grinding Gear
+          Games. Path of Exile is a trademark of Grinding Gear Games.
+        </p>
+        <p><a href="credits.html">Credits and inspirations</a></p>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -45,7 +45,7 @@ Eight tools, one window. Each has its own page in the app, and most can also put
         <li>Rares and magic items: live trade listings with mod filters you can tweak</li>
         <li>Pin items to keep them across restarts</li>
       </ul>
-      <img src=".github/assets/shots/inspector.webp" alt="Item Inspector pricing a rare belt with trade filters and listings">
+      <img src="apps/site/assets/shots/inspector.webp" alt="Item Inspector pricing a rare belt with trade filters and listings">
     </td>
     <td width="50%" valign="top">
       <h3>Trade Manager</h3>
@@ -55,7 +55,7 @@ Eight tools, one window. Each has its own page in the app, and most can also put
         <li>Highlights the stash cell the buyer asked for</li>
         <li>History and daily totals of finished trades</li>
       </ul>
-      <img src=".github/assets/shots/trade.webp" alt="Trade Manager with incoming whisper cards and trade history">
+      <img src="apps/site/assets/shots/trade.webp" alt="Trade Manager with incoming whisper cards and trade history">
     </td>
   </tr>
   <tr>
@@ -67,7 +67,7 @@ Eight tools, one window. Each has its own page in the app, and most can also put
         <li>Vendors: links, colours, movement speed, gem levels</li>
         <li>Live length meter and presets you copy in one click</li>
       </ul>
-      <img src=".github/assets/shots/regex.webp" alt="Regex Generator building a map search string from wanted and unwanted mods">
+      <img src="apps/site/assets/shots/regex.webp" alt="Regex Generator building a map search string from wanted and unwanted mods">
     </td>
     <td width="50%" valign="top">
       <h3>Socket Helper</h3>
@@ -77,7 +77,7 @@ Eight tools, one window. Each has its own page in the app, and most can also put
         <li>Expected cost compared with every bench recipe</li>
         <li>The cheapest method, highlighted</li>
       </ul>
-      <img src=".github/assets/shots/sockets.webp" alt="Socket Helper comparing chromatic and bench recipe costs">
+      <img src="apps/site/assets/shots/sockets.webp" alt="Socket Helper comparing chromatic and bench recipe costs">
     </td>
   </tr>
   <tr>
@@ -89,7 +89,7 @@ Eight tools, one window. Each has its own page in the app, and most can also put
         <li>Map tracker with run history for the session, the week and the league</li>
         <li>A compact widget for over the game</li>
       </ul>
-      <img src=".github/assets/shots/dashboard.webp" alt="Dashboard with zone, deaths, maps per hour and recent map runs">
+      <img src="apps/site/assets/shots/dashboard.webp" alt="Dashboard with zone, deaths, maps per hour and recent map runs">
     </td>
     <td width="50%" valign="top">
       <h3>Discord Presence</h3>
@@ -99,7 +99,7 @@ Eight tools, one window. Each has its own page in the app, and most can also put
         <li>Zone or session timer</li>
         <li>Live preview before anything goes out</li>
       </ul>
-      <img src=".github/assets/shots/presence.webp" alt="Discord Presence settings with a live preview of the profile card">
+      <img src="apps/site/assets/shots/presence.webp" alt="Discord Presence settings with a live preview of the profile card">
     </td>
   </tr>
   <tr>
@@ -154,7 +154,8 @@ Every tool from 0.6 is coming over. 0.7 will be the first release built from thi
   - [x] Regex Generator
   - [x] Trade Manager
   - [x] Item Inspector
-- [ ] **Website and release pipeline** move to this repository
+- [x] **Website** moves to this repository
+- [ ] **Release pipeline** moves to this repository
 - [ ] **0.7.0**, the first release built from here
 
 ## Plays by the rules

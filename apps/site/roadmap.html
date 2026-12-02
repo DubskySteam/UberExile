@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Roadmap: UberExile</title>
+    <meta name="description" content="What UberExile does today and what comes next." />
+    <link rel="icon" href="assets/icon-32.png" />
+    <link rel="stylesheet" href="assets/site.css" />
+    <link rel="stylesheet" href="assets/roadmap.css" />
+    <script>
+      document.documentElement.classList.add('js');
+    </script>
+    <script src="assets/project.js" defer></script>
+    <script src="assets/site.js" defer></script>
+    <script src="assets/ui.js" defer></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="bar">
+      <div class="wrap">
+        <a class="brand" href="./"><img src="assets/icon-128.png" alt="" />UberExile</a>
+        <nav class="nav" aria-label="Main">
+          <a href="./#tools">Tools</a>
+          <a href="roadmap.html" aria-current="page">Roadmap</a>
+          <a href="faq.html">FAQ</a>
+          <a href="credits.html">Credits</a>
+          <a data-discord href="https://discord.gg/sPABykE3js">Discord</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main" class="wrap">
+      <div class="page-head">
+        <h1>Roadmap</h1>
+        <p>From the first release to what's next, left to right. Plans can shift with the game's leagues.</p>
+      </div>
+
+      <ol class="journey" data-reveal>
+        <li class="stop" data-status="done" style="--i: 0">
+          <span class="node" aria-hidden="true"></span>
+          <p class="when">Shipped</p>
+          <div class="card">
+            <h2>Eight tools</h2>
+            <ul class="chips">
+              <li><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#inspector" /></svg>Item Inspector</li>
+              <li><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#regex" /></svg>Regex Generator</li>
+              <li><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#sockets" /></svg>Socket Helper</li>
+              <li><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#trade" /></svg>Trade Manager</li>
+              <li><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#dashboard" /></svg>Dashboard</li>
+              <li><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#hotkeys" /></svg>Hotkeys</li>
+              <li><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#overlays" /></svg>Overlays</li>
+              <li><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#presence" /></svg>Discord Presence</li>
+            </ul>
+            <ul class="points">
+              <li>Rare prices from the official trade site, with mod filters you can adjust</li>
+              <li>A request indicator that shows rate limits and cooldowns</li>
+              <li>A network page: request timeline and an optional ping test to the game server</li>
+              <li>Per-user installer without admin rights, with in-app updates</li>
+            </ul>
+            <p class="note">Plus the foundation: settings, themes, overlay window, tray icon and automatic Client.txt detection.</p>
+          </div>
+        </li>
+        <li class="stop" data-status="next" style="--i: 1">
+          <span class="node" aria-hidden="true"></span>
+          <p class="when">Next</p>
+          <div class="card">
+            <h2>Path of Exile 2</h2>
+            <ul class="points">
+              <li>Reading Path of Exile 2 items</li>
+              <li>Search strings with its mods</li>
+              <li>Its trade whispers, and other client languages</li>
+            </ul>
+          </div>
+        </li>
+        <li class="stop" data-status="blocked" style="--i: 2">
+          <span class="node" aria-hidden="true"></span>
+          <p class="when">Waiting on GGG</p>
+          <div class="card">
+            <h2><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#lock" /></svg>Account data</h2>
+            <ul class="points">
+              <li>Characters and stash need GGG's official login, which isn't open to new apps right now</li>
+            </ul>
+          </div>
+        </li>
+      </ol>
+      <p class="ideas">Missing something? Suggest it on <a data-discord href="https://discord.gg/sPABykE3js">Discord</a>.</p>
+    </main>
+
+    <footer class="foot">
+      <div class="wrap">
+        <p>
+          UberExile is a fan-made tool. It is not affiliated with or endorsed by Grinding Gear
+          Games. Path of Exile is a trademark of Grinding Gear Games.
+        </p>
+      </div>
+    </footer>
+  </body>
+</html>

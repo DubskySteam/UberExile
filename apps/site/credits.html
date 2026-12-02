@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Credits: UberExile</title>
+    <meta name="description" content="The community tools, data and research UberExile builds on." />
+    <link rel="icon" href="assets/icon-32.png" />
+    <link rel="stylesheet" href="assets/site.css" />
+    <link rel="stylesheet" href="assets/tooltip.css" />
+    <link rel="stylesheet" href="assets/credits.css" />
+    <script>
+      document.documentElement.classList.add('js');
+    </script>
+    <script src="assets/project.js" defer></script>
+    <script src="assets/site.js" defer></script>
+    <script src="assets/ui.js" defer></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="bar">
+      <div class="wrap">
+        <a class="brand" href="./"><img src="assets/icon-128.png" alt="" />UberExile</a>
+        <nav class="nav" aria-label="Main">
+          <a href="./#tools">Tools</a>
+          <a href="roadmap.html">Roadmap</a>
+          <a href="faq.html">FAQ</a>
+          <a href="credits.html" aria-current="page">Credits</a>
+          <a data-discord href="https://discord.gg/sPABykE3js">Discord</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main" class="wrap">
+      <div class="page-head">
+        <h1>Credits and inspirations</h1>
+        <p>
+          UberExile stands on years of work by the Path of Exile community. Every node is a
+          project whose formulas, data or ideas we built on. Pick one to see what we owe it.
+        </p>
+      </div>
+
+      <div class="constellation" data-switcher data-autoplay="7000">
+        <div class="tree" data-tree data-reveal role="tablist" aria-label="Credits">
+          <svg viewBox="0 0 1000 740" preserveAspectRatio="none" aria-hidden="true"></svg>
+          <span class="keystone" data-node="ux" style="--x: 500; --y: 350" aria-hidden="true"><span class="dot"><img src="assets/icon-128.png" alt="" /></span><span class="label">UberExile</span></span>
+          <span class="hub" data-node="formulas" data-parent="ux" style="--x: 300; --y: 215" aria-hidden="true"><span class="dot"></span><span class="label">Formulas</span></span>
+          <span class="hub" data-node="data" data-parent="ux" style="--x: 700; --y: 215" aria-hidden="true"><span class="dot"></span><span class="label">Game data</span></span>
+          <span class="hub" data-node="tools" data-parent="ux" style="--x: 300; --y: 505" aria-hidden="true"><span class="dot"></span><span class="label">Showed the way</span></span>
+          <span class="hub" data-node="game" data-parent="ux" style="--x: 700; --y: 505" aria-hidden="true"><span class="dot"></span><span class="label">The game</span></span>
+          <button type="button" data-node="siveran" data-parent="formulas" role="tab" aria-controls="c-siveran" aria-selected="true" style="--x: 85; --y: 215"><span class="dot"></span><span class="label">Siveran's calculator</span></button>
+          <button type="button" data-node="vendor" data-parent="formulas" role="tab" aria-controls="c-vendor" style="--x: 150; --y: 80"><span class="dot"></span><span class="label">poe-vendor-string</span></button>
+          <button type="button" data-node="stash" data-parent="formulas" role="tab" aria-controls="c-stash" style="--x: 330; --y: 45"><span class="dot"></span><span class="label">poe-stash-regex-search</span></button>
+          <button type="button" data-node="vhpg" data-parent="formulas" role="tab" aria-controls="c-vhpg" style="--x: 150; --y: 350"><span class="dot"></span><span class="label">VHPG Regex Stash</span></button>
+          <button type="button" data-node="wiki" data-parent="data" role="tab" aria-controls="c-wiki" style="--x: 670; --y: 45"><span class="dot"></span><span class="label">PoE Wiki</span></button>
+          <button type="button" data-node="poedb" data-parent="data" role="tab" aria-controls="c-poedb" style="--x: 850; --y: 80"><span class="dot"></span><span class="label">poedb</span></button>
+          <button type="button" data-node="repoe" data-parent="data" role="tab" aria-controls="c-repoe" style="--x: 915; --y: 215"><span class="dot"></span><span class="label">RePoE</span></button>
+          <button type="button" data-node="ninja" data-parent="data" role="tab" aria-controls="c-ninja" style="--x: 850; --y: 350"><span class="dot"></span><span class="label">poe.ninja</span></button>
+          <button type="button" data-node="apt" data-parent="tools" role="tab" aria-controls="c-apt" style="--x: 127; --y: 529"><span class="dot"></span><span class="label">Awakened PoE Trade</span></button>
+          <button type="button" data-node="mercury" data-parent="tools" role="tab" aria-controls="c-mercury" style="--x: 234; --y: 667"><span class="dot"></span><span class="label">MercuryTrade</span></button>
+          <button type="button" data-node="forum" data-parent="game" role="tab" aria-controls="c-forum" style="--x: 766; --y: 667"><span class="dot"></span><span class="label">Forum players</span></button>
+          <button type="button" data-node="ggg" data-parent="game" role="tab" aria-controls="c-ggg" style="--x: 873; --y: 529"><span class="dot"></span><span class="label">Grinding Gear Games</span></button>
+        </div>
+
+        <div class="panels credit-panels">
+          <article class="tip" id="c-siveran" role="tabpanel">
+            <div class="tip-head"><h2>Siveran's Chromatic Calculator</h2><p>Formulas</p></div>
+            <div class="tip-body">
+              <p class="prop">Used in: <b>Socket Helper</b></p>
+              <hr />
+              <p class="mod">Our chromatic odds follow its probability model</p>
+              <p class="mod">The community's reference for socket colour maths</p>
+              <hr />
+              <a href="https://siveran.github.io/calc.html">Open the calculator</a> ·
+              <a href="https://github.com/Siveran/siveran.github.io">Source</a>
+            </div>
+          </article>
+          <article class="tip" id="c-vendor" role="tabpanel">
+            <div class="tip-head"><h2>poe-vendor-string</h2><p>Formulas</p></div>
+            <div class="tip-body">
+              <p class="prop">By: <b>veiset</b></p>
+              <p class="prop">Used in: <b>Regex Generator</b></p>
+              <hr />
+              <p class="mod">Its link and colour patterns shaped our vendor tab</p>
+              <hr />
+              <a href="https://github.com/veiset/poe-vendor-string">Visit on GitHub</a>
+            </div>
+          </article>
+          <article class="tip" id="c-stash" role="tabpanel">
+            <div class="tip-head"><h2>poe-stash-regex-search</h2><p>Formulas</p></div>
+            <div class="tip-body">
+              <p class="prop">By: <b>michaelschufi</b></p>
+              <p class="prop">Used in: <b>Regex Generator</b></p>
+              <hr />
+              <p class="mod">Documented how stash search treats regex, case and negation</p>
+              <hr />
+              <a href="https://github.com/michaelschufi/poe-stash-regex-search">Visit on GitHub</a>
+            </div>
+          </article>
+          <article class="tip" id="c-vhpg" role="tabpanel">
+            <div class="tip-head"><h2>VHPG PoE Regex Stash</h2><p>Formulas</p></div>
+            <div class="tip-body">
+              <p class="prop">Used in: <b>Regex Generator</b></p>
+              <hr />
+              <p class="mod">Socket search examples we checked our patterns against</p>
+              <hr />
+              <a href="https://www.vhpg.com/poe-regex-stash/">Visit VHPG</a>
+            </div>
+          </article>
+          <article class="tip" id="c-wiki" role="tabpanel">
+            <div class="tip-head"><h2>Path of Exile Wiki</h2><p>Game data</p></div>
+            <div class="tip-body">
+              <p class="prop">Used in: <b>Socket Helper</b></p>
+              <hr />
+              <p class="mod">Chromatic Orb and crafting mechanics</p>
+              <hr />
+              <a href="https://www.poewiki.net/">Visit the wiki</a>
+            </div>
+          </article>
+          <article class="tip" id="c-poedb" role="tabpanel">
+            <div class="tip-head"><h2>poedb</h2><p>Game data</p></div>
+            <div class="tip-body">
+              <p class="prop">Used in: <b>Socket Helper, Hotkeys</b></p>
+              <hr />
+              <p class="mod">Crafting bench recipes and their costs</p>
+              <p class="mod">The full list of chat commands</p>
+              <hr />
+              <a href="https://poedb.tw/">Visit poedb</a>
+            </div>
+          </article>
+          <article class="tip" id="c-repoe" role="tabpanel">
+            <div class="tip-head"><h2>RePoE</h2><p>Game data</p></div>
+            <div class="tip-body">
+              <p class="prop">Used in: <b>Regex Generator</b></p>
+              <hr />
+              <p class="mod">Every map mod and map name comes from its game data export</p>
+              <hr />
+              <a href="https://repoe-fork.github.io/">Visit RePoE</a>
+            </div>
+          </article>
+          <article class="tip" id="c-ninja" role="tabpanel">
+            <div class="tip-head"><h2>poe.ninja</h2><p>Game data</p></div>
+            <div class="tip-body">
+              <p class="prop">Used in: <b>Item Inspector</b></p>
+              <hr />
+              <p class="mod">Every price and price history you see</p>
+              <hr />
+              <a href="https://poe.ninja/">Visit poe.ninja</a>
+            </div>
+          </article>
+          <article class="tip" id="c-apt" role="tabpanel">
+            <div class="tip-head"><h2>Awakened PoE Trade</h2><p>Showed the way</p></div>
+            <div class="tip-body">
+              <p class="prop">By: <b>SnosMe</b></p>
+              <p class="prop">Inspired: <b>Item Inspector, Overlays</b></p>
+              <hr />
+              <p class="mod">Set the bar for price checks over the game</p>
+              <p class="mod">Showed how an overlay can follow the game window</p>
+              <hr />
+              <a href="https://github.com/SnosMe/awakened-poe-trade">Visit on GitHub</a>
+            </div>
+          </article>
+          <article class="tip" id="c-mercury" role="tabpanel">
+            <div class="tip-head"><h2>MercuryTrade</h2><p>Showed the way</p></div>
+            <div class="tip-body">
+              <p class="prop">By: <b>Exslims</b></p>
+              <p class="prop">Inspired: <b>Trade Manager</b></p>
+              <hr />
+              <p class="mod">The classic trade notification overlay</p>
+              <p class="mod">Its whisper templates helped us read the trade formats</p>
+              <hr />
+              <a href="https://github.com/Exslims/MercuryTrade">Visit on GitHub</a>
+            </div>
+          </article>
+          <article class="tip" id="c-forum" role="tabpanel">
+            <div class="tip-head"><h2>Forum players</h2><p>The game</p></div>
+            <div class="tip-body">
+              <p class="prop">Used in: <b>Trade Manager, Dashboard</b></p>
+              <hr />
+              <p class="mod">Posted the real log lines and whispers our parsers are tested against</p>
+              <hr />
+              <a href="https://www.pathofexile.com/forum">Path of Exile forums</a>
+            </div>
+          </article>
+          <article class="tip" id="c-ggg" role="tabpanel">
+            <div class="tip-head"><h2>Grinding Gear Games</h2><p>The game</p></div>
+            <div class="tip-body">
+              <p class="prop">Used in: <b>everything</b></p>
+              <hr />
+              <p class="mod">Path of Exile itself</p>
+              <p class="mod">The public trade site and the developer documentation</p>
+              <hr />
+              <a href="https://www.pathofexile.com/">pathofexile.com</a> ·
+              <a href="https://www.pathofexile.com/developer/docs">Developer docs</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </main>
+
+    <footer class="foot">
+      <div class="wrap">
+        <p>
+          UberExile is a fan-made tool. It is not affiliated with or endorsed by Grinding Gear
+          Games. Path of Exile is a trademark of Grinding Gear Games.
+        </p>
+      </div>
+    </footer>
+  </body>
+</html>

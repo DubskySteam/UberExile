@@ -1,0 +1,116 @@
+// Embers drifting up behind the whole page. Scrolling stirs them (the bigger, nearer ones move
+// more), and the 'embers:burst' event throws a ring of sparks around a rectangle (deck.js sends it
+// when a card lands). Off for reduced motion; paused while the tab is hidden.
+const canvas = document.querySelector('canvas.embers');
+const ctx = canvas?.getContext('2d');
+
+if (ctx && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const COLORS = ['226,191,112', '199,119,58', '232,150,80'];
+  let w = 0;
+  let h = 0;
+  let embers = [];
+  let sparks = [];
+  let running = false;
+  let lastScroll = scrollY;
+
+  const spawn = (y) => ({
+    x: Math.random() * w,
+    y,
+    r: 0.6 + Math.random() * 1.6,
+    vy: 0.15 + Math.random() * 0.45,
+    sway: Math.random() * Math.PI * 2,
+    swaySpeed: 0.004 + Math.random() * 0.01,
+    life: 0.35 + Math.random() * 0.6,
+    color: COLORS[Math.floor(Math.random() * COLORS.length)],
+  });
+
+  // Keeps the embers already flying when the window (or a mobile toolbar) resizes.
+  const resize = () => {
+    const dpr = Math.min(devicePixelRatio || 1, 2);
+    w = canvas.clientWidth;
+    h = canvas.clientHeight;
+    canvas.width = w * dpr;
+    canvas.height = h * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const count = Math.min(110, Math.round((w * h) / 22000));
+    embers = embers.slice(0, count);
+    while (embers.length < count) embers.push(spawn(Math.random() * h));
+  };
+
+  const dot = (x, y, r, color, alpha) => {
+    ctx.beginPath();
+    ctx.fillStyle = `rgba(${color},${alpha.toFixed(3)})`;
+    ctx.shadowColor = `rgba(${color},0.8)`;
+    ctx.shadowBlur = r * 6;
+    ctx.arc(x, y, r, 0, Math.PI * 2);
+    ctx.fill();
+  };
+
+  const frame = () => {
+    if (!running) return;
+    // Capped, so a jump to an anchor doesn't send every ember round at once.
+    const scrolled = Math.max(-40, Math.min(40, scrollY - lastScroll));
+    lastScroll = scrollY;
+    ctx.clearRect(0, 0, w, h);
+    for (const e of embers) {
+      e.y -= e.vy + scrolled * (0.08 + e.r * 0.12);
+      e.sway += e.swaySpeed;
+      if (e.y < -10) Object.assign(e, spawn(h + 10));
+      else if (e.y > h + 10) Object.assign(e, spawn(-10));
+      const fade = Math.min(1, Math.max(0, e.y) / (h * 0.9)); // fade out towards the top
+      const flicker = 0.75 + Math.sin(e.sway * 3) * 0.25;
+      dot(e.x + Math.sin(e.sway) * 14, e.y, e.r, e.color, e.life * fade * flicker);
+    }
+    for (const s of sparks) {
+      s.x += s.vx;
+      s.y += s.vy;
+      s.vx *= 0.95;
+      s.vy = s.vy * 0.95 - 0.04; // they slow down and start to rise
+      s.life -= s.decay;
+      if (s.life > 0) dot(s.x, s.y, s.r, s.color, s.life);
+    }
+    sparks = sparks.filter((s) => s.life > 0);
+    requestAnimationFrame(frame);
+  };
+
+  const burst = ({ left, top, width, height }) => {
+    const cx = left + width / 2;
+    const cy = top + height / 2;
+    for (let i = 0; i < 40; i++) {
+      // A random point on the rectangle's edge, thrown outwards from the centre.
+      const t = Math.random();
+      const side = Math.floor(Math.random() * 4);
+      const x = side === 1 ? left + width : side === 3 ? left : left + t * width;
+      const y = side === 0 ? top : side === 2 ? top + height : top + t * height;
+      const len = Math.hypot(x - cx, y - cy) || 1;
+      const speed = 1.5 + Math.random() * 3.5;
+      sparks.push({
+        x,
+        y,
+        vx: ((x - cx) / len) * speed,
+        vy: ((y - cy) / len) * speed - 0.5,
+        r: 0.7 + Math.random() * 1.4,
+        life: 0.8 + Math.random() * 0.2,
+        decay: 0.012 + Math.random() * 0.02,
+        color: COLORS[Math.floor(Math.random() * COLORS.length)],
+      });
+    }
+  };
+
+  const update = () => {
+    const should = !document.hidden;
+    if (should && !running) {
+      running = true;
+      lastScroll = scrollY;
+      requestAnimationFrame(frame);
+    } else if (!should) {
+      running = false;
+    }
+  };
+
+  resize();
+  update();
+  addEventListener('resize', resize);
+  document.addEventListener('visibilitychange', update);
+  document.addEventListener('embers:burst', (e) => burst(e.detail));
+}

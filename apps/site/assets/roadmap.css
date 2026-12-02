@@ -1,0 +1,237 @@
+/* Roadmap: one row of stops on a track. Each stop draws its own segment to the next one. */
+.journey {
+  --gap: 1.25rem;
+  display: grid;
+  grid-template-columns: 1.7fr repeat(4, minmax(0, 1fr));
+  gap: var(--gap);
+  margin: 0 0 4rem;
+  padding: 0;
+  list-style: none;
+}
+
+.stop {
+  --c: var(--border);
+  position: relative;
+  padding-top: 2.4rem;
+}
+
+.stop[data-status="done"] {
+  --c: var(--accent);
+}
+
+.stop[data-status="next"] {
+  --c: var(--accent-strong);
+}
+
+.stop[data-status="planned"] {
+  --c: #6d6253;
+}
+
+.stop[data-status="blocked"] {
+  --c: var(--socket-r);
+}
+
+/* Segment from this node to the next. Done segments are solid gold and draw in; later ones dashed. */
+.stop:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: 0.55rem;
+  left: 1.1rem;
+  width: calc(100% + var(--gap) - 1.1rem);
+  height: 2px;
+  background: repeating-linear-gradient(90deg, #4a3f31 0 6px, transparent 6px 12px);
+}
+
+.stop[data-status="done"]::after {
+  background: linear-gradient(90deg, var(--accent), var(--accent-strong));
+  box-shadow: 0 0 10px #e2bf7088;
+  transform-origin: left;
+}
+
+.node {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1.1rem;
+  height: 1.1rem;
+  transform: rotate(45deg);
+  border: 2px solid var(--c);
+  background: var(--bg);
+  z-index: 1;
+}
+
+.stop[data-status="done"] .node {
+  background: var(--accent);
+  box-shadow: 0 0 14px #e2bf7099;
+}
+
+.stop[data-status="next"] .node {
+  animation: beacon 2.2s ease-out infinite;
+}
+
+@keyframes beacon {
+  0% {
+    box-shadow: 0 0 0 0 #e2bf70aa;
+  }
+  70%,
+  100% {
+    box-shadow: 0 0 0 14px #e2bf7000;
+  }
+}
+
+.when {
+  margin: 0 0 0.6rem;
+  color: var(--c);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.card {
+  height: calc(100% - 2rem);
+  padding: 1.1rem 1.2rem 1.2rem;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-top: 2px solid var(--c);
+  transition:
+    transform 220ms var(--ease-out),
+    border-color 220ms,
+    box-shadow 220ms;
+}
+
+.card:hover {
+  transform: translateY(-3px);
+  border-color: var(--c);
+  box-shadow: 0 1rem 2rem -1.25rem #000;
+}
+
+.card h2 {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 1.2rem;
+  margin-bottom: 0.6rem;
+}
+
+.points {
+  margin: 0;
+  padding-left: 1.05rem;
+  color: var(--muted);
+  font-size: 0.93rem;
+}
+
+.points > * + * {
+  margin-top: 0.3rem;
+}
+
+.card .note {
+  margin: 0.85rem 0 0;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.chips {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.4rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.chips li {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.4rem 0.55rem;
+  background: var(--panel-deep);
+  border: 1px solid var(--border);
+  color: var(--text);
+  font-size: 0.85rem;
+}
+
+.chips .icon {
+  color: var(--accent);
+}
+
+/* Load sequence: the gold track draws, then the cards rise in order. */
+.js .journey .stop[data-status="done"]::after {
+  transform: scaleX(0);
+  transition: transform 1100ms var(--ease-out) 200ms;
+}
+
+.js .journey.is-in .stop[data-status="done"]::after {
+  transform: none;
+}
+
+.js .journey .card,
+.js .journey .when {
+  opacity: 0;
+  transform: translateY(12px);
+  transition:
+    opacity 500ms var(--ease-out),
+    transform 500ms var(--ease-out);
+  transition-delay: calc(350ms + var(--i) * 140ms);
+}
+
+.js .journey.is-in .card,
+.js .journey.is-in .when {
+  opacity: 1;
+  transform: none;
+}
+
+.js .journey.is-in .card:hover {
+  transform: translateY(-3px);
+  transition-delay: 0s;
+}
+
+.ideas {
+  color: var(--muted);
+  margin: -2rem 0 4rem;
+}
+
+@media (max-width: 60rem) {
+  .journey {
+    grid-template-columns: 1fr;
+  }
+
+  .stop {
+    padding: 0 0 0 2.2rem;
+  }
+
+  .stop:not(:last-child)::after,
+  .stop[data-status="done"]::after {
+    top: 1.1rem;
+    left: 0.5rem;
+    width: 2px;
+    height: calc(100% + var(--gap) - 1.1rem);
+    background: repeating-linear-gradient(180deg, #4a3f31 0 6px, transparent 6px 12px);
+    transform-origin: top;
+  }
+
+  .stop[data-status="done"]::after {
+    background: var(--accent);
+  }
+
+  .card {
+    height: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stop[data-status="next"] .node {
+    animation: none;
+  }
+
+  .js .journey .card,
+  .js .journey .when,
+  .js .journey .stop[data-status="done"]::after {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* Shipped card: release highlights under the tool chips. */
+.chips + .points {
+  margin-top: 0.9rem;
+}
