@@ -1,0 +1,292 @@
+/* FAQ: topics in a side rail (a row on narrow screens), questions as tooltip-framed <details>
+   panels whose socket fills when open. The filter box exists only with JS (faq.js); without JS
+   the page is the same panels, all reachable from the topic links. */
+.faq-layout {
+  display: grid;
+  grid-template-columns: 15rem minmax(0, 1fr);
+  gap: 3.5rem;
+  align-items: start;
+  padding-bottom: 5rem;
+}
+
+.faq-side {
+  position: sticky;
+  top: 1.5rem;
+}
+
+/* Filter */
+.faq-filter {
+  position: relative;
+  margin-bottom: 1.25rem;
+}
+
+.faq-filter .icon {
+  position: absolute;
+  top: 1.35rem;
+  left: 0.75rem;
+  width: 1.05rem;
+  height: 1.05rem;
+  translate: 0 -50%;
+  color: var(--muted);
+  pointer-events: none;
+}
+
+.faq-filter input {
+  width: 100%;
+  height: 2.7rem;
+  padding: 0 0.8rem 0 2.35rem;
+  border: 1px solid var(--border);
+  border-radius: 2px;
+  background: var(--panel-deep);
+  color: var(--text);
+  font: inherit;
+}
+
+.faq-filter input::placeholder {
+  color: var(--muted);
+}
+
+.faq-filter input:focus {
+  border-color: var(--accent);
+}
+
+.faq-note {
+  min-height: 1.2em;
+  margin: 0.4rem 0 0;
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+
+/* Topic rail */
+.topics ul {
+  margin: 0;
+  padding: 0;
+  border-left: 1px solid var(--border);
+  list-style: none;
+}
+
+.topics a {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-left: -1px;
+  padding: 0.5rem 0.8rem;
+  border-left: 2px solid transparent;
+  color: var(--muted);
+  text-decoration: none;
+  transition:
+    color 200ms,
+    border-color 200ms,
+    opacity 200ms;
+}
+
+.topics a:hover {
+  color: var(--text);
+}
+
+.topics a[aria-current="true"] {
+  border-left-color: var(--accent-strong);
+  background: linear-gradient(90deg, #c8a45a14, transparent);
+  color: var(--accent-strong);
+}
+
+.topics .icon {
+  width: 1.1rem;
+  height: 1.1rem;
+}
+
+.topics .count {
+  margin-left: auto;
+  color: var(--muted);
+  font-size: 0.8rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.topics a.is-empty {
+  opacity: 0.4;
+}
+
+/* Topics and questions */
+.faq {
+  max-width: var(--measure);
+  interpolate-size: allow-keywords;
+}
+
+.topic {
+  scroll-margin-top: 1.5rem;
+}
+
+.topic + .topic {
+  margin-top: 2.75rem;
+}
+
+.topic h2 {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 0 0 1rem;
+  font-size: 1.5rem;
+}
+
+.topic h2 .icon {
+  width: 1.35rem;
+  height: 1.35rem;
+  color: var(--unique);
+}
+
+.q {
+  margin-bottom: 0.6rem;
+  border: 1px solid var(--border);
+  background: var(--panel);
+  scroll-margin-top: 1.5rem;
+  transition: border-color 200ms;
+}
+
+.q:hover,
+.q[open] {
+  border-color: var(--frame);
+}
+
+.q[open] {
+  background: linear-gradient(180deg, var(--unique-band), var(--panel) 4.5rem);
+}
+
+.q summary {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 0.95rem 1.1rem;
+  font: 600 1.1rem var(--serif);
+  list-style: none;
+  cursor: pointer;
+}
+
+.q summary::-webkit-details-marker {
+  display: none;
+}
+
+/* The socket: empty when closed, filled gold when open. */
+.q summary::before {
+  content: "";
+  flex: none;
+  width: 0.7rem;
+  height: 0.7rem;
+  rotate: 45deg;
+  border: 1.5px solid #8a6d44;
+  background: var(--panel-deep);
+  transition:
+    background-color 220ms,
+    border-color 220ms,
+    box-shadow 220ms;
+}
+
+.q summary::after {
+  content: "";
+  flex: none;
+  width: 0.45rem;
+  height: 0.45rem;
+  margin-left: auto;
+  border-right: 2px solid var(--muted);
+  border-bottom: 2px solid var(--muted);
+  rotate: 45deg;
+  translate: 0 -0.15rem;
+  transition: rotate 260ms var(--ease-out);
+}
+
+.q summary:hover,
+.q[open] summary {
+  color: var(--accent-strong);
+}
+
+.q[open] summary::before {
+  border-color: var(--accent-strong);
+  background: var(--accent-strong);
+  box-shadow: 0 0 10px #e2bf7099;
+}
+
+.q[open] summary::after {
+  rotate: 225deg;
+  translate: 0 0.1rem;
+}
+
+/* Open and close animate their height where the browser can (::details-content). */
+.q::details-content {
+  block-size: 0;
+  overflow: clip;
+  transition:
+    block-size 300ms var(--ease-out),
+    content-visibility 300ms allow-discrete;
+}
+
+.q[open]::details-content {
+  block-size: auto;
+}
+
+.a {
+  padding: 0 1.25rem 1.15rem 2.65rem;
+  color: var(--muted);
+}
+
+.a p,
+.a ul {
+  margin: 0.65rem 0 0;
+}
+
+.a > :first-child {
+  margin-top: 0;
+}
+
+.a b {
+  color: var(--text);
+}
+
+.faq-empty {
+  color: var(--muted);
+}
+
+@media (max-width: 56rem) {
+  .faq-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2rem;
+  }
+
+  .faq-side {
+    position: static;
+  }
+
+  /* Topics become one row that scrolls sideways. */
+  .topics ul {
+    display: flex;
+    gap: 0.5rem;
+    margin-inline: -1.25rem;
+    padding: 0 1.25rem 0.3rem;
+    overflow-x: auto;
+    border-left: 0;
+    scrollbar-width: none;
+  }
+
+  .topics a {
+    flex: none;
+    margin: 0;
+    padding: 0.4rem 0.8rem;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+
+  .topics a[aria-current="true"] {
+    border-color: var(--accent-strong);
+  }
+
+  .a {
+    padding-left: 1.1rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .q::details-content,
+  .q summary::before,
+  .q summary::after {
+    transition: none;
+  }
+}

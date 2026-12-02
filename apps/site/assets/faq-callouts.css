@@ -1,0 +1,177 @@
+/* FAQ callouts for the two answers players need most: what UberExile does and never does in the
+   game, and the Windows SmartScreen warning drawn as a sketch of the dialog with numbered steps. */
+.callout {
+  position: relative;
+  margin: 1rem 0 0;
+  padding: 1rem 1.1rem;
+  border: 1px solid var(--frame);
+  background: var(--panel-deep);
+}
+
+/* Corner studs, like the item tooltips. */
+.callout::before,
+.callout::after {
+  content: "";
+  position: absolute;
+  top: -4px;
+  width: 7px;
+  height: 7px;
+  rotate: 45deg;
+  background: var(--unique);
+}
+
+.callout::before {
+  left: -4px;
+}
+
+.callout::after {
+  right: -4px;
+}
+
+/* Does / never */
+.rules-callout {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem 1.75rem;
+}
+
+.rules-callout h3 {
+  margin: 0 0 0.45rem;
+  font: 600 1rem var(--serif);
+}
+
+.does h3 {
+  color: var(--socket-g);
+}
+
+.never h3 {
+  color: var(--socket-r);
+}
+
+.a .rules-callout ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.92rem;
+}
+
+.rules-callout li {
+  position: relative;
+  padding-left: 1.3rem;
+  color: var(--text);
+}
+
+.rules-callout li + li {
+  margin-top: 0.35rem;
+}
+
+/* A tick for "does", a cross for "never", drawn with borders. */
+.rules-callout li::before {
+  content: "";
+  position: absolute;
+  top: 0.45em;
+  left: 0.15rem;
+  width: 0.35rem;
+  height: 0.6rem;
+  rotate: 45deg;
+  border-right: 2px solid var(--socket-g);
+  border-bottom: 2px solid var(--socket-g);
+}
+
+.never li::before {
+  top: 0.65em;
+  left: 0;
+  width: 0.7rem;
+  height: 0;
+  border: 0;
+  border-top: 2px solid var(--socket-r);
+}
+
+.never li::after {
+  content: "";
+  position: absolute;
+  top: 0.65em;
+  left: 0;
+  width: 0.7rem;
+  border-top: 2px solid var(--socket-r);
+  rotate: -45deg;
+}
+
+/* SmartScreen */
+.smartscreen {
+  display: grid;
+  gap: 0.75rem;
+  justify-items: start;
+}
+
+.dialog {
+  width: min(100%, 23rem);
+  padding: 0.9rem 1rem 1rem;
+  background: #1f4372;
+  color: #f2f5fa;
+  font-size: 0.85rem;
+  box-shadow: 0 0.75rem 2rem -1rem #000;
+}
+
+.dialog p {
+  margin: 0;
+}
+
+.dialog .dialog-title {
+  font-size: 1.15rem;
+  font-weight: 600;
+}
+
+.dialog .dialog-text {
+  margin-top: 0.35rem;
+  color: #d3dcea;
+}
+
+.dialog .dialog-more,
+.dialog .dialog-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+}
+
+.dialog .dialog-actions {
+  justify-content: flex-end;
+}
+
+.dialog-link {
+  text-decoration: underline;
+}
+
+.dialog-btn {
+  padding: 0.25rem 0.9rem;
+  border: 1px solid #9fb4d3;
+  color: #f2f5fa;
+}
+
+.dialog-btn.is-go {
+  border-color: var(--accent-strong);
+  box-shadow: 0 0 0 2px #e2bf7055;
+}
+
+.step {
+  display: inline-grid;
+  place-items: center;
+  width: 1.35rem;
+  height: 1.35rem;
+  border-radius: 50%;
+  background: var(--accent-strong);
+  color: var(--bg);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.smartscreen figcaption {
+  color: var(--text);
+}
+
+@media (max-width: 40rem) {
+  .rules-callout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
