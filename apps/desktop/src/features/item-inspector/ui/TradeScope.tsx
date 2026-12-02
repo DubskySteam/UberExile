@@ -2,10 +2,7 @@
 // the item class; base, item level and level requirement are opt-in.
 import type { ParsedItem } from '@uberexile/domain/item';
 import { baseTypeKnown, type TradeSearchOptions } from '@uberexile/domain/market';
-import { cn } from '@/shared/ui';
-
-const numberClass =
-  'w-14 rounded border border-border bg-panel-2 px-1.5 py-0.5 text-right font-mono disabled:opacity-50';
+import { Checkbox, cn, Input } from '@/shared/ui';
 
 /** Whole levels from 1; empty or invalid → null (no filter). */
 const toNumber = (v: string): number | null => {
@@ -29,16 +26,17 @@ function Toggle({
   children?: React.ReactNode;
 }) {
   return (
-    <label className={cn('flex items-center gap-1.5', disabled && 'text-muted')} title={title}>
-      <input
-        type="checkbox"
-        checked={checked}
-        disabled={disabled}
-        onChange={(e) => onChange(e.target.checked)}
-      />
-      {label}
+    <Checkbox
+      size="sm"
+      label={label}
+      className={cn(disabled && 'text-muted')}
+      title={title}
+      checked={checked}
+      disabled={disabled}
+      onChange={(e) => onChange(e.target.checked)}
+    >
       {children}
-    </label>
+    </Checkbox>
   );
 }
 
@@ -71,14 +69,16 @@ export function TradeScope({
         checked={ilvl.enabled}
         onChange={(enabled) => set({ ilvl: { ...ilvl, enabled } })}
       >
-        <input
+        <Input
           type="number"
+          size="sm"
+          width="w-14"
           min={1}
           step={1}
           value={ilvl.min ?? ''}
           disabled={!ilvl.enabled}
           onChange={(e) => set({ ilvl: { ...ilvl, min: toNumber(e.target.value) } })}
-          className={numberClass}
+          className="text-right font-mono"
           aria-label="Minimum item level"
         />
       </Toggle>
@@ -87,14 +87,16 @@ export function TradeScope({
         checked={reqLevel.enabled}
         onChange={(enabled) => set({ reqLevel: { ...reqLevel, enabled } })}
       >
-        <input
+        <Input
           type="number"
+          size="sm"
+          width="w-14"
           min={1}
           step={1}
           value={reqLevel.max ?? ''}
           disabled={!reqLevel.enabled}
           onChange={(e) => set({ reqLevel: { ...reqLevel, max: toNumber(e.target.value) } })}
-          className={numberClass}
+          className="text-right font-mono"
           aria-label="Maximum required level"
         />
       </Toggle>

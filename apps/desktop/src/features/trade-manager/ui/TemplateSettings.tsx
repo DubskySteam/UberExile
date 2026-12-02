@@ -36,14 +36,14 @@ export function TemplateSettings() {
         <span>Reply templates</span>
         {settings.replies.map((r) => (
           <div key={r.id} className="flex gap-2">
-            <div className="w-32 shrink-0">
-              <Input
-                value={r.label}
-                maxLength={40}
-                aria-label="Button label"
-                onChange={(e) => editReply(r.id, { label: e.target.value })}
-              />
-            </div>
+            <Input
+              width="w-32"
+              className="shrink-0"
+              value={r.label}
+              maxLength={40}
+              aria-label="Button label"
+              onChange={(e) => editReply(r.id, { label: e.target.value })}
+            />
             <Input
               className="min-w-0 flex-1"
               value={r.text}

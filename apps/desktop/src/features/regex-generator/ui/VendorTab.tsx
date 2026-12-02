@@ -45,17 +45,16 @@ function Chips({
         </Button>
       ))}
       {custom && (
-        <span className="w-20">
-          <Input
-            type="number"
-            min={0}
-            max={custom.max}
-            aria-label={custom.label}
-            placeholder="other"
-            value={value || ''}
-            onChange={(e) => onChange(clampInt(e.target.value, 0, custom.max))}
-          />
-        </span>
+        <Input
+          width="w-20"
+          type="number"
+          min={0}
+          max={custom.max}
+          aria-label={custom.label}
+          placeholder="other"
+          value={value || ''}
+          onChange={(e) => onChange(clampInt(e.target.value, 0, custom.max))}
+        />
       )}
     </div>
   );

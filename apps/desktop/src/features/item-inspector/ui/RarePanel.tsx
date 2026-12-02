@@ -4,7 +4,7 @@ import { Loader2, Search } from 'lucide-react';
 import { useState } from 'react';
 import { TRADE_LANES } from '@/core/net';
 import { formatAge } from '@/shared/lib/time';
-import { Button, cn } from '@/shared/ui';
+import { Button, Checkbox, cn, Input } from '@/shared/ui';
 import { formatChaos } from '../format';
 import type { InspectedItem } from '../recent-items';
 import type { PopupTrade } from '../state';
@@ -58,8 +58,8 @@ function RowEditor({
     <ul className="flex flex-col gap-1">
       {rows.map((r, i) => (
         <li key={`${r.statId}:${r.text}`} className="flex items-center gap-2 text-sm">
-          <input
-            type="checkbox"
+          <Checkbox
+            size="sm"
             checked={r.enabled}
             onChange={(e) => set(i, { enabled: e.target.checked })}
             aria-label={`Use ${r.text}`}
@@ -71,15 +71,17 @@ function RowEditor({
             )}
           </span>
           {r.value !== null && (
-            <input
+            <Input
               type="number"
+              size="sm"
+              width="w-20"
               step="any"
               value={r.min ?? ''}
               placeholder="min"
               onChange={(e) =>
                 set(i, { min: e.target.value === '' ? null : Number(e.target.value) })
               }
-              className="w-20 rounded border border-border bg-panel-2 px-1.5 py-0.5 text-right font-mono"
+              className="text-right font-mono"
               aria-label={`Minimum for ${r.text}`}
             />
           )}

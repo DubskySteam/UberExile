@@ -1,10 +1,12 @@
 // Settings → Item Inspector: popup timeout and clipboard-watch mode.
+import { useId } from 'react';
 import { useFeatureSettings } from '@/core/settings';
-import { Checkbox, Segmented } from '@/shared/ui';
+import { Checkbox, Input, Segmented } from '@/shared/ui';
 import { type InspectorSettings, inspectorSettingsOwner } from '../settings';
 
 export function InspectorSettingsPanel() {
   const [settings, update] = useFeatureSettings(inspectorSettingsOwner);
+  const secondsId = useId();
   return (
     <div className="flex flex-col gap-2 text-sm">
       <div className="flex flex-wrap items-center gap-2">
@@ -49,10 +51,13 @@ export function InspectorSettingsPanel() {
       <p className="pl-6 text-xs text-muted">
         Only while the game is focused. Copied text that is not an item is ignored.
       </p>
-      <label className="flex items-center gap-2">
-        Close the price popup after
-        <input
+      <div className="flex items-center gap-2">
+        <label htmlFor={secondsId}>Close the price popup after</label>
+        <Input
+          id={secondsId}
           type="number"
+          size="sm"
+          width="w-16"
           min={0}
           max={120}
           value={settings.popupSeconds}
@@ -60,10 +65,9 @@ export function InspectorSettingsPanel() {
             const n = Math.round(Number(e.target.value));
             if (Number.isFinite(n) && n >= 0 && n <= 120) update({ popupSeconds: n });
           }}
-          className="w-16 rounded border border-border bg-bg px-2 py-0.5 outline-none focus:border-accent"
         />
         seconds (0 = only Esc / ✕)
-      </label>
+      </div>
     </div>
   );
 }

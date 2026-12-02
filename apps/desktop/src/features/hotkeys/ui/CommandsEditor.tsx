@@ -6,7 +6,7 @@ import {
 } from '@uberexile/domain/chat';
 import { Plus, Trash2 } from 'lucide-react';
 import { useFeatureSettings, useSettings } from '@/core/settings';
-import { Button, Card, cn, Input } from '@/shared/ui';
+import { Button, Card, Input } from '@/shared/ui';
 import { commandActionId, newCommandId } from '../commands';
 import { type CustomCommand, hotkeysSettingsOwner, MAX_CUSTOM_COMMANDS } from '../settings';
 
@@ -50,18 +50,18 @@ export function CommandsEditor() {
           return (
             <li key={c.id} className="flex flex-col gap-1">
               <div className="flex flex-wrap items-center gap-2">
-                <div className="w-40">
-                  <Input
-                    aria-label="Label"
-                    placeholder="Label"
-                    maxLength={40}
-                    value={c.label}
-                    onChange={(e) => edit(c.id, { label: e.target.value })}
-                  />
-                </div>
+                <Input
+                  width="w-40"
+                  aria-label="Label"
+                  placeholder="Label"
+                  maxLength={40}
+                  value={c.label}
+                  onChange={(e) => edit(c.id, { label: e.target.value })}
+                />
                 <Input
                   aria-label="Command"
-                  className={cn('min-w-56 flex-1 font-mono', problem && 'border-danger')}
+                  invalid={problem !== null}
+                  className="min-w-56 flex-1 font-mono"
                   placeholder="/hideout"
                   maxLength={400}
                   value={c.command}

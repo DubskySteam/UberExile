@@ -3,7 +3,7 @@ export { Button } from './Button';
 export { Card } from './Card';
 export { cn } from './cn';
 export { EmptyState } from './EmptyState';
-export { Checkbox, Field, Input, Select, Toggle } from './form';
+export { Checkbox, Field, Input, Select, Slider, Textarea, Toggle } from './form';
 export { NavItem } from './NavItem';
 export { PageLayout } from './PageLayout';
 export { Segmented, type SegmentedOption } from './Segmented';

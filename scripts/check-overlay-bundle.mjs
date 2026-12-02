@@ -7,8 +7,13 @@ import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { entryBytes } from './lib/bundle.mjs';
 
-/** Raw JS bytes the overlay entry may load (React + react-dom ≈ 190 KB). Raise only with a reason. */
-export const OVERLAY_BUDGET = 300 * 1024;
+/**
+ * Raw JS bytes the overlay entry may load. Raise only with a reason. With React + react-dom
+ * (≈ 190 KB) and the widgets of all eight tools the overlay measured ≈ 295 KB; 350 KB leaves room
+ * for a widget or two, while a leak of main-window or domain-barrel code (≈ 100 KB and up) still
+ * trips it.
+ */
+export const OVERLAY_BUDGET = 350 * 1024;
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const dist = join(root, 'apps/desktop/dist');
