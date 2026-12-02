@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 40" width="1280" height="40" role="img" aria-labelledby="t d">
+  <title id="t">Divider</title>
+  <desc id="d">A thin gold rule</desc>
+  <defs>
+    <linearGradient id="l" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#c8a45a" stop-opacity="0"/><stop offset="1" stop-color="#c8a45a" stop-opacity="0.6"/>
+    </linearGradient>
+    <linearGradient id="r" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#c8a45a" stop-opacity="0.6"/><stop offset="1" stop-color="#c8a45a" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect x="240" y="19.5" width="370" height="1" fill="url(#l)"/>
+  <rect x="670" y="19.5" width="370" height="1" fill="url(#r)"/>
+  <polygon points="640.00,7.00 651.26,13.50 651.26,26.50 640.00,33.00 628.74,26.50 628.74,13.50" fill="none" stroke="#c8a45a" stroke-width="1.5"/>
+  <polygon points="640.00,15.50 643.90,17.75 643.90,22.25 640.00,24.50 636.10,22.25 636.10,17.75" fill="#c8a45a"/>
+  <circle cx="620" cy="20" r="1.6" fill="#c8a45a" opacity="0.7"/>
+  <circle cx="660" cy="20" r="1.6" fill="#c8a45a" opacity="0.7"/>
+</svg>
