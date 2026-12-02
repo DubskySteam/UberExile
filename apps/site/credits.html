@@ -9,12 +9,14 @@
     <link rel="stylesheet" href="assets/site.css" />
     <link rel="stylesheet" href="assets/tooltip.css" />
     <link rel="stylesheet" href="assets/credits.css" />
+    <link rel="stylesheet" href="assets/credits-sky.css" />
     <script>
       document.documentElement.classList.add('js');
     </script>
     <script src="assets/project.js" defer></script>
     <script src="assets/site.js" defer></script>
     <script src="assets/ui.js" defer></script>
+    <script src="assets/credits.js" defer></script>
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
@@ -36,11 +38,12 @@
         <h1>Credits and inspirations</h1>
         <p>
           UberExile stands on years of work by the Path of Exile community. Every node is a
-          project whose formulas, data or ideas we built on. Pick one to see what we owe it.
+          project whose formulas, data or ideas we built on; the larger ones are those we lean on
+          most. Pick one to see what we owe it.
         </p>
       </div>
 
-      <div class="constellation" data-switcher data-autoplay="7000">
+      <div class="constellation" data-switcher data-activate="click" data-autoplay="7000">
         <div class="tree" data-tree data-reveal role="tablist" aria-label="Credits">
           <svg viewBox="0 0 1000 740" preserveAspectRatio="none" aria-hidden="true"></svg>
           <span class="keystone" data-node="ux" style="--x: 500; --y: 350" aria-hidden="true"><span class="dot"><img src="assets/icon-128.png" alt="" /></span><span class="label">UberExile</span></span>
@@ -48,18 +51,18 @@
           <span class="hub" data-node="data" data-parent="ux" style="--x: 700; --y: 215" aria-hidden="true"><span class="dot"></span><span class="label">Game data</span></span>
           <span class="hub" data-node="tools" data-parent="ux" style="--x: 300; --y: 505" aria-hidden="true"><span class="dot"></span><span class="label">Showed the way</span></span>
           <span class="hub" data-node="game" data-parent="ux" style="--x: 700; --y: 505" aria-hidden="true"><span class="dot"></span><span class="label">The game</span></span>
-          <button type="button" data-node="siveran" data-parent="formulas" role="tab" aria-controls="c-siveran" aria-selected="true" style="--x: 85; --y: 215"><span class="dot"></span><span class="label">Siveran's calculator</span></button>
+          <button type="button" class="notable" data-node="siveran" data-parent="formulas" role="tab" aria-controls="c-siveran" aria-selected="true" style="--x: 85; --y: 215"><span class="dot"></span><span class="label">Siveran's calculator</span></button>
           <button type="button" data-node="vendor" data-parent="formulas" role="tab" aria-controls="c-vendor" style="--x: 150; --y: 80"><span class="dot"></span><span class="label">poe-vendor-string</span></button>
           <button type="button" data-node="stash" data-parent="formulas" role="tab" aria-controls="c-stash" style="--x: 330; --y: 45"><span class="dot"></span><span class="label">poe-stash-regex-search</span></button>
           <button type="button" data-node="vhpg" data-parent="formulas" role="tab" aria-controls="c-vhpg" style="--x: 150; --y: 350"><span class="dot"></span><span class="label">VHPG Regex Stash</span></button>
           <button type="button" data-node="wiki" data-parent="data" role="tab" aria-controls="c-wiki" style="--x: 670; --y: 45"><span class="dot"></span><span class="label">PoE Wiki</span></button>
           <button type="button" data-node="poedb" data-parent="data" role="tab" aria-controls="c-poedb" style="--x: 850; --y: 80"><span class="dot"></span><span class="label">poedb</span></button>
-          <button type="button" data-node="repoe" data-parent="data" role="tab" aria-controls="c-repoe" style="--x: 915; --y: 215"><span class="dot"></span><span class="label">RePoE</span></button>
-          <button type="button" data-node="ninja" data-parent="data" role="tab" aria-controls="c-ninja" style="--x: 850; --y: 350"><span class="dot"></span><span class="label">poe.ninja</span></button>
-          <button type="button" data-node="apt" data-parent="tools" role="tab" aria-controls="c-apt" style="--x: 127; --y: 529"><span class="dot"></span><span class="label">Awakened PoE Trade</span></button>
+          <button type="button" class="notable" data-node="repoe" data-parent="data" role="tab" aria-controls="c-repoe" style="--x: 915; --y: 215"><span class="dot"></span><span class="label">RePoE</span></button>
+          <button type="button" class="notable" data-node="ninja" data-parent="data" role="tab" aria-controls="c-ninja" style="--x: 850; --y: 350"><span class="dot"></span><span class="label">poe.ninja</span></button>
+          <button type="button" class="notable" data-node="apt" data-parent="tools" role="tab" aria-controls="c-apt" style="--x: 127; --y: 529"><span class="dot"></span><span class="label">Awakened PoE Trade</span></button>
           <button type="button" data-node="mercury" data-parent="tools" role="tab" aria-controls="c-mercury" style="--x: 234; --y: 667"><span class="dot"></span><span class="label">MercuryTrade</span></button>
           <button type="button" data-node="forum" data-parent="game" role="tab" aria-controls="c-forum" style="--x: 766; --y: 667"><span class="dot"></span><span class="label">Forum players</span></button>
-          <button type="button" data-node="ggg" data-parent="game" role="tab" aria-controls="c-ggg" style="--x: 873; --y: 529"><span class="dot"></span><span class="label">Grinding Gear Games</span></button>
+          <button type="button" class="notable" data-node="ggg" data-parent="game" role="tab" aria-controls="c-ggg" style="--x: 873; --y: 529"><span class="dot"></span><span class="label">Grinding Gear Games</span></button>
         </div>
 
         <div class="panels credit-panels">

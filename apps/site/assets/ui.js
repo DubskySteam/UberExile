@@ -1,5 +1,5 @@
-// Page behaviour shared by all pages: reveal on scroll, tab switchers (tools deck, credits tree),
-// and the credits tree lines. Pages stay usable without JS (html.js gates the hidden states).
+// Page behaviour shared by all pages: reveal on scroll and tab switchers (tools deck, credits
+// tree). Pages stay usable without JS (html.js gates the hidden states).
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 function onceVisible(el, fn, threshold = 0.2) {
@@ -64,12 +64,11 @@ function setupSwitcher(root) {
       stop();
       activate(i);
     });
-    if (root.dataset.activate !== 'click') {
-      tab.addEventListener('pointerenter', () => {
-        stop();
-        activate(i);
-      });
-    }
+    // Pointing at a tab pauses autoplay; it also switches, unless only a click should.
+    tab.addEventListener('pointerenter', () => {
+      stop();
+      if (root.dataset.activate !== 'click') activate(i);
+    });
     tab.addEventListener('focus', () => {
       if (index !== i) activate(i);
     });
@@ -101,40 +100,5 @@ function setupSwitcher(root) {
   });
 }
 
-/** Credits tree: draws a line from each node to its parent, lights the path to the active node. */
-function setupTree(tree) {
-  const svg = tree.querySelector('svg');
-  const nodes = new Map([...tree.querySelectorAll('[data-node]')].map((n) => [n.dataset.node, n]));
-  const pos = (n) => {
-    const s = getComputedStyle(n);
-    return [Number(s.getPropertyValue('--x')), Number(s.getPropertyValue('--y'))];
-  };
-  const depth = (n) => (n.dataset.parent ? 1 + depth(nodes.get(n.dataset.parent)) : 0);
-  const lines = new Map();
-  for (const [id, n] of nodes) {
-    const parent = nodes.get(n.dataset.parent);
-    n.style.setProperty('--d', depth(n));
-    if (!parent) continue;
-    const [x1, y1] = pos(parent);
-    const [x2, y2] = pos(n);
-    const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
-    for (const [k, v] of Object.entries({ x1, y1, x2, y2, pathLength: 1 })) line.setAttribute(k, v);
-    line.style.setProperty('--d', depth(n));
-    svg.append(line);
-    lines.set(id, line);
-  }
-  (tree.closest('[data-switcher]') ?? tree).addEventListener('switch', (e) => {
-    for (const l of lines.values()) l.classList.remove('is-lit');
-    for (const n of nodes.values()) n.classList.remove('is-lit');
-    let n = nodes.get(e.detail.dataset.node);
-    while (n) {
-      n.classList.add('is-lit');
-      lines.get(n.dataset.node)?.classList.add('is-lit');
-      n = nodes.get(n.dataset.parent);
-    }
-  });
-}
-
 setupReveal();
-for (const tree of document.querySelectorAll('[data-tree]')) setupTree(tree);
 for (const root of document.querySelectorAll('[data-switcher]')) setupSwitcher(root);
