@@ -6,7 +6,7 @@ import { DEFAULT_TRADE_SETTINGS } from './settings';
 import { INITIAL_TRADE_STATE } from './state';
 import { activateTrades, type TradeDeps, tradeStore } from './store';
 
-const chime = vi.fn();
+const play = vi.fn();
 
 function fakeDeps(now: () => number = Date.now): TradeDeps {
   return {
@@ -15,7 +15,7 @@ function fakeDeps(now: () => number = Date.now): TradeDeps {
     ownName: () => '',
     now,
     sendChat: async () => {},
-    attention: { chime, flash: () => {} },
+    attention: { play, flash: () => {} },
   };
 }
 
@@ -65,12 +65,12 @@ describe('trade-manager store', () => {
   it('a new incoming whisper plays the chime once; a duplicate does not', () => {
     const { ctx, emit } = fakeContext();
     const stop = activateTrades(ctx, fakeDeps(), ledger());
-    chime.mockClear();
+    play.mockClear();
     emit({ type: 'whisper.received', player: 'Bob', guild: null, text: WHISPER });
     emit({ type: 'whisper.received', player: 'Bob', guild: null, text: WHISPER });
     emit({ type: 'whisper.sent', player: 'Bob', guild: null, text: WHISPER });
     stop();
-    expect(chime).toHaveBeenCalledOnce();
+    expect(play).toHaveBeenCalledExactlyOnceWith('chime', 0.6);
   });
 
   it('the disposer unsubscribes every handler', () => {

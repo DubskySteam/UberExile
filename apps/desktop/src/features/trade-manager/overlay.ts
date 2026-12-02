@@ -9,9 +9,11 @@ export const overlay: FeatureOverlay = {
     {
       id: 'panel',
       title: 'Trades',
+      description: 'Open trade whispers as cards with invite, trade and reply buttons.',
       Component: TradePanel,
       defaultEnabled: true,
       defaultPosition: { x: 0.02, y: 0.2 },
+      previewSize: { width: 0.15, height: 0.24 },
     },
   ],
 };

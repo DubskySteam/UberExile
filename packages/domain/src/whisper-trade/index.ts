@@ -10,8 +10,6 @@ export {
 export { currencyId, currencyName } from './currency';
 export {
   appendHistory,
-  type DailyTotal,
-  dailyTotals,
   type HistoryEntry,
   localDay,
   MAX_HISTORY,
@@ -32,4 +30,13 @@ export {
 } from './lifecycle';
 export { logEventToTradeInput } from './log-input';
 export { parseTradeWhisper } from './parse-whisper';
+export {
+  type CurrencyAmount,
+  type DayTotals,
+  recentDays,
+  startOfDay,
+  type TradeTotals,
+  totalsByDay,
+  totalsSince,
+} from './stats';
 export type { Price, StashPosition, TradeRequest } from './types';

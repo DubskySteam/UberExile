@@ -1,7 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
   appendHistory,
-  dailyTotals,
   type HistoryEntry,
   localDay,
   MAX_HISTORY,
@@ -21,7 +20,6 @@ const item = (amount: number, currency: string) =>
     `Hi, I would like to buy your Goldrim Leather Cap listed for ${amount} ${currency} in Standard (stash tab "x"; position: left 1, top 1)`,
   );
 const UNPRICED = req('Hi, I would like to buy your Goldrim Leather Cap in Standard');
-const BULK = req("Hi, I'd like to buy your 100 Chaos Orb for my 1.5 Divine Orb in Standard.");
 
 const entry = (
   id: string,
@@ -29,9 +27,6 @@ const entry = (
   finishedAt: number,
   direction: TradeDirection = 'incoming',
 ): HistoryEntry => ({ id, direction, player: 'Bob', request, finishedAt });
-
-// Fixed day keys so the test doesn't depend on the machine's time zone.
-const dayKey = (ms: number) => (ms < 1000 ? '2026-11-20' : '2026-11-21');
 
 describe('appendHistory', () => {
   it('adds newest first and skips known ids', () => {
@@ -51,32 +46,7 @@ describe('appendHistory', () => {
   });
 });
 
-describe('dailyTotals', () => {
-  it('sums per day and currency; earned = incoming, spent = outgoing', () => {
-    const totals = dailyTotals(
-      [
-        entry('1', item(10, 'chaos'), 5),
-        entry('2', item(2.5, 'chaos'), 6),
-        entry('3', item(1, 'divine'), 7),
-        entry('4', item(4, 'chaos'), 8, 'outgoing'),
-        entry('5', BULK, 2000),
-        entry('6', UNPRICED, 2001),
-        entry('7', item(3, 'chaos'), 2002),
-      ],
-      dayKey,
-    );
-    expect(totals).toEqual([
-      { day: '2026-11-21', currency: 'chaos', earned: 3, spent: 0, trades: 1 },
-      { day: '2026-11-21', currency: 'divine', earned: 1.5, spent: 0, trades: 1 },
-      { day: '2026-11-20', currency: 'chaos', earned: 12.5, spent: 4, trades: 3 },
-      { day: '2026-11-20', currency: 'divine', earned: 1, spent: 0, trades: 1 },
-    ]);
-  });
-
-  it('empty history → no totals', () => {
-    expect(dailyTotals([])).toEqual([]);
-  });
-
+describe('localDay', () => {
   it('localDay formats the local calendar day', () => {
     expect(localDay(new Date(2026, 0, 5, 23, 59).getTime())).toBe('2026-01-05');
   });

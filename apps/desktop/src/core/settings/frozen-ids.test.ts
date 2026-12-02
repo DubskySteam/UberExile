@@ -35,7 +35,7 @@ describe('frozen settings identifiers', () => {
   });
 
   it('keeps the theme ids', () => {
-    expect(THEME_IDS).toEqual(['ember', 'abyss', 'void']);
+    expect(THEME_IDS).toEqual(['ember', 'abyss', 'void', 'blossom', 'verdant', 'crimson']);
   });
 
   it('gives every app settings key to exactly one fragment', () => {
