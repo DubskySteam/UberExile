@@ -1,0 +1,1 @@
+- Three new colour themes: Blossom (rosy pink), Verdant (forest green) and Crimson (blood red). Pick one under Settings → General; the overlay follows.
