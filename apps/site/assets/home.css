@@ -65,19 +65,29 @@
   margin: 0.85rem 0 0;
 }
 
-/* Help band */
+/* Closing call: help on Discord, centred under a last pool of ember light. */
 .help {
   display: flex;
-  flex-wrap: wrap;
+  flex-direction: column;
   align-items: center;
-  justify-content: space-between;
-  gap: 1.5rem;
+  gap: 1.25rem;
+  padding-block: 2rem 1rem;
+  text-align: center;
+}
+
+#help::before {
+  content: "";
+  position: absolute;
+  inset: -2rem 0 -6rem;
+  z-index: -1;
+  background: radial-gradient(35% 45% at 50% 50%, #c7773a1f, transparent 70%);
+  pointer-events: none;
 }
 
 .help p {
   color: var(--muted);
-  margin: 0.5rem 0 0;
-  max-width: 42rem;
+  margin: 0;
+  max-width: 38rem;
 }
 
 /* The app window: framed like the showcase stage, turned away to the right and running past the
@@ -94,7 +104,7 @@
   inset: 5% -30% -35% -15%;
   z-index: -1;
   background:
-    radial-gradient(45% 40% at 40% 80%, #c7773a3d, transparent 70%),
+    radial-gradient(45% 36% at 40% 62%, #c7773a3d, transparent 70%),
     radial-gradient(30% 30% at 20% 30%, #e2bf7012, transparent 70%);
   pointer-events: none;
 }

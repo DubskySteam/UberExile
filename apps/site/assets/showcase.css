@@ -1,8 +1,21 @@
 /* Home: sections, and the tools showcase. The tools are a hand of cards (the tablist); playing one
-   puts its screenshot on the stage, a large framed view that tilts towards the pointer (deck.js). */
+   puts its screenshot on the stage, a large framed view that tilts towards the pointer (deck.js).
+   Sections have no rules or bands between them: one background, with ember light pooled behind
+   the stage, so the page reads as one scroll. */
 .section {
-  padding-block: 5rem;
-  border-top: 1px solid var(--border);
+  position: relative;
+  padding-block: 4.5rem;
+}
+
+#tools::before {
+  content: "";
+  position: absolute;
+  inset: 8rem 0 -4rem;
+  z-index: -1;
+  background:
+    radial-gradient(45% 35% at 35% 45%, #c7773a1c, transparent 70%),
+    radial-gradient(40% 16% at 50% 80%, #e2bf700f, transparent 70%);
+  pointer-events: none;
 }
 
 .section-intro {
