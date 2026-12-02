@@ -8,12 +8,14 @@
     <link rel="icon" href="assets/icon-32.png" />
     <link rel="stylesheet" href="assets/site.css" />
     <link rel="stylesheet" href="assets/roadmap.css" />
+    <link rel="stylesheet" href="assets/roadmap-filters.css" />
     <script>
       document.documentElement.classList.add('js');
     </script>
     <script src="assets/project.js" defer></script>
     <script src="assets/site.js" defer></script>
     <script src="assets/ui.js" defer></script>
+    <script src="assets/roadmap.js" defer></script>
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
@@ -33,57 +35,222 @@
     <main id="main" class="wrap">
       <div class="page-head">
         <h1>Roadmap</h1>
-        <p>From the first release to what's next, left to right. Plans can shift with the game's leagues.</p>
+        <p>Every release so far and what comes next. Filter by status or tool, and open a stop for its details. Plans can shift with the game's leagues.</p>
       </div>
 
-      <ol class="journey" data-reveal>
-        <li class="stop" data-status="done" style="--i: 0">
+      <div class="filters" data-filters hidden>
+        <fieldset class="filter-row">
+          <legend class="sr">Filter by status</legend>
+          <button type="button" class="chip" data-filter="status" data-value="all" aria-pressed="true">All</button>
+          <button type="button" class="chip" data-filter="status" data-value="shipped" aria-pressed="false">Shipped</button>
+          <button type="button" class="chip" data-filter="status" data-value="next" aria-pressed="false">Next</button>
+          <button type="button" class="chip" data-filter="status" data-value="planned" aria-pressed="false">Planned</button>
+          <button type="button" class="chip" data-filter="status" data-value="blocked" aria-pressed="false">Waiting on GGG</button>
+        </fieldset>
+        <fieldset class="filter-row">
+          <legend class="sr">Filter by tool</legend>
+          <button type="button" class="chip" data-filter="tool" data-value="all" aria-pressed="true">Any tool</button>
+          <button type="button" class="chip" data-filter="tool" data-value="inspector" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#inspector" /></svg>Item Inspector</button>
+          <button type="button" class="chip" data-filter="tool" data-value="regex" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#regex" /></svg>Regex Generator</button>
+          <button type="button" class="chip" data-filter="tool" data-value="sockets" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#sockets" /></svg>Socket Helper</button>
+          <button type="button" class="chip" data-filter="tool" data-value="trade" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#trade" /></svg>Trade Manager</button>
+          <button type="button" class="chip" data-filter="tool" data-value="dashboard" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#dashboard" /></svg>Dashboard</button>
+          <button type="button" class="chip" data-filter="tool" data-value="hotkeys" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#hotkeys" /></svg>Hotkeys</button>
+          <button type="button" class="chip" data-filter="tool" data-value="overlays" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#overlays" /></svg>Overlays</button>
+          <button type="button" class="chip" data-filter="tool" data-value="presence" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#presence" /></svg>Discord Presence</button>
+        </fieldset>
+        <p class="filter-note" aria-live="polite" data-filter-note></p>
+      </div>
+
+      <ol class="timeline" data-timeline>
+        <li class="stop" id="v040" data-status="shipped" data-tools="inspector regex sockets trade dashboard hotkeys overlays presence">
           <span class="node" aria-hidden="true"></span>
-          <p class="when">Shipped</p>
-          <div class="card">
-            <h2>Eight tools</h2>
-            <ul class="chips">
-              <li><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#inspector" /></svg>Item Inspector</li>
-              <li><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#regex" /></svg>Regex Generator</li>
-              <li><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#sockets" /></svg>Socket Helper</li>
-              <li><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#trade" /></svg>Trade Manager</li>
-              <li><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#dashboard" /></svg>Dashboard</li>
-              <li><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#hotkeys" /></svg>Hotkeys</li>
-              <li><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#overlays" /></svg>Overlays</li>
-              <li><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#presence" /></svg>Discord Presence</li>
+          <p class="when"><time datetime="2026-11">Nov 2026</time></p>
+          <article class="card">
+            <div class="card-head">
+              <h2><span class="ver">0.4.0</span> First public release</h2>
+              <p class="badge">Shipped</p>
+            </div>
+            <p class="summary">Eight tools in one window, beside the game.</p>
+            <ul class="tools" aria-label="Tools">
+              <li title="Item Inspector"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#inspector" /></svg><span>Item Inspector</span></li>
+              <li title="Regex Generator"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#regex" /></svg><span>Regex Generator</span></li>
+              <li title="Socket Helper"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#sockets" /></svg><span>Socket Helper</span></li>
+              <li title="Trade Manager"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#trade" /></svg><span>Trade Manager</span></li>
+              <li title="Dashboard"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#dashboard" /></svg><span>Dashboard</span></li>
+              <li title="Hotkeys"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#hotkeys" /></svg><span>Hotkeys</span></li>
+              <li title="Overlays"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#overlays" /></svg><span>Overlays</span></li>
+              <li title="Discord Presence"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#presence" /></svg><span>Discord Presence</span></li>
             </ul>
-            <ul class="points">
-              <li>Rare prices from the official trade site, with mod filters you can adjust</li>
-              <li>A request indicator that shows rate limits and cooldowns</li>
-              <li>A network page: request timeline and an optional ping test to the game server</li>
-              <li>Per-user installer without admin rights, with in-app updates</li>
-            </ul>
-            <p class="note">Plus the foundation: settings, themes, overlay window, tray icon and automatic Client.txt detection.</p>
-          </div>
+            <div class="details" id="v040-details">
+              <ul class="points">
+                <li>Item Inspector: uniques, gems, currency, cards, scarabs and maps priced with one key</li>
+                <li>Regex Generator: map, vendor and stash search strings, with presets</li>
+                <li>Socket Helper: chromatic odds against every bench recipe</li>
+                <li>Trade Manager: whispers as cards with one-click invite, trade and kick</li>
+                <li>Dashboard: session stats and a map tracker, straight from Client.txt</li>
+                <li>Hotkeys, widgets over the game and Discord presence</li>
+                <li>A per-user installer without admin rights, and in-app updates</li>
+              </ul>
+            </div>
+          </article>
         </li>
-        <li class="stop" data-status="next" style="--i: 1">
+        <li class="stop" id="v050" data-status="shipped" data-tools="inspector">
           <span class="node" aria-hidden="true"></span>
-          <p class="when">Next</p>
-          <div class="card">
-            <h2>Path of Exile 2</h2>
-            <ul class="points">
-              <li>Reading Path of Exile 2 items</li>
-              <li>Search strings with its mods</li>
-              <li>Its trade whispers, and other client languages</li>
+          <p class="when"><time datetime="2026-11">Nov 2026</time></p>
+          <article class="card">
+            <div class="card-head">
+              <h2><span class="ver">0.5.0</span> Rare price checks</h2>
+              <p class="badge">Shipped</p>
+            </div>
+            <p class="summary">Rares priced from the official trade site.</p>
+            <ul class="tools" aria-label="Tools">
+              <li title="Item Inspector"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#inspector" /></svg><span>Item Inspector</span></li>
             </ul>
-          </div>
+            <div class="details" id="v050-details">
+              <ul class="points">
+                <li>Ctrl+Shift+D on a rare shows the cheapest listing and the median</li>
+                <li>Mod filters you can tweak, starting at 80% of your rolls</li>
+                <li>A request indicator that shows rate limits and cooldowns</li>
+              </ul>
+            </div>
+          </article>
         </li>
-        <li class="stop" data-status="blocked" style="--i: 2">
+        <li class="stop" id="v051" data-status="shipped" data-tools="">
           <span class="node" aria-hidden="true"></span>
-          <p class="when">Waiting on GGG</p>
-          <div class="card">
-            <h2><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#lock" /></svg>Account data</h2>
-            <ul class="points">
-              <li>Characters and stash need GGG's official login, which isn't open to new apps right now</li>
+          <p class="when"><time datetime="2026-11">Nov 2026</time></p>
+          <article class="card">
+            <div class="card-head">
+              <h2><span class="ver">0.5.1</span> Update popup</h2>
+              <p class="badge">Shipped</p>
+            </div>
+            <p class="summary">A new version tells you it is there.</p>
+            <div class="details" id="v051-details">
+              <ul class="points">
+                <li>A card in the corner of the window when an update is out</li>
+                <li>Checks every 6 hours while UberExile runs, not only at start</li>
+              </ul>
+            </div>
+          </article>
+        </li>
+        <li class="stop" id="v060" data-status="shipped" data-tools="dashboard inspector trade hotkeys" data-current>
+          <span class="node" aria-hidden="true"></span>
+          <p class="when"><time datetime="2026-11">Nov 2026</time></p>
+          <article class="card">
+            <div class="card-head">
+              <h2><span class="ver">0.6.0</span> A new look</h2>
+              <p class="badge">Shipped, latest</p>
+            </div>
+            <p class="summary">A cleaner dashboard and pages that fit the window.</p>
+            <ul class="tools" aria-label="Tools">
+              <li title="Dashboard"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#dashboard" /></svg><span>Dashboard</span></li>
+              <li title="Item Inspector"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#inspector" /></svg><span>Item Inspector</span></li>
+              <li title="Trade Manager"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#trade" /></svg><span>Trade Manager</span></li>
+              <li title="Hotkeys"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#hotkeys" /></svg><span>Hotkeys</span></li>
             </ul>
-          </div>
+            <div class="details" id="v060-details">
+              <ul class="points">
+                <li>A new dashboard: big numbers, the map tracker and recent runs side by side</li>
+                <li>Pinned items that keep their last price across restarts</li>
+                <li>Every page fills the window; long lists scroll in their own box</li>
+                <li>Settings and hotkeys grouped by tool</li>
+              </ul>
+            </div>
+          </article>
+        </li>
+        <li class="stop" id="v070" data-status="next" data-tools="overlays trade inspector dashboard">
+          <span class="node" aria-hidden="true"></span>
+          <p class="when"><time datetime="2026-12">Dec 2026</time></p>
+          <article class="card">
+            <div class="card-head">
+              <h2><span class="ver">0.7.0</span> Open source</h2>
+              <p class="badge">Next</p>
+            </div>
+            <p class="summary">The code goes public, with new themes and a reworked overlays page.</p>
+            <ul class="tools" aria-label="Tools">
+              <li title="Overlays"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#overlays" /></svg><span>Overlays</span></li>
+              <li title="Trade Manager"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#trade" /></svg><span>Trade Manager</span></li>
+              <li title="Item Inspector"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#inspector" /></svg><span>Item Inspector</span></li>
+              <li title="Dashboard"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#dashboard" /></svg><span>Dashboard</span></li>
+            </ul>
+            <div class="details" id="v070-details">
+              <ul class="points">
+                <li>UberExile is open source, with a new website</li>
+                <li>Three new colour themes: Blossom, Verdant and Crimson</li>
+                <li>An overlays page with a map of the game window</li>
+                <li>More trade sounds and a clearer trade history</li>
+                <li>Rare price checks across the whole item class</li>
+                <li>A network page with a request timeline and a ping test</li>
+              </ul>
+            </div>
+          </article>
+        </li>
+        <li class="stop" id="poe2" data-status="planned" data-tools="inspector regex trade dashboard">
+          <span class="node" aria-hidden="true"></span>
+          <p class="when">Later</p>
+          <article class="card">
+            <div class="card-head">
+              <h2>Path of Exile 2</h2>
+              <p class="badge">Planned</p>
+            </div>
+            <p class="summary">The tools learn the second game.</p>
+            <ul class="tools" aria-label="Tools">
+              <li title="Item Inspector"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#inspector" /></svg><span>Item Inspector</span></li>
+              <li title="Regex Generator"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#regex" /></svg><span>Regex Generator</span></li>
+              <li title="Trade Manager"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#trade" /></svg><span>Trade Manager</span></li>
+              <li title="Dashboard"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#dashboard" /></svg><span>Dashboard</span></li>
+            </ul>
+            <div class="details" id="poe2-details">
+              <ul class="points">
+                <li>Reading Path of Exile 2 items for price checks</li>
+                <li>Map search strings with its mods</li>
+                <li>Its trade whispers and log lines</li>
+              </ul>
+            </div>
+          </article>
+        </li>
+        <li class="stop" id="lang" data-status="planned" data-tools="inspector trade">
+          <span class="node" aria-hidden="true"></span>
+          <p class="when">Later</p>
+          <article class="card">
+            <div class="card-head">
+              <h2>Other client languages</h2>
+              <p class="badge">Planned</p>
+            </div>
+            <p class="summary">Items and whispers from non-English game clients.</p>
+            <ul class="tools" aria-label="Tools">
+              <li title="Item Inspector"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#inspector" /></svg><span>Item Inspector</span></li>
+              <li title="Trade Manager"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#trade" /></svg><span>Trade Manager</span></li>
+            </ul>
+            <div class="details" id="lang-details">
+              <ul class="points">
+                <li>Price checks for items copied from a game client in another language</li>
+                <li>Trade whispers from the trade site in other languages</li>
+              </ul>
+            </div>
+          </article>
+        </li>
+        <li class="stop" id="acct" data-status="blocked" data-tools="dashboard">
+          <span class="node" aria-hidden="true"></span>
+          <p class="when">Later</p>
+          <article class="card">
+            <div class="card-head">
+              <h2><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#lock" /></svg>Account data</h2>
+              <p class="badge">Waiting on GGG</p>
+            </div>
+            <p class="summary">Characters and stash, once GGG allows it.</p>
+            <ul class="tools" aria-label="Tools">
+              <li title="Dashboard"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#dashboard" /></svg><span>Dashboard</span></li>
+            </ul>
+            <div class="details" id="acct-details">
+              <ul class="points">
+                <li>Needs GGG&#x27;s official login, which isn&#x27;t open to new apps right now</li>
+              </ul>
+            </div>
+          </article>
         </li>
       </ol>
+      <p class="filter-empty" data-filter-empty hidden>Nothing on the roadmap matches both filters.</p>
       <p class="ideas">Missing something? Suggest it on <a data-discord href="https://discord.gg/sPABykE3js">Discord</a>.</p>
     </main>
 
