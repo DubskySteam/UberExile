@@ -1,0 +1,75 @@
+// Browser preview stand-in for src/core/ipc/bindings.ts (swapped in by vite.config.ts in
+// `--mode preview`). Typed against the generated bindings: a command or event that is added,
+// removed or changes its result type fails `pnpm typecheck` here.
+import type * as Real from '../src/core/ipc/bindings';
+import { emitEvent, fakeEvent, type RealEvents } from './bus';
+import { scenario } from './scenario';
+
+export type * from '../src/core/ipc/bindings';
+
+// The bindings must export no runtime values besides these two, or the preview would miss them.
+const VALUE_EXPORTS: Record<keyof typeof Real, true> = { commands: true, events: true };
+void VALUE_EXPORTS;
+
+export const events: RealEvents = {
+  logLines: fakeEvent('logLines'),
+  logTailState: fakeEvent('logTailState'),
+  overlayVisibility: fakeEvent('overlayVisibility'),
+  gameWindow: fakeEvent('gameWindow'),
+  hotkeyPressed: fakeEvent('hotkeyPressed'),
+  discordRpcStatus: fakeEvent('discordRpcStatus'),
+  netProbeSample: fakeEvent('netProbeSample'),
+  netProbeDone: fakeEvent('netProbeDone'),
+};
+
+/** Logs a command the preview only pretends to run. Resolves like a unit command (null). */
+const note = (what: string) => {
+  console.info(`[preview] ${what}`);
+  return null;
+};
+let clipboardSeq = 1;
+let overlayVisible = false;
+
+export const commands: typeof Real.commands = {
+  appInfo: async () => ({ version: __APP_VERSION__, debug: import.meta.env.DEV }),
+  discordSetActivity: async () => {
+    emitEvent('discordRpcStatus', { state: 'connected', message: null });
+    return null;
+  },
+  discordClear: async () => {
+    emitEvent('discordRpcStatus', { state: 'off', message: null });
+  },
+  gameWindowState: async () => scenario.gameWindow,
+  gameSendChat: async (text) => note(`chat: ${text}`),
+  gameCopyItem: async () => {
+    clipboardSeq++;
+    return scenario.copiedItem;
+  },
+  clipboardSequence: async () => clipboardSeq,
+  gameLaunch: async (game) => {
+    note(`launch ${game}`);
+    return scenario.exePath;
+  },
+  gameKill: async () => note('kill game'),
+  hotkeysSetBindings: async () => [],
+  logDetectPath: async () => scenario.logPath,
+  logTailStart: async (path) => {
+    scenario.startLog(path);
+    return null;
+  },
+  logTailStop: async () => scenario.stopLog(),
+  logTailStatus: async () => scenario.logTail,
+  netProbeStart: async (target, seconds) => scenario.probe(target, seconds),
+  netProbeStop: async () => {
+    scenario.stopProbe();
+    return null;
+  },
+  overlaySetEnabled: async (enabled) => note(`overlay enabled: ${enabled}`),
+  overlayToggle: async () => {
+    overlayVisible = !overlayVisible;
+    emitEvent('overlayVisibility', { visible: overlayVisible });
+    return overlayVisible;
+  },
+  overlaySetHitRegions: async () => null,
+  windowSetAspectLock: async () => null,
+};
