@@ -23,10 +23,13 @@ const trade = (id: string, direction: TradeDirection = 'incoming'): Trade => {
     lastWhisper: '',
   };
 };
-const ON = { sound: true, volume: 0.5, flash: true };
+const ON = {
+  notify: { sound: true, volume: 0.5, flash: true },
+  sounds: { newTrade: 'coins' as const },
+};
 
 function fakeAttention() {
-  return { chime: vi.fn(), flash: vi.fn() };
+  return { play: vi.fn(), flash: vi.fn() };
 }
 
 describe('trade notifications', () => {
@@ -40,7 +43,7 @@ describe('trade notifications', () => {
   it('a new incoming trade plays the sound and flashes', () => {
     const att = fakeAttention();
     expect(notifyNewTrades([], [trade('a')], ON, att)).toBe(true);
-    expect(att.chime).toHaveBeenCalledExactlyOnceWith(0.5);
+    expect(att.play).toHaveBeenCalledExactlyOnceWith('coins', 0.5);
     expect(att.flash).toHaveBeenCalledOnce();
   });
 
@@ -49,17 +52,17 @@ describe('trade notifications', () => {
     const a = trade('a');
     expect(notifyNewTrades([], [trade('o', 'outgoing')], ON, att)).toBe(false);
     expect(notifyNewTrades([a], [{ ...a, lastWhisper: 'again' }], ON, att)).toBe(false);
-    expect(att.chime).not.toHaveBeenCalled();
+    expect(att.play).not.toHaveBeenCalled();
     expect(att.flash).not.toHaveBeenCalled();
   });
 
   it('toggles are respected', () => {
     const att = fakeAttention();
-    notifyNewTrades([], [trade('a')], { ...ON, sound: false }, att);
-    expect(att.chime).not.toHaveBeenCalled();
+    notifyNewTrades([], [trade('a')], { ...ON, notify: { ...ON.notify, sound: false } }, att);
+    expect(att.play).not.toHaveBeenCalled();
     expect(att.flash).toHaveBeenCalledOnce();
-    notifyNewTrades([], [trade('b')], { ...ON, flash: false }, att);
-    expect(att.chime).toHaveBeenCalledOnce();
+    notifyNewTrades([], [trade('b')], { ...ON, notify: { ...ON.notify, flash: false } }, att);
+    expect(att.play).toHaveBeenCalledOnce();
     expect(att.flash).toHaveBeenCalledOnce();
   });
 });

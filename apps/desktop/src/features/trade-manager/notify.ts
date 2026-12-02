@@ -1,6 +1,7 @@
 // Sound + taskbar flash when a NEW incoming trade appears. Merged duplicate whispers, outgoing
 // trades and state changes stay silent.
 import type { Trade } from '@uberexile/domain/whisper-trade';
+import type { SoundId } from '@/core/notify';
 import type { TradeSettings } from './settings';
 
 /** Incoming trades in `next` that weren't in `prev`. */
@@ -11,7 +12,7 @@ export function newIncomingTrades(prev: readonly Trade[], next: readonly Trade[]
 }
 
 export interface Attention {
-  chime(volume: number): void;
+  play(sound: SoundId, volume: number): void;
   flash(): void;
 }
 
@@ -19,11 +20,12 @@ export interface Attention {
 export function notifyNewTrades(
   prev: readonly Trade[],
   next: readonly Trade[],
-  settings: TradeSettings['notify'],
+  settings: Pick<TradeSettings, 'notify' | 'sounds'>,
   attention: Attention,
 ): boolean {
   if (newIncomingTrades(prev, next).length === 0) return false;
-  if (settings.sound) attention.chime(settings.volume);
-  if (settings.flash) attention.flash();
+  const { notify, sounds } = settings;
+  if (notify.sound) attention.play(sounds.newTrade, notify.volume);
+  if (notify.flash) attention.flash();
   return true;
 }

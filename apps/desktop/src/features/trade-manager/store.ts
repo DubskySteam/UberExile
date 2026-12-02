@@ -64,7 +64,7 @@ export function activateTrades(
   );
   offs.push(
     tradeStore.useStore.subscribe((s, prev) => {
-      notifyNewTrades(prev.trades, s.trades, deps.settings().notify, deps.attention);
+      notifyNewTrades(prev.trades, s.trades, deps.settings(), deps.attention);
     }),
   );
   return () => {
