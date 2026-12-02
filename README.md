@@ -135,7 +135,7 @@ Every tool from 0.6 is coming over. 0.7 will be the first release built from thi
   - [x] Hotkeys, overlay widgets and the stash highlight
   - [x] Tool loading and sessions
   - [x] Main window and overlay
-- [ ] **The tools**, one at a time:
+- [x] **The tools**, one at a time:
   - [x] Discord Presence
   - [x] Socket Helper
   - [x] Dashboard

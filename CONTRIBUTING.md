@@ -51,6 +51,21 @@ For UI work you don't need Rust or the game: `pnpm preview` serves the main wind
 
 Pages have to fit a 1280×720 window without scrolling. `pnpm test:pages` checks that for every page in both scenarios (CI runs it too) and saves a screenshot of each to `apps/desktop/test-results/pages/`. The first run needs a browser: `pnpm -F @uberexile/desktop exec playwright install chromium`.
 
+## Testing without the game
+
+You don't need Path of Exile running to work on most tools.
+
+- **Log-driven tools** (Dashboard, Trade Manager, the network page): start `pnpm dev`, open the Dev panel in the sidebar and click "Use .dev/Client.txt". Then `pnpm sim:log <scenario>` writes a scripted session into that file, a line every 600 ms: `zones` (zone changes, a map, a death, a level-up), `trade` (trade whispers and a finished trade) or `server` (instance server lines). The scenarios live in `packages/domain/fixtures/poe1/logs/scenarios/`; `pnpm sim:log` with no argument lists them.
+- **Hotkeys, chat commands and the overlay:** start the app with `UBEREXILE_FAKE_GAME_EXE` set to another program, and UberExile treats that program as the game. With Notepad open:
+
+  ```powershell
+  $env:UBEREXILE_FAKE_GAME_EXE = 'notepad.exe'; pnpm dev
+  ```
+
+  The overlay follows the Notepad window, hotkeys fire while it has focus, and a chat command arrives as one typed line. For a price check, paste an item text from `packages/domain/fixtures/poe1/items/` into Notepad, select it and press the hotkey.
+
+Say in your pull request when you only tested this way. Real game samples beat simulated ones, so a copied item or a few `Client.txt` lines from the real game are always welcome (see [Game data](#game-data)).
+
 ## Finding your way around
 
 | Path | What lives there |
