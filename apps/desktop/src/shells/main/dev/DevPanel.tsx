@@ -5,7 +5,7 @@ import { readClipboard } from '@/core/input';
 import { commands, errorMessage } from '@/core/ipc';
 import { useLogFeed } from '@/core/log';
 import { useSettings } from '@/core/settings';
-import { Badge, Button, Card } from '@/shared/ui';
+import { Badge, Button, Card, PageLayout } from '@/shared/ui';
 import { LogTailBadge } from '../layout/LogTailBadge';
 import { DevChatCard } from './DevChatCard';
 import { DevCopyCard } from './DevCopyCard';
@@ -24,8 +24,7 @@ export function DevPanel() {
     void fn().catch((e: unknown) => setError(errorMessage(e)));
 
   return (
-    <div className="flex flex-col gap-4">
-      <h1 className="text-xl font-semibold">Dev</h1>
+    <PageLayout title="Dev" scroll>
       {error && <p className="text-sm text-danger">{error}</p>}
 
       <Card
@@ -84,6 +83,6 @@ export function DevPanel() {
           ))}
         </ul>
       </Card>
-    </div>
+    </PageLayout>
   );
 }

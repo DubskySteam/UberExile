@@ -8,9 +8,7 @@ import trade from '../../../packages/domain/fixtures/poe1/logs/scenarios/trade.t
 import zones from '../../../packages/domain/fixtures/poe1/logs/scenarios/zones.txt?raw';
 import type { GameWindow, LogTailState } from '../src/core/ipc/bindings';
 import { emitEvent } from './bus';
-
-export const SCENARIOS = ['live', 'fresh'] as const;
-export type ScenarioName = (typeof SCENARIOS)[number];
+import type { ScenarioName } from './scenarios';
 
 const asked = new URLSearchParams(location.search).get('scenario');
 export const scenarioName: ScenarioName = asked === 'fresh' ? 'fresh' : 'live';
