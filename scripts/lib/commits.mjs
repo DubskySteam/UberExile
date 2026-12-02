@@ -53,3 +53,12 @@ export function checkBranchCommit(subject) {
   if (/^wip\b/i.test(summary)) return ['finish or fold the work-in-progress commit'];
   return checkSubject(s);
 }
+
+/** Problems with a PR title next to its commits: it becomes the merge commit, so it sums them up. */
+export function checkPrTitle(title, subjects) {
+  const t = title.trim();
+  if (subjects.some((s) => s.trim() === t)) {
+    return ['sum up the whole branch instead of copying one commit subject'];
+  }
+  return [];
+}

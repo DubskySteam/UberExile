@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { checkBranchCommit, checkSubject, MAX_SUBJECT } from './commits.mjs';
+import { checkBranchCommit, checkPrTitle, checkSubject, MAX_SUBJECT } from './commits.mjs';
 
 test('accepts typed subjects with or without a scope', () => {
   for (const s of [
@@ -56,4 +56,10 @@ test('branch commits: subject rules apply, unfinished work does not land', () =>
   ]) {
     assert.equal(checkBranchCommit(s).length, 1, s);
   }
+});
+
+test('a PR title sums up the branch instead of copying a commit', () => {
+  const subjects = ['feat(notify): add generated sounds', 'feat(trade-manager): pick the sound'];
+  assert.deepEqual(checkPrTitle('feat(trade-manager): notification sounds', subjects), []);
+  assert.equal(checkPrTitle(' feat(notify): add generated sounds', subjects).length, 1);
 });
