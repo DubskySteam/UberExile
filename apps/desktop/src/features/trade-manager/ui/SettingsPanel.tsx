@@ -1,7 +1,7 @@
 // Trade Manager section on the Settings page: notifications and message templates.
 import { playChime } from '@/core/notify';
 import { useFeatureSettings } from '@/core/settings';
-import { Button, Checkbox } from '@/shared/ui';
+import { Button, Checkbox, Slider } from '@/shared/ui';
 import { tradeSettingsOwner } from '../settings';
 import { TemplateSettings } from './TemplateSettings';
 
@@ -19,8 +19,7 @@ export function TradeSettingsPanel() {
       />
       <div className="flex items-center gap-2 pl-6">
         <span className="text-muted">Volume</span>
-        <input
-          type="range"
+        <Slider
           min={0}
           max={1}
           step={0.05}
@@ -28,7 +27,7 @@ export function TradeSettingsPanel() {
           disabled={!notify.sound}
           aria-label="Volume"
           onChange={(e) => setNotify({ volume: Number(e.target.value) })}
-          className="w-40 accent-accent"
+          className="w-40"
         />
         <Button
           className="px-2 py-0.5 text-xs"

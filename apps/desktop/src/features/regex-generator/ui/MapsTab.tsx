@@ -62,19 +62,16 @@ export function MapsTab({
               {q}%
             </Button>
           ))}
-          <span className="w-20">
-            <Input
-              type="number"
-              min={0}
-              max={999}
-              aria-label="Custom minimum quantity"
-              value={state.minQuantity || ''}
-              placeholder="other"
-              onChange={(e) =>
-                onChange({ ...state, minQuantity: clampInt(e.target.value, 0, 999) })
-              }
-            />
-          </span>
+          <Input
+            width="w-20"
+            type="number"
+            min={0}
+            max={999}
+            aria-label="Custom minimum quantity"
+            value={state.minQuantity || ''}
+            placeholder="other"
+            onChange={(e) => onChange({ ...state, minQuantity: clampInt(e.target.value, 0, 999) })}
+          />
         </span>
       </div>
 

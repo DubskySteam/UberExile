@@ -2,10 +2,10 @@
 import { parseItem } from '@uberexile/domain/item';
 import { compareMethods, socketInfoFromItem } from '@uberexile/domain/sockets';
 import { ClipboardPaste } from 'lucide-react';
-import { useMemo, useRef, useState } from 'react';
+import { useId, useMemo, useRef, useState } from 'react';
 import { readClipboard } from '@/core/input';
 import { useFeatureSettings } from '@/core/settings';
-import { Button, Card, cn, Segmented } from '@/shared/ui';
+import { Button, Card, cn, Input, Segmented } from '@/shared/ui';
 import { socketSettingsOwner } from '../settings';
 import { type FormField, formFromInput, type RawSocketForm, validateSocketForm } from '../validate';
 import { MethodTable } from './MethodTable';
@@ -27,20 +27,23 @@ function NumberField({
   tone?: string;
   onChange(v: string): void;
 }) {
+  const id = useId();
   return (
-    <label className="flex flex-col gap-1 text-sm">
-      <span className={cn('text-xs', tone ?? 'text-muted')}>{label}</span>
-      <input
+    <div className="flex flex-col gap-1 text-sm">
+      <label htmlFor={id} className={cn('text-xs', tone ?? 'text-muted')}>
+        {label}
+      </label>
+      <Input
+        id={id}
+        width="w-20"
+        invalid={!!error}
         inputMode="numeric"
         value={value}
         onChange={(e) => onChange(e.target.value)}
-        className={cn(
-          'w-20 rounded border bg-bg px-2 py-1 font-mono outline-none focus:border-accent',
-          error ? 'border-danger' : 'border-border',
-        )}
+        className="font-mono"
       />
       {error && <span className="text-xs text-danger">{error}</span>}
-    </label>
+    </div>
   );
 }
 

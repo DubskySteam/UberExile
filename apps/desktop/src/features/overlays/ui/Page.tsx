@@ -11,7 +11,7 @@ import {
   type WidgetPrefs,
 } from '@/core/widgets';
 import { overlayLayout, setOverlayEditing } from '@/core/widgets/main';
-import { Button, Card, Checkbox, EmptyState } from '@/shared/ui';
+import { Button, Card, Checkbox, EmptyState, Slider } from '@/shared/ui';
 
 type Patch = { [K in keyof WidgetPrefs]?: WidgetPrefs[K] | undefined };
 
@@ -103,10 +103,10 @@ function WidgetRow({
           })
         }
       />
-      <label className="flex items-center gap-2">
+      <div className="flex items-center gap-2">
         <span className="text-muted">Opacity</span>
-        <input
-          type="range"
+        <Slider
+          aria-label={`${widget.title} opacity`}
           min={MIN_WIDGET_OPACITY}
           max={1}
           step={0.05}
@@ -116,12 +116,12 @@ function WidgetRow({
           onPointerUp={commit}
           onKeyUp={commit}
           onBlur={commit}
-          className="w-32 accent-accent"
+          className="w-32"
         />
         <span className="w-10 text-right text-muted tabular-nums">
           {Math.round(opacity * 100)}%
         </span>
-      </label>
+      </div>
       <Button
         className="px-2 py-0.5 text-xs"
         disabled={!moved}

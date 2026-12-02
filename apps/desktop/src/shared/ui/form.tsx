@@ -1,20 +1,63 @@
 // Form primitives. Use these instead of raw <input>/<select> so every control looks and focuses
 // the same (legacy had the same class string copied into three places).
-import type { InputHTMLAttributes, ReactNode, SelectHTMLAttributes } from 'react';
+import type {
+  InputHTMLAttributes,
+  ReactNode,
+  SelectHTMLAttributes,
+  TextareaHTMLAttributes,
+} from 'react';
 import { useId } from 'react';
 import { cn } from './cn';
 
 const CONTROL =
-  'rounded-md border border-border bg-bg text-text outline-none transition focus:border-accent disabled:opacity-50';
+  'rounded-md border bg-bg text-text outline-none transition focus:border-accent disabled:opacity-50';
+/** Border colour; one class only, since `cn` doesn't merge conflicting classes. */
+const border = (invalid?: boolean) => (invalid ? 'border-danger' : 'border-border');
 const SIZES = { md: 'px-3 py-1.5 text-sm', sm: 'px-1.5 py-0.5 text-xs' } as const;
 type Size = keyof typeof SIZES;
 
+/**
+ * `width` replaces the default `w-full` (e.g. `w-20` for a small number box); `invalid` draws the
+ * error border.
+ */
 export function Input({
+  size = 'md',
+  width = 'w-full',
+  invalid,
+  className,
+  ...props
+}: Omit<InputHTMLAttributes<HTMLInputElement>, 'size' | 'width'> & {
+  size?: Size;
+  width?: string;
+  invalid?: boolean;
+}) {
+  return (
+    <input
+      aria-invalid={invalid || undefined}
+      className={cn(CONTROL, border(invalid), SIZES[size], width, className)}
+      {...props}
+    />
+  );
+}
+
+export function Textarea({
   size = 'md',
   className,
   ...props
-}: Omit<InputHTMLAttributes<HTMLInputElement>, 'size'> & { size?: Size }) {
-  return <input className={cn(CONTROL, SIZES[size], 'w-full', className)} {...props} />;
+}: TextareaHTMLAttributes<HTMLTextAreaElement> & { size?: Size }) {
+  return (
+    <textarea className={cn(CONTROL, border(), SIZES[size], 'w-full', className)} {...props} />
+  );
+}
+
+/** Range input in the accent colour. Width comes from `className`. */
+export function Slider({
+  className,
+  ...props
+}: Omit<InputHTMLAttributes<HTMLInputElement>, 'type'>) {
+  return (
+    <input type="range" className={cn('accent-accent disabled:opacity-50', className)} {...props} />
+  );
 }
 
 export function Select({
@@ -22,22 +65,55 @@ export function Select({
   className,
   ...props
 }: Omit<SelectHTMLAttributes<HTMLSelectElement>, 'size'> & { size?: Size }) {
-  return <select className={cn(CONTROL, SIZES[size], className)} {...props} />;
+  return <select className={cn(CONTROL, border(), SIZES[size], className)} {...props} />;
 }
 
+/**
+ * Checkbox with its label. `sm` is the compact inline form: inherits the text size, and `children`
+ * follow the label inside it (e.g. a number box that belongs to the option). Without a `label`,
+ * only the box renders (no `hint` or `children`); give it an `aria-label`. `title` is a tooltip
+ * on the whole label.
+ */
 export function Checkbox({
   label,
   hint,
+  size = 'md',
   className,
+  children,
+  title,
   ...props
-}: Omit<InputHTMLAttributes<HTMLInputElement>, 'type'> & { label: ReactNode; hint?: ReactNode }) {
+}: Omit<InputHTMLAttributes<HTMLInputElement>, 'type' | 'size'> & {
+  label?: ReactNode;
+  hint?: ReactNode;
+  size?: Size;
+  children?: ReactNode;
+}) {
+  const box = size === 'sm' ? 'size-3.5' : 'mt-0.5 size-4';
+  if (label === undefined)
+    return (
+      <input
+        type="checkbox"
+        title={title}
+        className={cn(box, 'shrink-0 accent-accent', className)}
+        {...props}
+      />
+    );
+  if (size === 'sm')
+    return (
+      <label className={cn('flex cursor-pointer items-center gap-1.5', className)} title={title}>
+        <input type="checkbox" className={cn(box, 'shrink-0 accent-accent')} {...props} />
+        {label}
+        {children}
+      </label>
+    );
   return (
-    <label className={cn('flex cursor-pointer items-start gap-2 text-sm', className)}>
-      <input type="checkbox" className="mt-0.5 size-4 shrink-0 accent-accent" {...props} />
+    <label className={cn('flex cursor-pointer items-start gap-2 text-sm', className)} title={title}>
+      <input type="checkbox" className={cn(box, 'shrink-0 accent-accent')} {...props} />
       <span className="flex flex-col">
         <span>{label}</span>
         {hint && <span className="text-xs text-muted">{hint}</span>}
       </span>
+      {children}
     </label>
   );
 }

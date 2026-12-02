@@ -3,7 +3,7 @@ import { useState } from 'react';
 import { useHotkeyCatalog } from '@/core/hotkeys';
 import { writeClipboard } from '@/core/input';
 import { updateFeatureSettings, useFeatureSettings, useSettings } from '@/core/settings';
-import { Button, Card } from '@/shared/ui';
+import { Button, Card, Textarea } from '@/shared/ui';
 import { hotkeysSettingsOwner } from '../settings';
 import { exportHotkeys, type ImportResult, importHotkeys } from '../transfer';
 
@@ -48,8 +48,9 @@ export function TransferCard() {
           <Button onClick={() => void copy()}>Copy export</Button>
           {status && <span className="text-xs text-muted">{status}</span>}
         </div>
-        <textarea
-          className="h-24 rounded border border-border bg-bg p-2 font-mono text-xs outline-none focus:border-accent"
+        <Textarea
+          size="sm"
+          className="h-24 font-mono"
           placeholder="Paste an export here to import it (replaces all bindings and custom commands)"
           value={text}
           onChange={(e) => {
