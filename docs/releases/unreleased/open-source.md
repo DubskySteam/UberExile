@@ -1,0 +1,1 @@
+- UberExile is now open source (GPL-3.0-or-later). The code, bug reports and releases live on GitHub at github.com/DubskySteam/uberexile, and the website has a new look.

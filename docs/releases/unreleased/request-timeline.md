@@ -1,0 +1,1 @@
+- Settings → Network shows a timeline of the requests UberExile sends to poe.ninja and the trade site, including the waits for rate limits, so you can see why a price check takes longer.
