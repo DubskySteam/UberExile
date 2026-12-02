@@ -3,7 +3,8 @@
 // removed or changes its result type fails `pnpm typecheck` here.
 import type * as Real from '../src/core/ipc/bindings';
 import { emitEvent, fakeEvent, type RealEvents } from './bus';
-import { scenario } from './scenario';
+import { fakeClipboard } from './plugins';
+import { scenario, scenarioName } from './scenario';
 
 export type * from '../src/core/ipc/bindings';
 
@@ -27,11 +28,14 @@ const note = (what: string) => {
   console.info(`[preview] ${what}`);
   return null;
 };
-let clipboardSeq = 1;
 let overlayVisible = false;
 
 export const commands: typeof Real.commands = {
-  appInfo: async () => ({ version: __APP_VERSION__, debug: import.meta.env.DEV }),
+  // The showcase is for screenshots of what players see: no "dev" tag.
+  appInfo: async () => ({
+    version: __APP_VERSION__,
+    debug: import.meta.env.DEV && scenarioName !== 'showcase',
+  }),
   discordSetActivity: async () => {
     emitEvent('discordRpcStatus', { state: 'connected', message: null });
     return null;
@@ -42,10 +46,10 @@ export const commands: typeof Real.commands = {
   gameWindowState: async () => scenario.gameWindow,
   gameSendChat: async (text) => note(`chat: ${text}`),
   gameCopyItem: async () => {
-    clipboardSeq++;
+    fakeClipboard.touch();
     return scenario.copiedItem;
   },
-  clipboardSequence: async () => clipboardSeq,
+  clipboardSequence: async () => fakeClipboard.sequence(),
   gameLaunch: async (game) => {
     note(`launch ${game}`);
     return scenario.exePath;

@@ -4,13 +4,28 @@ import { mockIPC, mockWindows } from '@tauri-apps/api/mocks';
 import { BUILTIN_PAGES, useNav } from '@/core/nav';
 import { DEFAULT_APP_SETTINGS } from '@/core/settings/schema';
 import { SETTINGS_FILE, SETTINGS_KEYS } from '@/core/storage/settings-file';
+import { handleHttpCall } from './http';
+import { marketResponse } from './market';
 import { handlePluginCall, seedStore } from './plugins';
 import { scenarioName, seedSettings } from './scenario';
+import { showcaseFeatures, showcaseHotkeys, startShowcase } from './showcase';
 
 mockWindows('main', 'overlay');
 mockIPC((cmd, args) => handlePluginCall(cmd, args as Record<string, unknown> | undefined), {
   shouldMockEvents: true,
 });
+
+const showcase = scenarioName === 'showcase';
+
+// plugin-http passes the request line in the invoke options, which mockIPC drops: route it first.
+type Invoke = (cmd: string, args?: unknown, options?: unknown) => Promise<unknown>;
+const internals = (window as unknown as { __TAURI_INTERNALS__: { invoke: Invoke } })
+  .__TAURI_INTERNALS__;
+const mocked = internals.invoke;
+internals.invoke = async (cmd, args, options) =>
+  cmd.startsWith('plugin:http|')
+    ? handleHttpCall(cmd, args, options as never, showcase ? marketResponse : null)
+    : mocked(cmd, args, options);
 
 if (seedSettings) {
   seedStore(SETTINGS_FILE, {
@@ -19,9 +34,12 @@ if (seedSettings) {
       ...seedSettings,
       leagues: { ...DEFAULT_APP_SETTINGS.leagues, ...seedSettings.leagues },
       gameExePaths: { ...DEFAULT_APP_SETTINGS.gameExePaths, ...seedSettings.gameExePaths },
+      ...(showcase ? { hotkeys: showcaseHotkeys } : {}),
     },
+    ...(showcase ? { [SETTINGS_KEYS.features]: showcaseFeatures } : {}),
   });
 }
+if (showcase) startShowcase();
 
 // `?page=<feature id | settings | dev>` opens that page instead of the start page.
 const page = new URLSearchParams(location.search).get('page');
@@ -40,4 +58,4 @@ Object.assign(window, {
   },
 });
 
-console.info(`[preview] scenario "${scenarioName}" (?scenario=live|fresh&page=<id>)`);
+console.info(`[preview] scenario "${scenarioName}" (?scenario=live|fresh|showcase&page=<id>)`);

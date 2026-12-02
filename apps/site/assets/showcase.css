@@ -153,39 +153,6 @@
   box-shadow: 0 1.5rem 3rem #000b;
 }
 
-/* Hotkeys have no screenshot: keycaps and the chat line each sends. Sized in container units, so
-   the card art and the stage draw the same scene at their own scale. */
-.keys {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  gap: 4.5cqi;
-  height: 100%;
-  padding-inline: 9cqi;
-  background: radial-gradient(80% 90% at 30% 40%, #2a1f14, transparent 70%), var(--panel-deep);
-  color: var(--text);
-  font: 5.2cqi / 1.2 var(--sans);
-}
-
-.keys > span {
-  display: flex;
-  align-items: center;
-  gap: 4cqi;
-}
-
-.keys kbd {
-  display: inline-grid;
-  place-items: center;
-  min-width: 13cqi;
-  padding: 1.6cqi 2cqi;
-  border: 0.35cqi solid #6b5436;
-  border-radius: 1.6cqi;
-  background: linear-gradient(#3a2e20, #241c13);
-  box-shadow: 0 1cqi 0 #120e09;
-  color: var(--accent-strong);
-  font: 600 4.6cqi var(--sans);
-}
-
 /* The hand: cards fanned on an arc. --d is the distance from the middle card. */
 .hand {
   display: flex;

@@ -1,6 +1,7 @@
 // Preview scenarios: what the fake Rust side reports. Pick one with `?scenario=<name>`:
 //   live   (default) PoE1 running and focused; the log replays synthetic zone and trade lines
 //   fresh  first start: nothing configured, no game
+//   showcase  live plus every tool in use (showcase.ts), for the screenshots
 // All data is synthetic (the same fixtures `pnpm sim:log` and the domain tests use).
 
 import ring from '../../../packages/domain/fixtures/poe1/items/syn-rare-ring-advanced.txt?raw';
@@ -8,11 +9,12 @@ import trade from '../../../packages/domain/fixtures/poe1/logs/scenarios/trade.t
 import zones from '../../../packages/domain/fixtures/poe1/logs/scenarios/zones.txt?raw';
 import type { GameWindow, LogTailState } from '../src/core/ipc/bindings';
 import { emitEvent } from './bus';
-import type { ScenarioName } from './scenarios';
+import { SCENARIOS, type ScenarioName } from './scenarios';
+import { type LogStep, showcaseLog } from './showcase';
 
 const asked = new URLSearchParams(location.search).get('scenario');
-export const scenarioName: ScenarioName = asked === 'fresh' ? 'fresh' : 'live';
-const live = scenarioName === 'live';
+export const scenarioName: ScenarioName = SCENARIOS.find((s) => s === asked) ?? 'live';
+const live = scenarioName !== 'fresh';
 
 const GAME_DIR = 'C:\\Games\\Path of Exile';
 const LOG_PATH = `${GAME_DIR}\\logs\\Client.txt`;
@@ -32,19 +34,21 @@ const pad = (n: number) => String(n).padStart(2, '0');
 const stamp = (d: Date) =>
   `${d.getFullYear()}/${pad(d.getMonth() + 1)}/${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`;
 
-/** Scenario messages (`sim:log` format) as Client.txt lines stamped now. */
-function toLines(text: string): string[] {
-  return text
-    .split(/\r?\n/)
-    .filter((l) => l.trim() && !l.startsWith('#'))
-    .map((msg, i) => {
-      const debug = msg.startsWith('[DEBUG] ');
-      const body = debug ? msg.slice(8) : msg;
-      return `${stamp(new Date())} ${1000 + i} 5f3e9a1c [${debug ? 'DEBUG' : 'INFO'} Client 4242] ${body}`;
-    });
+/** A scenario message (`sim:log` format) as a Client.txt line stamped now. */
+function toLine(msg: string, i: number): string {
+  const debug = msg.startsWith('[DEBUG] ');
+  const body = debug ? msg.slice(8) : msg;
+  return `${stamp(new Date())} ${1000 + i} 5f3e9a1c [${debug ? 'DEBUG' : 'INFO'} Client 4242] ${body}`;
 }
 
-let replay: ReturnType<typeof setInterval> | undefined;
+/** Messages of a `sim:log` scenario file, one every REPLAY_MS. */
+const steps = (text: string): LogStep[] =>
+  text
+    .split(/\r?\n/)
+    .filter((l) => l.trim() && !l.startsWith('#'))
+    .map((msg) => ({ afterMs: REPLAY_MS, msg }));
+
+let replay: ReturnType<typeof setTimeout> | undefined;
 let probe: ReturnType<typeof setInterval> | undefined;
 let probeRun = 0;
 
@@ -71,15 +75,20 @@ export const scenario = {
     this.stopLog();
     setLogTail({ state: 'watching', path, error: null });
     if (!live) return;
-    const queue = [...toLines(zones), ...toLines(trade)];
-    replay = setInterval(() => {
-      const line = queue.shift();
-      if (line) emitEvent('logLines', { lines: [line] });
-      else clearInterval(replay);
-    }, REPLAY_MS);
+    const queue = scenarioName === 'showcase' ? showcaseLog() : [...steps(zones), ...steps(trade)];
+    let i = 0;
+    const next = () => {
+      const step = queue[i];
+      if (!step) return;
+      replay = setTimeout(() => {
+        emitEvent('logLines', { lines: [toLine(step.msg, i++)] });
+        next();
+      }, step.afterMs);
+    };
+    next();
   },
   stopLog() {
-    clearInterval(replay);
+    clearTimeout(replay);
     replay = undefined;
     if (this.logTail.state !== 'stopped') setLogTail({ state: 'stopped', path: null, error: null });
   },
