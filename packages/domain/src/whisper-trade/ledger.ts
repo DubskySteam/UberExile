@@ -40,44 +40,11 @@ export function appendHistory(
 /** Currency paid in a trade: listed price for items, the offer for bulk. null when unpriced. */
 export const pricePaid = (r: TradeRequest): Price | null => (r.kind === 'item' ? r.price : r.offer);
 
-export interface DailyTotal {
-  /** Day key from `dayKey`, e.g. `2026-11-21`. */
-  day: string;
-  currency: string;
-  /** Received from buyers (incoming trades). */
-  earned: number;
-  /** Paid to sellers (outgoing trades). */
-  spent: number;
-  trades: number;
-}
-
 /** Local calendar day `YYYY-MM-DD`. */
 export function localDay(ms: number): string {
   const d = new Date(ms);
   const pad = (n: number) => String(n).padStart(2, '0');
   return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
-}
-
-/** Totals per day and currency, newest day first, currencies by name. Unpriced trades are skipped. */
-export function dailyTotals(
-  history: readonly HistoryEntry[],
-  dayKey: (ms: number) => string = localDay,
-): DailyTotal[] {
-  const totals = new Map<string, DailyTotal>();
-  for (const e of history) {
-    const price = pricePaid(e.request);
-    if (!price) continue;
-    const day = dayKey(e.finishedAt);
-    const key = `${day}\u0000${price.currency}`;
-    const t = totals.get(key) ?? { day, currency: price.currency, earned: 0, spent: 0, trades: 0 };
-    if (e.direction === 'incoming') t.earned += price.amount;
-    else t.spent += price.amount;
-    t.trades += 1;
-    totals.set(key, t);
-  }
-  return [...totals.values()].sort(
-    (a, b) => b.day.localeCompare(a.day) || a.currency.localeCompare(b.currency),
-  );
 }
 
 /** Light shape check for data read back from disk; drops malformed entries. */

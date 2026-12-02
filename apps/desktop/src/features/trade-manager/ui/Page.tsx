@@ -1,5 +1,5 @@
 // Trade Manager page: open trades beside the history; both scroll inside their card so the page
-// fits. Narrow content area: stacked, sharing the height.
+// fits. Narrow content area: stacked, sharing the height evenly.
 import { isOpenTrade } from '@uberexile/domain/whisper-trade';
 import { stashToggleFor } from '@/core/stash-highlight';
 import { stashHighlight } from '@/core/stash-highlight/main';
@@ -21,7 +21,7 @@ export function TradeManagerPage() {
   const shown = visibleTrades(state.trades);
   return (
     <div className="@container flex min-h-0 flex-1 flex-col">
-      <div className="grid min-h-0 flex-1 grid-rows-[minmax(0,3fr)_minmax(0,2fr)] gap-4 @3xl:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] @3xl:grid-rows-[minmax(0,1fr)]">
+      <div className="grid min-h-0 flex-1 grid-rows-[minmax(0,1fr)_minmax(0,1fr)] gap-4 @3xl:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] @3xl:grid-rows-[minmax(0,1fr)]">
         <Card fill title={`Trades (${shown.length})`}>
           {shown.length === 0 ? (
             <p className="text-sm text-muted">

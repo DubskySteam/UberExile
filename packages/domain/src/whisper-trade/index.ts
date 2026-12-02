@@ -10,8 +10,6 @@ export {
 export { currencyId, currencyName } from './currency';
 export {
   appendHistory,
-  type DailyTotal,
-  dailyTotals,
   type HistoryEntry,
   localDay,
   MAX_HISTORY,

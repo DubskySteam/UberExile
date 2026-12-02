@@ -1,0 +1,1 @@
+- The Trade Manager's history is easier to read: today's and this session's trades and earnings at the top, recent trades grouped by day with the price and buyer on each line, and a bar chart of your last two weeks above the daily totals.

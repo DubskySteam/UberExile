@@ -79,20 +79,37 @@ export const showcaseHotkeys = {
 
 function tradeHistory(now: number): HistoryEntry[] {
   const players = ['QuietBuyer', 'MapRunner', 'BeltCollector', 'OrbTrader', 'LateNightExile'];
-  return lf(whispers)
+  const requests = lf(whispers)
     .split('\n')
     .flatMap((line) => {
       const request = parseTradeWhisper(line, 'poe1');
       return request ? [request] : [];
-    })
-    .slice(0, players.length)
-    .map((request, i) => ({
-      id: `syn-trade-${i + 1}`,
-      direction: i === 3 ? 'outgoing' : 'incoming',
-      player: players[i] ?? 'Exile',
-      request,
-      finishedAt: now - (i * 7 + 2) * HOUR - i * 13 * MIN,
-    }));
+    });
+  // Two weeks of evenings with a few trades each (none on some days), so the daily chart reads.
+  const perDay = [3, 0, 2, 5, 1, 0, 4, 2, 6, 3, 0, 2, 4, 3];
+  const today = new Date(now).setHours(0, 0, 0, 0);
+  const entries: HistoryEntry[] = [];
+  perDay.forEach((count, d) => {
+    const daysAgo = perDay.length - 1 - d;
+    // Today's trades finished in the last couple of hours; earlier days in the evening.
+    const evening =
+      daysAgo === 0 ? now - (count * 40 + 20) * MIN : today - daysAgo * DAY + 18 * HOUR;
+    for (let i = 0; i < count; i++) {
+      const n = entries.length;
+      const request = requests[n % requests.length];
+      if (!request) continue;
+      const finishedAt = evening + i * 37 * MIN + (n % 5) * 3 * MIN;
+      if (finishedAt > now) continue;
+      entries.push({
+        id: `syn-trade-${n + 1}`,
+        direction: n % 4 === 3 ? 'outgoing' : 'incoming',
+        player: players[n % players.length] ?? 'Exile',
+        request,
+        finishedAt,
+      });
+    }
+  });
+  return entries.sort((a, b) => b.finishedAt - a.finishedAt);
 }
 
 /** Map runs of the past six days (today's come from the session the log replays). */
