@@ -202,6 +202,7 @@ You need Windows 10/11, [Node.js](https://nodejs.org) 26 or newer, [pnpm](https:
 ```sh
 pnpm install
 pnpm dev          # run the app with hot reload
+pnpm preview      # the main window in a browser, desktop side faked (no Rust or game needed)
 pnpm check        # lint, architecture boundaries, typecheck and tests
 pnpm check:rust   # fmt, clippy and tests for the Rust side
 pnpm build        # installer in apps/desktop/src-tauri/target/release/bundle

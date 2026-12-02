@@ -22,6 +22,7 @@
   },
   "scripts": {
     "dev": "pnpm -F @uberexile/desktop tauri dev",
+    "preview": "pnpm -F @uberexile/desktop preview",
     "build": "pnpm -F @uberexile/desktop tauri build",
     "sim:log": "node scripts/sim-log.mjs",
     "check": "pnpm lint && pnpm lint:boundaries && pnpm gen:check && pnpm typecheck && pnpm test",

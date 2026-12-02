@@ -47,6 +47,8 @@ pnpm install
 pnpm dev
 ```
 
+For UI work you don't need Rust or the game: `pnpm preview` serves the main window at <http://localhost:1430> in your browser, with the desktop side faked. `?scenario=fresh` shows a first start instead of a running game, and `?page=trade-manager` (or any tool id, `settings`) opens that page directly.
+
 ## Finding your way around
 
 | Path | What lives there |
