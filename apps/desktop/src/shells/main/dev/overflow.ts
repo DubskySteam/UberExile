@@ -1,4 +1,5 @@
-// Page-fit check: how far the main scroll area overflows, for the DEV-only badge.
+// Page-fit check: how far the main scroll area overflows, for the DEV-only badge and the
+// Playwright page checks (e2e/), which load this file in Node: keep it free of imports.
 
 export interface ScrollBox {
   scrollHeight: number;

@@ -204,6 +204,7 @@ pnpm install
 pnpm dev          # run the app with hot reload
 pnpm preview      # the main window in a browser, desktop side faked (no Rust or game needed)
 pnpm check        # lint, architecture boundaries, typecheck and tests
+pnpm test:pages   # every page at 1280×720 in the preview: no scrolling, plus screenshots
 pnpm check:rust   # fmt, clippy and tests for the Rust side
 pnpm build        # installer in apps/desktop/src-tauri/target/release/bundle
 ```

@@ -62,6 +62,10 @@
           }
         }
       }
+    },
+    {
+      "includes": ["apps/desktop/src/**"],
+      "linter": { "domains": { "playwright": "none" } }
     }
   ]
 }
