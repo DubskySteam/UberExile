@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" width="1200" height="750" role="img" aria-labelledby="t d">
+  <title id="t">Hotkeys</title>
+  <desc id="d">F5 sends /hideout; Ctrl+Shift+D price-checks the hovered item; Ctrl+Shift+Space shows or hides the overlay</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1a1714"/><stop offset="1" stop-color="#0d0b09"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f0d692"/><stop offset="1" stop-color="#c8a45a"/>
+    </linearGradient>
+    <linearGradient id="rule" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#c8a45a" stop-opacity="0"/>
+      <stop offset="0.5" stop-color="#c8a45a" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#c8a45a" stop-opacity="0"/>
+    </linearGradient>
+    <pattern id="hex" width="48.497" height="84" patternUnits="userSpaceOnUse">
+      <path d="M24.249 0 48.497 14V42L24.249 56 0 42V14ZM24.249 56V84" fill="none" stroke="#c8a45a" stroke-width="1"/>
+    </pattern>
+    <clipPath id="card"><rect width="1200" height="750" rx="18"/></clipPath>
+    <linearGradient id="cap" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2a241d"/><stop offset="1" stop-color="#1c1814"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.45" r="0.65">
+      <stop offset="0" stop-color="#c8a45a" stop-opacity="0.16"/>
+      <stop offset="1" stop-color="#c8a45a" stop-opacity="0"/>
+    </radialGradient>
+    <style>
+      .key { font: 600 20px "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif; }
+      .plus { font: 400 22px "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif; }
+      .cmd { font: 600 22px "Cascadia Mono", Consolas, "SFMono-Regular", Menlo, monospace; }
+      .act { font: 600 22px "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif; }
+      .note { font: 400 15px "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif; }
+      .eyebrow { font: 600 14px "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif; letter-spacing: 4px; }
+      .foot { font: 400 16px "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif; }
+    </style>
+  </defs>
+  <g clip-path="url(#card)">
+    <rect width="1200" height="750" fill="url(#bg)"/>
+    <rect width="1200" height="750" fill="url(#hex)" opacity="0.06"/>
+    
+    <rect width="1200" height="750" fill="url(#glow)"/>
+    <text x="110" y="126" class="eyebrow" fill="#c8a45a">HOTKEYS · EXAMPLE BINDINGS</text>
+    
+    
+    <g transform="translate(110 200)">
+      <rect y="6" width="64" height="58" rx="10" fill="#0a0907"/>
+      <rect width="64" height="58" rx="10" fill="url(#cap)" stroke="#382f26"/>
+      <rect x="1.5" y="1.5" width="61" height="20" rx="8" fill="#fff" fill-opacity="0.04"/>
+      <text x="32" y="37" text-anchor="middle" class="key" fill="#ebe3d5">F5</text>
+    </g>
+    <path d="M200 229H668" stroke="#c8a45a" stroke-opacity="0.45" stroke-width="2" stroke-dasharray="2 8" stroke-linecap="round"/>
+    <path d="M658 221l10 8-10 8" fill="none" stroke="#c8a45a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="690" y="194" width="400" height="70" rx="12" fill="#16130f" stroke="#382f26"/>
+    <rect x="690" y="206" width="3" height="46" rx="1.5" fill="#c8a45a"/>
+    <text x="718" y="233" class="cmd" fill="#f0d692">/hideout</text>
+    <text x="718" y="253" class="note" fill="#9b8f7f">one chat command, sent once</text>
+    
+    <g transform="translate(110 345)">
+      <rect y="6" width="94" height="58" rx="10" fill="#0a0907"/>
+      <rect width="94" height="58" rx="10" fill="url(#cap)" stroke="#382f26"/>
+      <rect x="1.5" y="1.5" width="91" height="20" rx="8" fill="#fff" fill-opacity="0.04"/>
+      <text x="47" y="37" text-anchor="middle" class="key" fill="#ebe3d5">Ctrl</text>
+    </g><text x="216" y="383" text-anchor="middle" class="plus" fill="#9b8f7f">+</text>
+    <g transform="translate(228 345)">
+      <rect y="6" width="109" height="58" rx="10" fill="#0a0907"/>
+      <rect width="109" height="58" rx="10" fill="url(#cap)" stroke="#382f26"/>
+      <rect x="1.5" y="1.5" width="106" height="20" rx="8" fill="#fff" fill-opacity="0.04"/>
+      <text x="54.5" y="37" text-anchor="middle" class="key" fill="#ebe3d5">Shift</text>
+    </g><text x="349" y="383" text-anchor="middle" class="plus" fill="#9b8f7f">+</text>
+    <g transform="translate(361 345)">
+      <rect y="6" width="64" height="58" rx="10" fill="#0a0907"/>
+      <rect width="64" height="58" rx="10" fill="url(#cap)" stroke="#382f26"/>
+      <rect x="1.5" y="1.5" width="61" height="20" rx="8" fill="#fff" fill-opacity="0.04"/>
+      <text x="32" y="37" text-anchor="middle" class="key" fill="#ebe3d5">D</text>
+    </g>
+    <path d="M451 374H668" stroke="#c8a45a" stroke-opacity="0.45" stroke-width="2" stroke-dasharray="2 8" stroke-linecap="round"/>
+    <path d="M658 366l10 8-10 8" fill="none" stroke="#c8a45a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="690" y="339" width="400" height="70" rx="12" fill="#16130f" stroke="#382f26"/>
+    <rect x="690" y="351" width="3" height="46" rx="1.5" fill="#c8a45a"/>
+    <text x="718" y="378" class="act" fill="#ebe3d5">Price check</text>
+    <text x="718" y="398" class="note" fill="#9b8f7f">the item under the cursor</text>
+    
+    <g transform="translate(110 490)">
+      <rect y="6" width="94" height="58" rx="10" fill="#0a0907"/>
+      <rect width="94" height="58" rx="10" fill="url(#cap)" stroke="#382f26"/>
+      <rect x="1.5" y="1.5" width="91" height="20" rx="8" fill="#fff" fill-opacity="0.04"/>
+      <text x="47" y="37" text-anchor="middle" class="key" fill="#ebe3d5">Ctrl</text>
+    </g><text x="216" y="528" text-anchor="middle" class="plus" fill="#9b8f7f">+</text>
+    <g transform="translate(228 490)">
+      <rect y="6" width="109" height="58" rx="10" fill="#0a0907"/>
+      <rect width="109" height="58" rx="10" fill="url(#cap)" stroke="#382f26"/>
+      <rect x="1.5" y="1.5" width="106" height="20" rx="8" fill="#fff" fill-opacity="0.04"/>
+      <text x="54.5" y="37" text-anchor="middle" class="key" fill="#ebe3d5">Shift</text>
+    </g><text x="349" y="528" text-anchor="middle" class="plus" fill="#9b8f7f">+</text>
+    <g transform="translate(361 490)">
+      <rect y="6" width="109" height="58" rx="10" fill="#0a0907"/>
+      <rect width="109" height="58" rx="10" fill="url(#cap)" stroke="#382f26"/>
+      <rect x="1.5" y="1.5" width="106" height="20" rx="8" fill="#fff" fill-opacity="0.04"/>
+      <text x="54.5" y="37" text-anchor="middle" class="key" fill="#ebe3d5">Space</text>
+    </g>
+    <path d="M496 519H668" stroke="#c8a45a" stroke-opacity="0.45" stroke-width="2" stroke-dasharray="2 8" stroke-linecap="round"/>
+    <path d="M658 511l10 8-10 8" fill="none" stroke="#c8a45a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="690" y="484" width="400" height="70" rx="12" fill="#16130f" stroke="#382f26"/>
+    <rect x="690" y="496" width="3" height="46" rx="1.5" fill="#c8a45a"/>
+    <text x="718" y="523" class="act" fill="#ebe3d5">Show or hide</text>
+    <text x="718" y="543" class="note" fill="#9b8f7f">every overlay widget</text>
+    <text x="110" y="648" class="foot" fill="#9b8f7f">Active only while the game or the overlay is in front. Every press runs exactly one action.</text>
+    <rect x="0" y="748" width="1200" height="2" fill="url(#rule)"/>
+  </g>
+  <rect x="0.5" y="0.5" width="1199" height="749" rx="18" fill="none" stroke="#382f26"/>
+</svg>

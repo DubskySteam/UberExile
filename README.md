@@ -33,96 +33,86 @@
 
 ## The tools
 
-Eight tools, one window. Each has its own page in the app, and most can also put a small widget over the game.
+<p align="center">
+  <img src=".github/assets/readme/tools.svg" alt="Item Inspector, Trade Manager, Regex Generator, Socket Helper, Dashboard, Hotkeys, Overlays, Discord Presence" width="100%">
+</p>
 
 <table>
   <tr>
-    <td width="50%" valign="top">
+    <td width="50%" align="center" valign="top">
+      <br>
+      <img src=".github/assets/readme/inspector.svg" alt="" width="48">
       <h3>Item Inspector</h3>
-      Hover an item and press <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>D</kbd>. See what it is worth in chaos and divine, with a 7-day trend and the full price history.
-      <ul>
-        <li>Uniques, gems, currency, cards, scarabs and maps</li>
-        <li>Rares and magic items: live trade listings with mod filters you can tweak</li>
-        <li>Pin items to keep them across restarts</li>
-      </ul>
-      <img src="apps/site/assets/shots/inspector.webp" alt="Item Inspector pricing a rare belt with trade filters and listings">
+      <img src="apps/site/assets/shots/inspector.webp" alt="Item Inspector pricing a rare belt with trade filters and listings" width="100%">
+      <p>Hover an item and press <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>D</kbd>. See what it is worth in chaos and divine, with a 7-day trend and the full price history.</p>
+      <p><sub>Uniques, gems, currency, cards, scarabs and maps<br>Live trade listings for rares, with mod filters you can tweak<br>Pinned items survive restarts</sub></p>
     </td>
-    <td width="50%" valign="top">
+    <td width="50%" align="center" valign="top">
+      <br>
+      <img src=".github/assets/readme/trade.svg" alt="" width="48">
       <h3>Trade Manager</h3>
-      Trade whispers turn into cards: buyer, item, price and stash position at a glance.
-      <ul>
-        <li>Invite, trade, kick and reply with one click each</li>
-        <li>Highlights the stash cell the buyer asked for</li>
-        <li>History and daily totals of finished trades</li>
-      </ul>
-      <img src="apps/site/assets/shots/trade.webp" alt="Trade Manager with incoming whisper cards and trade history">
+      <img src="apps/site/assets/shots/trade.webp" alt="Trade Manager with incoming whisper cards and trade history" width="100%">
+      <p>Trade whispers turn into cards: buyer, item, price and stash position at a glance.</p>
+      <p><sub>Invite, trade, kick and reply with one click each<br>Highlights the stash cell the buyer asked for<br>History and daily totals</sub></p>
     </td>
   </tr>
   <tr>
-    <td width="50%" valign="top">
+    <td width="50%" align="center" valign="top">
+      <br>
+      <img src=".github/assets/readme/regex.svg" alt="" width="48">
       <h3>Regex Generator</h3>
-      Search strings for your stash, vendors and the map device, short enough for the search box.
-      <ul>
-        <li>Maps: tick the mods you want and the ones to avoid</li>
-        <li>Vendors: links, colours, movement speed, gem levels</li>
-        <li>Live length meter and presets you copy in one click</li>
-      </ul>
-      <img src="apps/site/assets/shots/regex.webp" alt="Regex Generator building a map search string from wanted and unwanted mods">
+      <img src="apps/site/assets/shots/regex.webp" alt="Regex Generator building a map search string from wanted and unwanted mods" width="100%">
+      <p>Search strings for your stash, vendors and the map device, short enough for the search box.</p>
+      <p><sub>Maps: tick the mods you want and the ones to avoid<br>Vendors: links, colours, movement speed, gem levels<br>Live length meter and one-click presets</sub></p>
     </td>
-    <td width="50%" valign="top">
+    <td width="50%" align="center" valign="top">
+      <br>
+      <img src=".github/assets/readme/sockets.svg" alt="" width="48">
       <h3>Socket Helper</h3>
-      Know what your colours will cost before you spend a single chromatic.
-      <ul>
-        <li>Odds per Chromatic Orb from the item's requirements</li>
-        <li>Expected cost compared with every bench recipe</li>
-        <li>The cheapest method, highlighted</li>
-      </ul>
-      <img src="apps/site/assets/shots/sockets.webp" alt="Socket Helper comparing chromatic and bench recipe costs">
+      <img src="apps/site/assets/shots/sockets.webp" alt="Socket Helper comparing chromatic and bench recipe costs" width="100%">
+      <p>Know what your colours will cost before you spend a single chromatic.</p>
+      <p><sub>Odds per Chromatic Orb from the item's requirements<br>Expected cost against every bench recipe<br>The cheapest method, highlighted</sub></p>
     </td>
   </tr>
   <tr>
-    <td width="50%" valign="top">
+    <td width="50%" align="center" valign="top">
+      <br>
+      <img src=".github/assets/readme/dashboard.svg" alt="" width="48">
       <h3>Dashboard</h3>
-      Your session at a glance, straight from the game log. No account needed.
-      <ul>
-        <li>Character, zone, area level, session time and deaths</li>
-        <li>Map tracker with run history for the session, the week and the league</li>
-        <li>A compact widget for over the game</li>
-      </ul>
-      <img src="apps/site/assets/shots/dashboard.webp" alt="Dashboard with zone, deaths, maps per hour and recent map runs">
+      <img src="apps/site/assets/shots/dashboard.webp" alt="Dashboard with zone, deaths, maps per hour and recent map runs" width="100%">
+      <p>Your session at a glance, straight from the game log. No account needed.</p>
+      <p><sub>Character, zone, area level, session time and deaths<br>Map runs for the session, the week and the league<br>A compact widget for over the game</sub></p>
     </td>
-    <td width="50%" valign="top">
+    <td width="50%" align="center" valign="top">
+      <br>
+      <img src=".github/assets/readme/presence.svg" alt="" width="48">
       <h3>Discord Presence</h3>
-      Show friends where you are, and only what you choose to share.
-      <ul>
-        <li>Zone and area level, class and level, league (SSF too)</li>
-        <li>Zone or session timer</li>
-        <li>Live preview before anything goes out</li>
-      </ul>
-      <img src="apps/site/assets/shots/presence.webp" alt="Discord Presence settings with a live preview of the profile card">
+      <img src="apps/site/assets/shots/presence.webp" alt="Discord Presence settings with a live preview of the profile card" width="100%">
+      <p>Show friends where you are, and only what you choose to share.</p>
+      <p><sub>Zone and area level, class and level, league (SSF too)<br>Zone or session timer<br>Live preview before anything goes out</sub></p>
     </td>
   </tr>
   <tr>
-    <td width="50%" valign="top">
+    <td width="50%" align="center" valign="top">
+      <br>
+      <img src=".github/assets/readme/hotkeys.svg" alt="" width="48">
       <h3>Hotkeys</h3>
-      Stop typing <code>/hideout</code> a hundred times a day.
-      <ul>
-        <li>Bind any app action, or one chat command, to a key</li>
-        <li>Chat commands to global, party, trade or guild</li>
-        <li>Active only while the game has focus; import and export</li>
-      </ul>
+      <img src=".github/assets/readme/hotkeys-art.svg" alt="Example bindings: F5 sends /hideout, Ctrl+Shift+D price-checks the hovered item, Ctrl+Shift+Space shows or hides the overlay" width="100%">
+      <p>Stop typing <code>/hideout</code> a hundred times a day.</p>
+      <p><sub>Any app action, or one chat command, on a key<br>Chat to global, party, trade or guild<br>Only while the game has focus; import and export</sub></p>
     </td>
-    <td width="50%" valign="top">
+    <td width="50%" align="center" valign="top">
+      <br>
+      <img src=".github/assets/readme/overlays.svg" alt="" width="48">
       <h3>Overlays</h3>
-      Put the widgets you want over the game, where you want them.
-      <ul>
-        <li>Drag and resize in edit mode</li>
-        <li>Positions saved per game resolution</li>
-        <li><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Space</kbd> shows and hides it all</li>
-      </ul>
+      <img src=".github/assets/readme/overlays-art.svg" alt="Overlay edit mode: trade, item check and zone timer widgets with resize handles" width="100%">
+      <p>Put the widgets you want over the game, where you want them.</p>
+      <p><sub>Drag and resize in edit mode<br>Positions saved per game resolution<br><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Space</kbd> shows and hides it all</sub></p>
     </td>
   </tr>
 </table>
+
+<p align="center"><img src=".github/assets/readme/divider.svg" alt="" width="100%"></p>
 
 Path of Exile 1 is the focus today. Path of Exile 2 support is on its way, tool by tool.
 
