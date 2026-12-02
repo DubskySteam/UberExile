@@ -6,7 +6,7 @@ import { isStaleHighlight } from '@/core/stash-highlight';
 import { stashHighlight } from '@/core/stash-highlight/main';
 import { createSyncedStore } from '@/core/sync';
 import { type LedgerStore, recordLedger, tradeLedger } from './ledger-store';
-import { type Attention, notifyNewTrades } from './notify';
+import { type Attention, notifyNewTrades, notifyTradeMoments } from './notify';
 import { type SenderDeps, startTradeSender } from './sender';
 import type { TradeSettings } from './settings';
 import { INITIAL_TRADE_STATE, TRADE_STORE, type TradeStoreState, tradeReducers } from './state';
@@ -64,7 +64,9 @@ export function activateTrades(
   );
   offs.push(
     tradeStore.useStore.subscribe((s, prev) => {
-      notifyNewTrades(prev.trades, s.trades, deps.settings(), deps.attention);
+      const settings = deps.settings();
+      notifyNewTrades(prev.trades, s.trades, settings, deps.attention);
+      notifyTradeMoments(prev.trades, s.trades, settings, deps.attention);
     }),
   );
   return () => {

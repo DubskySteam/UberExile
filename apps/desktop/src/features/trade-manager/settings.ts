@@ -14,6 +14,8 @@ const replySchema = z.object({
 });
 export const MAX_REPLIES = 10;
 
+const eventSound = z.object({ enabled: z.boolean(), sound: z.enum(SOUND_IDS) });
+
 const schema = z.object({
   thanksTemplate: z.string().max(200),
   replies: z.array(replySchema).max(MAX_REPLIES),
@@ -27,13 +29,21 @@ const schema = z.object({
   /** Which sound plays for each event (top-level, so older settings just get the defaults). */
   sounds: z.object({
     newTrade: z.enum(SOUND_IDS),
+    /** The buyer of an open incoming trade joins your area. */
+    buyerArrived: eventSound,
+    /** An incoming trade is accepted. */
+    tradeDone: eventSound,
   }),
 });
 export type TradeSettings = z.infer<typeof schema>;
 
 export const DEFAULT_TRADE_SETTINGS: TradeSettings = {
   notify: { sound: true, volume: 0.6, flash: true },
-  sounds: { newTrade: DEFAULT_SOUND },
+  sounds: {
+    newTrade: DEFAULT_SOUND,
+    buyerArrived: { enabled: true, sound: 'bell' },
+    tradeDone: { enabled: false, sound: 'coins' },
+  },
   thanksTemplate: 'Thanks, good luck!',
   replies: [
     { id: 'sold', label: 'Sold', text: 'Sorry, {item} is already sold.' },

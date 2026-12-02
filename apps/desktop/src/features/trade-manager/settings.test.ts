@@ -20,13 +20,34 @@ describe('trade settings', () => {
   });
 
   it('keeps a chosen sound and drops an unknown one', () => {
-    const value = { ...DEFAULT_TRADE_SETTINGS, sounds: { newTrade: 'coins' } };
+    const value = {
+      ...DEFAULT_TRADE_SETTINGS,
+      sounds: { ...DEFAULT_TRADE_SETTINGS.sounds, newTrade: 'coins' },
+    };
     expect(resolveFeatureSettings(tradeSettings, { version: 1, value }).sounds.newTrade).toBe(
       'coins',
     );
-    const unknown = { ...DEFAULT_TRADE_SETTINGS, sounds: { newTrade: 'airhorn' } };
+    const unknown = {
+      ...DEFAULT_TRADE_SETTINGS,
+      sounds: { ...DEFAULT_TRADE_SETTINGS.sounds, newTrade: 'airhorn' },
+    };
     expect(
       resolveFeatureSettings(tradeSettings, { version: 1, value: unknown }).sounds.newTrade,
     ).toBe('chime');
+  });
+
+  it('a partial sounds object from an earlier build falls back to the defaults', () => {
+    const stored = {
+      version: 1,
+      value: {
+        thanksTemplate: 'ty',
+        replies: [],
+        notify: { sound: true, volume: 0.4, flash: false },
+        sounds: { newTrade: 'coins' },
+      },
+    };
+    const s = resolveFeatureSettings(tradeSettings, stored);
+    expect(s.notify).toEqual({ sound: true, volume: 0.4, flash: false });
+    expect(s.sounds).toEqual(DEFAULT_TRADE_SETTINGS.sounds);
   });
 });
