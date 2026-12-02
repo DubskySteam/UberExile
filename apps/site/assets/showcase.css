@@ -138,32 +138,33 @@
   object-fit: cover;
 }
 
-/* While a card's art flies in, the stage shows only its frame; then it flares once. */
+/* While a card's art flies in, the stage shows only its frame. */
 .stage.is-landing > * {
   opacity: 0;
 }
 
-.stage.is-lit {
-  animation: ignite 900ms var(--ease-out);
-}
-
-@keyframes ignite {
-  from {
-    border-color: var(--accent-strong);
-    box-shadow:
-      0 2.5rem 5rem -2rem #000,
-      0 0 0 1px #e2bf7099,
-      0 0 4rem 0.5rem #e2964c66;
-  }
-}
-
-/* Card art and stage show the same element; for a flight, deck.js clones the card's copy. */
+/* The flying copy (deck.js): built at the stage's size and scaled down onto the card, so only
+   transform and opacity animate. Its glow is drawn once and fades out with it after landing. */
 .flight {
   position: fixed;
   z-index: 20;
   margin: 0;
   pointer-events: none;
-  box-shadow: 0 1.5rem 3rem #000b;
+  border: 1px solid var(--accent-strong);
+  background: var(--panel-deep);
+  box-shadow:
+    0 1.5rem 3rem #000b,
+    0 0 0 1px #e2bf7099,
+    0 0 4rem 0.5rem #e2964c66;
+  transform-origin: 50% 50%;
+  will-change: transform, opacity;
+}
+
+.flight img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
 /* The hand: cards fanned on an arc. --d is the distance from the middle card. */
