@@ -138,7 +138,7 @@ UberExile uses trunk-based development: `master` is the only long-lived branch.
 
 Releases:
 
-- **A release is a tag on `master`:** an annotated `v<major>.<minor>.<patch>`, right after a `chore(release): <version>` commit that bumps the version (`pnpm version:set`) and gathers `docs/releases/unreleased/` into `docs/releases/<version>.md`. I build and sign the installer from that tag and publish it on GitHub Releases.
+- **A release is a tag on `master`:** an annotated `v<major>.<minor>.<patch>`, right after a `chore(release): <version>` commit that bumps the version and gathers `docs/releases/unreleased/` into `docs/releases/<version>.md` (`pnpm release prepare <patch|minor|major>` makes both). I build and sign the installer from that tag and publish it on GitHub Releases.
 - **Minor versions** bring features, **patch versions** only fixes.
 - **Hotfixes** land on `master` first, as a normal `fix/` pull request. If `master` can't ship yet, I create `release/<major>.<minor>` from the last tag, pick the fix over with `git cherry-pick -x`, and tag the patch release there.
 
