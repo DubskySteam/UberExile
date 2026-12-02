@@ -1,0 +1,1 @@
+- Rare and magic price checks now search every item of the same class (any ring, any body armour) instead of only the same base. Tick "Same base", "Item level ≥" or "Level req ≤" to narrow the search.
