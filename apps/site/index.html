@@ -19,6 +19,7 @@
     <script src="assets/project.js" defer></script>
     <script src="assets/site.js" defer></script>
     <script src="assets/ui.js" defer></script>
+    <script src="assets/hero.js" defer></script>
     <script src="assets/deck.js" defer></script>
     <script src="assets/embers.js" defer></script>
   </head>
@@ -39,17 +40,9 @@
     </header>
 
     <main id="main">
-      <section class="hero">
+      <section class="hero" data-hero>
         <div class="wrap hero-grid">
-          <div>
-            <ul class="tabs" aria-hidden="true" style="--n: 5">
-              <li style="--i: 0; --fav: #6aad48">Item prices</li>
-              <li style="--i: 1; --fav: #4f82d6">Stash search</li>
-              <li style="--i: 2; --fav: #c9493c">Socket colours</li>
-              <li style="--i: 3; --fav: #c8a45a">Trade whispers</li>
-              <li style="--i: 4; --fav: #9b8f7f">Map times</li>
-              <li class="keep">UberExile</li>
-            </ul>
+          <div class="hero-copy">
             <h1><span>Fewer browser tabs.</span><span>More maps.</span></h1>
             <p class="lede">
               UberExile is one Windows app for the small jobs around Path of Exile: price
@@ -64,20 +57,33 @@
             </div>
             <p class="meta" data-download-meta>Windows 10 and 11. Path of Exile 1 now, Path of Exile 2 is on the roadmap.</p>
           </div>
-          <div class="tip" role="img" aria-label="UberExile shown as an in-game item tooltip">
-            <div class="tip-head"><h2>UberExile</h2><p>Exile's Toolbox</p></div>
-            <div class="tip-body">
-              <p class="prop">Tools: <b>8</b></p>
-              <p class="prop">Reads: <b>Client.txt, clipboard</b></p>
-              <hr />
-              <p class="mod">Prices the item under your cursor in one key press</p>
-              <p class="mod">Writes map and vendor search strings for you</p>
-              <p class="mod">Works out chromatic odds before you spend</p>
-              <p class="mod">Turns trade whispers into one-click cards</p>
-              <hr />
-              <p class="flavour">Every minute out of the game is a minute out of the map.</p>
-              <hr />
-              <p class="corrupted">Never touches game memory or network traffic</p>
+          <div class="hero-visual">
+            <figure class="window">
+              <div class="window-bar" aria-hidden="true">
+                <img src="assets/icon-32.png" alt="" width="16" height="16" />UberExile
+                <span class="window-controls"><i></i><i></i><i></i></span>
+              </div>
+              <img
+                class="window-shot"
+                src="assets/shots/inspector.webp"
+                alt="The UberExile window on the Item Inspector page: a rare ring with its mods, trade filters and the cheapest listings"
+                width="1200"
+                height="750"
+                fetchpriority="high"
+                decoding="async"
+              />
+            </figure>
+            <div class="tip" role="img" aria-label="UberExile shown as an in-game item tooltip">
+              <div class="tip-head"><h2>UberExile</h2><p>Exile's Toolbox</p></div>
+              <div class="tip-body">
+                <p class="prop">Tools: <b>8</b></p>
+                <hr />
+                <p class="mod">Prices the item under your cursor</p>
+                <p class="mod">Writes your stash and map searches</p>
+                <p class="mod">Turns trade whispers into cards</p>
+                <hr />
+                <p class="corrupted">Never touches game memory or network traffic</p>
+              </div>
             </div>
           </div>
         </div>

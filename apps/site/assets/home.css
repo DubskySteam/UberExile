@@ -1,19 +1,15 @@
-/* Home: embers behind the page, hero with closing browser tabs, help band. */
+/* Home: embers behind the page, the hero (the app window in perspective with the UberExile
+   tooltip in front), help band. The load sequence runs only with JS (html.js) and without
+   reduced motion; otherwise everything is in its final place. hero.js sets --p (0..1) as the
+   hero scrolls away, for a slow parallax through the `translate` property, so it never fights
+   the load animations on `transform`. */
 
 /* Hero */
 .hero {
+  --p: 0;
   position: relative;
-  overflow: hidden;
   isolation: isolate;
-}
-
-.hero::after {
-  content: "";
-  position: absolute;
-  inset: auto 0 0;
-  height: 40%;
-  background: radial-gradient(60% 100% at 50% 100%, #c7773a1f, transparent 70%);
-  z-index: -1;
+  overflow-x: clip;
 }
 
 .embers {
@@ -27,17 +23,32 @@
 
 .hero-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
-  gap: 3.5rem;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 3rem;
   align-items: center;
-  padding-block: 4rem 5.5rem;
+  min-height: calc(100svh - 4rem);
+  padding-block: 2.5rem 4.5rem;
+}
+
+.hero h1 {
+  font-size: clamp(2.6rem, 4.1vw, 3.75rem);
+}
+
+.hero h1 span {
+  display: block;
+}
+
+@media (min-width: 64rem) {
+  .hero h1 span {
+    white-space: nowrap;
+  }
 }
 
 .lede {
   font-size: 1.15rem;
   color: var(--muted);
   max-width: 34rem;
-  margin: 1.25rem 0 0;
+  margin: 1.5rem 0 0;
 }
 
 .actions {
@@ -45,128 +56,13 @@
   flex-wrap: wrap;
   align-items: center;
   gap: 0.75rem 1rem;
-  margin-top: 2rem;
+  margin-top: 2.25rem;
 }
 
 .meta {
   color: var(--muted);
   font-size: 0.9rem;
-  margin: 0.75rem 0 0;
-}
-
-/* Browser tabs that close one by one, leaving UberExile. */
-.tabs {
-  display: flex;
-  align-items: flex-end;
-  margin: 0 0 1.75rem;
-  padding: 0;
-  list-style: none;
-  border-bottom: 1px solid var(--border);
-  overflow: hidden;
-  font-size: 0.8rem;
-}
-
-.tabs li {
-  min-width: 0;
-  display: flex;
-  align-items: center;
-  gap: 0.45rem;
-  max-width: 11rem;
-  padding: 0.4rem 0.7rem;
-  margin-right: 2px;
-  border: 1px solid var(--border);
-  border-bottom: 0;
-  border-radius: 6px 6px 0 0;
-  background: var(--panel);
-  color: var(--muted);
-  white-space: nowrap;
-  overflow: hidden;
-  animation: tab-close 520ms var(--ease-out) forwards;
-  animation-delay: calc(500ms + var(--i) * 260ms);
-}
-
-.tabs li::before {
-  content: "";
-  width: 0.55rem;
-  height: 0.55rem;
-  flex: none;
-  border-radius: 2px;
-  background: var(--fav, var(--muted));
-}
-
-.tabs li::after {
-  content: "×";
-  margin-left: 0.25rem;
-  opacity: 0.6;
-}
-
-.tabs .keep {
-  flex-shrink: 0;
-  color: var(--text);
-  background: var(--panel-deep);
-  border-color: var(--frame);
-  max-width: none;
-  animation: tab-glow 900ms var(--ease-out) forwards;
-  animation-delay: calc(500ms + var(--n) * 260ms);
-}
-
-.tabs .keep::before {
-  width: 0.9rem;
-  height: 0.9rem;
-  background: url("icon-32.png") center / contain no-repeat;
-}
-
-.tabs .keep::after {
-  content: none;
-}
-
-@keyframes tab-close {
-  35% {
-    opacity: 0.25;
-    transform: translateY(5px);
-  }
-  100% {
-    opacity: 0;
-    transform: translateY(8px);
-    max-width: 0;
-    padding-inline: 0;
-    margin-right: 0;
-    border-width: 0;
-  }
-}
-
-@keyframes tab-glow {
-  to {
-    box-shadow: 0 -6px 18px -8px var(--accent);
-    color: var(--accent-strong);
-  }
-}
-
-.hero h1 span {
-  display: block;
-  animation: rise 700ms var(--ease-out) both;
-}
-
-.hero h1 span + span {
-  animation-delay: 140ms;
-}
-
-@keyframes rise {
-  from {
-    opacity: 0;
-    transform: translateY(0.4em);
-  }
-}
-
-.hero .tip {
-  animation: hover-in 520ms var(--ease-out) 2.1s both;
-}
-
-@keyframes hover-in {
-  from {
-    opacity: 0;
-    transform: translateY(10px) scale(0.97);
-  }
+  margin: 0.85rem 0 0;
 }
 
 /* Help band */
@@ -184,22 +80,255 @@
   max-width: 42rem;
 }
 
+/* The app window: framed like the showcase stage, turned away to the right and running past the
+   edge of the page, lit from below by the embers. */
+.hero-visual {
+  position: relative;
+  perspective: 1700px;
+  perspective-origin: 0% 40%;
+}
+
+.hero-visual::before {
+  content: "";
+  position: absolute;
+  inset: 5% -30% -35% -15%;
+  z-index: -1;
+  background:
+    radial-gradient(45% 40% at 40% 80%, #c7773a3d, transparent 70%),
+    radial-gradient(30% 30% at 20% 30%, #e2bf7012, transparent 70%);
+  pointer-events: none;
+}
+
+.window {
+  position: relative;
+  width: 140%;
+  margin: 0;
+  border: 1px solid var(--frame);
+  border-radius: 6px;
+  outline: 1px solid #c8a45a33;
+  outline-offset: 6px;
+  background: var(--panel-deep);
+  box-shadow:
+    0 3rem 6rem -2rem #000,
+    0 2.5rem 6rem -1.5rem #c7773a47;
+  transform-origin: 0 50%;
+  transform: rotateY(-16deg) rotateX(4deg);
+  translate: 0 calc(var(--p) * -2.5rem);
+}
+
+.window-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  height: 1.9rem;
+  padding-inline: 0.7rem 0;
+  border-bottom: 1px solid var(--border);
+  border-radius: 6px 6px 0 0;
+  background: #171310;
+  color: var(--muted);
+  font-size: 0.75rem;
+}
+
+.window-bar img {
+  width: 14px;
+  height: 14px;
+}
+
+.window-controls {
+  display: flex;
+  height: 100%;
+  margin-left: auto;
+}
+
+.window-controls i {
+  position: relative;
+  width: 2.6rem;
+}
+
+.window-controls i::before,
+.window-controls i::after {
+  content: "";
+  position: absolute;
+  inset: 50% auto auto 50%;
+  width: 9px;
+  border-top: 1px solid var(--muted);
+  transform: translate(-50%, -50%);
+}
+
+.window-controls i:nth-child(2)::before {
+  height: 9px;
+  border: 1px solid var(--muted);
+}
+
+.window-controls i:nth-child(2)::after,
+.window-controls i:first-child::after {
+  content: none;
+}
+
+.window-controls i:last-child::before {
+  width: 11px;
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+
+.window-controls i:last-child::after {
+  width: 11px;
+  transform: translate(-50%, -50%) rotate(-45deg);
+}
+
+.window-shot {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 0 0 5px 5px;
+}
+
+/* The UberExile tooltip, held in front of the window like one over an item in game. */
+.hero .tip {
+  position: absolute;
+  left: -2.5rem;
+  bottom: -3.5rem;
+  width: min(21rem, 70%);
+  font-size: 0.86rem;
+  translate: 0 calc(var(--p) * -6rem);
+  box-shadow:
+    0 2rem 3rem -1rem #000,
+    0 0 0 1px #000;
+}
+
+.hero .tip-head h2 {
+  font-size: 1.2rem;
+}
+
+.hero .tip-head p {
+  font-size: 0.95rem;
+}
+
+/* Load sequence: headline, then the copy, then the window swings in and its screen comes on,
+   then the tooltip appears (hero.js throws sparks from it when it lands). */
+.js .hero h1 span {
+  animation: rise 700ms var(--ease-out) both;
+}
+
+.js .hero h1 span + span {
+  animation-delay: 120ms;
+}
+
+.js .hero .lede,
+.js .hero .actions,
+.js .hero .meta {
+  animation: rise 700ms var(--ease-out) 260ms both;
+}
+
+.js .hero .actions {
+  animation-delay: 340ms;
+}
+
+.js .hero .meta {
+  animation-delay: 420ms;
+}
+
+.js .window {
+  animation: swing-in 1300ms var(--ease-out) 250ms both;
+}
+
+.window::after {
+  content: "";
+  position: absolute;
+  inset: 1.9rem 0 0;
+  border-radius: 0 0 5px 5px;
+  background: var(--panel-deep);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.js .window::after {
+  animation: power-on 900ms ease-out 800ms both;
+}
+
+.js .hero .tip {
+  animation: hover-in 560ms var(--ease-out) 1450ms both;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(0.5em);
+  }
+}
+
+@keyframes swing-in {
+  from {
+    opacity: 0;
+    transform: rotateY(-40deg) rotateX(14deg) translate3d(3rem, 3rem, -8rem);
+  }
+  40% {
+    opacity: 1;
+  }
+}
+
+@keyframes power-on {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes hover-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.96);
+  }
+}
+
 @media (max-width: 56rem) {
   .hero-grid {
     grid-template-columns: 1fr;
     gap: 2.5rem;
-    padding-block: 2.5rem 3.5rem;
+    min-height: 0;
+    padding-block: 2.5rem 5rem;
+  }
+
+  .hero-visual {
+    perspective-origin: 50% 0%;
+  }
+
+  .window {
+    width: 100%;
+    transform: rotateX(6deg);
+    transform-origin: 50% 100%;
+  }
+
+  .hero .tip {
+    position: relative;
+    left: auto;
+    bottom: auto;
+    width: min(19.5rem, 88%);
+    margin: -2.5rem auto 0;
+  }
+
+  @keyframes swing-in {
+    from {
+      opacity: 0;
+      transform: rotateX(30deg) translateY(2rem);
+    }
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .tabs li:not(.keep) {
-    display: none;
+  .window,
+  .hero .tip {
+    translate: none;
   }
 
-  .tabs li,
-  .hero h1 span,
-  .hero .tip {
+  .js .hero h1 span,
+  .js .hero .lede,
+  .js .hero .actions,
+  .js .hero .meta,
+  .js .window,
+  .js .window::after,
+  .js .hero .tip {
     animation: none;
   }
 }
