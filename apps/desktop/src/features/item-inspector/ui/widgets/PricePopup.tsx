@@ -1,6 +1,14 @@
 // Overlay widget: result of the last item / price check. Reads the synced store by name (never store.ts).
 import type { PricePoint } from '@uberexile/domain/market';
-import { AlertTriangle, Coins, Hourglass, LayoutDashboard, Loader2, X } from 'lucide-react';
+import {
+  AlertTriangle,
+  Coins,
+  GripVertical,
+  Hourglass,
+  LayoutDashboard,
+  Loader2,
+  X,
+} from 'lucide-react';
 import {
   HTTP_STATUS_STORE,
   type HttpStatusState,
@@ -9,6 +17,7 @@ import {
   waitingText,
 } from '@/core/net';
 import { dispatch, useSynced } from '@/core/sync';
+import type { WidgetProps } from '@/core/widgets';
 import { Button, cn } from '@/shared/ui';
 import { formatChaos, formatDivine } from '../../format';
 import { canPrice, INSPECTOR_STORE, type InspectorState } from '../../state';
@@ -41,8 +50,9 @@ function Sparkline({ points }: { points: PricePoint[] }) {
   );
 }
 
-export function PricePopup() {
+export function PricePopup({ startDrag }: WidgetProps) {
   const popup = useSynced<InspectorState, InspectorState['popup']>(INSPECTOR_STORE, (s) => s.popup);
+  const drag = useSynced<InspectorState, boolean>(INSPECTOR_STORE, (s) => s.view?.drag ?? true);
   // Mirrored limiter status: explains a long "loading" with the countdown, for the
   // lanes this check uses only (trade for rares, poe.ninja otherwise).
   const lanes = popup?.tradeSearch ? TRADE_LANES : NINJA_LANES;
@@ -58,7 +68,12 @@ export function PricePopup() {
         item ? 'w-72' : 'w-64',
       )}
     >
-      <header className="flex items-start gap-2">
+      {/* The header moves the popup (setting): the overlay saves the spot on release. */}
+      <header
+        className={cn('flex items-start gap-2', drag && 'cursor-grab touch-none select-none')}
+        onPointerDown={drag ? startDrag : undefined}
+      >
+        {drag && <GripVertical className="mt-0.5 size-3.5 shrink-0 text-muted" aria-hidden />}
         {item ? (
           // The item card below shows name + base; the header keeps only the close button.
           <span className="flex-1 text-xs text-muted">{item.itemClass ?? 'Item'}</span>
@@ -72,6 +87,7 @@ export function PricePopup() {
           type="button"
           className="rounded p-0.5 text-muted hover:text-danger"
           aria-label="Close (Esc)"
+          onPointerDown={(e) => e.stopPropagation()}
           onClick={() => dispatch(INSPECTOR_STORE, 'close', undefined)}
         >
           <X className="size-3.5" />

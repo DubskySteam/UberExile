@@ -66,8 +66,15 @@ export interface PopupContent {
   tradeSearch?: boolean;
 }
 
+/** Popup options from the feature settings, synced so the overlay never reads settings. */
+export interface PopupView {
+  /** The header moves the popup (setting `dragPopup`). */
+  drag: boolean;
+}
+
 export interface InspectorState {
   popup: (PopupContent & { seq: number }) | null;
+  view: PopupView;
   seq: number;
   /** Seq of a popup whose "Check price" was clicked in the overlay; the main window runs it. */
   priceRequest: number | null;
@@ -77,6 +84,7 @@ export interface InspectorState {
 
 export const INITIAL_INSPECTOR_STATE: InspectorState = {
   popup: null,
+  view: { drag: true },
   seq: 0,
   priceRequest: null,
   dashboardRequest: null,
@@ -94,6 +102,9 @@ export const canRecheck = (c: {
 }): boolean => !!c.item && c.status === 'priced' && !!c.quote;
 
 export const inspectorReducers = {
+  /** Main window: the popup options changed in settings. */
+  setView: (s: InspectorState, view: PopupView): InspectorState =>
+    s.view.drag === view.drag ? s : { ...s, view },
   /** A new check starts (replaces any open popup). */
   show: (s: InspectorState, content: PopupContent): InspectorState => {
     const seq = s.seq + 1;

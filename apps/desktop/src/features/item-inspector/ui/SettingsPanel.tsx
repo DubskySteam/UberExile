@@ -68,6 +68,11 @@ export function InspectorSettingsPanel() {
         />
         seconds (0 = only Esc / ✕)
       </div>
+      <Checkbox
+        label="Drag the price popup by its header (no edit mode needed)"
+        checked={settings.dragPopup}
+        onChange={(e) => update({ dragPopup: e.target.checked })}
+      />
     </div>
   );
 }

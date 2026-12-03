@@ -4,6 +4,7 @@ import { startClipboardMode } from './clipboard-mode';
 import { ID } from './id';
 import { overlay } from './overlay';
 import { startPins } from './pins';
+import { startPopupView } from './popup-view';
 import { type InspectorSettings, inspectorSettings } from './settings';
 import {
   checkHovered,
@@ -43,6 +44,7 @@ export const itemInspector: FeatureDefinition<InspectorSettings> = {
   ],
   activate: () => {
     const stopPopup = startPopupLifecycle();
+    const stopView = startPopupView();
     const stopRequests = startPriceRequests();
     const stopDashboard = startDashboardRequests();
     const stopClipboard = startClipboardMode();
@@ -54,6 +56,7 @@ export const itemInspector: FeatureDefinition<InspectorSettings> = {
       stopDashboard();
       stopClipboard();
       stopPopup();
+      stopView();
     };
   },
 };

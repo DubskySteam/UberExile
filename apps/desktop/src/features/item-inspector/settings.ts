@@ -16,13 +16,21 @@ const schema = z.object({
    * brought to the front. Added without a version bump (missing → default), like the two above.
    */
   display: z.enum(['overlay', 'page', 'page-focus']),
+  /** The popup moves by its header while it is shown, without edit mode (no version bump). */
+  dragPopup: z.boolean(),
 });
 export type InspectorSettings = z.infer<typeof schema>;
 export type ResultDisplay = InspectorSettings['display'];
 
 export const inspectorSettings: FeatureSettingsDefinition<InspectorSettings> = {
   schema,
-  defaults: { popupSeconds: 15, watchClipboard: false, watchAction: 'inspect', display: 'overlay' },
+  defaults: {
+    popupSeconds: 15,
+    watchClipboard: false,
+    watchAction: 'inspect',
+    display: 'overlay',
+    dragPopup: true,
+  },
   version: 1,
 };
 
