@@ -70,6 +70,8 @@ export interface PopupContent {
 export interface PopupView {
   /** The header moves the popup (setting `dragPopup`). */
   drag: boolean;
+  /** The price hotkey as shown to the user ("Ctrl+Shift+D"); null when unbound. */
+  priceKey: string | null;
 }
 
 /** Popup "Search again" with the mods ticked there (one flag per trade row); the main window runs it. */
@@ -83,6 +85,8 @@ export interface InspectorState {
   view: PopupView;
   /** Set by the overlay's "Search again"; the main window takes it and searches once. */
   searchRequest: SearchRequest | null;
+  /** Seq of a popup whose trade / poe.ninja link was clicked; the main window opens it. */
+  linkRequest: number | null;
   seq: number;
   /** Seq of a popup whose "Check price" was clicked in the overlay; the main window runs it. */
   priceRequest: number | null;
@@ -92,11 +96,12 @@ export interface InspectorState {
 
 export const INITIAL_INSPECTOR_STATE: InspectorState = {
   popup: null,
-  view: { drag: true },
+  view: { drag: true, priceKey: null },
   searchRequest: null,
   seq: 0,
   priceRequest: null,
   dashboardRequest: null,
+  linkRequest: null,
 };
 
 /** A check with an item can be priced (again, after an error) from the popup or the page. */
@@ -113,7 +118,7 @@ export const canRecheck = (c: {
 export const inspectorReducers = {
   /** Main window: the popup options changed in settings. */
   setView: (s: InspectorState, view: PopupView): InspectorState =>
-    s.view.drag === view.drag ? s : { ...s, view },
+    s.view.drag === view.drag && s.view.priceKey === view.priceKey ? s : { ...s, view },
   /** A new check starts (replaces any open popup). */
   show: (s: InspectorState, content: PopupContent): InspectorState => {
     const seq = s.seq + 1;
@@ -144,6 +149,11 @@ export const inspectorReducers = {
   /** The main window picked up the search request. */
   takeSearchRequest: (s: InspectorState): InspectorState =>
     s.searchRequest === null ? s : { ...s, searchRequest: null },
+  /** Overlay link (trade search or poe.ninja page): only for the open popup. */
+  requestLink: (s: InspectorState, seq: number): InspectorState =>
+    s.popup?.seq === seq ? { ...s, linkRequest: seq } : s,
+  takeLinkRequest: (s: InspectorState): InspectorState =>
+    s.linkRequest === null ? s : { ...s, linkRequest: null },
   /** Overlay "Open dashboard": only for the open popup. */
   requestDashboard: (s: InspectorState, seq: number): InspectorState =>
     s.popup?.seq === seq ? { ...s, dashboardRequest: seq } : s,

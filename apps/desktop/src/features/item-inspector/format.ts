@@ -13,3 +13,11 @@ export function formatDivine(n: number): string {
   if (n >= 10) return n.toFixed(1);
   return n.toFixed(2);
 }
+
+/** Change from the first to the last point, in percent; null with fewer than two usable points. */
+export function changePercent(points: readonly { chaos: number }[]): number | null {
+  const first = points[0]?.chaos;
+  const last = points.at(-1)?.chaos;
+  if (points.length < 2 || first === undefined || last === undefined || first <= 0) return null;
+  return ((last - first) / first) * 100;
+}

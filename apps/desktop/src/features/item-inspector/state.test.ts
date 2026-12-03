@@ -8,10 +8,17 @@ import {
 } from './state';
 
 describe('popup view', () => {
-  it('follows the settings and keeps the state when nothing changed', () => {
-    const off = inspectorReducers.setView(INITIAL_INSPECTOR_STATE, popupView({ dragPopup: false }));
-    expect(off.view).toEqual({ drag: false });
-    expect(inspectorReducers.setView(off, popupView({ dragPopup: false }))).toBe(off);
+  it('follows the settings and the price hotkey, and keeps the state when nothing changed', () => {
+    const off = inspectorReducers.setView(
+      INITIAL_INSPECTOR_STATE,
+      popupView({ dragPopup: false }, {}),
+    );
+    expect(off.view).toEqual({ drag: false, priceKey: 'Ctrl+Shift+D' });
+    expect(inspectorReducers.setView(off, popupView({ dragPopup: false }, {}))).toBe(off);
+    const rebound = { 'item-inspector.price-check': 'Alt+Shift+D' };
+    expect(popupView({ dragPopup: true }, rebound).priceKey).toBe('Alt+Shift+D');
+    const unbound = { 'item-inspector.price-check': null };
+    expect(popupView({ dragPopup: true }, unbound).priceKey).toBeNull();
   });
 });
 
@@ -36,5 +43,19 @@ describe('search request', () => {
     expect(inspectorReducers.requestSearch(idle, { seq: 3, enabled: [true] })).toBe(idle);
     const busy = open('loading');
     expect(inspectorReducers.requestSearch(busy, { seq: 3, enabled: [true, true] })).toBe(busy);
+  });
+});
+
+describe('link request', () => {
+  it('is taken only for the open popup', () => {
+    const open: InspectorState = {
+      ...INITIAL_INSPECTOR_STATE,
+      seq: 2,
+      popup: { seq: 2, status: 'priced', title: 'Ring', subtitle: null, league: 'Standard' },
+    };
+    expect(inspectorReducers.requestLink(open, 1)).toBe(open);
+    const asked = inspectorReducers.requestLink(open, 2);
+    expect(asked.linkRequest).toBe(2);
+    expect(inspectorReducers.takeLinkRequest(asked).linkRequest).toBeNull();
   });
 });

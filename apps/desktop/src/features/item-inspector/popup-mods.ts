@@ -1,5 +1,13 @@
 // Mods ticked in the overlay popup: pure helpers, overlay-safe (types only from the market module).
+import type { ParsedItem } from '@uberexile/domain/item';
 import type { TradeFilterRow } from '@uberexile/domain/market';
+
+/** The tier of the item mod a row searches for (advanced copy only); undefined when unknown. */
+export const tierFor = (
+  item: Pick<ParsedItem, 'modifiers'> | undefined,
+  row: Pick<TradeFilterRow, 'text' | 'source'>,
+): number | undefined =>
+  item?.modifiers.find((m) => m.text === row.text && m.source === row.source)?.tier;
 
 /** Identifies the rows a draft was made for: a new check or a finished search drops the draft. */
 export const rowsKey = (seq: number, rows: readonly TradeFilterRow[]): string =>

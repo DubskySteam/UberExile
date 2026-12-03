@@ -1,11 +1,12 @@
 // Overlay popup: the trade rows of a rare / magic check as tickable mods. Ticking only edits a
 // local draft; "Search again" sends the ticks to the main window, which searches once per click.
+import type { ParsedItem } from '@uberexile/domain/item';
 import type { TradeFilterRow } from '@uberexile/domain/market';
 import { Loader2, RotateCcw, Search } from 'lucide-react';
 import { useState } from 'react';
 import { dispatch } from '@/core/sync';
 import { Checkbox, cn } from '@/shared/ui';
-import { modsChanged, rowsKey } from '../../popup-mods';
+import { modsChanged, rowsKey, tierFor } from '../../popup-mods';
 import { INSPECTOR_STORE } from '../../state';
 
 const SOURCE_TAG: Record<string, string> = {
@@ -31,12 +32,28 @@ export function useModDraft(seq: number, rows: readonly TradeFilterRow[]) {
 
 export type ModDraft = ReturnType<typeof useModDraft>;
 
-/** One row per searchable mod: tick, text, source, the minimum the search uses. */
-export function ModList({ rows, draft }: { rows: readonly TradeFilterRow[]; draft: ModDraft }) {
+/** A mod's tag: its source when not explicit, else its tier (advanced copy only). */
+export const modTag = (source: string, tier: number | undefined): string | null =>
+  SOURCE_TAG[source] ?? (tier === undefined ? null : `T${tier}`);
+
+const tag = (item: ParsedItem | undefined, row: TradeFilterRow) =>
+  modTag(row.source, tierFor(item, row));
+
+/** One row per searchable mod: tick, text, source or tier, the minimum the search uses. */
+export function ModList({
+  rows,
+  draft,
+  item,
+}: {
+  rows: readonly TradeFilterRow[];
+  draft: ModDraft;
+  item?: ParsedItem;
+}) {
   return (
     <ul className="flex flex-col gap-0.5">
       {rows.map((r, i) => {
         const on = draft.enabled[i] ?? false;
+        const t = tag(item, r);
         return (
           <li key={`${r.statId}:${r.text}`}>
             <Checkbox
@@ -53,7 +70,8 @@ export function ModList({ rows, draft }: { rows: readonly TradeFilterRow[]; draf
                     {r.text}
                   </span>
                   <span className="whitespace-nowrap text-[10px] text-muted">
-                    {SOURCE_TAG[r.source] && `${SOURCE_TAG[r.source]} · `}
+                    {t}
+                    {t && r.min !== null && ' · '}
                     {r.min !== null && <span className="font-mono">≥{r.min}</span>}
                   </span>
                 </span>

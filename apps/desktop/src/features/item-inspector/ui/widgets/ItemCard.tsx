@@ -4,7 +4,7 @@ import { itemView } from '@uberexile/domain/item';
 import { Fragment, useMemo } from 'react';
 import { cn } from '@/shared/ui';
 
-const RARITY_TEXT: Record<ItemRarity, string> = {
+export const RARITY_TEXT: Record<ItemRarity, string> = {
   Normal: 'text-rarity-normal',
   Magic: 'text-rarity-magic',
   Rare: 'text-rarity-rare',

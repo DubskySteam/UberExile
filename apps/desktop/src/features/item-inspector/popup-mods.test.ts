@@ -1,6 +1,7 @@
 import type { TradeFilterRow } from '@uberexile/domain/market';
 import { describe, expect, it } from 'vitest';
-import { modsChanged, rowsKey, withEnabled } from './popup-mods';
+import { changePercent } from './format';
+import { modsChanged, rowsKey, tierFor, withEnabled } from './popup-mods';
 
 const row = (statId: string, enabled: boolean, min: number | null = 1): TradeFilterRow => ({
   text: statId,
@@ -37,5 +38,27 @@ describe('popup mods', () => {
     expect(
       rowsKey(1, [row('life', true, 5), rows[1] as TradeFilterRow, rows[2] as TradeFilterRow]),
     ).not.toBe(key);
+  });
+});
+
+describe('tierFor', () => {
+  it('finds the tier of the item mod with the same text and source', () => {
+    const item = {
+      modifiers: [
+        { source: 'explicit' as const, text: '+64 to maximum Life', tier: 3 },
+        { source: 'implicit' as const, text: '+64 to maximum Life' },
+      ],
+    };
+    expect(tierFor(item, { text: '+64 to maximum Life', source: 'explicit' })).toBe(3);
+    expect(tierFor(item, { text: '+64 to maximum Life', source: 'implicit' })).toBeUndefined();
+    expect(tierFor(undefined, { text: 'x', source: 'explicit' })).toBeUndefined();
+  });
+});
+
+describe('changePercent', () => {
+  it('compares the first and the last point', () => {
+    expect(changePercent([{ chaos: 10 }, { chaos: 12 }, { chaos: 11 }])).toBeCloseTo(10);
+    expect(changePercent([{ chaos: 10 }])).toBeNull();
+    expect(changePercent([{ chaos: 0 }, { chaos: 5 }])).toBeNull();
   });
 });
