@@ -40,8 +40,8 @@
 <div align="center">
   <img src=".github/assets/readme/inspector.svg" alt="" width="48">
   <h3>Item Inspector</h3>
-  <p>Hover an item and press <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>D</kbd>. See what it is worth in chaos and divine, with a 7-day trend and the full price history.</p>
-  <img src="apps/site/assets/shots/inspector.webp" alt="Item Inspector pricing a rare ring with trade filters, listings and pinned items" width="100%">
+  <p>Hover an item and press <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>D</kbd>. See what it is worth in chaos and divine, with a 7-day trend and the full price history. For rares, untick the mods you don't care about and search again right in the popup.</p>
+  <img src="apps/site/assets/shots/inspector.webp" alt="Item Inspector pricing a rare ring: its price on top, the mods as trade filters next to the first listings, and pinned items" width="100%">
   <p><sub>Uniques, gems, currency, cards, scarabs and maps<br>Live trade listings for rares, with mod filters you can tweak<br>Pinned items survive restarts</sub></p>
 </div>
 
