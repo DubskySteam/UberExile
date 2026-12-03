@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { type KeyedWidget, resolveWidgets } from '@/core/widgets';
-import { DEFAULT_PREVIEW_SIZE, mapBoxes, mapResolution } from './screen-map';
+import { DEFAULT_PREVIEW_SIZE, dragBox, mapBoxes, mapResolution, placeFromMap } from './screen-map';
 
 const Noop = () => null;
 
@@ -101,5 +101,56 @@ describe('mapResolution', () => {
     const prefs = { a: at('1920x1080', '2560x1440'), b: at('2560x1440') };
     expect(mapResolution(null, prefs)).toEqual({ key: '2560x1440', live: false });
     expect(mapResolution(null, {})).toEqual({ key: undefined, live: false });
+  });
+});
+
+describe('dragBox', () => {
+  const box = { left: 0.2, top: 0.3, width: 0.25, height: 0.2 };
+
+  it('moves the box by the drag', () => {
+    const at = dragBox(box, 0.1, -0.05);
+    expect(at.left).toBeCloseTo(0.3);
+    expect(at.top).toBeCloseTo(0.25);
+  });
+
+  it('keeps the box inside the map', () => {
+    expect(dragBox(box, -1, -1)).toEqual({ left: 0, top: 0 });
+    const far = dragBox(box, 2, 2);
+    expect(far.left).toBeCloseTo(0.75);
+    expect(far.top).toBeCloseTo(0.8);
+  });
+
+  it('ignores a broken delta', () => {
+    expect(dragBox(box, Number.NaN, Number.POSITIVE_INFINITY)).toEqual({ left: 0.2, top: 0.3 });
+  });
+});
+
+describe('placeFromMap', () => {
+  it('saves for the resolution and keeps that placement scale and the other resolutions', () => {
+    const prefs = {
+      [trades.key]: {
+        enabled: true,
+        at: { '2560x1440': { x: 0.1, y: 0.1, scale: 1.5 }, '1920x1080': { x: 0.9, y: 0.9 } },
+      },
+    };
+    const next = placeFromMap(prefs, trades.key, '2560x1440', 0.123456, 0.5);
+    expect(next[trades.key]).toEqual({
+      enabled: true,
+      at: { '2560x1440': { x: 0.1235, y: 0.5, scale: 1.5 }, '1920x1080': { x: 0.9, y: 0.9 } },
+    });
+    // The map shows the saved spot right away.
+    expect(mapBoxes([trades], next, '2560x1440', [])[0]).toMatchObject({ left: 0.1235, top: 0.5 });
+  });
+
+  it('saves the resolution-free position when no resolution is known', () => {
+    const next = placeFromMap({ [timer.key]: { enabled: true } }, timer.key, undefined, 0.4, 0.6);
+    expect(next[timer.key]).toEqual({ enabled: true, x: 0.4, y: 0.6 });
+  });
+
+  it('keeps other widgets untouched', () => {
+    const other = { x: 0.5, y: 0.5 };
+    const next = placeFromMap({ [sockets.key]: other }, trades.key, '2560x1440', 0, 0);
+    expect(next[sockets.key]).toBe(other);
+    expect(next[trades.key]).toEqual({ at: { '2560x1440': { x: 0, y: 0 } } });
   });
 });

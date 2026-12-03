@@ -1,0 +1,1 @@
+- Overlay widgets can be dragged into place on the Overlays page map, also while the game isn't running. The arrow keys move a focused widget.
