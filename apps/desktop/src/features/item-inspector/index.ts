@@ -1,7 +1,7 @@
 import { ScanSearch } from 'lucide-react';
 import type { FeatureDefinition } from '@/core/feature';
 import { startClipboardMode } from './clipboard-mode';
-import { INSPECT_HOTKEY, PRICE_HOTKEY } from './hotkeys';
+import { INSPECT_HOTKEY, PRICE_HOTKEY, PRICE_MINIMAL_HOTKEY } from './hotkeys';
 import { ID } from './id';
 import { overlay } from './overlay';
 import { startPins } from './pins';
@@ -41,6 +41,12 @@ export const itemInspector: FeatureDefinition<InspectorSettings> = {
       title: 'Price check hovered item',
       sendsGameInput: true,
       run: () => checkHovered('price'),
+    },
+    {
+      ...PRICE_MINIMAL_HOTKEY,
+      title: 'Price check hovered item (minimal popup)',
+      sendsGameInput: true,
+      run: () => checkHovered('price', undefined, 'minimal'),
     },
   ],
   activate: () => {

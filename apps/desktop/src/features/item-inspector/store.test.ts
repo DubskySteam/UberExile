@@ -247,6 +247,17 @@ describe('inspect + check price', () => {
     expect(useInspected.getState().items[0]).toMatchObject({ status: 'priced' });
   });
 
+  it('the minimal price hotkey keeps its popup minimal through the result; others follow the setting', async () => {
+    const { deps, release } = itemDeps();
+    const done = checkHovered('price', deps, 'minimal');
+    expect(inspectorStore.getState().popup?.style).toBe('minimal');
+    release();
+    await done;
+    expect(inspectorStore.getState().popup).toMatchObject({ status: 'priced', style: 'minimal' });
+    await checkHovered('inspect', deps);
+    expect(inspectorStore.getState().popup?.style).toBeUndefined();
+  });
+
   it('overlay "Check price" prices the stored item once; repeat clicks and stale seqs are ignored', async () => {
     const { deps, copies, overview, release } = itemDeps();
     const stop = startPriceRequests(deps);

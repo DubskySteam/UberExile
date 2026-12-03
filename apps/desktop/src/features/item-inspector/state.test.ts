@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { boundKey, PRICE_MINIMAL_HOTKEY } from './hotkeys';
 import { popupView } from './popup-view';
 import {
   INITIAL_INSPECTOR_STATE,
@@ -22,6 +23,11 @@ describe('popup view', () => {
     const rebound = { 'item-inspector.price-check': 'Alt+Shift+D' };
     expect(popupView({ dragPopup: true, popupStyle: 'full' }, rebound).priceKey).toBe(
       'Alt+Shift+D',
+    );
+    // The minimal price action has no default key.
+    expect(boundKey({}, PRICE_MINIMAL_HOTKEY)).toBeNull();
+    expect(boundKey({ 'item-inspector.price-check-minimal': 'Alt+M' }, PRICE_MINIMAL_HOTKEY)).toBe(
+      'Alt+M',
     );
     const unbound = { 'item-inspector.price-check': null };
     expect(popupView({ dragPopup: true, popupStyle: 'full' }, unbound).priceKey).toBeNull();

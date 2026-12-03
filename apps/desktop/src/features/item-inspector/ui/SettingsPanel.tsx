@@ -80,6 +80,10 @@ export function InspectorSettingsPanel() {
           ]}
         />
       </div>
+      <p className="text-xs text-muted">
+        Want both? Bind "Price check hovered item (minimal popup)" on the Hotkeys page: that key
+        always opens the minimal popup, the usual price key the style picked here.
+      </p>
       <Checkbox
         label="Drag the price popup by its header (no edit mode needed)"
         checked={settings.dragPopup}

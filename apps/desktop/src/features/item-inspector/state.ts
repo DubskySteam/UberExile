@@ -46,6 +46,9 @@ export interface PopupTrade {
 
 export type CheckStatus = 'loading' | 'inspected' | 'priced' | 'unpriced' | 'error';
 
+/** Popup layout: price, listings, item and links, or one price line and the mods. */
+export type PopupStyle = 'full' | 'minimal';
+
 export interface PopupContent {
   /** `inspected` = item shown without a price; `loading` = reading or pricing. */
   status: CheckStatus;
@@ -66,6 +69,8 @@ export interface PopupContent {
    * popup never has to load the market code to work this out.
    */
   tradeSearch?: boolean;
+  /** This check's popup style (its own hotkey); absent = the `popupStyle` setting. */
+  style?: PopupStyle;
 }
 
 /** Popup options from the feature settings, synced so the overlay never reads settings. */
@@ -75,7 +80,7 @@ export interface PopupView {
   /** The price hotkey as shown to the user ("Ctrl+Shift+D"); null when unbound. */
   priceKey: string | null;
   /** Setting `popupStyle`. */
-  style: 'full' | 'minimal';
+  style: PopupStyle;
 }
 
 /** Popup "Search again" with the mods ticked there (one flag per trade row); the main window runs it. */
@@ -132,7 +137,13 @@ export const inspectorReducers = {
   },
   /** Result for check `seq`; ignored if a newer check started or the popup was closed. */
   update: (s: InspectorState, res: { seq: number; content: PopupContent }): InspectorState =>
-    s.popup?.seq === res.seq ? { ...s, popup: { ...res.content, seq: res.seq } } : s,
+    s.popup?.seq === res.seq
+      ? {
+          ...s,
+          // The style was chosen by the hotkey that opened the popup; results keep it.
+          popup: { ...res.content, style: res.content.style ?? s.popup.style, seq: res.seq },
+        }
+      : s,
   close: (s: InspectorState): InspectorState => (s.popup ? { ...s, popup: null } : s),
   /** Overlay "Check price": only for the open popup and only once (repeat clicks are ignored). */
   requestPrice: (s: InspectorState, seq: number): InspectorState =>

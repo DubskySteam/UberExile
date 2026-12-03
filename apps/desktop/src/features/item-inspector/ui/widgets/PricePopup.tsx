@@ -195,7 +195,7 @@ export function PricePopup({ startDrag }: WidgetProps) {
   );
   const draft = useModDraft(popup?.seq ?? 0, popup?.trade?.rows ?? NO_ROWS);
   if (!popup) return null;
-  if (view.style === 'minimal')
+  if ((popup.style ?? view.style) === 'minimal')
     return (
       <MinimalPopup
         popup={popup}
