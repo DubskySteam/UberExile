@@ -5,6 +5,8 @@ import {
   clampScale,
   DEFAULT_WIDGET_POSITION,
   type KeyedWidget,
+  patchWidgetPrefs,
+  setPlacement,
   type WidgetPrefs,
   type WidgetSize,
   widgetFeature,
@@ -91,4 +93,33 @@ export function mapResolution(
   let best: string | undefined;
   for (const [key, n] of counts) if (best === undefined || n > (counts.get(best) ?? 0)) best = key;
   return { key: best, live: false };
+}
+
+type BoxRect = Pick<MapBox, 'left' | 'top' | 'width' | 'height'>;
+
+/** Box top-left after a drag by (dx, dy) fractions of the map, kept inside the map. */
+export function dragBox(box: BoxRect, dx: number, dy: number): { left: number; top: number } {
+  const axis = (start: number, delta: number, own: number) =>
+    Math.min(Math.max(0, 1 - own), Math.max(0, start + (Number.isFinite(delta) ? delta : 0)));
+  return { left: axis(box.left, dx, box.width), top: axis(box.top, dy, box.height) };
+}
+
+const round4 = (n: number) => Math.round(n * 10_000) / 10_000;
+
+/**
+ * Saves a widget moved on the map, as edit mode does: for the map's resolution (keeping the
+ * widget's scale there), or as the resolution-free position when no resolution is known yet.
+ */
+export function placeFromMap(
+  prefs: Readonly<Record<string, WidgetPrefs>>,
+  key: string,
+  resolution: string | undefined,
+  left: number,
+  top: number,
+): Record<string, WidgetPrefs> {
+  const x = round4(clamp01(left));
+  const y = round4(clamp01(top));
+  if (resolution === undefined) return patchWidgetPrefs(prefs, key, { x, y });
+  const scale = prefs[key]?.at?.[resolution]?.scale;
+  return setPlacement(prefs, key, resolution, { x, y, scale });
 }
