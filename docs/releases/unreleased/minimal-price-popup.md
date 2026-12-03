@@ -1,0 +1,1 @@
+- A minimal price popup style shows just the price line and the mods to tick, in short trade wording. Pick it under Settings > Item Inspector > Price popup.

@@ -1,0 +1,1 @@
+- The price popup can be dragged by its header while it's shown, without edit mode. Settings > Item Inspector turns this off.
