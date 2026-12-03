@@ -1,0 +1,1 @@
+- Rare price checks convert listings in any currency to chaos, so an item listed for an Orb of Alchemy shows its price (below one chaos too) instead of a dash.
