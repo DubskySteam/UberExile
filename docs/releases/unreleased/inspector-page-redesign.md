@@ -1,1 +1,0 @@
-- The Item Inspector page puts the price on top in a row of tiles. Rares show their mods as the trade filters next to the listings, uniques their item next to the price chart, and an empty page names your hotkeys.

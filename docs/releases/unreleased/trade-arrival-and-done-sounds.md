@@ -1,1 +1,0 @@
-- Trade Manager can also play a sound when the buyer of your trade joins your area (on by default) and when the trade is done (off by default). Both are in Settings → Trade Manager, each with its own sound.

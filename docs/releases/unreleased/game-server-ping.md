@@ -1,1 +1,0 @@
-- Settings → Network shows the game server you are connected to. One click starts a ping test against it (1, 5 or 15 minutes), with a live chart and a summary at the end.

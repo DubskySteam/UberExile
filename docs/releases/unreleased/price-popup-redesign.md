@@ -1,1 +1,0 @@
-- The price popup leads with the price: the cheapest listing and the median, and the first listings as dots on a labelled price axis. Untick the mods you don't care about and press Search again to search with the rest; ticking alone never searches.

@@ -1,1 +1,0 @@
-- The Overlays page has a new look: a map of the game window shows where every widget sits, next to the widgets grouped by tool with a short description, an on/off switch and their opacity and position controls.

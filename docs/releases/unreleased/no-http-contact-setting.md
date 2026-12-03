@@ -1,1 +1,0 @@
-- The optional "HTTP contact" field in Settings → Network is gone. UberExile now identifies itself to poe.ninja and the trade site on its own.

@@ -1,1 +1,0 @@
-- Pick the sound for a new trade whisper in Settings → Trade Manager: Chime, Bell, Coins, Soft pop, Fanfare or Alert, with a play button to hear it first.

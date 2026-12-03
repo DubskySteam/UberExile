@@ -1,1 +1,0 @@
-- Failed checks show the actual error instead of "[object Object]".
