@@ -11,7 +11,7 @@ import { priceItem } from './price-check';
 import type { RareDeps } from './rare-check';
 import { findInspected, recordInspected, useInspected } from './recent-items';
 import { INITIAL_INSPECTOR_STATE } from './state';
-import { inspectorStore } from './store';
+import { inspectorStore, searchRare } from './store';
 
 vi.mock('@/core/hotkeys', async (original) => ({
   ...(await original<typeof import('@/core/hotkeys')>()),
@@ -126,6 +126,27 @@ describe('popup "Search again"', () => {
     inspectorStore.dispatch('requestSearch', { seq: seq - 1, enabled: [true, false] });
     await settle();
     expect(rare.search).toHaveBeenCalledTimes(1);
+  });
+
+  it('a click while the page searches ends with the result of the page search', async () => {
+    const { rare, id, seq } = await shownRare();
+    const entry = findInspected(id);
+    if (!entry?.trade) throw new Error('no trade');
+    const page = searchRare(id, { rows: entry.trade.rows, options: entry.trade.options }, { rare });
+    inspectorStore.dispatch('requestSearch', { seq, enabled: [true, false] });
+    await page;
+    await settle();
+    expect(rare.search).toHaveBeenCalledTimes(2);
+    expect(inspectorStore.getState().popup?.status).toBe('priced');
+  });
+
+  it('without trade search the popup shows an error instead of loading', async () => {
+    const { seq } = await shownRare();
+    stop();
+    stop = startSearchRequests({});
+    inspectorStore.dispatch('requestSearch', { seq, enabled: [true, false] });
+    await settle();
+    expect(inspectorStore.getState().popup?.status).toBe('error');
   });
 
   it('a check that left the history does not stay loading', async () => {

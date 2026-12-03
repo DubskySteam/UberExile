@@ -29,6 +29,12 @@ export function startSearchRequests(deps: Pick<PriceCheckDeps, 'rare'> = appDeps
       updatePopup(req.seq, { ...popup, status, trade, message });
       return;
     }
+    if (!deps.rare) {
+      // The request already set the popup loading; never leave it there.
+      const message = 'Trade search is not available right now.';
+      updatePopup(req.seq, { ...popup, status: 'error', message });
+      return;
+    }
     void searchRare(entry.id, { rows, options: entry.trade.options }, deps);
   });
 }
