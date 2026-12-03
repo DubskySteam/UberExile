@@ -21,6 +21,7 @@ import {
   type InspectorState,
   inspectorReducers,
   type PopupContent,
+  type PopupStyle,
   type PopupTrade,
 } from './state';
 
@@ -31,7 +32,7 @@ export const inspectorStore = createSyncedStore<InspectorState, typeof inspector
 );
 
 /** Result for popup `seq`, with the trade-search flag the overlay shows (see PopupContent). */
-function updatePopup(seq: number, content: PopupContent): void {
+export function updatePopup(seq: number, content: PopupContent): void {
   const tradeSearch = content.item ? isTradeSearch(content.item) : false;
   inspectorStore.dispatch('update', { seq, content: { ...content, tradeSearch } });
 }
@@ -51,11 +52,16 @@ export const msSinceHotkeyCheck = () => Date.now() - lastHotkeyAt;
 export type CheckMode = 'inspect' | 'price';
 
 /** One hotkey press = one advanced copy of the hovered item, then the popup shows the result. */
-export async function checkHovered(mode: CheckMode, deps: CheckDeps = appDeps): Promise<void> {
+export async function checkHovered(
+  mode: CheckMode,
+  deps: CheckDeps = appDeps,
+  /** The popup style for this check (the minimal price hotkey); absent = the setting. */
+  style?: PopupStyle,
+): Promise<void> {
   lastHotkeyAt = Date.now();
   try {
     // Advanced copy (Ctrl+Alt+C) so the item card can show mod tiers.
-    await checkWith(mode, { ...deps, copy: () => deps.copy(true) });
+    await checkWith(mode, { ...deps, copy: () => deps.copy(true) }, style);
   } finally {
     lastHotkeyAt = Date.now();
   }
@@ -70,7 +76,7 @@ export function inspectText(
   return checkWith(mode, { ...deps, copy: async () => text });
 }
 
-async function checkWith(mode: CheckMode, deps: CheckDeps): Promise<void> {
+async function checkWith(mode: CheckMode, deps: CheckDeps, style?: PopupStyle): Promise<void> {
   const display = deps.display();
   if (display !== 'overlay') return checkOnPage(mode, deps, display);
   const game = deps.game();
@@ -79,6 +85,7 @@ async function checkWith(mode: CheckMode, deps: CheckDeps): Promise<void> {
     title: mode === 'price' ? 'Checking price…' : 'Reading item…',
     subtitle: null,
     league: deps.league(game),
+    ...(style && { style }),
   });
   const seq = inspectorStore.getState().seq;
   // The callers bind the copy (advanced for hotkeys, fixed text for the clipboard watch), so

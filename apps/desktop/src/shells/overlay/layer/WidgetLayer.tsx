@@ -1,20 +1,25 @@
 // Positions enabled overlay widgets (user prefs from the synced layout store, else widget
 // defaults) and reports their rects as hit-regions, so only widgets capture the mouse.
-// Edit mode: the whole window captures the mouse and widgets get drag/resize frames.
+// Edit mode: the whole window captures the mouse and widgets get drag/resize frames. Outside it,
+// a widget can still be moved by its own handle (startDrag); the window captures the mouse while
+// the pointer is down.
 import { useEffect, useMemo, useState } from 'react';
 import { dispatch, useSynced } from '@/core/sync';
 import {
   type KeyedWidget,
+  type MoveWidget,
   OVERLAY_LAYOUT_STORE,
   type OverlayLayoutState,
   type PlaceWidget,
   placeInViewport,
   resolutionKey,
   resolveWidgets,
+  toFractions,
   type WidgetPrefs,
 } from '@/core/widgets';
 import { type EditDraft, EditFrame } from '../edit/EditFrame';
 import { EditToolbar } from '../edit/EditToolbar';
+import { useFreeDrag } from './use-free-drag';
 import { useViewport, useWidgetFrames } from './use-widget-frames';
 
 const NO_PREFS: Record<string, WidgetPrefs> = {};
@@ -25,6 +30,7 @@ const selectEditing = (s: OverlayLayoutState) => s.editing === true;
 const selectGated = (s: OverlayLayoutState) => s.gated;
 const stopEditing = () => dispatch(OVERLAY_LAYOUT_STORE, 'setEditing', false);
 const place = (payload: PlaceWidget) => dispatch(OVERLAY_LAYOUT_STORE, 'place', payload);
+const move = (payload: MoveWidget) => dispatch(OVERLAY_LAYOUT_STORE, 'move', payload);
 
 export function WidgetLayer({ widgets }: { widgets: readonly KeyedWidget[] }) {
   const prefs = useSynced(OVERLAY_LAYOUT_STORE, selectWidgets) ?? NO_PREFS;
@@ -37,8 +43,17 @@ export function WidgetLayer({ widgets }: { widgets: readonly KeyedWidget[] }) {
     () => resolveWidgets(widgets, prefs, resolution, gated),
     [widgets, prefs, resolution, gated],
   );
-  const { frame, sizes } = useWidgetFrames(editing);
   const [draft, setDraft] = useState<({ key: string } & EditDraft) | undefined>();
+  const drag = useFreeDrag((key, left, top) => {
+    const size = sizes[key] ?? NO_SIZE;
+    move({ key, resolution, ...toFractions(left, top, viewport, size) });
+  });
+  const { frame, sizes } = useWidgetFrames(editing || drag.dragging);
+  // A dropped widget keeps its spot until the saved layout comes back from the main window.
+  const { settled } = drag;
+  useEffect(() => {
+    if (prefs) settled();
+  }, [prefs, settled]);
 
   useEffect(() => {
     if (!editing) {
@@ -59,8 +74,9 @@ export function WidgetLayer({ widgets }: { widgets: readonly KeyedWidget[] }) {
         ({ key, title, Component, position, opacity, scale: savedScale, passThrough }) => {
           const interactive = editing || !passThrough;
           const size = sizes[key] ?? NO_SIZE;
-          const live = draft?.key === key ? draft : undefined;
-          const scale = live?.scale ?? savedScale;
+          const edit = draft?.key === key ? draft : undefined;
+          const live = edit ?? (drag.live?.key === key ? drag.live : undefined);
+          const scale = edit?.scale ?? savedScale;
           const at = placeInViewport(position, viewport, size);
           return (
             <div
@@ -83,7 +99,7 @@ export function WidgetLayer({ widgets }: { widgets: readonly KeyedWidget[] }) {
             >
               {/* zoom (not transform) so the measured frame size and hit-region follow it. */}
               <div style={scale === 1 ? undefined : { zoom: scale }}>
-                <Component />
+                <Component startDrag={drag.start(key, at)} />
               </div>
               {editing && (
                 <EditFrame

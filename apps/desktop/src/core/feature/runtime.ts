@@ -1,6 +1,7 @@
 // Feature lifecycle in the main window: activate the features for the current game, and on a
 // game switch dispose them all and activate the ones for the new game.
 import type { GameId } from '@uberexile/domain';
+import { errorMessage } from '@/core/ipc';
 import { type FeatureContext, type FeatureDefinition, supportsGame } from './types';
 
 export interface FeatureRuntimeDeps {
@@ -66,7 +67,7 @@ function activateOne(
   return failed ? { dispose: teardown, error } : { dispose: teardown };
 }
 
-const messageOf = (e: unknown) => (e instanceof Error ? e.message : String(e));
+const messageOf = errorMessage;
 
 export function startFeatures(
   features: readonly Activatable[],

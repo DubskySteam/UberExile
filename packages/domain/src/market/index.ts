@@ -69,10 +69,13 @@ export {
 } from './trade-site/trade-options';
 export {
   buildTradeQuery,
+  type ChaosRates,
+  chaosRates,
   DEFAULT_MIN_FACTOR,
   defaultTradeRows,
   fetchTradeListings,
   listingChaos,
+  ratesFor,
   searchTrade,
   summarizeListings,
   TRADE_FETCH_MAX,

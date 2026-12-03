@@ -5,8 +5,10 @@ import type { GameId } from '@uberexile/domain';
 import type { ParsedItem } from '@uberexile/domain/item';
 import {
   buildTradeQuery,
+  type ChaosRates,
   defaultTradeOptions,
   defaultTradeRows,
+  ratesFor,
   summarizeListings,
   TradeError,
   type TradeFilterRow,
@@ -19,13 +21,14 @@ import {
   tradeQueryOptions,
   tradeQueryUrl,
 } from '@uberexile/domain/market';
+import { errorMessage } from '@/core/ipc';
 import type { PopupContent, PopupTrade } from './state';
 
 export interface RareDeps {
   /** Cached `/data/stats` index (hours). */
   stats(game: GameId): Promise<TradeStatIndex>;
-  /** Chaos per divine from the cached poe.ninja currency overview; null when unknown. */
-  divineChaos(game: GameId, league: string): Promise<number | null>;
+  /** Chaos per unit of each trade currency, from the cached poe.ninja currency overview. */
+  chaosRates(game: GameId, league: string): Promise<ChaosRates>;
   search(game: GameId, league: string, query: TradeQuery): Promise<TradeSearch>;
   listings(game: GameId, search: TradeSearch): Promise<TradeListing[]>;
 }
@@ -47,7 +50,7 @@ const ERROR_TEXT: Partial<Record<TradeError['kind'], string>> = {
 
 function errorText(e: unknown): string {
   if (e instanceof TradeError) return ERROR_TEXT[e.kind] ?? e.message;
-  return e instanceof Error ? e.message : String(e);
+  return errorMessage(e);
 }
 
 /**
@@ -86,21 +89,24 @@ export async function priceRare(
       tradeUrl: tradeQueryUrl(game, league, query),
     };
     trade = empty;
-    const [search, divineChaos] = await Promise.all([
+    const [search, rates] = await Promise.all([
       deps.search(game, league, query),
-      // Without the rate only divine listings lose their chaos value; the search still counts.
-      deps.divineChaos(game, league).catch((e: unknown) => {
-        console.warn('rare check: no divine rate', e);
-        return null;
+      // Without rates only listings in other currencies lose their chaos value; the search
+      // still counts.
+      deps.chaosRates(game, league).catch((e: unknown): ChaosRates => {
+        console.warn('rare check: no currency rates', e);
+        return { chaos: 1 };
       }),
     ]);
+    const divineChaos = rates.divine ?? null;
     trade = { ...empty, total: search.total, divineChaos };
     const listings = await deps.listings(game, search);
     trade = {
       ...trade,
       listings,
       divineChaos,
-      summary: summarizeListings(listings, divineChaos),
+      rates: ratesFor(listings, rates),
+      summary: summarizeListings(listings, rates),
     };
   } catch (e) {
     return { ...head, status: 'error', message: errorText(e), trade };

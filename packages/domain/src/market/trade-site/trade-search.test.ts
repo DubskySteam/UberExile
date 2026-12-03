@@ -4,12 +4,15 @@ import type { FetchLike, FetchLikeResponse } from '../../net';
 import { createLimitedFetch } from '../../net';
 import { readFixture } from '../../test-utils/fixtures';
 import { fakeClock, response } from '../../test-utils/http';
+import { parseExchangeOverview } from '../ninja/ninja';
 import { tradeQueryUrl } from './trade-links';
 import {
   buildTradeQuery,
+  chaosRates,
   defaultTradeRows,
   fetchTradeListings,
   listingChaos,
+  ratesFor,
   searchTrade,
   summarizeListings,
   type TradeListing,
@@ -205,10 +208,13 @@ describe('prices', () => {
 
   it('converts chaos and divine; other currencies and missing prices are skipped', () => {
     expect(listingChaos({ amount: 3, currency: 'chaos', type: '~b/o' }, null)).toBe(3);
-    expect(listingChaos({ amount: 2, currency: 'divine', type: '~b/o' }, 200)).toBe(400);
+    const rates = { divine: 200, alch: 0.08 };
+    expect(listingChaos({ amount: 2, currency: 'divine', type: '~b/o' }, rates)).toBe(400);
     expect(listingChaos({ amount: 2, currency: 'divine', type: '~b/o' }, null)).toBeNull();
-    expect(listingChaos({ amount: 2, currency: 'exalted', type: '~b/o' }, 200)).toBeNull();
-    expect(listingChaos(null, 200)).toBeNull();
+    // Below one chaos: one Orb of Alchemy.
+    expect(listingChaos({ amount: 1, currency: 'alch', type: '~price' }, rates)).toBe(0.08);
+    expect(listingChaos({ amount: 2, currency: 'exalted', type: '~b/o' }, rates)).toBeNull();
+    expect(listingChaos(null, rates)).toBeNull();
   });
 
   it('summarises min and median in chaos', () => {
@@ -218,10 +224,18 @@ describe('prices', () => {
       listing(2, 'chaos'),
       listing(9, 'exalted'),
     ];
-    expect(summarizeListings(odd, 100)).toEqual({ priced: 3, minChaos: 2, medianChaos: 5 });
+    expect(summarizeListings(odd, { divine: 100 })).toEqual({
+      priced: 3,
+      minChaos: 2,
+      medianChaos: 5,
+    });
     const even = [listing(2, 'chaos'), listing(4, 'chaos')];
     expect(summarizeListings(even, null)).toEqual({ priced: 2, minChaos: 2, medianChaos: 3 });
-    expect(summarizeListings([], 100)).toEqual({ priced: 0, minChaos: null, medianChaos: null });
+    expect(summarizeListings([], { divine: 100 })).toEqual({
+      priced: 0,
+      minChaos: null,
+      medianChaos: null,
+    });
   });
 });
 
@@ -283,5 +297,30 @@ describe('defaultTradeRows', () => {
       ['enchant', false, null],
       ['explicit', false, null],
     ]);
+  });
+});
+
+describe('chaosRates', () => {
+  it('keys the poe.ninja currency lines by trade currency id', () => {
+    const raw = JSON.parse(readFixture('poe1', 'market', 'real-exchange-currency-standard.json'));
+    const { entries, divineChaos } = parseExchangeOverview(raw);
+    const rates = chaosRates(entries, divineChaos);
+    expect(rates.chaos).toBe(1);
+    expect(rates.divine).toBeCloseTo(838.2, 0);
+    // Trade ids (verified list): an Orb of Alchemy is worth less than one chaos.
+    expect(rates.alch).toBeGreaterThan(0);
+    expect(rates.alch).toBeLessThan(1);
+    for (const id of ['alt', 'fusing', 'chrome', 'jewellers', 'regal', 'exalted', 'annul'])
+      expect(rates[id], id).toBeGreaterThan(0);
+  });
+
+  it('ratesFor keeps only the currencies the listings use', () => {
+    const listing = (currency: string) =>
+      ({ price: { amount: 1, currency, type: '~price' } }) as TradeListing;
+    const rates = { chaos: 1, divine: 200, alch: 0.08, exalted: 10 };
+    expect(ratesFor([listing('alch'), listing('chaos'), listing('mystery')], rates)).toEqual({
+      alch: 0.08,
+      chaos: 1,
+    });
   });
 });

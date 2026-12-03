@@ -38,11 +38,16 @@ export interface PopupTrade {
   listings: TradeListing[];
   summary: TradePriceSummary;
   divineChaos: number | null;
+  /** Chaos per unit of the currencies these listings ask for (trade ids); absent when unknown. */
+  rates?: Record<string, number>;
   /** Trade page with the same search (`?q=`), null for SSF. */
   tradeUrl: string | null;
 }
 
 export type CheckStatus = 'loading' | 'inspected' | 'priced' | 'unpriced' | 'error';
+
+/** Popup layout: price, listings, item and links, or one price line and the mods. */
+export type PopupStyle = 'full' | 'minimal';
 
 export interface PopupContent {
   /** `inspected` = item shown without a price; `loading` = reading or pricing. */
@@ -64,10 +69,33 @@ export interface PopupContent {
    * popup never has to load the market code to work this out.
    */
   tradeSearch?: boolean;
+  /** This check's popup style (its own hotkey); absent = the `popupStyle` setting. */
+  style?: PopupStyle;
+}
+
+/** Popup options from the feature settings, synced so the overlay never reads settings. */
+export interface PopupView {
+  /** The header moves the popup (setting `dragPopup`). */
+  drag: boolean;
+  /** The price hotkey as shown to the user ("Ctrl+Shift+D"); null when unbound. */
+  priceKey: string | null;
+  /** Setting `popupStyle`. */
+  style: PopupStyle;
+}
+
+/** Popup "Search again" with the mods ticked there (one flag per trade row); the main window runs it. */
+export interface SearchRequest {
+  seq: number;
+  enabled: boolean[];
 }
 
 export interface InspectorState {
   popup: (PopupContent & { seq: number }) | null;
+  view: PopupView;
+  /** Set by the overlay's "Search again"; the main window takes it and searches once. */
+  searchRequest: SearchRequest | null;
+  /** Seq of a popup whose trade / poe.ninja link was clicked; the main window opens it. */
+  linkRequest: number | null;
   seq: number;
   /** Seq of a popup whose "Check price" was clicked in the overlay; the main window runs it. */
   priceRequest: number | null;
@@ -77,9 +105,12 @@ export interface InspectorState {
 
 export const INITIAL_INSPECTOR_STATE: InspectorState = {
   popup: null,
+  view: { drag: true, priceKey: null, style: 'full' },
+  searchRequest: null,
   seq: 0,
   priceRequest: null,
   dashboardRequest: null,
+  linkRequest: null,
 };
 
 /** A check with an item can be priced (again, after an error) from the popup or the page. */
@@ -94,6 +125,11 @@ export const canRecheck = (c: {
 }): boolean => !!c.item && c.status === 'priced' && !!c.quote;
 
 export const inspectorReducers = {
+  /** Main window: the popup options changed in settings. */
+  setView: (s: InspectorState, view: PopupView): InspectorState =>
+    s.view.drag === view.drag && s.view.priceKey === view.priceKey && s.view.style === view.style
+      ? s
+      : { ...s, view },
   /** A new check starts (replaces any open popup). */
   show: (s: InspectorState, content: PopupContent): InspectorState => {
     const seq = s.seq + 1;
@@ -101,7 +137,13 @@ export const inspectorReducers = {
   },
   /** Result for check `seq`; ignored if a newer check started or the popup was closed. */
   update: (s: InspectorState, res: { seq: number; content: PopupContent }): InspectorState =>
-    s.popup?.seq === res.seq ? { ...s, popup: { ...res.content, seq: res.seq } } : s,
+    s.popup?.seq === res.seq
+      ? {
+          ...s,
+          // The style was chosen by the hotkey that opened the popup; results keep it.
+          popup: { ...res.content, style: res.content.style ?? s.popup.style, seq: res.seq },
+        }
+      : s,
   close: (s: InspectorState): InspectorState => (s.popup ? { ...s, popup: null } : s),
   /** Overlay "Check price": only for the open popup and only once (repeat clicks are ignored). */
   requestPrice: (s: InspectorState, seq: number): InspectorState =>
@@ -111,6 +153,24 @@ export const inspectorReducers = {
   /** The main window picked up the request. */
   takePriceRequest: (s: InspectorState): InspectorState =>
     s.priceRequest === null ? s : { ...s, priceRequest: null },
+  /**
+   * Overlay "Search again": only for the open popup with a trade result, never while it loads,
+   * and only with one flag per row. Repeat clicks while it runs are ignored.
+   */
+  requestSearch: (s: InspectorState, req: SearchRequest): InspectorState => {
+    const p = s.popup;
+    if (!p?.trade || p.seq !== req.seq || p.status === 'loading') return s;
+    if (req.enabled.length !== p.trade.rows.length) return s;
+    return { ...s, popup: { ...p, status: 'loading' }, searchRequest: req };
+  },
+  /** The main window picked up the search request. */
+  takeSearchRequest: (s: InspectorState): InspectorState =>
+    s.searchRequest === null ? s : { ...s, searchRequest: null },
+  /** Overlay link (trade search or poe.ninja page): only for the open popup. */
+  requestLink: (s: InspectorState, seq: number): InspectorState =>
+    s.popup?.seq === seq ? { ...s, linkRequest: seq } : s,
+  takeLinkRequest: (s: InspectorState): InspectorState =>
+    s.linkRequest === null ? s : { ...s, linkRequest: null },
   /** Overlay "Open dashboard": only for the open popup. */
   requestDashboard: (s: InspectorState, seq: number): InspectorState =>
     s.popup?.seq === seq ? { ...s, dashboardRequest: seq } : s,

@@ -4,6 +4,33 @@ import { EmptyState } from '@/shared/ui';
 import { useInspected } from '../recent-items';
 import { Detail } from './Detail';
 import { Rail } from './Rail';
+import { useHotkeyLabels } from './use-hotkey-labels';
+
+const Key = ({ k }: { k: string }) => <kbd className="font-mono text-text">{k}</kbd>;
+
+/** What to press in game, with the keys as bound (an unbound action is left out). */
+function HowTo() {
+  const { inspect, price } = useHotkeyLabels();
+  if (!inspect && !price)
+    return <>Bind the Item Inspector keys on the Hotkeys page, then hover an item in game.</>;
+  return (
+    <>
+      Hover an item in game and press{' '}
+      {inspect && (
+        <>
+          <Key k={inspect} /> to show it
+        </>
+      )}
+      {inspect && price && ', or '}
+      {price && (
+        <>
+          <Key k={price} /> to {inspect ? 'also check' : 'check'} its price
+        </>
+      )}
+      . Checked items show up here.
+    </>
+  );
+}
 
 export function ItemInspectorPage() {
   const items = useInspected((s) => s.items);
@@ -12,8 +39,7 @@ export function ItemInspectorPage() {
   if (items.length === 0) {
     return (
       <EmptyState title={notice ?? 'No items checked yet'}>
-        Hover an item in game and press Ctrl+D to show it, or Ctrl+Shift+D to also check its price.
-        Checked items show up here.
+        <HowTo />
       </EmptyState>
     );
   }

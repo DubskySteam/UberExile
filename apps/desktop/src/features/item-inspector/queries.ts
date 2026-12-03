@@ -3,6 +3,7 @@
 import { queryOptions, useQuery } from '@tanstack/react-query';
 import type { GameId } from '@uberexile/domain';
 import {
+  chaosRates,
   fetchNinjaHistory,
   fetchNinjaOverview,
   fetchTradeListings,
@@ -82,8 +83,10 @@ export function tradeStatsQuery(game: GameId) {
 /** App wiring for rare checks: every request goes through `httpFetch` (rate limiter + UA). */
 export const appRareDeps: RareDeps = {
   stats: (game) => queryClient.fetchQuery(tradeStatsQuery(game)),
-  divineChaos: async (game, league) =>
-    (await queryClient.fetchQuery(ninjaOverviewQuery(game, league, 'Currency'))).divineChaos,
+  chaosRates: async (game, league) => {
+    const overview = await queryClient.fetchQuery(ninjaOverviewQuery(game, league, 'Currency'));
+    return chaosRates(overview.entries, overview.divineChaos);
+  },
   // Searches and fetches are never cached or retried: one request each per user action.
   search: (game, league, query) => searchTrade(httpFetch, game, league, query),
   listings: (game, search) => fetchTradeListings(httpFetch, game, search),

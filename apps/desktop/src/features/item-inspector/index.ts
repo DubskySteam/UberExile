@@ -1,9 +1,13 @@
 import { ScanSearch } from 'lucide-react';
 import type { FeatureDefinition } from '@/core/feature';
 import { startClipboardMode } from './clipboard-mode';
+import { INSPECT_HOTKEY, PRICE_HOTKEY, PRICE_MINIMAL_HOTKEY } from './hotkeys';
 import { ID } from './id';
 import { overlay } from './overlay';
 import { startPins } from './pins';
+import { startLinkRequests } from './popup-link';
+import { startSearchRequests } from './popup-search';
+import { startPopupView } from './popup-view';
 import { type InspectorSettings, inspectorSettings } from './settings';
 import {
   checkHovered,
@@ -26,23 +30,30 @@ export const itemInspector: FeatureDefinition<InspectorSettings> = {
   overlayWidgets: overlay.overlayWidgets,
   hotkeyActions: [
     {
-      id: 'inspect',
+      ...INSPECT_HOTKEY,
       title: 'Show hovered item (no price)',
-      defaultBinding: 'CommandOrControl+D',
       // One Ctrl+Alt+C (client-only advanced copy) per press. No HTTP.
       sendsGameInput: true,
       run: () => checkHovered('inspect'),
     },
     {
-      id: 'price-check',
+      ...PRICE_HOTKEY,
       title: 'Price check hovered item',
-      defaultBinding: 'CommandOrControl+Shift+D',
       sendsGameInput: true,
       run: () => checkHovered('price'),
+    },
+    {
+      ...PRICE_MINIMAL_HOTKEY,
+      title: 'Price check hovered item (minimal popup)',
+      sendsGameInput: true,
+      run: () => checkHovered('price', undefined, 'minimal'),
     },
   ],
   activate: () => {
     const stopPopup = startPopupLifecycle();
+    const stopView = startPopupView();
+    const stopSearch = startSearchRequests();
+    const stopLinks = startLinkRequests();
     const stopRequests = startPriceRequests();
     const stopDashboard = startDashboardRequests();
     const stopClipboard = startClipboardMode();
@@ -54,6 +65,9 @@ export const itemInspector: FeatureDefinition<InspectorSettings> = {
       stopDashboard();
       stopClipboard();
       stopPopup();
+      stopView();
+      stopSearch();
+      stopLinks();
     };
   },
 };

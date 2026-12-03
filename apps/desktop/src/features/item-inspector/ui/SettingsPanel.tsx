@@ -1,4 +1,4 @@
-// Settings → Item Inspector: popup timeout and clipboard-watch mode.
+// Settings → Item Inspector: where results show, clipboard watch, popup timeout and style.
 import { useId } from 'react';
 import { useFeatureSettings } from '@/core/settings';
 import { Checkbox, Input, Segmented } from '@/shared/ui';
@@ -68,6 +68,27 @@ export function InspectorSettingsPanel() {
         />
         seconds (0 = only Esc / ✕)
       </div>
+      <div className="flex flex-wrap items-center gap-2">
+        Price popup
+        <Segmented<InspectorSettings['popupStyle']>
+          aria-label="Price popup style"
+          value={settings.popupStyle}
+          onChange={(popupStyle) => update({ popupStyle })}
+          options={[
+            { value: 'full', label: 'Full', title: 'Price, listings, item and links' },
+            { value: 'minimal', label: 'Minimal', title: 'One price line and the mods' },
+          ]}
+        />
+      </div>
+      <p className="text-xs text-muted">
+        Want both? Bind "Price check hovered item (minimal popup)" on the Hotkeys page: that key
+        always opens the minimal popup, the usual price key the style picked here.
+      </p>
+      <Checkbox
+        label="Drag the price popup by its header (no edit mode needed)"
+        checked={settings.dragPopup}
+        onChange={(e) => update({ dragPopup: e.target.checked })}
+      />
     </div>
   );
 }

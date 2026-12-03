@@ -1,0 +1,1 @@
+- A minimal price popup style shows just the price line and the mods to tick, in short trade wording. Pick it under Settings > Item Inspector > Price popup, or bind "Price check hovered item (minimal popup)" on the Hotkeys page to have both styles a keypress away.

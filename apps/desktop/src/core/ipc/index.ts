@@ -3,9 +3,23 @@
 // Commands reject with an AppError `{ kind, message }` on failure.
 export * from './bindings';
 
-/** Formats an unknown rejection (usually an AppError) for display. */
+/**
+ * Formats an unknown rejection for display: an Error, an AppError `{ kind, message }` from a
+ * command, a plain string, or any other object (never "[object Object]").
+ */
 export function errorMessage(e: unknown): string {
-  if (e && typeof e === 'object' && 'message' in e)
-    return String((e as { message: unknown }).message);
+  if (typeof e === 'string') return e;
+  if (e && typeof e === 'object') {
+    const { message, kind } = e as { message?: unknown; kind?: unknown };
+    if (typeof message === 'string' && message) return message;
+    if (typeof kind === 'string' && kind) return kind;
+    try {
+      const json = JSON.stringify(e);
+      if (json && json !== '{}') return json;
+    } catch {
+      // Circular: fall through.
+    }
+    return 'Unknown error';
+  }
   return String(e);
 }

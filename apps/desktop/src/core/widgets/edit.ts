@@ -61,9 +61,24 @@ export function setPlacement(
   return { ...prefs, [key]: { ...p, at: { ...p.at, [resolution]: clean } } };
 }
 
-/** Reducers of the `core.overlay-layout` synced store. `place` is ignored outside edit mode. */
+/** Overlay → main `move` action payload: a widget dragged by its own handle. */
+export interface MoveWidget {
+  key: string;
+  resolution: string;
+  x: number;
+  y: number;
+}
+
+/**
+ * Reducers of the `core.overlay-layout` synced store. `place` (edit mode, may resize) is ignored
+ * outside edit mode; `move` (a widget's own handle) works any time and keeps the saved scale.
+ */
 export const layoutReducers = {
   setEditing: (s: OverlayLayoutState, editing: boolean): OverlayLayoutState => ({ ...s, editing }),
   place: (s: OverlayLayoutState, { key, resolution, ...placement }: PlaceWidget) =>
     s.editing ? { ...s, widgets: setPlacement(s.widgets, key, resolution, placement) } : s,
+  move: (s: OverlayLayoutState, { key, resolution, x, y }: MoveWidget): OverlayLayoutState => {
+    const scale = s.widgets[key]?.at?.[resolution]?.scale;
+    return { ...s, widgets: setPlacement(s.widgets, key, resolution, { x, y, scale }) };
+  },
 };

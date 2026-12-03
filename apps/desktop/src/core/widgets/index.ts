@@ -4,6 +4,7 @@
 export { type OverlayWidgetCatalog, useOverlayWidgetCatalog } from './catalog';
 export {
   layoutReducers,
+  type MoveWidget,
   type PlaceWidget,
   resizeScale,
   resolutionKey,
@@ -37,5 +38,6 @@ export type {
   FeatureOverlay,
   OverlayWidgetDefinition,
   WidgetPosition,
+  WidgetProps,
   WidgetSize,
 } from './types';
