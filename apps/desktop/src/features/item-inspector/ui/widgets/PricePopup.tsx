@@ -22,6 +22,47 @@ import { Button, cn } from '@/shared/ui';
 import { formatChaos, formatDivine } from '../../format';
 import { canPrice, INSPECTOR_STORE, type InspectorState } from '../../state';
 import { ItemCard } from './ItemCard';
+import { ModList, SearchAgain, useModDraft } from './PopupMods';
+
+type Popup = NonNullable<InspectorState['popup']>;
+
+/** Rare / magic: trade price, the mods it searched with (tickable) and "Search again". */
+function RareSection({ popup, trade }: { popup: Popup; trade: NonNullable<Popup['trade']> }) {
+  const draft = useModDraft(popup.seq, trade.rows);
+  const { minChaos, medianChaos } = trade.summary;
+  const loading = popup.status === 'loading';
+  return (
+    <div className="mt-1.5">
+      {popup.status === 'priced' && (
+        <div className={cn(draft.changed && 'opacity-45')}>
+          <p className="font-mono">
+            <span className="text-chaos">
+              from {minChaos === null ? '–' : formatChaos(minChaos)} c
+            </span>
+            {medianChaos !== null && (
+              <span className="text-xs text-muted"> · median {formatChaos(medianChaos)} c</span>
+            )}
+          </p>
+          <p className="flex justify-between text-[11px] text-muted">
+            <span>{popup.league}</span>
+            <span>{trade.total} on trade</span>
+          </p>
+        </div>
+      )}
+      {draft.changed && (
+        <p className="mt-1 text-[11px] text-accent">
+          Mods changed. The price is from the last search.
+        </p>
+      )}
+      {trade.rows.length > 0 && (
+        <div className="mt-1.5 border-t border-border pt-1.5">
+          <ModList rows={trade.rows} draft={draft} />
+        </div>
+      )}
+      <SearchAgain className="mt-1.5" seq={popup.seq} draft={draft} loading={loading} />
+    </div>
+  );
+}
 
 function Sparkline({ points }: { points: PricePoint[] }) {
   if (points.length < 2) return null;
@@ -139,29 +180,7 @@ export function PricePopup({ startDrag }: WidgetProps) {
         </div>
       )}
 
-      {status === 'priced' && trade && (
-        <div className="mt-1.5">
-          <p className="font-mono">
-            <span className="text-chaos">
-              from {trade.summary.minChaos === null ? '–' : formatChaos(trade.summary.minChaos)} c
-            </span>
-            {trade.summary.medianChaos !== null && (
-              <span className="text-xs text-muted">
-                {' '}
-                · median {formatChaos(trade.summary.medianChaos)} c
-              </span>
-            )}
-          </p>
-          <p className="flex justify-between text-[11px] text-muted">
-            <span>{league}</span>
-            <span>{trade.total} on trade</span>
-          </p>
-          <p className="mt-1 text-[11px] text-muted">
-            Default filters ({trade.rows.filter((r) => r.enabled).length} mods). Refine them on the
-            page.
-          </p>
-        </div>
-      )}
+      {trade && <RareSection popup={popup} trade={trade} />}
 
       {(status === 'unpriced' || status === 'error') && (
         <p className={cn('mt-1.5 text-xs', status === 'error' ? 'text-danger' : 'text-muted')}>

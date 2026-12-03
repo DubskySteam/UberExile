@@ -72,9 +72,17 @@ export interface PopupView {
   drag: boolean;
 }
 
+/** Popup "Search again" with the mods ticked there (one flag per trade row); the main window runs it. */
+export interface SearchRequest {
+  seq: number;
+  enabled: boolean[];
+}
+
 export interface InspectorState {
   popup: (PopupContent & { seq: number }) | null;
   view: PopupView;
+  /** Set by the overlay's "Search again"; the main window takes it and searches once. */
+  searchRequest: SearchRequest | null;
   seq: number;
   /** Seq of a popup whose "Check price" was clicked in the overlay; the main window runs it. */
   priceRequest: number | null;
@@ -85,6 +93,7 @@ export interface InspectorState {
 export const INITIAL_INSPECTOR_STATE: InspectorState = {
   popup: null,
   view: { drag: true },
+  searchRequest: null,
   seq: 0,
   priceRequest: null,
   dashboardRequest: null,
@@ -122,6 +131,19 @@ export const inspectorReducers = {
   /** The main window picked up the request. */
   takePriceRequest: (s: InspectorState): InspectorState =>
     s.priceRequest === null ? s : { ...s, priceRequest: null },
+  /**
+   * Overlay "Search again": only for the open popup with a trade result, never while it loads,
+   * and only with one flag per row. Repeat clicks while it runs are ignored.
+   */
+  requestSearch: (s: InspectorState, req: SearchRequest): InspectorState => {
+    const p = s.popup;
+    if (!p?.trade || p.seq !== req.seq || p.status === 'loading') return s;
+    if (req.enabled.length !== p.trade.rows.length) return s;
+    return { ...s, popup: { ...p, status: 'loading' }, searchRequest: req };
+  },
+  /** The main window picked up the search request. */
+  takeSearchRequest: (s: InspectorState): InspectorState =>
+    s.searchRequest === null ? s : { ...s, searchRequest: null },
   /** Overlay "Open dashboard": only for the open popup. */
   requestDashboard: (s: InspectorState, seq: number): InspectorState =>
     s.popup?.seq === seq ? { ...s, dashboardRequest: seq } : s,

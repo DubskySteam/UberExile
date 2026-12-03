@@ -31,7 +31,7 @@ export const inspectorStore = createSyncedStore<InspectorState, typeof inspector
 );
 
 /** Result for popup `seq`, with the trade-search flag the overlay shows (see PopupContent). */
-function updatePopup(seq: number, content: PopupContent): void {
+export function updatePopup(seq: number, content: PopupContent): void {
   const tradeSearch = content.item ? isTradeSearch(content.item) : false;
   inspectorStore.dispatch('update', { seq, content: { ...content, tradeSearch } });
 }
