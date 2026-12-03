@@ -38,6 +38,8 @@ export interface PopupTrade {
   listings: TradeListing[];
   summary: TradePriceSummary;
   divineChaos: number | null;
+  /** Chaos per unit of the currencies these listings ask for (trade ids); absent when unknown. */
+  rates?: Record<string, number>;
   /** Trade page with the same search (`?q=`), null for SSF. */
   tradeUrl: string | null;
 }

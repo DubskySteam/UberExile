@@ -48,4 +48,22 @@ describe('listingAxis', () => {
     ]);
     expect(listingAxis([d(1)], 200)).toMatchObject({ ticks: [], dots: [], median: null });
   });
+
+  it('puts listings in other currencies on the chaos axis, also below one chaos', () => {
+    const rates = { alch: 0.08, alt: 0.03 };
+    const axis = listingAxis(
+      [
+        { amount: 1, currency: 'alch' },
+        { amount: 2, currency: 'alt' },
+        c(0.25),
+        { amount: 1, currency: 'mystery' },
+      ],
+      0.08,
+      rates,
+    );
+    expect(axis.dots.map((dot) => dot.chaos)).toEqual([0.06, 0.08, 0.25]);
+    // Hundredths, with no floating-point dust in the labels.
+    expect(axis.ticks.map((t) => t.value)).toEqual([0.05, 0.1, 0.15, 0.2, 0.25]);
+    expect(axis.other).toBe(1);
+  });
 });

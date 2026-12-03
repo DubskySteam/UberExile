@@ -3,6 +3,8 @@
 import { parseItem } from '@uberexile/domain/item';
 import {
   defaultTradeRows,
+  ratesFor,
+  summarizeListings,
   type TradeListing,
   type TradeStatFilter,
 } from '@uberexile/domain/market';
@@ -41,8 +43,11 @@ const listing = (i: number, amount: number, currency = 'chaos'): TradeListing =>
   whisper: null,
 });
 
+/** Made-up rates: chaos per unit by trade currency id. */
+const RATES = { chaos: 1, divine: 180, alch: 0.08, alt: 0.03 };
+
 const trade = (prices: [number, string?][], total: number): PopupTrade => {
-  const chaos = prices.map(([a, c]) => (c === 'divine' ? a * 180 : a)).sort((a, b) => a - b);
+  const listings = prices.map(([a, c], i) => listing(i, a, c));
   return {
     rows: defaultTradeRows(filters),
     unmapped: [],
@@ -53,13 +58,10 @@ const trade = (prices: [number, string?][], total: number): PopupTrade => {
       reqLevel: { enabled: false, max: 61 },
     },
     total,
-    listings: prices.map(([a, c], i) => listing(i, a, c)),
-    summary: {
-      priced: chaos.length,
-      minChaos: chaos[0] ?? null,
-      medianChaos: chaos[Math.floor(chaos.length / 2)] ?? null,
-    },
+    listings,
+    summary: summarizeListings(listings, RATES),
     divineChaos: 180,
+    rates: { ...ratesFor(listings, RATES) },
     tradeUrl: 'https://example.invalid/trade',
   };
 };
@@ -83,6 +85,9 @@ export const POPUP_STATES: Record<string, PopupContent> = {
       [[28], [30], [35], [35], [40], [45], [50], [60], [1, 'divine'], [1, 'divine']],
       37,
     ),
+  }),
+  'rare-cheap': rare({
+    trade: trade([[1, 'alch'], [2, 'alt'], [1, 'alch'], [3, 'alch'], [0.5], [1]], 14),
   }),
   'rare-loading': rare({ status: 'loading' }),
   'rare-inspected': rare({ status: 'inspected', checkId: 'preview-check' }),

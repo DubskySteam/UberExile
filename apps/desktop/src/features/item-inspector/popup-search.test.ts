@@ -65,7 +65,7 @@ function rareDeps() {
   const deps: RareDeps & { queries: TradeQuery[] } = {
     queries,
     stats: vi.fn(async () => INDEX),
-    divineChaos: vi.fn(async () => 100),
+    chaosRates: vi.fn(async () => ({ chaos: 1, divine: 100 })),
     search: vi.fn(async (_g, _l, query: TradeQuery): Promise<TradeSearch> => {
       queries.push(query);
       return { id: 'Q', ids: LISTINGS.map((l) => l.id), total: 2 };

@@ -1,6 +1,6 @@
 import type { TradeFilterRow } from '@uberexile/domain/market';
 import { describe, expect, it } from 'vitest';
-import { changePercent } from './format';
+import { changePercent, cheapestLabel, cheapestNative } from './format';
 import { displayOrder, modsChanged, rowsKey, shortStat, tierFor, withEnabled } from './popup-mods';
 
 const row = (statId: string, enabled: boolean, min: number | null = 1): TradeFilterRow => ({
@@ -89,5 +89,30 @@ describe('displayOrder', () => {
       { source: 'enchant' as const },
     ];
     expect(displayOrder(rows)).toEqual([1, 3, 2, 0, 4]);
+  });
+});
+
+describe('cheapestLabel', () => {
+  const price = (amount: number, currency: string) => ({ price: { amount, currency } });
+  it('shows chaos when known, else the listing currency, else a dash', () => {
+    expect(cheapestLabel({ summary: { minChaos: 0.08 }, listings: [price(1, 'alch')] })).toBe(
+      '0.08 c',
+    );
+    expect(cheapestLabel({ summary: { minChaos: null }, listings: [price(1, 'alch')] })).toBe(
+      '1 alch',
+    );
+    expect(cheapestLabel({ summary: { minChaos: null }, listings: [] })).toBe('–');
+  });
+});
+
+describe('cheapestNative', () => {
+  const price = (amount: number, currency: string) => ({ price: { amount, currency } });
+  it("names the cheapest listing's own currency unless it is chaos or divine", () => {
+    const rates = { alch: 0.08, alt: 0.03, chaos: 1 };
+    expect(cheapestNative({ listings: [price(1, 'alch'), price(2, 'alt')], rates })).toBe('2 alt');
+    expect(
+      cheapestNative({ listings: [price(1, 'alch'), price(0.05, 'chaos')], rates }),
+    ).toBeNull();
+    expect(cheapestNative({ listings: [price(1, 'alch')] })).toBeNull();
   });
 });

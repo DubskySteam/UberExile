@@ -28,28 +28,53 @@ export interface ListingAxis {
   other: number;
 }
 
-const STEPS = [1, 2, 5, 10, 20, 25, 50, 100, 200, 250, 500, 1000, 2000, 5000];
+const STEPS = [
+  0.01, 0.02, 0.05, 0.1, 0.2, 0.25, 0.5, 1, 2, 5, 10, 20, 25, 50, 100, 200, 250, 500, 1000, 2000,
+  5000,
+];
+/** Tick values are multiples of the step; this drops floating-point dust (0.30000000000000004). */
+const clean = (v: number) => Number(v.toFixed(6));
 /** Dots closer than this share of the axis are drawn as one stack. */
 const SAME_SPOT = 0.02;
 
-/** The smallest round step whose rounded-out range from `first` to `last` has at most 4 intervals. */
+/**
+ * The smallest round step whose rounded-out range from `first` to `last` has at most 4
+ * intervals. Steps start at a tenth of the top price's magnitude (a whole one for a single
+ * price), so 28–60 c gets whole chaos and 0.05–0.4 c gets hundredths.
+ */
 function niceRange(first: number, last: number): { lo: number; hi: number; step: number } {
   const range = (step: number) => {
-    const lo = Math.floor(first / step) * step;
-    return { lo, hi: Math.max(Math.ceil(last / step) * step, lo + step), step };
+    const lo = clean(Math.floor(clean(first / step)) * step);
+    return { lo, hi: clean(Math.max(Math.ceil(clean(last / step)) * step, lo + step)), step };
   };
+  const magnitude = 10 ** Math.floor(Math.log10(Math.max(last, 0.01)));
+  const smallest = first === last ? magnitude : magnitude / 10;
   for (const step of STEPS) {
+    if (step < smallest - 1e-9) continue;
     const r = range(step);
     if ((r.hi - r.lo) / step <= 4) return r;
   }
   return range(10 ** Math.ceil(Math.log10(Math.max(last - first, 1) / 2)));
 }
 
-/** Lays out the first listings. `medianChaos` is the trade summary's (divine converted). */
-export function listingAxis(prices: readonly AxisPrice[], medianChaos: number | null): ListingAxis {
+/**
+ * Lays out the first listings. `medianChaos` is the trade summary's; `rates` (chaos per unit by
+ * trade currency id) put listings in other currencies (an Orb of Alchemy) on the chaos axis.
+ */
+export function listingAxis(
+  prices: readonly AxisPrice[],
+  medianChaos: number | null,
+  rates: Readonly<Record<string, number>> = {},
+): ListingAxis {
+  const toChaos = (p: AxisPrice): number | null => {
+    if (!Number.isFinite(p.amount) || p.amount < 0 || p.currency === 'divine') return null;
+    if (p.currency === 'chaos') return p.amount;
+    const rate = rates[p.currency];
+    return rate ? p.amount * rate : null;
+  };
   const chaos = prices
-    .filter((p) => p.currency === 'chaos' && Number.isFinite(p.amount) && p.amount >= 0)
-    .map((p) => p.amount)
+    .map(toChaos)
+    .filter((v): v is number => v !== null)
     .sort((a, b) => a - b);
   const divineAmounts = prices
     .filter((p) => p.currency === 'divine' && Number.isFinite(p.amount) && p.amount > 0)
@@ -67,7 +92,10 @@ export function listingAxis(prices: readonly AxisPrice[], medianChaos: number | 
   const at = (v: number) => (v - lo) / (hi - lo);
 
   const ticks: ListingAxis['ticks'] = [];
-  for (let v = lo; v <= hi + step / 2; v += step) ticks.push({ value: v, at: at(v) });
+  for (let i = 0; lo + i * step <= hi + step / 2; i++) {
+    const v = clean(lo + i * step);
+    ticks.push({ value: v, at: at(v) });
+  }
 
   const dots: AxisDot[] = [];
   let prev: AxisDot | null = null;

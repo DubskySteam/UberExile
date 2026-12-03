@@ -207,19 +207,49 @@ export async function fetchTradeListings(
 }
 
 /** Price in chaos: chaos as is, divine via the given rate; other currencies → null. */
-export function listingChaos(price: TradePrice | null, divineChaos: number | null): number | null {
+/** Chaos per one unit of a trade currency, by trade currency id (`divine`, `alch`, ...). */
+export type ChaosRates = Readonly<Record<string, number>>;
+
+/**
+ * Rates from a poe.ninja Currency exchange overview. Its line ids are the trade site's currency
+ * ids (`alch`, `exalted`, `divine`, ...), so listings in any of them convert to chaos.
+ */
+export function chaosRates(
+  entries: readonly { id: string; chaos: number }[],
+  divineChaos: number | null,
+): ChaosRates {
+  const rates: Record<string, number> = {};
+  for (const e of entries) if (Number.isFinite(e.chaos) && e.chaos > 0) rates[e.id] = e.chaos;
+  if (divineChaos && divineChaos > 0) rates.divine = divineChaos;
+  rates.chaos = 1;
+  return rates;
+}
+
+/** The rates for the currencies these listings ask for (small enough to keep with a check). */
+export function ratesFor(listings: readonly TradeListing[], rates: ChaosRates): ChaosRates {
+  const out: Record<string, number> = {};
+  for (const l of listings) {
+    const c = l.price?.currency;
+    const r = c === undefined ? undefined : rates[c];
+    if (c !== undefined && r !== undefined) out[c] = r;
+  }
+  return out;
+}
+
+/** A listing's price in chaos; null without a price or a rate for its currency. */
+export function listingChaos(price: TradePrice | null, rates: ChaosRates | null): number | null {
   if (!price) return null;
   if (price.currency === 'chaos') return price.amount;
-  if (price.currency === 'divine' && divineChaos) return price.amount * divineChaos;
-  return null;
+  const rate = rates?.[price.currency];
+  return rate ? price.amount * rate : null;
 }
 
 export function summarizeListings(
   listings: readonly TradeListing[],
-  divineChaos: number | null,
+  rates: ChaosRates | null,
 ): TradePriceSummary {
   const values = listings
-    .map((l) => listingChaos(l.price, divineChaos))
+    .map((l) => listingChaos(l.price, rates))
     .filter((v): v is number => v !== null)
     .sort((a, b) => a - b);
   if (values.length === 0) return { priced: 0, minChaos: null, medianChaos: null };

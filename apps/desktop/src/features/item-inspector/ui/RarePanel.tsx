@@ -100,7 +100,11 @@ function Listings({ trade }: { trade: PopupTrade }) {
     <div className="flex min-h-0 flex-col gap-3">
       <div>
         <p className={cn(CAPTION, 'mb-1')}>First {trade.listings.length} listings</p>
-        <ListingStrip listings={trade.listings} medianChaos={trade.summary.medianChaos} />
+        <ListingStrip
+          listings={trade.listings}
+          medianChaos={trade.summary.medianChaos}
+          rates={trade.rates}
+        />
       </div>
       {/* table-fixed so long seller names truncate instead of widening the column. */}
       <table className="w-full table-fixed text-sm">
@@ -113,7 +117,7 @@ function Listings({ trade }: { trade: PopupTrade }) {
         </thead>
         <tbody>
           {trade.listings.map((l) => {
-            const chaos = listingChaos(l.price, trade.divineChaos);
+            const chaos = listingChaos(l.price, trade.rates ?? { divine: trade.divineChaos ?? 0 });
             const price = l.price ? `${l.price.amount} ${l.price.currency}` : '–';
             const approx =
               chaos !== null && l.price?.currency !== 'chaos' ? ` ≈ ${formatChaos(chaos)} c` : '';

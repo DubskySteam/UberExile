@@ -4,7 +4,13 @@ import type { PricePoint } from '@uberexile/domain/market';
 import { AlertTriangle } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { cn } from '@/shared/ui';
-import { changePercent, formatChaos, formatDivine } from '../../format';
+import {
+  changePercent,
+  cheapestLabel,
+  cheapestNative,
+  formatChaos,
+  formatDivine,
+} from '../../format';
 import type { PopupQuote, PopupTrade } from '../../state';
 import { ListingStrip } from './ListingStrip';
 
@@ -26,6 +32,7 @@ export function TradePrice({
 }) {
   const { minChaos, medianChaos } = trade.summary;
   const shown = trade.listings.length;
+  const native = cheapestNative(trade);
   return (
     <div>
       {note ?? (
@@ -35,12 +42,20 @@ export function TradePrice({
       )}
       <div className={cn(stale && 'opacity-45')}>
         <div className="flex items-baseline gap-2.5">
-          <span className={BIG}>{minChaos === null ? '–' : `${formatChaos(minChaos)} c`}</span>
-          {minChaos !== null && trade.divineChaos && (
-            <span className="font-mono text-sm text-divine">
-              {formatDivine(minChaos / trade.divineChaos)} div
+          <span className={BIG}>{cheapestLabel(trade)}</span>
+          {native && (
+            <span className="font-mono text-sm text-text" title="The cheapest listing's own price">
+              {native}
             </span>
           )}
+          {!native &&
+            minChaos !== null &&
+            trade.divineChaos &&
+            minChaos / trade.divineChaos >= 0.01 && (
+              <span className="font-mono text-sm text-divine">
+                {formatDivine(minChaos / trade.divineChaos)} div
+              </span>
+            )}
           <span className="flex-1" />
           {medianChaos !== null && (
             <span className="text-xs text-muted">
@@ -51,7 +66,7 @@ export function TradePrice({
         {shown > 1 && (
           <>
             <p className={cn(CAPTION, 'mt-2 mb-0.5')}>First {shown} listings by asking price</p>
-            <ListingStrip listings={trade.listings} medianChaos={medianChaos} />
+            <ListingStrip listings={trade.listings} medianChaos={medianChaos} rates={trade.rates} />
           </>
         )}
       </div>

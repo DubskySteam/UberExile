@@ -16,8 +16,8 @@ const FOOT = 16;
 const prices = (listings: readonly TradeListing[]): AxisPrice[] =>
   listings.flatMap((l) => (l.price ? [l.price] : []));
 
-/** Tick values are whole steps (1, 2, 5, 10, …). */
-const tickLabel = (v: number) => Math.round(v).toLocaleString('en-US');
+/** Tick values are round steps: whole chaos ("1,000") or, below one chaos, hundredths ("0.05"). */
+const tickLabel = (v: number) => (Number.isInteger(v) ? v.toLocaleString('en-US') : String(v));
 /** "1 div", "1.5 div": the stub has little room. */
 const divLabel = (v: number) => formatDivine(v).replace(/.?0+$/, '');
 
@@ -48,11 +48,14 @@ function Dot(p: {
 export function ListingStrip({
   listings,
   medianChaos,
+  rates,
 }: {
   listings: readonly TradeListing[];
   medianChaos: number | null;
+  /** Chaos per unit of the listings' other currencies (trade ids). */
+  rates?: Readonly<Record<string, number>>;
 }) {
-  const axis = listingAxis(prices(listings), medianChaos);
+  const axis = listingAxis(prices(listings), medianChaos, rates);
   const shown = axis.dots.length + axis.divine.length;
   if (shown === 0) return null;
   const hasChaos = axis.dots.length > 0;

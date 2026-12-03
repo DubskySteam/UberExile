@@ -7,7 +7,7 @@ import type { ReactNode } from 'react';
 import { NINJA_LANES, TRADE_LANES } from '@/core/net';
 import { formatAge } from '@/shared/lib/time';
 import { Button, Card } from '@/shared/ui';
-import { formatChaos, formatDivine } from '../format';
+import { cheapestLabel, formatChaos, formatDivine } from '../format';
 import { useNinjaHistory } from '../queries';
 import { isTradeSearch } from '../rare-check';
 import { dashboardSeries, HISTORY_DAYS, type InspectedItem } from '../recent-items';
@@ -50,9 +50,9 @@ function RareView({ entry }: { entry: InspectedItem & { trade: PopupTrade } }) {
     {
       label: 'Cheapest',
       main: true,
-      value: minChaos === null ? '–' : `${formatChaos(minChaos)} c`,
+      value: cheapestLabel(trade),
       sub:
-        minChaos !== null && trade.divineChaos ? (
+        minChaos !== null && trade.divineChaos && minChaos / trade.divineChaos >= 0.01 ? (
           <span className="font-mono text-divine">
             {formatDivine(minChaos / trade.divineChaos)} div
           </span>

@@ -6,7 +6,7 @@ import type { ReactNode } from 'react';
 import { dispatch } from '@/core/sync';
 import type { WidgetProps } from '@/core/widgets';
 import { Checkbox, cn } from '@/shared/ui';
-import { changePercent, formatChaos } from '../../format';
+import { changePercent, cheapestLabel, formatChaos } from '../../format';
 import { displayOrder, modTag, shortStat, tierFor } from '../../popup-mods';
 import { canPrice, INSPECTOR_STORE, type InspectorState, type PopupView } from '../../state';
 import { RARITY_TEXT } from './ItemCard';
@@ -49,14 +49,12 @@ function PriceLine({
       </span>,
     );
   if (trade && (status === 'priced' || status === 'loading')) {
-    const { minChaos, medianChaos } = trade.summary;
+    const { medianChaos } = trade.summary;
     const stale = status === 'loading' || draft.changed;
     return box(
       <>
         <span className={cn('flex items-baseline gap-2', stale && 'opacity-45')}>
-          <span className="font-mono text-xl font-semibold text-chaos">
-            {minChaos === null ? '–' : `${formatChaos(minChaos)} c`}
-          </span>
+          <span className="font-mono text-xl font-semibold text-chaos">{cheapestLabel(trade)}</span>
           {medianChaos !== null && (
             <span>
               med <span className={MONO}>{formatChaos(medianChaos)}</span>

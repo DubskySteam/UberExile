@@ -77,7 +77,7 @@ function rareDeps(
   const deps: RareDeps & { queries: TradeQuery[] } = {
     queries,
     stats: vi.fn(async () => INDEX),
-    divineChaos: vi.fn(async () => 100),
+    chaosRates: vi.fn(async () => ({ chaos: 1, divine: 100 })),
     search: vi.fn(async (_g, _l, query: TradeQuery): Promise<TradeSearch> => {
       queries.push(query);
       return { id: 'Q', ids: listings.map((l) => l.id), total };
@@ -176,9 +176,19 @@ describe('rare price check', () => {
     expect(e.trade).toBeUndefined();
   });
 
-  it('a missing divine rate still prices chaos listings', async () => {
+  it('prices listings in other currencies, also below one chaos', async () => {
+    const rare = rareDeps(2, [listing(1, 'alch'), listing(3, 'chaos')]);
+    rare.chaosRates = vi.fn(async () => ({ chaos: 1, divine: 100, alch: 0.08, exalted: 9 }));
+    const r = await priceItem(RARE, priceDeps(rare));
+    expect(r.trade?.summary.minChaos).toBeCloseTo(0.08);
+    // Only the rates the listings use travel with the check.
+    expect(r.trade?.rates).toEqual({ alch: 0.08, chaos: 1 });
+    expect(r.trade?.divineChaos).toBe(100);
+  });
+
+  it('missing currency rates still price chaos listings', async () => {
     const rare = rareDeps();
-    rare.divineChaos = vi.fn(async () => {
+    rare.chaosRates = vi.fn(async () => {
       throw new Error('ninja down');
     });
     const r = await priceItem(RARE, priceDeps(rare));
