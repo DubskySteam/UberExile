@@ -1,7 +1,8 @@
 // Positions enabled overlay widgets (user prefs from the synced layout store, else widget
 // defaults) and reports their rects as hit-regions, so only widgets capture the mouse.
 // Edit mode: the whole window captures the mouse and widgets get drag/resize frames. Outside it,
-// a widget can still be moved by its own handle (startDrag); the window captures the mouse meanwhile.
+// a widget can still be moved by its own handle (startDrag); the window captures the mouse while
+// the pointer is down.
 import { useEffect, useMemo, useState } from 'react';
 import { dispatch, useSynced } from '@/core/sync';
 import {
@@ -47,7 +48,12 @@ export function WidgetLayer({ widgets }: { widgets: readonly KeyedWidget[] }) {
     const size = sizes[key] ?? NO_SIZE;
     move({ key, resolution, ...toFractions(left, top, viewport, size) });
   });
-  const { frame, sizes } = useWidgetFrames(editing || drag.live !== null);
+  const { frame, sizes } = useWidgetFrames(editing || drag.dragging);
+  // A dropped widget keeps its spot until the saved layout comes back from the main window.
+  const { settled } = drag;
+  useEffect(() => {
+    if (prefs) settled();
+  }, [prefs, settled]);
 
   useEffect(() => {
     if (!editing) {
