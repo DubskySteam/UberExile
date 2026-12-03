@@ -77,4 +77,25 @@ describe('layoutReducers', () => {
       'a.one': { at: { '1x1': { x: 0.5, y: 0.5 } } },
     });
   });
+
+  it('moves outside edit mode too, keeping the scale saved for that resolution', () => {
+    const scaled: OverlayLayoutState = {
+      widgets: {
+        'a.one': {
+          enabled: true,
+          at: { '1x1': { x: 0, y: 0, scale: 1.5 }, '2x2': { x: 1, y: 1 } },
+        },
+      },
+      editing: false,
+    };
+    expect(layoutReducers.move(scaled, payload).widgets).toEqual({
+      'a.one': {
+        enabled: true,
+        at: { '1x1': { x: 0.5, y: 0.5, scale: 1.5 }, '2x2': { x: 1, y: 1 } },
+      },
+    });
+    expect(layoutReducers.move(idle, payload).widgets).toEqual({
+      'a.one': { at: { '1x1': { x: 0.5, y: 0.5 } } },
+    });
+  });
 });

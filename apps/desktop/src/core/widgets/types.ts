@@ -1,5 +1,14 @@
 // What a feature declares to put a widget in the overlay window.
-import type { ComponentType } from 'react';
+import type { ComponentType, PointerEvent as ReactPointerEvent } from 'react';
+
+/** Props the overlay passes to every widget. */
+export interface WidgetProps {
+  /**
+   * Moves the widget from its own handle, also outside edit mode: call it from the handle's
+   * pointer-down. The overlay saves the spot on release, for the current resolution.
+   */
+  startDrag(e: ReactPointerEvent<HTMLElement>): void;
+}
 
 export interface OverlayWidgetDefinition {
   /** Unique within the feature; global id is `<featureId>.<id>`. */
@@ -7,7 +16,7 @@ export interface OverlayWidgetDefinition {
   title: string;
   /** One sentence for the widget manager: what it shows and when. */
   description?: string;
-  Component: ComponentType;
+  Component: ComponentType<WidgetProps>;
   defaultEnabled: boolean;
   /** Default top-left as a fraction (0..1) of the overlay; users can override it in settings. */
   defaultPosition?: WidgetPosition;

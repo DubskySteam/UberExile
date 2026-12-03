@@ -3,7 +3,7 @@
 import type { GameId } from '@uberexile/domain';
 import type { ComponentType } from 'react';
 import type { HitRegion } from '@/core/ipc';
-import type { OverlayWidgetDefinition, WidgetPosition } from './types';
+import type { OverlayWidgetDefinition, WidgetPosition, WidgetProps } from './types';
 
 /** Synced store (main → overlay) holding the user's widget prefs from settings. */
 export const OVERLAY_LAYOUT_STORE = 'core.overlay-layout';
@@ -49,7 +49,7 @@ export interface KeyedWidget extends OverlayWidgetDefinition {
 export interface PlacedWidget {
   key: string;
   title: string;
-  Component: ComponentType;
+  Component: ComponentType<WidgetProps>;
   position: WidgetPosition;
   opacity: number;
   scale: number;
