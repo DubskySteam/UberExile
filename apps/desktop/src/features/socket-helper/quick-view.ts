@@ -7,6 +7,7 @@ import {
   type SocketColors,
   socketInfoFromItem,
 } from '@uberexile/domain/sockets';
+import { errorMessage } from '@/core/ipc';
 import type { QuickContent } from './state';
 
 export interface QuickViewDeps {
@@ -31,7 +32,7 @@ export async function runQuickView(deps: QuickViewDeps): Promise<QuickContent> {
   try {
     text = await deps.copy();
   } catch (e) {
-    return unavailable('Socket colours', e instanceof Error ? e.message : String(e));
+    return unavailable('Socket colours', errorMessage(e));
   }
   // Socket colours exist only in PoE1 (the feature is `games: ['poe1']`).
   const item = text ? parseItem(text, 'poe1') : null;

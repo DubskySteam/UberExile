@@ -19,6 +19,7 @@ import {
   tradeQueryOptions,
   tradeQueryUrl,
 } from '@uberexile/domain/market';
+import { errorMessage } from '@/core/ipc';
 import type { PopupContent, PopupTrade } from './state';
 
 export interface RareDeps {
@@ -47,7 +48,7 @@ const ERROR_TEXT: Partial<Record<TradeError['kind'], string>> = {
 
 function errorText(e: unknown): string {
   if (e instanceof TradeError) return ERROR_TEXT[e.kind] ?? e.message;
-  return e instanceof Error ? e.message : String(e);
+  return errorMessage(e);
 }
 
 /**

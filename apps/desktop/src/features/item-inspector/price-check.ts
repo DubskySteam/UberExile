@@ -11,6 +11,7 @@ import {
   sparklinePoints,
   type UnpricedReason,
 } from '@uberexile/domain/market';
+import { errorMessage } from '@/core/ipc';
 import { isTradeSearch, priceRare, type RareDeps } from './rare-check';
 import type { PopupContent } from './state';
 
@@ -34,7 +35,7 @@ const REASON_TEXT: Record<UnpricedReason, (league: string) => string> = {
   'not-found': (league) => `No poe.ninja price for this item in ${league}.`,
 };
 
-const errorText = (e: unknown) => (e instanceof Error ? e.message : String(e));
+const errorText = errorMessage;
 
 export function itemTitle(item: ParsedItem): { title: string; subtitle: string | null } {
   if (item.name) return { title: item.name, subtitle: item.baseType };
