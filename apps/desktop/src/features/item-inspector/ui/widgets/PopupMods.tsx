@@ -6,15 +6,8 @@ import { Loader2, RotateCcw, Search } from 'lucide-react';
 import { useState } from 'react';
 import { dispatch } from '@/core/sync';
 import { Checkbox, cn } from '@/shared/ui';
-import { modsChanged, rowsKey, tierFor } from '../../popup-mods';
+import { modsChanged, modTag, rowsKey, tierFor } from '../../popup-mods';
 import { INSPECTOR_STORE } from '../../state';
-
-const SOURCE_TAG: Record<string, string> = {
-  implicit: 'implicit',
-  crafted: 'crafted',
-  fractured: 'fractured',
-  enchant: 'enchant',
-};
 
 /** The ticks the user is editing; dropped when another check shows or a search finished. */
 export function useModDraft(seq: number, rows: readonly TradeFilterRow[]) {
@@ -31,10 +24,6 @@ export function useModDraft(seq: number, rows: readonly TradeFilterRow[]) {
 }
 
 export type ModDraft = ReturnType<typeof useModDraft>;
-
-/** A mod's tag: its source when not explicit, else its tier (advanced copy only). */
-export const modTag = (source: string, tier: number | undefined): string | null =>
-  SOURCE_TAG[source] ?? (tier === undefined ? null : `T${tier}`);
 
 const tag = (item: ParsedItem | undefined, row: TradeFilterRow) =>
   modTag(row.source, tierFor(item, row));

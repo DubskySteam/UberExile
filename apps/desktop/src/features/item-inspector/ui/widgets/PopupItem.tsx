@@ -2,9 +2,10 @@
 // as ticks; everything else gets a short, left-aligned summary (the page shows the full card).
 import type { ItemModifier, ParsedItem } from '@uberexile/domain/item';
 import { cn } from '@/shared/ui';
+import { modTag } from '../../popup-mods';
 import type { InspectorState } from '../../state';
 import { RARITY_TEXT } from './ItemCard';
-import { type ModDraft, ModList, modTag } from './PopupMods';
+import { type ModDraft, ModList } from './PopupMods';
 
 type Popup = NonNullable<InspectorState['popup']>;
 

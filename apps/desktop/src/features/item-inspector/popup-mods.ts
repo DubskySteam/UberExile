@@ -2,6 +2,18 @@
 import type { ParsedItem } from '@uberexile/domain/item';
 import type { TradeFilterRow } from '@uberexile/domain/market';
 
+const SOURCE_TAG: Record<string, string> = {
+  implicit: 'implicit',
+  crafted: 'crafted',
+  fractured: 'fractured',
+  enchant: 'enchant',
+  scourge: 'scourge',
+};
+
+/** A mod's tag: its source when not explicit, else its tier (advanced copy only). */
+export const modTag = (source: string, tier: number | undefined): string | null =>
+  SOURCE_TAG[source] ?? (tier === undefined ? null : `T${tier}`);
+
 /** The tier of the item mod a row searches for (advanced copy only); undefined when unknown. */
 export const tierFor = (
   item: Pick<ParsedItem, 'modifiers'> | undefined,

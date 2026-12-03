@@ -75,7 +75,7 @@ export function ListingStrip({
   return (
     <div role="img" aria-label={label} className="flex gap-1 font-mono text-[9px] text-muted">
       {hasChaos && (
-        <div className="relative mx-2 flex-1" style={{ height }}>
+        <div className="relative mx-3 flex-1" style={{ height }}>
           {axis.median && (
             <>
               <span

@@ -7,10 +7,10 @@ import { dispatch } from '@/core/sync';
 import type { WidgetProps } from '@/core/widgets';
 import { Checkbox, cn } from '@/shared/ui';
 import { changePercent, formatChaos } from '../../format';
-import { displayOrder, shortStat, tierFor } from '../../popup-mods';
+import { displayOrder, modTag, shortStat, tierFor } from '../../popup-mods';
 import { canPrice, INSPECTOR_STORE, type InspectorState, type PopupView } from '../../state';
 import { RARITY_TEXT } from './ItemCard';
-import { type ModDraft, modTag, SearchAgain } from './PopupMods';
+import { type ModDraft, SearchAgain } from './PopupMods';
 
 type Popup = NonNullable<InspectorState['popup']>;
 

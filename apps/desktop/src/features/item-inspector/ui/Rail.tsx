@@ -26,7 +26,8 @@ export function ListPrice({ entry }: { entry: InspectedItem }) {
 export function checkedLabel(entry: InspectedItem, now: number): string {
   if (!entry.pinned) return new Date(entry.at).toLocaleTimeString();
   const at = entry.pricedAt ?? entry.at;
-  return `checked ${formatAge(new Date(at).toISOString(), now)} ago`;
+  const age = formatAge(new Date(at).toISOString(), now);
+  return age === '0 min' ? 'checked just now' : `checked ${age} ago`;
 }
 
 export function PinButton({
