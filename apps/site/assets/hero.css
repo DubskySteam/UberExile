@@ -246,6 +246,66 @@
   }
 }
 
+/* "Scroll down for all eight tools": the hero fills the screen, so say there is more under it.
+   Under the copy column (the tooltip covers the middle), and it fades out as the hero scrolls
+   away (--p from hero.js). */
+.scroll-cue {
+  position: absolute;
+  left: max(1.25rem, 50% - 36rem);
+  bottom: 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  color: var(--text);
+  font-weight: 600;
+  text-decoration: none;
+  opacity: calc(1 - var(--p) * 6);
+}
+
+.scroll-cue-ring {
+  display: grid;
+  place-items: center;
+  width: 2.6rem;
+  height: 2.6rem;
+  border: 1px solid var(--accent);
+  border-radius: 50%;
+  background: #c8a45a1a;
+  box-shadow: 0 0 1.2rem -0.2rem #c8a45a59;
+  transition:
+    background 160ms,
+    border-color 160ms;
+}
+
+.scroll-cue:hover {
+  color: var(--accent-strong);
+}
+
+.scroll-cue:hover .scroll-cue-ring {
+  border-color: var(--accent-strong);
+  background: #c8a45a33;
+}
+
+.scroll-cue svg {
+  width: 1.3rem;
+  height: 1.3rem;
+  fill: none;
+  stroke: var(--accent-strong);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  animation: nudge 1.6s ease-in-out infinite;
+}
+
+.js .scroll-cue {
+  animation: rise 700ms var(--ease-out) 1800ms backwards;
+}
+
+@keyframes nudge {
+  50% {
+    transform: translateY(0.35rem);
+  }
+}
+
 @media (max-width: 56rem) {
   .hero-grid {
     grid-template-columns: 1fr;
@@ -256,6 +316,11 @@
 
   .hero-visual {
     perspective-origin: 50% 0%;
+  }
+
+  /* The hero is no longer a full screen here: the tools already show below it. */
+  .scroll-cue {
+    display: none;
   }
 
   .window {
@@ -292,7 +357,9 @@
   .js .hero .meta,
   .js .window,
   .js .window::after,
-  .js .hero .tip {
+  .js .hero .tip,
+  .js .scroll-cue,
+  .scroll-cue svg {
     animation: none;
   }
 }
