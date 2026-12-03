@@ -22,6 +22,7 @@ import { dispatch, useSynced } from '@/core/sync';
 import type { WidgetProps } from '@/core/widgets';
 import { cn } from '@/shared/ui';
 import { canPrice, INSPECTOR_STORE, type InspectorState, type PopupView } from '../../state';
+import { MinimalPopup } from './MinimalPopup';
 import { ItemSection } from './PopupItem';
 import { type ModDraft, SearchAgain, useModDraft } from './PopupMods';
 import { NinjaPrice, TradePrice } from './PopupPrice';
@@ -30,7 +31,7 @@ type Popup = NonNullable<InspectorState['popup']>;
 
 const NO_ROWS: never[] = [];
 /** Until the first snapshot arrives. */
-const DEFAULT_VIEW: PopupView = { drag: true, priceKey: null };
+const DEFAULT_VIEW: PopupView = { drag: true, priceKey: null, style: 'full' };
 const CAPTION = 'text-[10px] uppercase tracking-[0.08em] text-muted';
 const SECONDARY =
   'flex items-center justify-center gap-1.5 rounded-md border border-border bg-panel px-2.5 py-1.5 text-xs text-text hover:bg-panel-2';
@@ -194,6 +195,16 @@ export function PricePopup({ startDrag }: WidgetProps) {
   );
   const draft = useModDraft(popup?.seq ?? 0, popup?.trade?.rows ?? NO_ROWS);
   if (!popup) return null;
+  if (view.style === 'minimal')
+    return (
+      <MinimalPopup
+        popup={popup}
+        draft={draft}
+        view={view}
+        waiting={waiting ?? null}
+        startDrag={startDrag}
+      />
+    );
   return (
     <section
       aria-label="Price check"

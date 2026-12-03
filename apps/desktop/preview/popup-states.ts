@@ -25,7 +25,7 @@ const filters: TradeStatFilter[] = ringItem.modifiers.map((m, i) => {
     text: m.text,
     source: m.source,
     statId: `preview.stat_${i}`,
-    statText: m.text,
+    statText: m.text.replace(/\d+(?:\.\d+)?/g, '#'),
     values,
     value: values.length ? values.reduce((a, b) => a + b, 0) / values.length : null,
   };

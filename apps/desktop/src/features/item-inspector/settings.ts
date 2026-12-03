@@ -18,6 +18,8 @@ const schema = z.object({
   display: z.enum(['overlay', 'page', 'page-focus']),
   /** The popup moves by its header while it is shown, without edit mode (no version bump). */
   dragPopup: z.boolean(),
+  /** Popup layout: price + item + listings, or just the price line and the mods (no version bump). */
+  popupStyle: z.enum(['full', 'minimal']),
 });
 export type InspectorSettings = z.infer<typeof schema>;
 export type ResultDisplay = InspectorSettings['display'];
@@ -30,6 +32,7 @@ export const inspectorSettings: FeatureSettingsDefinition<InspectorSettings> = {
     watchAction: 'inspect',
     display: 'overlay',
     dragPopup: true,
+    popupStyle: 'full',
   },
   version: 1,
 };

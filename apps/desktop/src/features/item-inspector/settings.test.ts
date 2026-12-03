@@ -3,7 +3,7 @@ import { resolveFeatureSettings } from '@/core/settings';
 import { inspectorSettings } from './settings';
 
 describe('item-inspector settings', () => {
-  it('v1 data saved before watchClipboard / watchAction / display / dragPopup existed keeps its values; the new key gets its default', () => {
+  it('v1 data saved before watchClipboard / watchAction / display / dragPopup / popupStyle existed keeps its values; the new key gets its default', () => {
     const resolved = resolveFeatureSettings(inspectorSettings, {
       version: 1,
       value: { popupSeconds: 30 },
@@ -14,6 +14,7 @@ describe('item-inspector settings', () => {
       watchAction: 'inspect',
       display: 'overlay',
       dragPopup: true,
+      popupStyle: 'full',
     });
   });
 
@@ -24,6 +25,7 @@ describe('item-inspector settings', () => {
       watchAction: 'inspect',
       display: 'overlay',
       dragPopup: true,
+      popupStyle: 'full',
     });
   });
 });

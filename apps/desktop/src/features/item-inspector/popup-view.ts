@@ -8,11 +8,15 @@ import type { PopupView } from './state';
 import { inspectorStore } from './store';
 
 export function popupView(
-  s: Pick<InspectorSettings, 'dragPopup'>,
+  s: Pick<InspectorSettings, 'dragPopup' | 'popupStyle'>,
   hotkeys: Readonly<Record<string, string | null>>,
 ): PopupView {
   const key = boundKey(hotkeys, PRICE_HOTKEY);
-  return { drag: s.dragPopup, priceKey: key === null ? null : formatAccelerator(key) };
+  return {
+    drag: s.dragPopup,
+    priceKey: key === null ? null : formatAccelerator(key),
+    style: s.popupStyle,
+  };
 }
 
 /** Pushes the current options and every change. Returns a disposer. */

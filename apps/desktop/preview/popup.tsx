@@ -71,7 +71,11 @@ if (name) {
   startSyncMirror(
     fakeTransport({
       ...INITIAL_INSPECTOR_STATE,
-      view: { drag: true, priceKey: 'Ctrl+Shift+D' },
+      view: {
+        drag: true,
+        priceKey: 'Ctrl+Shift+D',
+        style: new URLSearchParams(location.search).get('style') === 'minimal' ? 'minimal' : 'full',
+      },
       popup: stateFor(name),
       seq: 1,
     }),

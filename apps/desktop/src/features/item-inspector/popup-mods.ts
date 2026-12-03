@@ -27,3 +27,48 @@ export function withEnabled(
   if (enabled.length !== rows.length) return null;
   return rows.map((r, i) => (r.enabled === enabled[i] ? r : { ...r, enabled: !!enabled[i] }));
 }
+
+// Short trade wording for the minimal popup: the stat text ("+# to maximum Life") with the long
+// words cut, in order. The full line stays on hover.
+const SHORTER: [RegExp, string][] = [
+  [/\s*\((?:Local|Global)\)$/i, ''],
+  [/^Adds # to # /, '# to # '],
+  [/^([+-]?#%?) to (?!#)/, '$1 '],
+  [/\bmaximum\b/g, 'max'],
+  [/\bElemental\b/g, 'Ele'],
+  [/\bResistances?\b/g, 'Res'],
+  [/\bPhysical Damage\b/g, 'Phys'],
+  [/\bincreased\b/g, 'inc'],
+  [/\breduced\b/g, 'red'],
+  [/\bCritical Strike\b/g, 'Crit'],
+  [/\bEnergy Shield\b/g, 'ES'],
+  [/\b(Evasion|Accuracy) Rating\b/g, '$1'],
+  [/\b(Rarity|Quantity) of Items found\b/g, '$1'],
+  [/\bAttributes\b/g, 'Attr'],
+  [/\bStrength\b/g, 'Str'],
+  [/\bDexterity\b/g, 'Dex'],
+  [/\bIntelligence\b/g, 'Int'],
+  [/\bMovement Speed\b/g, 'Move Speed'],
+  [/ Regenerated per second\b/g, ' Regen/s'],
+  [/ and /g, ' & '],
+];
+
+/** "+# max Life" for "+# to maximum Life"; the item's own text when the row has no stat text. */
+export function shortStat(row: Pick<TradeFilterRow, 'statText' | 'text'>): string {
+  if (!row.statText) return row.text;
+  return SHORTER.reduce((s, [from, to]) => s.replace(from, to), row.statText);
+}
+
+/** Source order in the minimal popup: what you'd untick first on top, the implicit last. */
+const SOURCE_ORDER = ['explicit', 'fractured', 'crafted', 'implicit', 'enchant'];
+
+/** Row indices in display order (stable within a source); the draft keeps the original order. */
+export function displayOrder(rows: readonly Pick<TradeFilterRow, 'source'>[]): number[] {
+  const rank = (source: string) => {
+    const i = SOURCE_ORDER.indexOf(source);
+    return i === -1 ? SOURCE_ORDER.length : i;
+  };
+  return rows
+    .map((_, i) => i)
+    .sort((a, b) => rank(rows[a]?.source ?? '') - rank(rows[b]?.source ?? '') || a - b);
+}

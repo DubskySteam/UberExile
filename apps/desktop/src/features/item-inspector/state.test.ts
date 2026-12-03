@@ -11,14 +11,20 @@ describe('popup view', () => {
   it('follows the settings and the price hotkey, and keeps the state when nothing changed', () => {
     const off = inspectorReducers.setView(
       INITIAL_INSPECTOR_STATE,
-      popupView({ dragPopup: false }, {}),
+      popupView({ dragPopup: false, popupStyle: 'full' }, {}),
     );
-    expect(off.view).toEqual({ drag: false, priceKey: 'Ctrl+Shift+D' });
-    expect(inspectorReducers.setView(off, popupView({ dragPopup: false }, {}))).toBe(off);
+    expect(off.view).toEqual({ drag: false, priceKey: 'Ctrl+Shift+D', style: 'full' });
+    expect(
+      inspectorReducers.setView(off, popupView({ dragPopup: false, popupStyle: 'full' }, {})),
+    ).toBe(off);
+    const minimal = popupView({ dragPopup: false, popupStyle: 'minimal' }, {});
+    expect(inspectorReducers.setView(off, minimal).view.style).toBe('minimal');
     const rebound = { 'item-inspector.price-check': 'Alt+Shift+D' };
-    expect(popupView({ dragPopup: true }, rebound).priceKey).toBe('Alt+Shift+D');
+    expect(popupView({ dragPopup: true, popupStyle: 'full' }, rebound).priceKey).toBe(
+      'Alt+Shift+D',
+    );
     const unbound = { 'item-inspector.price-check': null };
-    expect(popupView({ dragPopup: true }, unbound).priceKey).toBeNull();
+    expect(popupView({ dragPopup: true, popupStyle: 'full' }, unbound).priceKey).toBeNull();
   });
 });
 

@@ -72,6 +72,8 @@ export interface PopupView {
   drag: boolean;
   /** The price hotkey as shown to the user ("Ctrl+Shift+D"); null when unbound. */
   priceKey: string | null;
+  /** Setting `popupStyle`. */
+  style: 'full' | 'minimal';
 }
 
 /** Popup "Search again" with the mods ticked there (one flag per trade row); the main window runs it. */
@@ -96,7 +98,7 @@ export interface InspectorState {
 
 export const INITIAL_INSPECTOR_STATE: InspectorState = {
   popup: null,
-  view: { drag: true, priceKey: null },
+  view: { drag: true, priceKey: null, style: 'full' },
   searchRequest: null,
   seq: 0,
   priceRequest: null,
@@ -118,7 +120,9 @@ export const canRecheck = (c: {
 export const inspectorReducers = {
   /** Main window: the popup options changed in settings. */
   setView: (s: InspectorState, view: PopupView): InspectorState =>
-    s.view.drag === view.drag && s.view.priceKey === view.priceKey ? s : { ...s, view },
+    s.view.drag === view.drag && s.view.priceKey === view.priceKey && s.view.style === view.style
+      ? s
+      : { ...s, view },
   /** A new check starts (replaces any open popup). */
   show: (s: InspectorState, content: PopupContent): InspectorState => {
     const seq = s.seq + 1;

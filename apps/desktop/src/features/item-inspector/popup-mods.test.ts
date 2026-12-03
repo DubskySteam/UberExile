@@ -1,7 +1,7 @@
 import type { TradeFilterRow } from '@uberexile/domain/market';
 import { describe, expect, it } from 'vitest';
 import { changePercent } from './format';
-import { modsChanged, rowsKey, tierFor, withEnabled } from './popup-mods';
+import { displayOrder, modsChanged, rowsKey, shortStat, tierFor, withEnabled } from './popup-mods';
 
 const row = (statId: string, enabled: boolean, min: number | null = 1): TradeFilterRow => ({
   text: statId,
@@ -60,5 +60,34 @@ describe('changePercent', () => {
     expect(changePercent([{ chaos: 10 }, { chaos: 12 }, { chaos: 11 }])).toBeCloseTo(10);
     expect(changePercent([{ chaos: 10 }])).toBeNull();
     expect(changePercent([{ chaos: 0 }, { chaos: 5 }])).toBeNull();
+  });
+});
+
+describe('shortStat', () => {
+  const short = (statText: string | null, text = 'item text') => shortStat({ statText, text });
+  it('cuts the long words of the trade wording', () => {
+    expect(short('+# to maximum Life')).toBe('+# max Life');
+    expect(short('Adds # to # Physical Damage to Attacks')).toBe('# to # Phys to Attacks');
+    expect(short('+#% to all Elemental Resistances')).toBe('+#% all Ele Res');
+    expect(short('+#% to Lightning Resistance')).toBe('+#% Lightning Res');
+    expect(short('+#% to Fire and Cold Resistances')).toBe('+#% Fire & Cold Res');
+    expect(short('#% increased Movement Speed')).toBe('#% inc Move Speed');
+    expect(short('+# to Evasion Rating (Local)')).toBe('+# Evasion');
+  });
+  it("falls back to the item's text without a stat", () => {
+    expect(short(null, '+64 to maximum Life')).toBe('+64 to maximum Life');
+  });
+});
+
+describe('displayOrder', () => {
+  it('puts explicit mods first, then crafted, the implicit last, stable within a source', () => {
+    const rows = [
+      { source: 'implicit' as const },
+      { source: 'explicit' as const },
+      { source: 'crafted' as const },
+      { source: 'explicit' as const },
+      { source: 'enchant' as const },
+    ];
+    expect(displayOrder(rows)).toEqual([1, 3, 2, 0, 4]);
   });
 });
