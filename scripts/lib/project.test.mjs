@@ -5,11 +5,15 @@ import { join } from 'node:path';
 import { describe, it } from 'node:test';
 import {
   readProject,
+  renderRobots,
   renderSiteJs,
+  renderSitemap,
   renderTs,
+  sitemapPages,
   targets,
   updaterEndpoints,
   withSiteLinks,
+  withSiteUrls,
   withUpdaterEndpoint,
 } from './project.mjs';
 
@@ -91,6 +95,42 @@ describe('generated files', () => {
     assert.equal(out[5], '<a data-repo href="https://github.com/someone/fork">Source</a>');
   });
 
+  it('sets absolute URLs on the marked head tags only', () => {
+    const p = readProject(repo());
+    const html = [
+      '<link rel="canonical" data-site-path="" href="https://old/" />',
+      '<link rel="canonical" href="https://keep/" />',
+      '<meta property="og:url" data-site-path="faq.html" content="" />',
+      '<meta property="og:image" content="x" data-site-path="assets/og.png" />',
+    ].join('\n');
+    assert.deepEqual(withSiteUrls(html, p).split('\n'), [
+      '<link rel="canonical" data-site-path="" href="https://fork.example/" />',
+      '<link rel="canonical" href="https://keep/" />',
+      '<meta property="og:url" data-site-path="faq.html" content="https://fork.example/faq.html" />',
+      '<meta property="og:image" content="https://fork.example/assets/og.png" data-site-path="assets/og.png" />',
+    ]);
+  });
+
+  it('lists every page but the 404 in the sitemap, the index as the root', () => {
+    const p = readProject(repo());
+    assert.deepEqual(sitemapPages(['faq.html', '404.html', 'index.html', 'credits.html']), [
+      'index.html',
+      'credits.html',
+      'faq.html',
+    ]);
+    const xml = renderSitemap(p, ['faq.html', 'index.html', '404.html']);
+    assert.match(xml, /<loc>https:\/\/fork\.example\/<\/loc>/);
+    assert.match(xml, /<loc>https:\/\/fork\.example\/faq\.html<\/loc>/);
+    assert.doesNotMatch(xml, /404/);
+  });
+
+  it('points robots.txt at the sitemap', () => {
+    assert.match(
+      renderRobots(readProject(repo())),
+      /^Sitemap: https:\/\/fork\.example\/sitemap\.xml$/m,
+    );
+  });
+
   it('includes the site targets only when the site exists', () => {
     const root = repo();
     assert.equal(targets(root).length, 2);
@@ -100,7 +140,12 @@ describe('generated files', () => {
       targets(root)
         .slice(2)
         .map((t) => t.path),
-      ['apps/site/assets/project.js', 'apps/site/index.html'],
+      [
+        'apps/site/assets/project.js',
+        'apps/site/index.html',
+        'apps/site/sitemap.xml',
+        'apps/site/robots.txt',
+      ],
     );
   });
 });
