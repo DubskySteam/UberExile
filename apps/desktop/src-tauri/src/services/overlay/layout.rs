@@ -37,6 +37,11 @@ pub fn hits(origin: &ClientRect, regions: &[HitRegion], x: i32, y: i32) -> bool 
         .any(|r| lx >= r.x && ly >= r.y && lx < r.x + r.width && ly < r.y + r.height)
 }
 
+/// A left click at screen point (`x`, `y`) lands outside every widget (or the overlay is hidden).
+pub fn click_is_outside(shown: Option<&ClientRect>, regions: &[HitRegion], x: i32, y: i32) -> bool {
+    shown.is_none_or(|origin| !hits(origin, regions, x, y))
+}
+
 /// Drops empty rects and caps the count.
 pub fn sanitize(regions: Vec<HitRegion>) -> Vec<HitRegion> {
     regions
@@ -107,6 +112,21 @@ mod tests {
         // Negative origin (game on a monitor left of the primary one).
         let left = ClientRect { x: -1920, ..RECT };
         assert!(hits(&left, &regions, -1900, 70));
+    }
+
+    #[test]
+    fn a_click_on_a_widget_is_inside_everything_else_outside() {
+        let popup = [HitRegion {
+            x: 10,
+            y: 20,
+            width: 30,
+            height: 40,
+        }];
+        assert!(!click_is_outside(Some(&RECT), &popup, 110, 70));
+        assert!(click_is_outside(Some(&RECT), &popup, 500, 500));
+        assert!(click_is_outside(Some(&RECT), &[], 110, 70));
+        // Hidden overlay: no widget can be under the click.
+        assert!(click_is_outside(None, &popup, 110, 70));
     }
 
     #[test]

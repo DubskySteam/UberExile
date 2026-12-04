@@ -28,14 +28,17 @@ pub fn builder() -> Builder<tauri::Wry> {
             commands::overlay::overlay_set_enabled,
             commands::overlay::overlay_toggle,
             commands::overlay::overlay_set_hit_regions,
+            commands::overlay::overlay_watch_clicks,
             commands::window::window_set_aspect_lock,
         ])
         .events(collect_events![
             events::LogLines,
             events::LogTailState,
             events::OverlayVisibility,
+            events::OverlayClickOutside,
             events::GameWindow,
             events::HotkeyPressed,
+            events::HotkeyReleased,
             events::DiscordRpcStatus,
             events::NetProbeSample,
             events::NetProbeDone

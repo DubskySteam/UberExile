@@ -1,0 +1,1 @@
+- Rare price checks search the trade site's totals for life, resistances, attributes and attack or cast speed, summed over all of an item's mods. Items that reach the same life or resistance through an implicit, a crafted mod or strength now show up too. The single mod lines are still there to tick instead.

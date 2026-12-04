@@ -127,6 +127,39 @@ describe('runPriceCheck', () => {
       status: 'unpriced',
       message: 'No poe.ninja price for this item in Standard.',
     });
+    expect(r.message).not.toMatch(/doesn't track/);
+  });
+
+  it('currency poe.ninja skips in a league is "not tracked", with a trade link', async () => {
+    const wisdom = [
+      'Item Class: Stackable Currency',
+      'Rarity: Currency',
+      'Scroll of Wisdom',
+      '--------',
+      'Stack Size: 12/40',
+    ].join('\n');
+    const r = await runPriceCheck(deps(wisdom, {}), false);
+    expect(r.status).toBe('unpriced');
+    expect(r.message).toBe(
+      "poe.ninja doesn't track Scroll of Wisdom in Standard: it trades too rarely there. Check the trade site instead.",
+    );
+    expect(r.tradeUrl).toMatch(/^https:\/\/www\.pathofexile\.com\/trade\//);
+  });
+
+  it('a gem between listed levels carries the level its price is for', async () => {
+    const gem = ['Item Class: Skill Gems', 'Rarity: Gem', 'Arc', '--------', 'Level: 13'].join(
+      '\n',
+    );
+    const gems = {
+      SkillGem: overviewOf('SkillGem', [
+        entry({ id: 'arc-1', name: 'Arc', gemLevel: 1, chaos: 2 }),
+      ]),
+    };
+    const r = await runPriceCheck(deps(gem, gems), false);
+    expect(r).toMatchObject({
+      status: 'priced',
+      quote: { chaos: 2, confidence: 'low', gemLevelUsed: 1 },
+    });
   });
 
   it('copy and network failures become an error popup', async () => {

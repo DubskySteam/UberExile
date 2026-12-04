@@ -1,6 +1,6 @@
-//! Copy hovered item: ONE Ctrl+C (or Ctrl+Alt+C) per call, only while the game is
-//! already focused (never steals focus). Waits for the clipboard to change, reads the text and
-//! restores the previous clipboard text.
+//! Copy hovered item: ONE Ctrl+C (or Ctrl+Alt+C) per call, only while the game (or our own
+//! overlay, which then hands focus back to the game) is in front; never takes focus from another
+//! app. Waits for the clipboard to change, reads the text and restores the previous clipboard text.
 
 use std::time::{Duration, Instant};
 
@@ -13,6 +13,31 @@ use crate::error::{AppError, AppResult};
 pub const COPY_TIMEOUT: Duration = Duration::from_millis(300);
 #[cfg(windows)]
 const POLL_INTERVAL: Duration = Duration::from_millis(10);
+
+/// Shown when the game isn't in front, so the item under the cursor can't be copied.
+const NOT_FOCUSED: &str = "Click into the game first, then press the hotkey again.";
+
+/// The window in front when a copy is asked for.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum Foreground {
+    /// Any top-level window of the game process.
+    Game,
+    /// Our overlay (a click on a widget can bring it to the front): focus goes back to the game.
+    Overlay,
+    Other,
+}
+
+/// Pure: the overlay check comes first; a zero handle (no foreground window) is never the
+/// overlay, and pid 0 (unknown process) is never the game.
+pub fn classify_foreground(fg: isize, fg_pid: u32, game_pid: u32, overlay: isize) -> Foreground {
+    if fg != 0 && fg == overlay {
+        Foreground::Overlay
+    } else if fg_pid != 0 && fg_pid == game_pid {
+        Foreground::Game
+    } else {
+        Foreground::Other
+    }
+}
 
 /// Polls until the clipboard sequence number differs from `start_seq` and the text can be read
 /// (the game may still hold the clipboard open right after the change). `None` on timeout or
@@ -39,7 +64,7 @@ pub fn wait_for_new_text(
 }
 
 /// Blocking. Holds `_guard` until the clipboard is restored. Run it off the main thread.
-/// Errors: `GameUnavailable` (not running / not focused), `GameElevated`.
+/// Errors: `GameUnavailable` (not running / another app in front), `GameElevated`.
 pub fn copy_item(
     app: &AppHandle,
     advanced: bool,
@@ -54,10 +79,12 @@ pub fn copy_item(
         use super::win32;
 
         let target = win32::prepare(fake_exe)?;
-        if !win32::is_foreground(&target) {
-            return Err(AppError::GameUnavailable(
-                "the game is not focused, so there is no hovered item to copy".into(),
-            ));
+        match win32::foreground(&target, crate::services::overlay::overlay_hwnd(app)) {
+            Foreground::Game => {}
+            // Hotkeys also fire while the overlay is in front; the item is still under the
+            // cursor in the game, so hand focus back to it (never to anything else) first.
+            Foreground::Overlay => win32::focus_game(&target)?,
+            Foreground::Other => return Err(AppError::GameUnavailable(NOT_FOCUSED.into())),
         }
         let clipboard = app.clipboard();
         let saved = clipboard.read_text().ok();
@@ -105,6 +132,23 @@ mod tests {
     use super::*;
 
     const TICK: Duration = Duration::from_millis(1);
+
+    #[test]
+    fn any_window_of_the_game_process_counts_as_the_game() {
+        assert_eq!(classify_foreground(11, 42, 42, 99), Foreground::Game);
+        assert_eq!(classify_foreground(12, 42, 42, 99), Foreground::Game);
+    }
+
+    #[test]
+    fn refocuses_only_when_our_overlay_is_in_front() {
+        assert_eq!(classify_foreground(99, 7, 42, 99), Foreground::Overlay);
+        assert_eq!(classify_foreground(13, 7, 42, 99), Foreground::Other);
+        // No foreground window, or no overlay yet: never the overlay.
+        assert_eq!(classify_foreground(0, 0, 42, 0), Foreground::Other);
+        assert_eq!(classify_foreground(13, 7, 42, 0), Foreground::Other);
+        // Unknown process is never the game.
+        assert_eq!(classify_foreground(13, 0, 0, 99), Foreground::Other);
+    }
 
     #[test]
     fn returns_text_once_the_sequence_changes() {

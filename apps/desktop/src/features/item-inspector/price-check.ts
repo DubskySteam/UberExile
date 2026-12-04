@@ -4,11 +4,13 @@ import type { GameId } from '@uberexile/domain';
 import { type ParsedItem, parseItem } from '@uberexile/domain/item';
 import {
   matchItem,
+  NINJA_EXCHANGE_TYPES,
   type NinjaOverview,
   type NinjaType,
   ninjaPageUrl,
   ninjaTypesFor,
   sparklinePoints,
+  tradeSearchUrl,
   type UnpricedReason,
 } from '@uberexile/domain/market';
 import { errorMessage } from '@/core/ipc';
@@ -36,6 +38,18 @@ const REASON_TEXT: Record<UnpricedReason, (league: string) => string> = {
 };
 
 const errorText = errorMessage;
+
+const EXCHANGE: ReadonlySet<NinjaType> = new Set(NINJA_EXCHANGE_TYPES);
+
+/**
+ * Not-found text. Currency-like items that poe.ninja skips in a league trade too rarely there
+ * (Scroll of Wisdom in Hardcore), which is not an error.
+ */
+export function notFoundText(item: ParsedItem, types: readonly NinjaType[], league: string) {
+  if (types.length > 0 && types.every((t) => EXCHANGE.has(t)))
+    return `poe.ninja doesn't track ${item.baseType} in ${league}: it trades too rarely there. Check the trade site instead.`;
+  return REASON_TEXT['not-found'](league);
+}
 
 export function itemTitle(item: ParsedItem): { title: string; subtitle: string | null } {
   if (item.name) return { title: item.name, subtitle: item.baseType };
@@ -84,7 +98,7 @@ export async function priceItem(
     for (const type of types) {
       const result = matchItem(item, await deps.overview(game, league, type));
       if (result.ok) {
-        const { quote, entry, confidence, quantity } = result;
+        const { quote, entry, confidence, quantity, gemLevelUsed } = result;
         return {
           ...head,
           status: 'priced',
@@ -94,6 +108,7 @@ export async function priceItem(
             listings: quote.listings,
             confidence,
             quantity,
+            ...(gemLevelUsed !== undefined ? { gemLevelUsed } : {}),
             points: sparklinePoints(entry, deps.now()),
             ninjaUrl: ninjaPageUrl(game, league, type, entry.detailsId) ?? undefined,
             history: entry.detailsId ? { type, detailsId: entry.detailsId } : undefined,
@@ -106,7 +121,15 @@ export async function priceItem(
   } catch (e) {
     return { ...head, status: 'error', message: errorText(e) };
   }
-  return { ...head, status: 'unpriced', message: REASON_TEXT[reason](league) };
+  if (reason !== 'not-found')
+    return { ...head, status: 'unpriced', message: REASON_TEXT[reason](league) };
+  const tradeUrl = tradeSearchUrl(game, league, item);
+  return {
+    ...head,
+    status: 'unpriced',
+    message: notFoundText(item, types, league),
+    ...(tradeUrl ? { tradeUrl } : {}),
+  };
 }
 
 /** Inspect, then price when the copy was an item. */

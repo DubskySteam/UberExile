@@ -9,6 +9,8 @@ export interface HotkeyBackend {
   setAccelerators(accelerators: string[]): Promise<string[]>;
   /** Subscribes to presses (accelerator exactly as passed in). Returns a disposer. */
   onPressed(handler: (accelerator: string) => void): () => void;
+  /** Subscribes to releases of the main key (accelerator as passed in). Returns a disposer. */
+  onReleased(handler: (accelerator: string) => void): () => void;
 }
 
 export interface HotkeyManagerOptions {
@@ -42,6 +44,16 @@ export function createHotkeyManager(
       .finally(() => running.delete(action.id));
   });
 
+  const offReleased = backend.onReleased((accelerator) => {
+    if (disposed) return;
+    const action = bindings.get(accelerator)?.action;
+    try {
+      action?.onRelease?.();
+    } catch (e) {
+      onError(`hotkey release ${action?.id} failed`, e);
+    }
+  });
+
   const send = async (accelerators: string[]) => {
     try {
       const rejected = await backend.setAccelerators(accelerators);
@@ -60,6 +72,7 @@ export function createHotkeyManager(
     async dispose() {
       disposed = true;
       offPressed();
+      offReleased();
       bindings = new Map();
       await send([]);
     },

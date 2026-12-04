@@ -20,6 +20,7 @@ describe('popupLink', () => {
   it('prefers the trade search, then the poe.ninja page', () => {
     expect(popupLink({ trade: trade('https://trade/x'), quote })).toBe('https://trade/x');
     expect(popupLink({ trade: trade(null), quote })).toBe('https://poe.ninja/x');
+    expect(popupLink({ tradeUrl: 'https://trade/unpriced' })).toBe('https://trade/unpriced');
     expect(popupLink({})).toBeNull();
   });
 });

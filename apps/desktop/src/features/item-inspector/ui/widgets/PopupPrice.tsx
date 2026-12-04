@@ -133,7 +133,10 @@ export function NinjaPrice({ quote }: { quote: PopupQuote }) {
       <Sparkline points={quote.points} up={up} />
       {quote.confidence === 'low' && (
         <p className="mt-1 flex items-center gap-1 text-xs text-danger">
-          <AlertTriangle className="size-3.5" /> Low confidence: few listings behind this price
+          <AlertTriangle className="size-3.5" />{' '}
+          {quote.gemLevelUsed !== undefined
+            ? `Priced as a level ${quote.gemLevelUsed} gem: poe.ninja has no price for this level`
+            : 'Low confidence: few listings behind this price'}
         </p>
       )}
     </div>

@@ -18,6 +18,7 @@ use windows::Win32::UI::WindowsAndMessaging::{
     ShowWindow,
 };
 
+use super::copy::{Foreground, classify_foreground};
 use crate::error::{AppError, AppResult};
 use crate::services::game_window::find_game;
 
@@ -29,16 +30,15 @@ const STEP_GAP: Duration = Duration::from_millis(25);
 
 pub struct Target {
     hwnd: HWND,
+    pid: u32,
 }
 
 /// Finds the game and makes sure our input won't be silently dropped by UIPI.
 pub fn prepare(fake_exe: Option<&str>) -> AppResult<Target> {
     let (hwnd, _, _) = find_game(fake_exe)
         .ok_or_else(|| AppError::GameUnavailable("the game is not running".into()))?;
+    let pid = window_pid(hwnd);
     if !current_process_token().is_some_and(|t| is_elevated(&t)) {
-        let mut pid = 0u32;
-        // SAFETY: pid is a valid out-pointer.
-        unsafe { GetWindowThreadProcessId(hwnd, Some(&mut pid)) };
         let elevated = match process_token(pid) {
             Ok(token) => is_elevated(&token),
             // Access denied on the token is the usual sign of an elevated process.
@@ -55,7 +55,14 @@ pub fn prepare(fake_exe: Option<&str>) -> AppResult<Target> {
             ));
         }
     }
-    Ok(Target { hwnd })
+    Ok(Target { hwnd, pid })
+}
+
+fn window_pid(hwnd: HWND) -> u32 {
+    let mut pid = 0u32;
+    // SAFETY: pid is a valid out-pointer; a stale handle just leaves it 0.
+    unsafe { GetWindowThreadProcessId(hwnd, Some(&mut pid)) };
+    pid
 }
 
 /// Focuses the game, then Enter → Ctrl+A → Ctrl+V → Enter. The text must already be in the clipboard.
@@ -71,10 +78,17 @@ pub fn focus_and_paste(target: &Target) -> AppResult<()> {
     send(&[key(VK_RETURN, false), key(VK_RETURN, true)])
 }
 
-/// True if the game window is the foreground window right now.
-pub fn is_foreground(target: &Target) -> bool {
+/// What is in front right now: the game (any window of its process), our overlay, or other.
+pub fn foreground(target: &Target, overlay: isize) -> Foreground {
     // SAFETY: GetForegroundWindow has no preconditions.
-    unsafe { GetForegroundWindow() == target.hwnd }
+    let fg = unsafe { GetForegroundWindow() };
+    let pid = if fg.is_invalid() { 0 } else { window_pid(fg) };
+    classify_foreground(fg.0 as isize, pid, target.pid, overlay)
+}
+
+/// Brings the game back to the front (only ever the game) and waits until it is.
+pub fn focus_game(target: &Target) -> AppResult<()> {
+    focus(target.hwnd)
 }
 
 /// Ctrl+C, or Ctrl+Alt+C for the advanced description. The game must already be focused.

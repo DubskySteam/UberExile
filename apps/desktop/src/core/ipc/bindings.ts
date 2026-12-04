@@ -51,7 +51,7 @@ export const commands = {
 	gameKill: (options?: InvokeOptions) => __TAURI_INVOKE<null>("game_kill", undefined, options),
 	/**
 	 *  Replaces all global hotkeys. They are registered only while the game or overlay is in front;
-	 *  presses arrive as `HotkeyPressed`. Returns the accelerators that could not be parsed.
+	 *  presses arrive as `HotkeyPressed`, releases as `HotkeyReleased`. Returns the accelerators that could not be parsed.
 	 */
 	hotkeysSetBindings: (accelerators: string[], options?: InvokeOptions) => __TAURI_INVOKE<string[]>("hotkeys_set_bindings", { accelerators }, options),
 	/**
@@ -82,6 +82,11 @@ export const commands = {
 	/**  Widget rects (physical px, relative to the overlay). The mouse is captured only inside them. */
 	overlaySetHitRegions: (regions: HitRegion[], options?: InvokeOptions) => __TAURI_INVOKE<null>("overlay_set_hit_regions", { regions }, options),
 	/**
+	 *  Starts or stops watching left clicks; a click outside every widget arrives as
+	 *  `OverlayClickOutside`. Passive: clicks still reach the game. Turn it off when not needed.
+	 */
+	overlayWatchClicks: (on: boolean, options?: InvokeOptions) => __TAURI_INVOKE<null>("overlay_watch_clicks", { on }, options),
+	/**
 	 *  Keeps the main window 16:9 (corner-only resize) or lets it resize freely. Turning it on
 	 *  reshapes the window to the largest 16:9 inside its current size.
 	 */
@@ -93,10 +98,12 @@ export const events = {
 	discordRpcStatus: makeEvent<DiscordRpcStatus, DiscordRpcStatus>("discord-rpc-status"),
 	gameWindow: makeEvent<GameWindow, GameWindow>("game-window"),
 	hotkeyPressed: makeEvent<HotkeyPressed, HotkeyPressed>("hotkey-pressed"),
+	hotkeyReleased: makeEvent<HotkeyReleased, HotkeyReleased>("hotkey-released"),
 	logLines: makeEvent<LogLines, LogLines>("log-lines"),
 	logTailState: makeEvent<LogTailState, LogTailState>("log-tail-state"),
 	netProbeDone: makeEvent<NetProbeDone, NetProbeDone>("net-probe-done"),
 	netProbeSample: makeEvent<NetProbeSample, NetProbeSample>("net-probe-sample"),
+	overlayClickOutside: makeEvent<OverlayClickOutside, OverlayClickOutside>("overlay-click-outside"),
 	overlayVisibility: makeEvent<OverlayVisibility, OverlayVisibility>("overlay-visibility"),
 };
 
@@ -177,6 +184,14 @@ export type HotkeyPressed = {
 	accelerator: string,
 };
 
+/**
+ *  The main key of a registered hotkey was let go (sent for every press, whatever is in front,
+ *  so a hold always ends). `accelerator` is exactly the string TS passed to `hotkeys_set_bindings`.
+ */
+export type HotkeyReleased = {
+	accelerator: string,
+};
+
 /**  New complete lines appended to Client.txt since the last poll (batched, in file order). */
 export type LogLines = {
 	lines: string[],
@@ -207,6 +222,15 @@ export type NetProbeSample = {
 	run: number,
 	seq: number,
 	rttMs: number | null,
+};
+
+/**
+ *  A left click landed outside every overlay widget while the click watch runs
+ *  (`overlay_watch_clicks`). Screen px.
+ */
+export type OverlayClickOutside = {
+	x: number,
+	y: number,
 };
 
 /**  Emitted whenever the overlay window is actually shown or hidden (the overlay host decides). */

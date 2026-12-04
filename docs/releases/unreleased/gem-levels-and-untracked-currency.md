@@ -1,0 +1,1 @@
+- Skill gems at a level poe.ninja doesn't list (anything from 5 to 19) now get a price from the nearest lower level, marked as such. Currency poe.ninja doesn't track in a league, like Scroll of Wisdom in Hardcore, says so and links to the trade site instead.

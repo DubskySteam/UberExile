@@ -24,6 +24,7 @@ const quoteSchema = z.object({
   quantity: z.number(),
   points: z.array(z.object({ date: z.string(), chaos: z.number() })),
   ninjaUrl: z.string().optional(),
+  gemLevelUsed: z.number().optional(),
   // NinjaType is a string union; an unknown value only makes the history request miss.
   history: z.object({ type: z.string(), detailsId: z.string() }).optional(),
 });

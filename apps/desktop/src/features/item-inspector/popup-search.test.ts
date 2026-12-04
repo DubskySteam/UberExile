@@ -106,24 +106,33 @@ describe('popup "Search again"', () => {
 
   it('searches once with the ticked mods and updates popup and history', async () => {
     const { rare, id, seq } = await shownRare();
-    inspectorStore.dispatch('requestSearch', { seq, enabled: [true, false] });
+    inspectorStore.dispatch('requestSearch', { seq, enabled: [true, false, false, false] });
     // A second click while it runs is ignored.
-    inspectorStore.dispatch('requestSearch', { seq, enabled: [false, false] });
+    inspectorStore.dispatch('requestSearch', { seq, enabled: [false, false, false, false] });
     await settle();
     expect(rare.search).toHaveBeenCalledTimes(2);
+    // Rows: total life, total lightning res, then the two explicit lines they sum (unticked).
     expect(rare.queries[1]?.query.stats[0]?.filters).toEqual([
-      { id: 'explicit.stat_3299347043', value: { min: 51 } },
+      { id: 'pseudo.pseudo_total_life', value: { min: 51 } },
     ]);
-    expect(findInspected(id)?.trade?.rows.map((r) => r.enabled)).toEqual([true, false]);
+    expect(findInspected(id)?.trade?.rows.map((r) => r.enabled)).toEqual([
+      true,
+      false,
+      false,
+      false,
+    ]);
     const popup = inspectorStore.getState().popup;
     expect(popup?.status).toBe('priced');
-    expect(popup?.trade?.rows.map((r) => r.enabled)).toEqual([true, false]);
+    expect(popup?.trade?.rows.map((r) => r.enabled)).toEqual([true, false, false, false]);
     expect(inspectorStore.getState().searchRequest).toBeNull();
   });
 
   it('never searches for a stale popup', async () => {
     const { rare, seq } = await shownRare();
-    inspectorStore.dispatch('requestSearch', { seq: seq - 1, enabled: [true, false] });
+    inspectorStore.dispatch('requestSearch', {
+      seq: seq - 1,
+      enabled: [true, false, false, false],
+    });
     await settle();
     expect(rare.search).toHaveBeenCalledTimes(1);
   });
@@ -133,7 +142,7 @@ describe('popup "Search again"', () => {
     const entry = findInspected(id);
     if (!entry?.trade) throw new Error('no trade');
     const page = searchRare(id, { rows: entry.trade.rows, options: entry.trade.options }, { rare });
-    inspectorStore.dispatch('requestSearch', { seq, enabled: [true, false] });
+    inspectorStore.dispatch('requestSearch', { seq, enabled: [true, false, false, false] });
     await page;
     await settle();
     expect(rare.search).toHaveBeenCalledTimes(2);
@@ -144,7 +153,7 @@ describe('popup "Search again"', () => {
     const { seq } = await shownRare();
     stop();
     stop = startSearchRequests({});
-    inspectorStore.dispatch('requestSearch', { seq, enabled: [true, false] });
+    inspectorStore.dispatch('requestSearch', { seq, enabled: [true, false, false, false] });
     await settle();
     expect(inspectorStore.getState().popup?.status).toBe('error');
   });
@@ -152,7 +161,7 @@ describe('popup "Search again"', () => {
   it('a check that left the history does not stay loading', async () => {
     const { rare, seq } = await shownRare();
     useInspected.setState({ items: [], selectedId: null });
-    inspectorStore.dispatch('requestSearch', { seq, enabled: [true, false] });
+    inspectorStore.dispatch('requestSearch', { seq, enabled: [true, false, false, false] });
     await settle();
     expect(rare.search).toHaveBeenCalledTimes(1);
     expect(inspectorStore.getState().popup?.status).toBe('unpriced');

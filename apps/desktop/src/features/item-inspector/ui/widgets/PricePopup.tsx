@@ -142,7 +142,7 @@ function Footer({ popup, draft, view }: { popup: Popup; draft: ModDraft; view: P
         <SearchAgain seq={seq} draft={draft} loading={popup.status === 'loading'} />
       </footer>
     );
-  const link = trade?.tradeUrl ? 'Trade' : quote?.ninjaUrl ? 'poe.ninja' : null;
+  const link = trade?.tradeUrl || popup.tradeUrl ? 'Trade' : quote?.ninjaUrl ? 'poe.ninja' : null;
   const price = canPrice(popup);
   if (!price && !checkId && !link) return null;
   return (

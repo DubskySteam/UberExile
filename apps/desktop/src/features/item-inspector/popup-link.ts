@@ -4,9 +4,12 @@ import { openExternal } from '@/core/net/main';
 import type { PopupContent } from './state';
 import { inspectorStore } from './store';
 
-/** The popup's link target: the trade search it ran, else the poe.ninja page of its price. */
-export const popupLink = (p: Pick<PopupContent, 'trade' | 'quote'>): string | null =>
-  p.trade?.tradeUrl ?? p.quote?.ninjaUrl ?? null;
+/**
+ * The popup's link target: the trade search it ran, else the poe.ninja page of its price, else
+ * a trade search for an item poe.ninja doesn't price.
+ */
+export const popupLink = (p: Pick<PopupContent, 'trade' | 'quote' | 'tradeUrl'>): string | null =>
+  p.trade?.tradeUrl ?? p.quote?.ninjaUrl ?? p.tradeUrl ?? null;
 
 /** Takes the overlay's link requests. Returns a disposer. */
 export function startLinkRequests(open: (url: string) => Promise<void> = openExternal): () => void {

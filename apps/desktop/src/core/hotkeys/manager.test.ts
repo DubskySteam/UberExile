@@ -4,6 +4,7 @@ import type { ResolvedBinding } from './resolve';
 
 function fakeBackend(rejected: string[] = []) {
   let handler: ((acc: string) => void) | null = null;
+  let releaseHandler: ((acc: string) => void) | null = null;
   const sent: string[][] = [];
   const backend: HotkeyBackend = {
     setAccelerators: async (accs) => {
@@ -16,8 +17,20 @@ function fakeBackend(rejected: string[] = []) {
         handler = null;
       };
     },
+    onReleased: (h) => {
+      releaseHandler = h;
+      return () => {
+        releaseHandler = null;
+      };
+    },
   };
-  return { backend, sent, press: (acc: string) => handler?.(acc), listening: () => !!handler };
+  return {
+    backend,
+    sent,
+    press: (acc: string) => handler?.(acc),
+    release: (acc: string) => releaseHandler?.(acc),
+    listening: () => !!handler && !!releaseHandler,
+  };
 }
 
 function binding(id: string, accelerator: string, run: () => unknown, sendsGameInput = false) {
@@ -109,10 +122,30 @@ describe('createHotkeyManager', () => {
     const backend: HotkeyBackend = {
       setAccelerators: () => Promise.reject(new Error('ipc down')),
       onPressed: () => () => {},
+      onReleased: () => () => {},
     };
     const m = createHotkeyManager(backend, { onError });
     await expect(m.setBindings([binding('a', 'F1', () => {})])).resolves.toBeUndefined();
     expect(onError).toHaveBeenCalledWith('could not set hotkeys', expect.any(Error));
+  });
+
+  it('a release reaches the bound action, also while its run is still busy', async () => {
+    const f = fakeBackend();
+    const m = createHotkeyManager(f.backend);
+    const onRelease = vi.fn();
+    let finish = () => {};
+    const run = () => new Promise<void>((r) => (finish = r));
+    const b = binding('price', 'Ctrl+D', run, true);
+    await m.setBindings([{ ...b, action: { ...b.action, onRelease } }]);
+    f.press('Ctrl+D');
+    await tick();
+    f.release('Ctrl+D');
+    f.release('F9');
+    expect(onRelease).toHaveBeenCalledTimes(1);
+    finish();
+    await m.dispose();
+    f.release('Ctrl+D');
+    expect(onRelease).toHaveBeenCalledTimes(1);
   });
 
   it('dispose clears the backend and stops handling presses', async () => {

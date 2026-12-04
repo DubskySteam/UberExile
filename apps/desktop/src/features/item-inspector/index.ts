@@ -1,6 +1,8 @@
 import { ScanSearch } from 'lucide-react';
 import type { FeatureDefinition } from '@/core/feature';
+import { startClickClose } from './click-close';
 import { startClipboardMode } from './clipboard-mode';
+import { checkFromHotkey, releaseHotkey } from './hotkey-release';
 import { INSPECT_HOTKEY, PRICE_HOTKEY, PRICE_MINIMAL_HOTKEY } from './hotkeys';
 import { ID } from './id';
 import { overlay } from './overlay';
@@ -9,12 +11,7 @@ import { startLinkRequests } from './popup-link';
 import { startSearchRequests } from './popup-search';
 import { startPopupView } from './popup-view';
 import { type InspectorSettings, inspectorSettings } from './settings';
-import {
-  checkHovered,
-  startDashboardRequests,
-  startPopupLifecycle,
-  startPriceRequests,
-} from './store';
+import { startDashboardRequests, startPopupLifecycle, startPriceRequests } from './store';
 import { ItemInspectorPage } from './ui/Page';
 import { InspectorSettingsPanel } from './ui/SettingsPanel';
 
@@ -34,23 +31,27 @@ export const itemInspector: FeatureDefinition<InspectorSettings> = {
       title: 'Show hovered item (no price)',
       // One Ctrl+Alt+C (client-only advanced copy) per press. No HTTP.
       sendsGameInput: true,
-      run: () => checkHovered('inspect'),
+      run: () => checkFromHotkey(INSPECT_HOTKEY.id, 'inspect'),
+      onRelease: () => releaseHotkey(INSPECT_HOTKEY.id),
     },
     {
       ...PRICE_HOTKEY,
       title: 'Price check hovered item',
       sendsGameInput: true,
-      run: () => checkHovered('price'),
+      run: () => checkFromHotkey(PRICE_HOTKEY.id, 'price'),
+      onRelease: () => releaseHotkey(PRICE_HOTKEY.id),
     },
     {
       ...PRICE_MINIMAL_HOTKEY,
       title: 'Price check hovered item (minimal popup)',
       sendsGameInput: true,
-      run: () => checkHovered('price', undefined, 'minimal'),
+      run: () => checkFromHotkey(PRICE_MINIMAL_HOTKEY.id, 'price', 'minimal'),
+      onRelease: () => releaseHotkey(PRICE_MINIMAL_HOTKEY.id),
     },
   ],
   activate: () => {
     const stopPopup = startPopupLifecycle();
+    const stopClickClose = startClickClose();
     const stopView = startPopupView();
     const stopSearch = startSearchRequests();
     const stopLinks = startLinkRequests();
@@ -65,6 +66,7 @@ export const itemInspector: FeatureDefinition<InspectorSettings> = {
       stopDashboard();
       stopClipboard();
       stopPopup();
+      stopClickClose();
       stopView();
       stopSearch();
       stopLinks();

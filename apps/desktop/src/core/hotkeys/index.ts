@@ -40,23 +40,29 @@ export const useHotkeyCatalog = create<HotkeyCatalog>(() => ({ actions: [], grou
 /** `item-inspector.price-check` → `item-inspector`. */
 export const actionGroup = (actionId: string) => actionId.slice(0, actionId.indexOf('.'));
 
+type AcceleratorEvent = typeof events.hotkeyPressed | typeof events.hotkeyReleased;
+
+/** Listens to a hotkey event; the disposer also works before `listen` resolved. */
+function listenAccelerator(event: AcceleratorEvent, handler: (accelerator: string) => void) {
+  let off: (() => void) | null = null;
+  let stopped = false;
+  event
+    .listen(({ payload }) => handler(payload.accelerator))
+    .then((unlisten) => {
+      if (stopped) unlisten();
+      else off = unlisten;
+    })
+    .catch((e: unknown) => console.error(`hotkeys: listen failed: ${errorMessage(e)}`));
+  return () => {
+    stopped = true;
+    off?.();
+  };
+}
+
 const tauriBackend: HotkeyBackend = {
   setAccelerators: (accelerators) => commands.hotkeysSetBindings(accelerators),
-  onPressed(handler) {
-    let off: (() => void) | null = null;
-    let stopped = false;
-    events.hotkeyPressed
-      .listen(({ payload }) => handler(payload.accelerator))
-      .then((unlisten) => {
-        if (stopped) unlisten();
-        else off = unlisten;
-      })
-      .catch((e: unknown) => console.error(`hotkeys: listen failed: ${errorMessage(e)}`));
-    return () => {
-      stopped = true;
-      off?.();
-    };
-  },
+  onPressed: (handler) => listenAccelerator(events.hotkeyPressed, handler),
+  onReleased: (handler) => listenAccelerator(events.hotkeyReleased, handler),
 };
 
 /** Main window only. Re-resolves on settings changes; returns a disposer. */

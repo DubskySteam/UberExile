@@ -17,7 +17,7 @@ use tauri_plugin_global_shortcut::{GlobalShortcutExt, Shortcut, ShortcutEvent, S
 use tauri_specta::Event;
 
 use crate::error::AppResult;
-use crate::events::HotkeyPressed;
+use crate::events::{HotkeyPressed, HotkeyReleased};
 
 #[derive(Default)]
 struct Shared {
@@ -86,9 +86,6 @@ fn lock<T>(m: &Mutex<T>) -> std::sync::MutexGuard<'_, T> {
 
 /// Global handler of the shortcut plugin (also sees shortcuts registered from JS; ignores them).
 pub fn on_shortcut(app: &AppHandle, shortcut: &Shortcut, event: ShortcutEvent) {
-    if event.state != ShortcutState::Pressed {
-        return;
-    }
     let Some(host) = app.try_state::<HotkeyHost>() else {
         return;
     };
@@ -99,6 +96,13 @@ pub fn on_shortcut(app: &AppHandle, shortcut: &Shortcut, event: ShortcutEvent) {
             None => return,
         }
     };
+    // A release is never dropped: whatever is in front now, the hold that began in game ends.
+    if event.state == ShortcutState::Released {
+        if let Err(e) = (HotkeyReleased { accelerator }).emit(app) {
+            log::warn!("hotkeys: emit failed: {e}");
+        }
+        return;
+    }
     // Registration lags focus changes slightly: drop presses meant for another app.
     if !crate::services::overlay::game_or_overlay_foreground(app) {
         log::info!("hotkeys: dropped {accelerator}, game not in front");

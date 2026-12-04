@@ -16,8 +16,10 @@ export const events: RealEvents = {
   logLines: fakeEvent('logLines'),
   logTailState: fakeEvent('logTailState'),
   overlayVisibility: fakeEvent('overlayVisibility'),
+  overlayClickOutside: fakeEvent('overlayClickOutside'),
   gameWindow: fakeEvent('gameWindow'),
   hotkeyPressed: fakeEvent('hotkeyPressed'),
+  hotkeyReleased: fakeEvent('hotkeyReleased'),
   discordRpcStatus: fakeEvent('discordRpcStatus'),
   netProbeSample: fakeEvent('netProbeSample'),
   netProbeDone: fakeEvent('netProbeDone'),
@@ -75,5 +77,6 @@ export const commands: typeof Real.commands = {
     return overlayVisible;
   },
   overlaySetHitRegions: async () => null,
+  overlayWatchClicks: async () => null,
   windowSetAspectLock: async () => null,
 };

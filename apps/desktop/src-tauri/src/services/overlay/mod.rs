@@ -4,6 +4,7 @@
 //! while hidden). All window placement runs on the main thread (`schedule`), so no lock is held
 //! while a window call waits for the event loop.
 
+mod clicks;
 mod layout;
 #[cfg(windows)]
 mod win32;
@@ -15,6 +16,7 @@ use std::thread::Thread;
 use tauri::{AppHandle, Manager, PhysicalPosition, PhysicalSize, WebviewWindow};
 use tauri_specta::Event;
 
+pub use clicks::set_watch as watch_clicks;
 pub use layout::HitRegion;
 
 use super::OVERLAY_WINDOW;
@@ -142,6 +144,13 @@ pub fn game_or_overlay_foreground(app: &AppHandle) -> bool {
         return false;
     };
     window(app).is_ok_and(|w| foreground_ok(&w, &tracker.current()))
+}
+
+/// The overlay's HWND once it has been shown (0 before that or off Windows). Lock-free, so any
+/// thread may ask without a round trip to the main thread.
+pub fn overlay_hwnd(app: &AppHandle) -> isize {
+    app.try_state::<OverlayHost>()
+        .map_or(0, |host| host.shared.hwnd.load(Ordering::SeqCst))
 }
 
 fn apply(app: &AppHandle, force: bool) -> AppResult<()> {

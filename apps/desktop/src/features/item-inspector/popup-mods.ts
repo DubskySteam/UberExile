@@ -3,6 +3,7 @@ import type { ParsedItem } from '@uberexile/domain/item';
 import type { TradeFilterRow } from '@uberexile/domain/market';
 
 const SOURCE_TAG: Record<string, string> = {
+  pseudo: 'total',
   implicit: 'implicit',
   crafted: 'crafted',
   fractured: 'fractured',
@@ -46,6 +47,7 @@ const SHORTER: [RegExp, string][] = [
   [/\s*\((?:Local|Global)\)$/i, ''],
   [/^Adds # to # /, '# to # '],
   [/^([+-]?#%?) to (?!#)/, '$1 '],
+  [/\btotal to\b/, 'total'],
   [/\bmaximum\b/g, 'max'],
   [/\bElemental\b/g, 'Ele'],
   [/\bResistances?\b/g, 'Res'],
@@ -71,8 +73,8 @@ export function shortStat(row: Pick<TradeFilterRow, 'statText' | 'text'>): strin
   return SHORTER.reduce((s, [from, to]) => s.replace(from, to), row.statText);
 }
 
-/** Source order in the minimal popup: what you'd untick first on top, the implicit last. */
-const SOURCE_ORDER = ['explicit', 'fractured', 'crafted', 'implicit', 'enchant'];
+/** Source order in the minimal popup: totals first, then what you'd untick first, the implicit last. */
+const SOURCE_ORDER = ['pseudo', 'explicit', 'fractured', 'crafted', 'implicit', 'enchant'];
 
 /** Row indices in display order (stable within a source); the draft keeps the original order. */
 export function displayOrder(rows: readonly Pick<TradeFilterRow, 'source'>[]): number[] {

@@ -74,6 +74,11 @@ describe('shortStat', () => {
     expect(short('#% increased Movement Speed')).toBe('#% inc Move Speed');
     expect(short('+# to Evasion Rating (Local)')).toBe('+# Evasion');
   });
+  it('shortens the pseudo totals', () => {
+    expect(short('+# total maximum Life')).toBe('+# total max Life');
+    expect(short('+#% total to Fire Resistance')).toBe('+#% total Fire Res');
+    expect(short('+# total to Strength')).toBe('+# total Str');
+  });
   it("falls back to the item's text without a stat", () => {
     expect(short(null, '+64 to maximum Life')).toBe('+64 to maximum Life');
   });
@@ -87,8 +92,9 @@ describe('displayOrder', () => {
       { source: 'crafted' as const },
       { source: 'explicit' as const },
       { source: 'enchant' as const },
+      { source: 'pseudo' as const },
     ];
-    expect(displayOrder(rows)).toEqual([1, 3, 2, 0, 4]);
+    expect(displayOrder(rows)).toEqual([5, 1, 3, 2, 0, 4]);
   });
 });
 
