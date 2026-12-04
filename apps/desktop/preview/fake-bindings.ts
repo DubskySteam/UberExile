@@ -18,6 +18,7 @@ export const events: RealEvents = {
   overlayVisibility: fakeEvent('overlayVisibility'),
   gameWindow: fakeEvent('gameWindow'),
   hotkeyPressed: fakeEvent('hotkeyPressed'),
+  hotkeyReleased: fakeEvent('hotkeyReleased'),
   discordRpcStatus: fakeEvent('discordRpcStatus'),
   netProbeSample: fakeEvent('netProbeSample'),
   netProbeDone: fakeEvent('netProbeDone'),

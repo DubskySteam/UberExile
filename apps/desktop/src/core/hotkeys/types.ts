@@ -12,6 +12,8 @@ export interface HotkeyActionDefinition {
    */
   sendsGameInput: boolean;
   run(): void | Promise<void>;
+  /** The key was let go (always after `run`; also while `run` is still busy). Never sends input. */
+  onRelease?(): void;
 }
 
 export interface DynamicHotkeyActions {

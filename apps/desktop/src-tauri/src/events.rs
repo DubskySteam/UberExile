@@ -58,6 +58,14 @@ pub struct HotkeyPressed {
     pub accelerator: String,
 }
 
+/// The main key of a registered hotkey was let go (sent for every press, whatever is in front,
+/// so a hold always ends). `accelerator` is exactly the string TS passed to `hotkeys_set_bindings`.
+#[derive(Debug, Clone, Serialize, Deserialize, Type, Event)]
+#[serde(rename_all = "camelCase")]
+pub struct HotkeyReleased {
+    pub accelerator: String,
+}
+
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, Type)]
 #[serde(rename_all = "camelCase")]
 pub enum GameWindowStatus {

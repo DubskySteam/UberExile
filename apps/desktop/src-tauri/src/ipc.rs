@@ -36,6 +36,7 @@ pub fn builder() -> Builder<tauri::Wry> {
             events::OverlayVisibility,
             events::GameWindow,
             events::HotkeyPressed,
+            events::HotkeyReleased,
             events::DiscordRpcStatus,
             events::NetProbeSample,
             events::NetProbeDone

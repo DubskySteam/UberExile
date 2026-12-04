@@ -51,7 +51,7 @@ export const commands = {
 	gameKill: (options?: InvokeOptions) => __TAURI_INVOKE<null>("game_kill", undefined, options),
 	/**
 	 *  Replaces all global hotkeys. They are registered only while the game or overlay is in front;
-	 *  presses arrive as `HotkeyPressed`. Returns the accelerators that could not be parsed.
+	 *  presses arrive as `HotkeyPressed`, releases as `HotkeyReleased`. Returns the accelerators that could not be parsed.
 	 */
 	hotkeysSetBindings: (accelerators: string[], options?: InvokeOptions) => __TAURI_INVOKE<string[]>("hotkeys_set_bindings", { accelerators }, options),
 	/**
@@ -93,6 +93,7 @@ export const events = {
 	discordRpcStatus: makeEvent<DiscordRpcStatus, DiscordRpcStatus>("discord-rpc-status"),
 	gameWindow: makeEvent<GameWindow, GameWindow>("game-window"),
 	hotkeyPressed: makeEvent<HotkeyPressed, HotkeyPressed>("hotkey-pressed"),
+	hotkeyReleased: makeEvent<HotkeyReleased, HotkeyReleased>("hotkey-released"),
 	logLines: makeEvent<LogLines, LogLines>("log-lines"),
 	logTailState: makeEvent<LogTailState, LogTailState>("log-tail-state"),
 	netProbeDone: makeEvent<NetProbeDone, NetProbeDone>("net-probe-done"),
@@ -174,6 +175,14 @@ export type HitRegion = {
  *  `accelerator` is exactly the string TS passed to `hotkeys_set_bindings`.
  */
 export type HotkeyPressed = {
+	accelerator: string,
+};
+
+/**
+ *  The main key of a registered hotkey was let go (sent for every press, whatever is in front,
+ *  so a hold always ends). `accelerator` is exactly the string TS passed to `hotkeys_set_bindings`.
+ */
+export type HotkeyReleased = {
 	accelerator: string,
 };
 
