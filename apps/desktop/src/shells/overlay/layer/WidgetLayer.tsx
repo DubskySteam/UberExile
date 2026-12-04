@@ -60,6 +60,8 @@ export function WidgetLayer({ widgets }: { widgets: readonly KeyedWidget[] }) {
       setDraft(undefined);
       return;
     }
+    // The overlay is not focusable, so Esc normally reaches the global hold (game focused).
+    // This listener only matters if the webview takes focus anyway.
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') stopEditing();
     };

@@ -144,6 +144,13 @@ pub fn game_or_overlay_foreground(app: &AppHandle) -> bool {
     window(app).is_ok_and(|w| foreground_ok(&w, &tracker.current()))
 }
 
+/// The overlay's HWND once it has been shown (0 before that or off Windows). Lock-free, so any
+/// thread may ask without a round trip to the main thread.
+pub fn overlay_hwnd(app: &AppHandle) -> isize {
+    app.try_state::<OverlayHost>()
+        .map_or(0, |host| host.shared.hwnd.load(Ordering::SeqCst))
+}
+
 fn apply(app: &AppHandle, force: bool) -> AppResult<()> {
     let (Some(host), Some(tracker)) = (
         app.try_state::<OverlayHost>(),

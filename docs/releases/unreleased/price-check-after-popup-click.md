@@ -1,0 +1,1 @@
+- A price check right after clicking the price popup no longer fails with "the game is not focused". Clicking an overlay widget now leaves the game focused.
