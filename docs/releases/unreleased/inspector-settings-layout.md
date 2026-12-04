@@ -1,0 +1,1 @@
+- Item Inspector settings are grouped into cards: check results, the price popup and items you copy in game.
