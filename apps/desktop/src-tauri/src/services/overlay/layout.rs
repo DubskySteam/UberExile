@@ -42,6 +42,13 @@ pub fn click_is_outside(shown: Option<&ClientRect>, regions: &[HitRegion], x: i3
     shown.is_none_or(|origin| !hits(origin, regions, x, y))
 }
 
+/// Should focus go back to the game? A click on a widget makes the overlay the active window,
+/// and the game then freezes its hover state (an item tooltip stays up). Once the cursor is
+/// outside every widget with no button held (never mid-drag), the overlay has no use for focus.
+pub fn returns_focus(foreground: isize, overlay: isize, inside: bool, button_held: bool) -> bool {
+    overlay != 0 && foreground == overlay && !inside && !button_held
+}
+
 /// Drops empty rects and caps the count.
 pub fn sanitize(regions: Vec<HitRegion>) -> Vec<HitRegion> {
     regions
@@ -127,6 +134,17 @@ mod tests {
         assert!(click_is_outside(Some(&RECT), &[], 110, 70));
         // Hidden overlay: no widget can be under the click.
         assert!(click_is_outside(None, &popup, 110, 70));
+    }
+
+    #[test]
+    fn focus_goes_back_only_from_the_overlay_outside_widgets_and_drags() {
+        assert!(returns_focus(9, 9, false, false));
+        // Over a widget, or dragging one: keep it.
+        assert!(!returns_focus(9, 9, true, false));
+        assert!(!returns_focus(9, 9, false, true));
+        // Something else is in front, or no overlay yet: nothing to hand back.
+        assert!(!returns_focus(5, 9, false, false));
+        assert!(!returns_focus(0, 0, false, false));
     }
 
     #[test]

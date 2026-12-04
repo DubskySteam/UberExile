@@ -219,15 +219,19 @@ fn place(host: &OverlayHost, w: &WebviewWindow, rect: ClientRect, show: bool) ->
     Ok(())
 }
 
-/// ~30 Hz while shown: capture the mouse inside a hit-region, pass it through outside.
+/// ~30 Hz while shown: capture the mouse inside a hit-region, pass it through outside, and hand
+/// focus back to the game once the overlay has it and the cursor left the widgets.
 #[cfg(windows)]
 fn cursor_loop(shared: &Shared) {
     const TICK: std::time::Duration = std::time::Duration::from_millis(33);
     let mut last: Option<(u32, bool)> = None;
+    // The last window in front that wasn't the overlay; 0 once focus was handed back to it.
+    let mut before: isize = 0;
     loop {
         let shown = *shared.shown.lock().expect("overlay lock poisoned");
         let Some(origin) = shown else {
             last = None;
+            before = 0;
             std::thread::park();
             continue;
         };
@@ -240,6 +244,17 @@ fn cursor_loop(shared: &Shared) {
         if last != Some(state) && hwnd != 0 {
             win32::set_click_through(hwnd, !inside);
             last = Some(state);
+        }
+        let fg = win32::foreground();
+        if fg != 0 && fg != hwnd {
+            before = fg;
+        } else if before != 0 && layout::returns_focus(fg, hwnd, inside, win32::mouse_button_down())
+        {
+            // Only ever the game, and one try per time the overlay took focus.
+            if super::game_window::is_game_hwnd(before) {
+                win32::restore_foreground(before, hwnd);
+            }
+            before = 0;
         }
         std::thread::sleep(TICK);
     }

@@ -1,0 +1,1 @@
+- Clicking an overlay widget, such as the price popup, no longer leaves the game unfocused. Once the cursor leaves the widget, the game gets focus back, so its item tooltips stop sticking on screen.
