@@ -88,13 +88,72 @@ const SITE_PATH_RE = /<(?:link|meta)\b[^>]*\sdata-site-path="([^"]*)"[^>]*>/g;
 
 /**
  * Sets absolute URLs on the site's marked head tags: `<link data-site-path="faq.html" href>` and
- * `<meta data-site-path="assets/og.png" content>` (canonical, og:url, og:image need the full URL).
+ * `<meta data-site-path="assets/og.jpg" content>` (canonical, og:url, og:image need the full URL).
  */
 export function withSiteUrls(html, p) {
   return html.replace(SITE_PATH_RE, (tag, path) => {
+    if (!/\s(href|content)="/.test(tag)) throw new Error(`no href or content to fill: ${tag}`);
     const url = `${p.site}/${path}`;
     return tag.replace(/\s(href|content)="[^"]*"/, (_m, attr) => ` ${attr}="${url}"`);
   });
+}
+
+/** Head tags every listed page needs, so links pasted into Discord or a search result show a card. */
+const HEAD_TAGS = {
+  canonical: /<link rel="canonical" data-site-path=/,
+  'og:title': /<meta property="og:title" content="[^"]+"/,
+  'og:description': /<meta property="og:description" content="[^"]+"/,
+  'og:url': /<meta property="og:url" data-site-path=/,
+  'og:image': /<meta property="og:image" data-site-path=/,
+  'twitter:card': /<meta name="twitter:card" content="summary_large_image"/,
+};
+
+const attr = (html, re) => re.exec(html)?.[1];
+
+/** Missing share tags, plus og:title / og:description that drifted from the title and description. */
+export function missingHeadTags(html) {
+  const missing = Object.keys(HEAD_TAGS).filter((name) => !HEAD_TAGS[name].test(html));
+  const title = attr(html, /<title>([^<]*)<\/title>/);
+  const desc = attr(html, /<meta name="description" content="([^"]*)"/);
+  if (
+    !missing.includes('og:title') &&
+    attr(html, /property="og:title" content="([^"]*)"/) !== title
+  )
+    missing.push('og:title matching <title>');
+  if (
+    !missing.includes('og:description') &&
+    attr(html, /property="og:description" content="([^"]*)"/) !== desc
+  )
+    missing.push('og:description matching the description');
+  return missing;
+}
+
+const LD_RE = /(<script type="application\/ld\+json" data-site-ld>)[\s\S]*?(<\/script>)/;
+
+/** The index's structured data: what the app is, for whom, and where to get it. */
+export function renderLd(p) {
+  const ld = {
+    '@context': 'https://schema.org',
+    '@type': 'SoftwareApplication',
+    name: 'UberExile',
+    description:
+      'Price checks, search strings, chromatic odds, trade cards and session stats for Path of Exile, in one Windows app beside the game.',
+    applicationCategory: 'GameApplication',
+    operatingSystem: 'Windows 10, Windows 11',
+    url: `${p.site}/`,
+    downloadUrl: `${p.releasesUrl}/latest`,
+    image: `${p.site}/assets/og.jpg`,
+    screenshot: `${p.site}/assets/shots/inspector.webp`,
+    license: 'https://www.gnu.org/licenses/gpl-3.0.html',
+    isAccessibleForFree: true,
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+  };
+  return JSON.stringify(ld, null, 2).replace(/\n/g, '\n    ');
+}
+
+/** Fills the marked `<script type="application/ld+json" data-site-ld>` with {@link renderLd}. */
+export function withSiteLd(html, p) {
+  return html.replace(LD_RE, (_m, open, close) => `${open}\n    ${renderLd(p)}\n    ${close}`);
 }
 
 /** Pages search engines should list: every page but the 404, sorted, index first. */
@@ -169,10 +228,16 @@ export function targets(root) {
       same: (cur, exp) => cur === exp,
     });
     const pages = readdirSync(join(root, 'apps/site')).filter((f) => f.endsWith('.html'));
+    const listed = new Set(sitemapPages(pages));
     for (const name of pages) {
       out.push({
         path: `apps/site/${name}`,
-        expected: (cur) => withSiteUrls(withSiteLinks(cur, p), p),
+        expected: (cur) => {
+          const missing = listed.has(name) ? missingHeadTags(cur) : [];
+          if (missing.length)
+            throw new Error(`apps/site/${name}: head lacks ${missing.join(', ')}`);
+          return withSiteLd(withSiteUrls(withSiteLinks(cur, p), p), p);
+        },
         same: (cur, exp) => cur === exp,
       });
     }

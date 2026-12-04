@@ -4,6 +4,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { describe, it } from 'node:test';
 import {
+  missingHeadTags,
   readProject,
   renderRobots,
   renderSiteJs,
@@ -12,6 +13,7 @@ import {
   sitemapPages,
   targets,
   updaterEndpoints,
+  withSiteLd,
   withSiteLinks,
   withSiteUrls,
   withUpdaterEndpoint,
@@ -23,6 +25,18 @@ const VALID = {
   discord: 'https://discord.gg/abc',
   legacyReleasesRepo: 'someone/old',
 };
+
+/** A head with every share tag, titles matching the page's. */
+const HEAD = [
+  '<title>T</title>',
+  '<meta name="description" content="D" />',
+  '<link rel="canonical" data-site-path="" href="" />',
+  '<meta property="og:title" content="T" />',
+  '<meta property="og:description" content="D" />',
+  '<meta property="og:url" data-site-path="" content="" />',
+  '<meta property="og:image" data-site-path="assets/og.jpg" content="" />',
+  '<meta name="twitter:card" content="summary_large_image" />',
+].join('\n');
 
 function repo(uberexile = VALID) {
   const root = mkdtempSync(join(tmpdir(), 'gen-project-'));
@@ -124,6 +138,47 @@ describe('generated files', () => {
     assert.doesNotMatch(xml, /404/);
   });
 
+  it('names the share tags a page is missing', () => {
+    assert.deepEqual(missingHeadTags('<title>x</title>'), [
+      'canonical',
+      'og:title',
+      'og:description',
+      'og:url',
+      'og:image',
+      'twitter:card',
+    ]);
+    assert.deepEqual(missingHeadTags(HEAD), []);
+  });
+
+  it('flags share titles that drifted from the page title', () => {
+    const drifted = HEAD.replace('og:title" content="T"', 'og:title" content="Old"').replace(
+      'og:description" content="D"',
+      'og:description" content="Old"',
+    );
+    assert.deepEqual(missingHeadTags(drifted), [
+      'og:title matching <title>',
+      'og:description matching the description',
+    ]);
+  });
+
+  it('refuses a marked head tag with nothing to fill', () => {
+    assert.throws(
+      () => withSiteUrls('<link rel="canonical" data-site-path="" />', readProject(repo())),
+      /no href or content/,
+    );
+  });
+
+  it('fills the structured data block with parseable JSON', () => {
+    const p = readProject(repo());
+    const html = '<script type="application/ld+json" data-site-ld>{}</script>';
+    const out = withSiteLd(html, p);
+    const ld = JSON.parse(out.slice(out.indexOf('>') + 1, out.lastIndexOf('<')));
+    assert.equal(ld['@type'], 'SoftwareApplication');
+    assert.equal(ld.url, 'https://fork.example/');
+    assert.equal(ld.downloadUrl, 'https://github.com/someone/fork/releases/latest');
+    assert.equal(withSiteLd(out, p), out);
+  });
+
   it('points robots.txt at the sitemap', () => {
     assert.match(
       renderRobots(readProject(repo())),
@@ -146,6 +201,23 @@ describe('generated files', () => {
         'apps/site/sitemap.xml',
         'apps/site/robots.txt',
       ],
+    );
+  });
+
+  it('reports a stale sitemap and fails on a listed page without its share tags', () => {
+    const root = repo();
+    mkdirSync(join(root, 'apps/site/assets'), { recursive: true });
+    writeFileSync(join(root, 'apps/site/index.html'), HEAD);
+    writeFileSync(join(root, 'apps/site/404.html'), '<title>Lost</title>');
+    const byPath = (path) => targets(root).find((t) => t.path === path);
+    const sitemap = byPath('apps/site/sitemap.xml');
+    const fresh = sitemap.expected('');
+    assert.ok(sitemap.same(fresh, fresh));
+    assert.ok(!sitemap.same(fresh.replace('fork.example/', 'old.example/'), fresh));
+    assert.doesNotThrow(() => byPath('apps/site/404.html').expected('<title>Lost</title>'));
+    assert.throws(
+      () => byPath('apps/site/index.html').expected('<title>T</title>'),
+      /index\.html: head lacks canonical/,
     );
   });
 });
