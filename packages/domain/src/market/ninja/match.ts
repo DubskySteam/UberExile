@@ -28,6 +28,8 @@ export type PriceMatch =
       quantity: number;
       /** `low`: few listings, ambiguous variants, or an unverified rule (maps). */
       confidence: 'high' | 'low';
+      /** Gems: the listed level the price is for, when poe.ninja has no line at the gem's own level. */
+      gemLevelUsed?: number;
     }
   | { ok: false; reason: UnpricedReason };
 
@@ -86,21 +88,30 @@ function pickUnique(item: ParsedItem, entries: NinjaEntry[]): [NinjaEntry | unde
   return [candidates[0], candidates.length > 1];
 }
 
+/**
+ * poe.ninja lists gems only at a few levels (1–4, 20, 21). A level in between is priced from
+ * the highest listed level below it, flagged as ambiguous (low confidence).
+ */
 function pickGem(item: ParsedItem, entries: NinjaEntry[]): [NinjaEntry | undefined, boolean] {
   const level = item.gemLevel ?? 1;
   const quality = item.quality ?? 0;
   const corrupted = item.flags.corrupted;
-  const pool = entries.filter(
+  const named = entries.filter(
     (e) =>
       same(e.name, item.baseType) &&
-      e.gemLevel === level &&
+      e.gemLevel !== null &&
+      e.gemLevel <= level &&
       (e.variant ?? '').endsWith('c') === corrupted,
   );
+  if (named.length === 0) return [undefined, false];
+  const listed = Math.max(...named.map((e) => e.gemLevel ?? 0));
+  const pool = named.filter((e) => e.gemLevel === listed);
+  const lowerLevel = pool.length > 0 && listed !== level;
   // Quality buckets (e.g. 0 / 20 / 23): the highest bucket the gem reaches, else the lowest.
   const q = (e: NinjaEntry) => e.gemQuality ?? 0;
   const reached = pool.filter((e) => q(e) <= quality).sort((a, b) => q(b) - q(a));
   // Below every bucket: fall back to the lowest one, but flag it (low confidence).
-  if (reached[0]) return [reached[0], false];
+  if (reached[0]) return [reached[0], lowerLevel];
   return [[...pool].sort((a, b) => q(a) - q(b))[0], pool.length > 0];
 }
 
@@ -131,12 +142,14 @@ export function matchItem(item: ParsedItem, overview: NinjaOverview): PriceMatch
 
   if (!entry) return { ok: false, reason: 'not-found' };
   const fewListings = entry.listings !== null && entry.listings < LOW_LISTINGS;
+  const { gemLevel } = entry;
   return {
     ok: true,
     quote: toPriceQuote(entry, overview),
     entry,
     quantity: item.stackSize ?? 1,
     confidence: ambiguous || fewListings ? 'low' : 'high',
+    ...(gemLevel !== null && gemLevel !== (item.gemLevel ?? 1) ? { gemLevelUsed: gemLevel } : {}),
   };
 }
 

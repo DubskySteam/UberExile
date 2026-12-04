@@ -175,3 +175,39 @@ describe('ninjaTypesFor / matchItemAcross', () => {
     });
   });
 });
+
+describe('matchItem: gems between listed levels', () => {
+  const arc = (level: number, ...extra: string[]) =>
+    syn('Item Class: Skill Gems', 'Rarity: Gem', 'Arc', '--------', `Level: ${level}`, ...extra);
+
+  it('prices a level-13 gem as the highest listed level below it, with low confidence', () => {
+    const result = matchItem(arc(13), GEMS);
+    expect(price(result)).toEqual(['arc-1', 1, 1, 'low']);
+    expect(result.ok && result.gemLevelUsed).toBe(1);
+  });
+
+  it('keeps the quality bucket rule at the fallback level', () => {
+    expect(price(matchItem(arc(13, 'Quality: +20% (augmented)'), GEMS))).toEqual([
+      'arc-1-20',
+      6.4,
+      1,
+      'low',
+    ]);
+  });
+
+  it('uses the exact line when the level is listed', () => {
+    const result = matchItem(fixtureItem('syn-gem-arc'), GEMS);
+    expect(price(result)).toEqual(['arc-20-20', 100, 1, 'high']);
+    expect(result.ok && result.gemLevelUsed).toBeUndefined();
+  });
+
+  it('never prices a corrupted gem from an uncorrupted line', () => {
+    // Below level 20 Arc has only one corrupted line (1/23c); the uncorrupted `arc-1` must lose.
+    expect(price(matchItem(arc(13, '--------', 'Corrupted'), GEMS))).toEqual([
+      'arc-1-23c',
+      3.8,
+      1,
+      'low',
+    ]);
+  });
+});

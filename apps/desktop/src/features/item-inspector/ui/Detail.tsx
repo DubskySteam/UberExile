@@ -120,8 +120,10 @@ function QuoteView({
       )}
       {quote.confidence === 'low' && (
         <p className="flex shrink-0 items-center gap-1.5 text-sm text-danger">
-          <AlertTriangle className="size-4 shrink-0" /> Low confidence: few listings or an uncertain
-          match.
+          <AlertTriangle className="size-4 shrink-0" />{' '}
+          {quote.gemLevelUsed !== undefined
+            ? `Priced as a level ${quote.gemLevelUsed} gem: poe.ninja has no price for this level.`
+            : 'Low confidence: few listings or an uncertain match.'}
         </p>
       )}
       <Columns

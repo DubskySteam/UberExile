@@ -21,6 +21,8 @@ export interface PopupQuote {
   points: PricePoint[];
   /** poe.ninja page of the matched entry; absent for leagues poe.ninja doesn't list. */
   ninjaUrl?: string;
+  /** Gems: the price is for this listed level (poe.ninja has no line at the gem's own level). */
+  gemLevelUsed?: number;
   /** Overview entry for the longer poe.ninja history; absent without a detailsId. */
   history?: { type: NinjaType; detailsId: string };
 }
@@ -64,6 +66,8 @@ export interface PopupContent {
   trade?: PopupTrade;
   /** Why there is no price (unpriced / error). */
   message?: string;
+  /** Trade site search for an item poe.ninja has no price for (unpriced only). */
+  tradeUrl?: string;
   /**
    * The item is priced by a trade search, not poe.ninja. Set by the main window, so the overlay
    * popup never has to load the market code to work this out.
