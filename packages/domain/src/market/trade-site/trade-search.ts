@@ -23,7 +23,10 @@ export interface TradeFilterInput {
 }
 
 export interface TradeQueryOptions {
-  /** Only sellers that are online (default true). */
+  /**
+   * Only listings you can buy now (default true): instant buyout, or in person from an online
+   * seller. False searches every status.
+   */
   online?: boolean;
   /** Restrict to the item's base type (default true). Never for magic items (affixes in the line). */
   matchBase?: boolean;
@@ -37,10 +40,20 @@ export interface TradeQueryOptions {
 
 type MinMax = { min?: number; max?: number };
 
+/**
+ * Trade `status.option` ids (checked against `/data/filters` on 2026-12-04): `available` =
+ * "Instant Buyout and In Person", `securable` = instant buyout only, `online` = in person from
+ * an online seller, `onlineleague` = the same but in the league, `any` = every listing.
+ */
+export type TradeStatus = 'available' | 'securable' | 'online' | 'onlineleague' | 'any';
+
+/** Default status: merchant-tab listings sell while their owner is offline, so `online` misses most. */
+export const BUYABLE_STATUS: TradeStatus = 'available';
+
 /** Search body for `POST /search/{league}`; also valid as the `?q=` of a trade page link. */
 export interface TradeQuery {
   query: {
-    status: { option: 'online' | 'any' };
+    status: { option: TradeStatus };
     type?: string;
     stats: { type: 'and'; filters: { id: string; value?: { min?: number; max?: number } }[] }[];
     filters?: {
@@ -133,7 +146,7 @@ export function buildTradeQuery(
     });
   const rarity = item.rarity ? RARITY_OPTION[item.rarity] : undefined;
   const query: TradeQuery['query'] = {
-    status: { option: opts.online === false ? 'any' : 'online' },
+    status: { option: opts.online === false ? 'any' : BUYABLE_STATUS },
     stats: [{ type: 'and', filters: stats }],
   };
   if (opts.matchBase !== false && item.rarity !== 'Magic' && item.baseType)

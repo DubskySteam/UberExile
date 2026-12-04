@@ -1,0 +1,1 @@
+- Rare and magic price checks, and the trade links for other items, now search "Instant Buyout and In Person" listings instead of in-person sellers only, so items sold from merchant tabs show up again.

@@ -31,7 +31,7 @@ const query = (url: string | null) => {
 describe('tradeSearchUrl', () => {
   it('builds the browser-verified unique search URL (2026-11-26)', () => {
     expect(tradeSearchUrl('poe1', 'Standard', item('Unique', 'Simple Robe', 'Tabula Rasa'))).toBe(
-      'https://www.pathofexile.com/trade/search/Standard?q=%7B%22query%22%3A%7B%22status%22%3A%7B%22option%22%3A%22online%22%7D%2C%22name%22%3A%22Tabula%20Rasa%22%2C%22type%22%3A%22Simple%20Robe%22%7D%7D',
+      'https://www.pathofexile.com/trade/search/Standard?q=%7B%22query%22%3A%7B%22status%22%3A%7B%22option%22%3A%22available%22%7D%2C%22name%22%3A%22Tabula%20Rasa%22%2C%22type%22%3A%22Simple%20Robe%22%7D%7D',
     );
   });
 
@@ -59,7 +59,7 @@ describe('tradeSearchUrl', () => {
       item('Gem', 'Arc'),
     ]) {
       expect(query(tradeSearchUrl('poe1', 'Standard', it))).toEqual({
-        query: { status: { option: 'online' }, type: it.baseType },
+        query: { status: { option: 'available' }, type: it.baseType },
       });
     }
   });
