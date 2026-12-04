@@ -5,6 +5,7 @@ import type { FetchLike } from '../../net';
 import { TRADE_SITE_SUPPORT } from './games';
 import { TRADE_API_BASE } from './leagues';
 import { TradeError, tradeJson } from './trade-api';
+import { withPseudoRows } from './trade-pseudo';
 import type { TradeStatFilter } from './trade-stats';
 
 // Official trade search and fetch (both checked on 2026-11-26). Pure apart from the injected
@@ -259,8 +260,9 @@ export function summarizeListings(
   return { priced: values.length, minChaos: values[0] ?? null, medianChaos: median };
 }
 
-/** A refine row: a mapped stat filter plus the user's choice. */
-export type TradeFilterRow = TradeStatFilter & TradeFilterInput & { statId: string };
+/** A refine row: a mapped stat filter (or a pseudo total over several) plus the user's choice. */
+export type TradeFilterRow = Omit<TradeStatFilter, 'source'> &
+  TradeFilterInput & { statId: string; source: TradeStatFilter['source'] | 'pseudo' };
 
 /** Default min = this share of the rolled value, so near-identical items are found too. */
 export const DEFAULT_MIN_FACTOR = 0.8;
@@ -273,12 +275,16 @@ const scaledMin = (rolled: number) => {
   return Number.isInteger(rolled) ? Math.floor(v) : Math.floor(v * 10) / 10;
 };
 
-/** Rows for the mapped filters only. Negative values (reduced, `-N`) start unticked without a min. */
+/**
+ * Rows for the mapped filters only, with pseudo totals (life, resistances, ...) in front that
+ * replace the rows they sum. Negative values (reduced, `-N`) start unticked without a min.
+ */
 export function defaultTradeRows(filters: readonly TradeStatFilter[]): TradeFilterRow[] {
-  return filters.flatMap((f) => {
+  const rows = filters.flatMap((f): TradeFilterRow[] => {
     if (f.statId === null) return [];
     const positive = f.value !== null && f.value > 0;
     const min = positive && f.value !== null ? scaledMin(f.value) : null;
     return [{ ...f, statId: f.statId, enabled: positive && DEFAULT_ENABLED.has(f.source), min }];
   });
+  return withPseudoRows(rows, scaledMin);
 }

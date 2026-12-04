@@ -25,6 +25,16 @@
               }
             ]
           }
+        },
+        {
+          "id": "pseudo.pseudo_total_life",
+          "text": "+# total maximum Life",
+          "type": "pseudo"
+        },
+        {
+          "id": "pseudo.pseudo_total_attack_speed",
+          "text": "+#% total Attack Speed",
+          "type": "pseudo"
         }
       ]
     },
@@ -151,6 +161,21 @@
           "id": "explicit.stat_1269219558",
           "text": "#% increased Mana Reservation Efficiency of Skills",
           "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_4067062424",
+          "text": "Adds # to # Cold Damage to Attacks",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_3680664274",
+          "text": "+#% chance to Suppress Spell Damage",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_538848803",
+          "text": "+# to Strength and Dexterity",
+          "type": "explicit"
         }
       ]
     },
@@ -171,6 +196,16 @@
         {
           "id": "implicit.stat_2901986750",
           "text": "+#% to all Elemental Resistances",
+          "type": "implicit"
+        },
+        {
+          "id": "implicit.stat_3680664274",
+          "text": "+#% chance to Suppress Spell Damage",
+          "type": "implicit"
+        },
+        {
+          "id": "implicit.stat_4080418644",
+          "text": "+# to Strength",
           "type": "implicit"
         }
       ]

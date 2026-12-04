@@ -105,8 +105,8 @@ describe('rare price check', () => {
     expect(rare.search).toHaveBeenCalledTimes(1);
     expect(rare.listings).toHaveBeenCalledTimes(1);
     expect(rare.queries[0]?.query.stats[0]?.filters).toEqual([
-      { id: 'explicit.stat_3299347043', value: { min: 51 } },
-      { id: 'explicit.stat_1671376347', value: { min: 24 } },
+      { id: 'pseudo.pseudo_total_life', value: { min: 51 } },
+      { id: 'pseudo.pseudo_total_lightning_resistance', value: { min: 24 } },
     ]);
     expect(r.trade).toMatchObject({
       total: 3,
@@ -114,8 +114,8 @@ describe('rare price check', () => {
       summary: { priced: 3, minChaos: 5, medianChaos: 8 },
       unmapped: ['Grants a made-up bonus of 7'],
     });
-    // The implicit is a row, but unticked.
-    expect(r.trade?.rows.map((x) => x.enabled)).toEqual([false, true, true]);
+    // Totals first; the implicit and the explicit lines the totals sum are rows, but unticked.
+    expect(r.trade?.rows.map((x) => x.enabled)).toEqual([true, true, false, false, false]);
     expect(
       r.trade?.tradeUrl?.startsWith('https://www.pathofexile.com/trade/search/Standard?q='),
     ).toBe(true);
@@ -155,7 +155,7 @@ describe('rare price check', () => {
     const r = await priceItem(RARE, priceDeps(rareDeps(0, [])));
     expect(r).toMatchObject({ status: 'unpriced', trade: { total: 0 } });
     expect(r.message).toMatch(/Untick or lower/);
-    expect(r.trade?.rows).toHaveLength(3);
+    expect(r.trade?.rows).toHaveLength(5);
   });
 
   it('a rate limit or stats failure is an error; the rows survive when they were built', async () => {
@@ -165,7 +165,7 @@ describe('rare price check', () => {
     });
     const r = await priceItem(RARE, priceDeps(limited));
     expect(r).toMatchObject({ status: 'error', message: expect.stringMatching(/slow down/) });
-    expect(r.trade?.rows).toHaveLength(3);
+    expect(r.trade?.rows).toHaveLength(5);
 
     const noStats = rareDeps();
     noStats.stats = vi.fn(async () => {
