@@ -50,6 +50,15 @@ pub struct OverlayVisibility {
     pub visible: bool,
 }
 
+/// A left click landed outside every overlay widget while the click watch runs
+/// (`overlay_watch_clicks`). Screen px.
+#[derive(Debug, Clone, Serialize, Deserialize, Type, Event)]
+#[serde(rename_all = "camelCase")]
+pub struct OverlayClickOutside {
+    pub x: i32,
+    pub y: i32,
+}
+
 /// A registered hotkey was pressed while the game or overlay was in front.
 /// `accelerator` is exactly the string TS passed to `hotkeys_set_bindings`.
 #[derive(Debug, Clone, Serialize, Deserialize, Type, Event)]

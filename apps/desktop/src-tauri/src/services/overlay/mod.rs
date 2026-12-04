@@ -4,6 +4,7 @@
 //! while hidden). All window placement runs on the main thread (`schedule`), so no lock is held
 //! while a window call waits for the event loop.
 
+mod clicks;
 mod layout;
 #[cfg(windows)]
 mod win32;
@@ -15,6 +16,7 @@ use std::thread::Thread;
 use tauri::{AppHandle, Manager, PhysicalPosition, PhysicalSize, WebviewWindow};
 use tauri_specta::Event;
 
+pub use clicks::set_watch as watch_clicks;
 pub use layout::HitRegion;
 
 use super::OVERLAY_WINDOW;

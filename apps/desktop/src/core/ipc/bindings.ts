@@ -82,6 +82,11 @@ export const commands = {
 	/**  Widget rects (physical px, relative to the overlay). The mouse is captured only inside them. */
 	overlaySetHitRegions: (regions: HitRegion[], options?: InvokeOptions) => __TAURI_INVOKE<null>("overlay_set_hit_regions", { regions }, options),
 	/**
+	 *  Starts or stops watching left clicks; a click outside every widget arrives as
+	 *  `OverlayClickOutside`. Passive: clicks still reach the game. Turn it off when not needed.
+	 */
+	overlayWatchClicks: (on: boolean, options?: InvokeOptions) => __TAURI_INVOKE<null>("overlay_watch_clicks", { on }, options),
+	/**
 	 *  Keeps the main window 16:9 (corner-only resize) or lets it resize freely. Turning it on
 	 *  reshapes the window to the largest 16:9 inside its current size.
 	 */
@@ -98,6 +103,7 @@ export const events = {
 	logTailState: makeEvent<LogTailState, LogTailState>("log-tail-state"),
 	netProbeDone: makeEvent<NetProbeDone, NetProbeDone>("net-probe-done"),
 	netProbeSample: makeEvent<NetProbeSample, NetProbeSample>("net-probe-sample"),
+	overlayClickOutside: makeEvent<OverlayClickOutside, OverlayClickOutside>("overlay-click-outside"),
 	overlayVisibility: makeEvent<OverlayVisibility, OverlayVisibility>("overlay-visibility"),
 };
 
@@ -216,6 +222,15 @@ export type NetProbeSample = {
 	run: number,
 	seq: number,
 	rttMs: number | null,
+};
+
+/**
+ *  A left click landed outside every overlay widget while the click watch runs
+ *  (`overlay_watch_clicks`). Screen px.
+ */
+export type OverlayClickOutside = {
+	x: number,
+	y: number,
 };
 
 /**  Emitted whenever the overlay window is actually shown or hidden (the overlay host decides). */
