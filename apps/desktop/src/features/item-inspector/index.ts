@@ -1,5 +1,6 @@
 import { ScanSearch } from 'lucide-react';
 import type { FeatureDefinition } from '@/core/feature';
+import { startClickClose } from './click-close';
 import { startClipboardMode } from './clipboard-mode';
 import { checkFromHotkey, releaseHotkey } from './hotkey-release';
 import { INSPECT_HOTKEY, PRICE_HOTKEY, PRICE_MINIMAL_HOTKEY } from './hotkeys';
@@ -50,6 +51,7 @@ export const itemInspector: FeatureDefinition<InspectorSettings> = {
   ],
   activate: () => {
     const stopPopup = startPopupLifecycle();
+    const stopClickClose = startClickClose();
     const stopView = startPopupView();
     const stopSearch = startSearchRequests();
     const stopLinks = startLinkRequests();
@@ -64,6 +66,7 @@ export const itemInspector: FeatureDefinition<InspectorSettings> = {
       stopDashboard();
       stopClipboard();
       stopPopup();
+      stopClickClose();
       stopView();
       stopSearch();
       stopLinks();

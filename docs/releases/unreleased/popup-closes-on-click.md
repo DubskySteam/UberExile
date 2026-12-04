@@ -1,0 +1,1 @@
+- The price popup can also close on a left click anywhere outside it (the click still reaches the game). Pick "On a left click" under Settings → Item Inspector.

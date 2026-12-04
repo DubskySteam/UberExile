@@ -64,6 +64,12 @@ export function InspectorSettingsPanel() {
               title: 'Hold the hotkey to see the popup; it closes when you let go',
             },
             {
+              value: 'click',
+              label: 'On a left click',
+              title:
+                'Closes on a left click anywhere but the popup; the click still reaches the game',
+            },
+            {
               value: 'manual',
               label: 'Only with Esc / ✕',
               title: 'The popup stays, so you can tick mods and search again',
