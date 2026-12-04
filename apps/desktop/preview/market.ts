@@ -63,13 +63,17 @@ const PHYS = ['3032590688', 'Adds # to # Physical Damage to Attacks'] as const;
 const ALL_RES = ['2901986750', '+#% to all Elemental Resistances'] as const;
 const LIGHTNING = ['1671376347', '+#% to Lightning Resistance'] as const;
 const FIRE_COLD = ['2915988346', '+#% to Fire and Cold Resistances'] as const;
+const FIRE = ['3372524247', '+#% to Fire Resistance'] as const;
+const COLD = ['4220027924', '+#% to Cold Resistance'] as const;
 
 const tradeStats = {
   result: [
     {
       id: 'explicit',
       label: 'Explicit',
-      entries: [LIFE, PHYS, ALL_RES, LIGHTNING, FIRE_COLD].map(([h, t]) => stat('explicit', h, t)),
+      entries: [LIFE, PHYS, ALL_RES, LIGHTNING, FIRE_COLD, FIRE, COLD].map(([h, t]) =>
+        stat('explicit', h, t),
+      ),
     },
     {
       id: 'implicit',
