@@ -1,0 +1,1 @@
+- The full and the minimal price popup each have their own close setting. By default the full popup closes on a left click outside it, and the minimal popup when you let go of its hotkey.
