@@ -51,8 +51,28 @@ export function InspectorSettingsPanel() {
       <p className="pl-6 text-xs text-muted">
         Only while the game is focused. Copied text that is not an item is ignored.
       </p>
+      <div className="flex flex-wrap items-center gap-2">
+        Close the price popup
+        <Segmented<InspectorSettings['popupClose']>
+          aria-label="What closes the price popup"
+          value={settings.popupClose}
+          onChange={(popupClose) => update({ popupClose })}
+          options={[
+            {
+              value: 'release',
+              label: 'When I let go of the hotkey',
+              title: 'Hold the hotkey to see the popup; it closes when you let go',
+            },
+            {
+              value: 'manual',
+              label: 'Only with Esc / ✕',
+              title: 'The popup stays, so you can tick mods and search again',
+            },
+          ]}
+        />
+      </div>
       <div className="flex items-center gap-2">
-        <label htmlFor={secondsId}>Close the price popup after</label>
+        <label htmlFor={secondsId}>Also close it after</label>
         <Input
           id={secondsId}
           type="number"
@@ -66,7 +86,7 @@ export function InspectorSettingsPanel() {
             if (Number.isFinite(n) && n >= 0 && n <= 120) update({ popupSeconds: n });
           }}
         />
-        seconds (0 = only Esc / ✕)
+        seconds (0 = never on its own)
       </div>
       <div className="flex flex-wrap items-center gap-2">
         Price popup

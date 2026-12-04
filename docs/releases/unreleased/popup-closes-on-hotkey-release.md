@@ -1,0 +1,1 @@
+- The price popup now closes when you let go of the hotkey: hold it to see the price, release to get back to the game. Prefer it to stay? Pick "Only with Esc / ✕" under Settings → Item Inspector. Closing after a delay is now off by default.
