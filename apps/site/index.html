@@ -3,12 +3,43 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>UberExile: time-saving tools for Path of Exile</title>
-    <meta
-      name="description"
-      content="Price checks, search strings, chromatic odds, trade cards and session stats for Path of Exile, in one Windows app beside the game."
-    />
+    <title>UberExile: Path of Exile price check, trade and regex tools</title>
+    <meta name="description" content="A free Windows app for Path of Exile: price checks on a hotkey, trade whispers as cards, map and stash regex, and chromatic odds." />
+    <link rel="canonical" data-site-path="" href="https://uberexile.dubsky.dev/" />
+    <meta name="theme-color" content="#c8a45a" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="UberExile" />
+    <meta property="og:title" content="UberExile: Path of Exile price check, trade and regex tools" />
+    <meta property="og:description" content="A free Windows app for Path of Exile: price checks on a hotkey, trade whispers as cards, map and stash regex, and chromatic odds." />
+    <meta property="og:url" data-site-path="" content="https://uberexile.dubsky.dev/" />
+    <meta property="og:image" data-site-path="assets/og.jpg" content="https://uberexile.dubsky.dev/assets/og.jpg" />
+    <meta property="og:image:width" content="1280" />
+    <meta property="og:image:height" content="640" />
+    <meta property="og:image:alt" content="The UberExile window beside Path of Exile, pricing a rare ring with its mods as trade filters" />
+    <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" href="assets/icon-32.png" />
+    <link rel="apple-touch-icon" href="assets/icon-128.png" />
+    <script type="application/ld+json" data-site-ld>
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "name": "UberExile",
+      "description": "Price checks, search strings, chromatic odds, trade cards and session stats for Path of Exile, in one Windows app beside the game.",
+      "applicationCategory": "GameApplication",
+      "operatingSystem": "Windows 10, Windows 11",
+      "url": "https://uberexile.dubsky.dev/",
+      "downloadUrl": "https://github.com/DubskySteam/uberexile/releases/latest",
+      "image": "https://uberexile.dubsky.dev/assets/og.jpg",
+      "screenshot": "https://uberexile.dubsky.dev/assets/shots/inspector.webp",
+      "license": "https://www.gnu.org/licenses/gpl-3.0.html",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    }
+    </script>
     <link rel="stylesheet" href="assets/site.css" />
     <link rel="stylesheet" href="assets/tooltip.css" />
     <link rel="stylesheet" href="assets/home.css" />
@@ -44,7 +75,7 @@
       <section class="hero" data-hero>
         <div class="wrap hero-grid">
           <div class="hero-copy">
-            <h1><span>Fewer browser tabs.</span><span>More maps.</span></h1>
+            <h1><span>Fewer browser tabs.</span><span>More maps.</span><small>Path of Exile tools for Windows</small></h1>
             <p class="lede">
               UberExile is one Windows app for the small jobs around Path of Exile: price
               checks, search strings, chromatic odds, trade cards and session stats. Each one is
@@ -131,8 +162,8 @@
                     <p class="prop">Saves: <b>writing stash regex by hand</b></p>
                     <p class="prop">Paste into: <b>stash, vendor, map device</b></p>
                     <hr />
-                    <p class="mod">Maps: tick the mods you want and the ones to avoid</p>
-                    <p class="mod">Vendor: links, colours, movement speed, gem levels</p>
+                    <p class="mod">Map regex: tick the mods you want and the ones to avoid</p>
+                    <p class="mod">Vendor regex: links, colours, movement speed, gem levels</p>
                     <p class="mod">Live length meter against the search box limit</p>
                     <p class="mod">Saved presets, copied in one click</p>
                     <hr />
@@ -149,7 +180,7 @@
                     <p class="prop">Game: <b>Path of Exile 1</b></p>
                     <hr />
                     <p class="mod">Chance per Chromatic Orb from the item's requirements</p>
-                    <p class="mod">Expected orbs, compared with every bench recipe</p>
+                    <p class="mod">A chromatic calculator: expected orbs against every bench recipe</p>
                     <p class="mod">Highlights the cheapest way to your colours</p>
                     <p class="mod">Paste the item, or use the overlay quick view</p>
                     <hr />

@@ -8,6 +8,7 @@
 </p>
 
 <p align="center">
+  <a href="https://github.com/DubskySteam/uberexile/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/DubskySteam/uberexile?style=flat-square&label=release&color=c8a45a&labelColor=16130f"></a>
   <a href="https://github.com/DubskySteam/uberexile/actions/workflows/ci.yml"><img alt="CI" src="https://img.shields.io/github/actions/workflow/status/DubskySteam/uberexile/ci.yml?branch=master&style=flat-square&label=CI&labelColor=16130f"></a>
   <img alt="Windows 10 and 11" src="https://img.shields.io/badge/Windows-10%20%7C%2011-c8a45a?style=flat-square&labelColor=16130f">
   <a href="LICENSE"><img alt="License: GPL-3.0-or-later" src="https://img.shields.io/badge/license-GPL--3.0--or--later-c8a45a?style=flat-square&labelColor=16130f"></a>
@@ -19,7 +20,7 @@
   &nbsp;·&nbsp;
   <a href="#the-tools"><b>The tools</b></a>
   &nbsp;·&nbsp;
-  <a href="#migrating-from-private-to-open"><b>Status</b></a>
+  <a href="https://uberexile.dubsky.dev/roadmap.html"><b>Roadmap</b></a>
   &nbsp;·&nbsp;
   <a href="#plays-by-the-rules"><b>Is it allowed?</b></a>
   &nbsp;·&nbsp;
@@ -27,9 +28,6 @@
 </p>
 
 <br>
-
-> [!NOTE]
-> **UberExile is moving here from a private repository, one piece at a time.** Until 0.7 is out, install the current release from the [website](https://uberexile.dubsky.dev). See [where the move stands](#migrating-from-private-to-open).
 
 ## The tools
 
@@ -117,39 +115,9 @@
 
 <p align="center"><img src=".github/assets/readme/divider.svg" alt="" width="100%"></p>
 
-Path of Exile 1 is the focus today. Path of Exile 2 support is on its way, tool by tool.
+Path of Exile 1 is the focus today. Path of Exile 2 support is on its way, tool by tool: the [roadmap](https://uberexile.dubsky.dev/roadmap.html) shows what comes next.
 
-## Migrating from private to open
-
-UberExile started out as a private project. Instead of flipping the old repository to public, the code moves into this one piece by piece, reviewed and cleaned up on the way, with a fresh foundation!
-
-Every tool from 0.6 is coming over. 0.7 will be the first release built from this repository. Installed copies update to it on their own and keep their settings.
-
-**Where the move stands**
-
-- [x] **Foundation:** app shell, build tooling, checks and CI
-- [x] **Game logic:** log lines, item text, prices, trade, search strings and socket odds
-- [x] **Windows layer:** log tailing, game window tracking, the overlay window, tray and global hotkeys
-- [x] **App services**, the shared layer every tool builds on:
-  - [x] Settings and storage
-  - [x] Notifications, theme and window sync
-  - [x] Web requests and rate limits
-  - [x] Game log, game window and input
-  - [x] Hotkeys, overlay widgets and the stash highlight
-  - [x] Tool loading and sessions
-  - [x] Main window and overlay
-- [x] **The tools**, one at a time:
-  - [x] Discord Presence
-  - [x] Socket Helper
-  - [x] Dashboard
-  - [x] Hotkeys
-  - [x] Overlays
-  - [x] Regex Generator
-  - [x] Trade Manager
-  - [x] Item Inspector
-- [x] **Website** moves to this repository
-- [x] **Release pipeline** moves to this repository
-- [ ] **0.7.0**, the first release built from here
+UberExile started out as a private project. Since 0.7 it's built in the open, entirely from this repository.
 
 ## Plays by the rules
 

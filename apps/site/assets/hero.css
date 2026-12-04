@@ -33,6 +33,17 @@
   }
 }
 
+/* What it is, set like an item's base type under its name: smaller, in the unique colour. */
+.hero h1 small {
+  display: block;
+  margin-top: 0.9rem;
+  color: var(--unique);
+  font-size: clamp(1.15rem, 1.6vw, 1.4rem);
+  font-weight: 400;
+  font-variant: small-caps;
+  letter-spacing: 0.02em;
+}
+
 .lede {
   font-size: 1.15rem;
   color: var(--muted);
@@ -175,6 +186,10 @@
 
 .js .hero h1 span + span {
   animation-delay: 120ms;
+}
+
+.js .hero h1 small {
+  animation: rise 700ms var(--ease-out) 200ms both;
 }
 
 .js .hero .lede,
@@ -352,6 +367,7 @@
   }
 
   .js .hero h1 span,
+  .js .hero h1 small,
   .js .hero .lede,
   .js .hero .actions,
   .js .hero .meta,

@@ -1,0 +1,40 @@
+/* 404: the message and a way back on the left, an area tooltip for a zone that isn't there. */
+.lost {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 20rem);
+  gap: 3rem;
+  align-items: center;
+  min-height: calc(100svh - 12rem);
+  padding-block: 3rem;
+}
+
+.lost-copy p {
+  color: var(--muted);
+  max-width: 34rem;
+  margin: 1rem 0 0;
+  font-size: 1.1rem;
+}
+
+.lost-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 2rem;
+}
+
+.lost-tip {
+  rotate: 2deg;
+}
+
+@media (max-width: 48rem) {
+  .lost {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2.5rem;
+    min-height: 0;
+  }
+
+  .lost-tip {
+    max-width: 20rem;
+    rotate: none;
+  }
+}
