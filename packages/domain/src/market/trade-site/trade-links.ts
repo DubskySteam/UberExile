@@ -4,7 +4,11 @@ import type { GameId } from '../../game';
 import type { ParsedItem } from '../../item';
 import { currencyId } from '../../whisper-trade/currency';
 import { TRADE_SITE_SUPPORT } from './games';
+import { BUYABLE_STATUS } from './trade-search';
 
+/** Item searches: instant buyout and in person. */
+const BUYABLE = { option: BUYABLE_STATUS } as const;
+/** The bulk exchange keeps `online`; whether it takes the buyout statuses is unchecked. */
 const ONLINE = { option: 'online' } as const;
 
 function withQuery(
@@ -49,12 +53,12 @@ export function tradeSearchUrl(game: GameId, league: string, item: ParsedItem): 
   if (item.rarity === 'Unique') {
     if (!item.name) return null;
     return withQuery(base, 'search', league, {
-      query: { status: ONLINE, name: item.name, type: item.baseType },
+      query: { status: BUYABLE, name: item.name, type: item.baseType },
     });
   }
   if (item.rarity === 'Rare' || item.rarity === 'Magic' || item.rarity === 'Normal') return null;
   if (!item.baseType) return null;
-  return withQuery(base, 'search', league, { query: { status: ONLINE, type: item.baseType } });
+  return withQuery(base, 'search', league, { query: { status: BUYABLE, type: item.baseType } });
 }
 
 /**

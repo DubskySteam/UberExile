@@ -1,11 +1,14 @@
 // Main window: "close the popup on a left click outside it". The Rust click watch (a passive
-// mouse hook: clicks still reach the game) runs only while a popup is shown in `click` mode.
+// mouse hook: clicks still reach the game) runs only while a popup is shown in `click` mode
+// (each popup style has its own mode).
 import { commands, errorMessage, events } from '@/core/ipc';
-import { getFeatureSettings, subscribeFeatureSettings } from '@/core/settings';
+import { subscribeFeatureSettings } from '@/core/settings';
+import { shownPopupClose } from './popup-close';
 import { inspectorSettingsOwner, type PopupClose } from './settings';
 import { closePopup, inspectorStore } from './store';
 
 export interface ClickCloseDeps {
+  /** Close mode of the popup shown now (its style picks the setting). */
   closeOn(): PopupClose;
   /** The close mode may have changed. Returns a disposer. */
   onModeChange(listener: () => void): () => void;
@@ -16,7 +19,7 @@ export interface ClickCloseDeps {
 }
 
 export const clickCloseDeps: ClickCloseDeps = {
-  closeOn: () => getFeatureSettings(inspectorSettingsOwner).popupClose,
+  closeOn: shownPopupClose,
   onModeChange: (listener) => subscribeFeatureSettings(inspectorSettingsOwner, () => listener()),
   watch: async (on) => {
     await commands.overlayWatchClicks(on);

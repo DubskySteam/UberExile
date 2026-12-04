@@ -25,7 +25,7 @@ export interface FeatureDefinition<S = unknown> {
   overlayWidgets?: readonly OverlayWidgetDefinition[];
   /** Persisted settings under `features.<id>`; read/update with `useFeatureSettings`. */
   settings?: FeatureSettingsDefinition<S>;
-  /** Section on the Settings page (rendered inside a card titled with the feature title). */
+  /** Section on the Settings page: one or more `Card`s, laid out in the page's card grid. */
   SettingsPanel?: ComponentType;
   /** Actions users can bind to keys on the Hotkeys page. */
   hotkeyActions?: readonly HotkeyActionDefinition[];

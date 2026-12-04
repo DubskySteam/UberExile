@@ -51,7 +51,7 @@ function fakeFetch(body: unknown, status = 200): FetchLike & { calls: Call[] } {
 }
 
 describe('buildTradeQuery', () => {
-  it('searches online sellers of the base type and rarity with the enabled stats', () => {
+  it('searches listings you can buy now of the base type and rarity with the enabled stats', () => {
     const query = buildTradeQuery(ring(), [
       { statId: 'explicit.stat_3299347043', enabled: true, min: 58 },
       { statId: 'explicit.stat_2901986750', enabled: false, min: 10 },
@@ -60,7 +60,7 @@ describe('buildTradeQuery', () => {
     ]);
     expect(query).toEqual({
       query: {
-        status: { option: 'online' },
+        status: { option: 'available' },
         type: 'Two-Stone Ring',
         stats: [
           {

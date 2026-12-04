@@ -1,7 +1,7 @@
 // Main window: "close when I let go of the hotkey". Remembers which popup each hotkey opened,
 // and closes exactly that popup when the key is released. Never sends input.
-import { getFeatureSettings } from '@/core/settings';
-import { inspectorSettingsOwner, type PopupClose } from './settings';
+import { shownPopupClose } from './popup-close';
+import type { PopupClose } from './settings';
 import type { PopupStyle } from './state';
 import { type CheckMode, checkHovered, closePopup, inspectorStore } from './store';
 
@@ -29,11 +29,8 @@ export function checkFromHotkey(
   return done;
 }
 
-/** The hotkey was let go: close the popup it opened (if still shown) in `release` mode. */
-export function releaseHotkey(
-  hotkey: string,
-  closeOn: () => PopupClose = () => getFeatureSettings(inspectorSettingsOwner).popupClose,
-): void {
+/** The hotkey was let go: close the popup it opened (if still shown) when its style closes on release. */
+export function releaseHotkey(hotkey: string, closeOn: () => PopupClose = shownPopupClose): void {
   const seq = openedBy.get(hotkey);
   openedBy.delete(hotkey);
   if (seq === undefined || closeOn() !== 'release') return;

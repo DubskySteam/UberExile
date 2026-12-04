@@ -1,7 +1,7 @@
 // Trade Manager section on the Settings page: notification sounds and message templates.
 import type { SoundId } from '@/core/notify';
 import { useFeatureSettings } from '@/core/settings';
-import { Checkbox, Slider } from '@/shared/ui';
+import { Card, Checkbox, Slider } from '@/shared/ui';
 import { tradeSettingsOwner } from '../settings';
 import { SoundPicker } from './SoundPicker';
 import { TemplateSettings } from './TemplateSettings';
@@ -44,52 +44,54 @@ export function TradeSettingsPanel() {
   const { buyerArrived, tradeDone } = sounds;
   const anySound = notify.sound || buyerArrived.enabled || tradeDone.enabled;
   return (
-    <div className="flex flex-col gap-2 text-sm">
-      <p className="text-xs text-muted">When a new incoming trade whisper arrives:</p>
-      <SoundRow
-        label="Play a sound"
-        enabled={notify.sound}
-        sound={sounds.newTrade}
-        volume={notify.volume}
-        onToggle={(on) => setNotify({ sound: on })}
-        onSound={(newTrade) => setSounds({ newTrade })}
-      />
-      <Checkbox
-        label="Flash the taskbar button"
-        checked={notify.flash}
-        onChange={(e) => setNotify({ flash: e.target.checked })}
-      />
-      <p className="mt-2 text-xs text-muted">Later in an incoming trade:</p>
-      <SoundRow
-        label="The buyer joins your area"
-        enabled={buyerArrived.enabled}
-        sound={buyerArrived.sound}
-        volume={notify.volume}
-        onToggle={(enabled) => setSounds({ buyerArrived: { ...buyerArrived, enabled } })}
-        onSound={(sound) => setSounds({ buyerArrived: { ...buyerArrived, sound } })}
-      />
-      <SoundRow
-        label="The trade is done"
-        enabled={tradeDone.enabled}
-        sound={tradeDone.sound}
-        volume={notify.volume}
-        onToggle={(enabled) => setSounds({ tradeDone: { ...tradeDone, enabled } })}
-        onSound={(sound) => setSounds({ tradeDone: { ...tradeDone, sound } })}
-      />
-      <div className="mt-1 flex items-center gap-2">
-        <span className="text-muted">Volume</span>
-        <Slider
-          min={0}
-          max={1}
-          step={0.05}
-          value={notify.volume}
-          disabled={!anySound}
-          aria-label="Volume of the trade sounds"
-          onChange={(e) => setNotify({ volume: Number(e.target.value) })}
-          className="w-40"
+    <Card title="Trade Manager">
+      <div className="flex flex-col gap-2 text-sm">
+        <p className="text-xs text-muted">When a new incoming trade whisper arrives:</p>
+        <SoundRow
+          label="Play a sound"
+          enabled={notify.sound}
+          sound={sounds.newTrade}
+          volume={notify.volume}
+          onToggle={(on) => setNotify({ sound: on })}
+          onSound={(newTrade) => setSounds({ newTrade })}
         />
+        <Checkbox
+          label="Flash the taskbar button"
+          checked={notify.flash}
+          onChange={(e) => setNotify({ flash: e.target.checked })}
+        />
+        <p className="mt-2 text-xs text-muted">Later in an incoming trade:</p>
+        <SoundRow
+          label="The buyer joins your area"
+          enabled={buyerArrived.enabled}
+          sound={buyerArrived.sound}
+          volume={notify.volume}
+          onToggle={(enabled) => setSounds({ buyerArrived: { ...buyerArrived, enabled } })}
+          onSound={(sound) => setSounds({ buyerArrived: { ...buyerArrived, sound } })}
+        />
+        <SoundRow
+          label="The trade is done"
+          enabled={tradeDone.enabled}
+          sound={tradeDone.sound}
+          volume={notify.volume}
+          onToggle={(enabled) => setSounds({ tradeDone: { ...tradeDone, enabled } })}
+          onSound={(sound) => setSounds({ tradeDone: { ...tradeDone, sound } })}
+        />
+        <div className="mt-1 flex items-center gap-2">
+          <span className="text-muted">Volume</span>
+          <Slider
+            min={0}
+            max={1}
+            step={0.05}
+            value={notify.volume}
+            disabled={!anySound}
+            aria-label="Volume of the trade sounds"
+            onChange={(e) => setNotify({ volume: Number(e.target.value) })}
+            className="w-40"
+          />
+        </div>
+        <TemplateSettings />
       </div>
-      <TemplateSettings />
-    </div>
+    </Card>
   );
 }
