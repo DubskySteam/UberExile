@@ -1,100 +1,91 @@
-// Credits constellation, shown on wide screens with JS (narrow screens and no-JS get the list).
-// Behind the nodes: a fixed starfield and two orbit rings around the keystone. Each node is linked
-// to its parent; choosing a credit allocates its path the way the passive tree does, lighting the
-// links from the keystone outwards, and pointing at a node previews its path. The tablist itself
-// (selection, keys, autoplay) is ui.js; credits-sky.css does all the motion.
-const tree = document.querySelector('[data-tree]');
-const SVG = 'http://www.w3.org/2000/svg';
-const STARS = 160;
-const ORBITS = [238, 430];
+// Character select (credits page): the roster picks which credit stands on the stage (click or
+// arrow keys, or Previous and Next), each row with its emblem as the portrait, and the league menu
+// filters it. The first character in view stays picked when the league changes; the panel's
+// Visit button follows the pick. Without JS every stage is shown with its own Visit link and the roster stays hidden.
+const root = document.querySelector('[data-select]');
 
-function draw(name, attrs, parent) {
-  const el = document.createElementNS(SVG, name);
-  for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, v);
-  parent.append(el);
-  return el;
-}
+if (root) {
+  const roster = root.querySelector('[data-roster]');
+  const list = roster.querySelector('.chars');
+  const league = roster.querySelector('[data-league]');
+  const chars = [...roster.querySelectorAll('.char')];
+  const play = roster.querySelector('[data-play]');
+  const stageOf = (c) => document.getElementById(c.getAttribute('aria-controls'));
 
-/** Seeded, so the sky is the same on every visit. */
-function seeded(seed) {
-  let s = seed;
-  return () => {
-    s = (s * 16807) % 2147483647;
-    return (s - 1) / 2147483646;
+  list.setAttribute('role', 'tablist');
+  list.setAttribute('aria-orientation', 'vertical');
+  list.setAttribute('aria-label', 'Credits');
+  for (const li of list.children) li.setAttribute('role', 'presentation');
+
+  const pick = (char, focus = false) => {
+    root.dataset.cat = char.dataset.cat;
+    for (const c of chars) {
+      const on = c === char;
+      c.setAttribute('aria-selected', String(on));
+      c.tabIndex = on ? 0 : -1;
+      stageOf(c).classList.toggle('is-on', on);
+      stageOf(c).inert = !on;
+    }
+    // A credit whose site is gone has no Visit link; the button then shows as unavailable.
+    const visit = stageOf(char).querySelector('.play');
+    if (visit) {
+      play.href = visit.href;
+      play.removeAttribute('aria-disabled');
+    } else {
+      play.removeAttribute('href');
+      play.setAttribute('aria-disabled', 'true');
+    }
+    play.setAttribute('aria-label', `Visit ${char.querySelector('.char-name').textContent}`);
+    if (focus) char.focus();
   };
-}
 
-function sky(svg, [cx, cy]) {
-  const g = draw('g', { class: 'sky' }, svg);
-  for (const r of ORBITS) draw('circle', { class: 'orbit', cx, cy, r }, g);
-  const rand = seeded(11);
-  for (let i = 0; i < STARS; i++) {
-    const star = draw(
-      'circle',
-      {
-        class: 'star',
-        cx: (rand() * 1000).toFixed(1),
-        cy: (rand() * 740).toFixed(1),
-        r: (0.8 + rand() ** 3 * 2).toFixed(2),
-      },
-      g,
+  for (const c of chars) {
+    c.hidden = false;
+    c.setAttribute('role', 'tab');
+    const emblem = stageOf(c).querySelector('.figure svg').cloneNode(true);
+    c.querySelector('.char-portrait').append(emblem);
+    stageOf(c).setAttribute('role', 'tabpanel');
+    c.addEventListener('click', () => pick(c));
+  }
+
+  // Moves the pick to another character in view: by key (position from the current one) or by
+  // the Previous and Next buttons.
+  const go = (where, focus) => {
+    const shown = chars.filter((c) => !c.hidden);
+    const i = shown.findIndex((c) => c.getAttribute('aria-selected') === 'true');
+    const to = where(i, shown.length);
+    if (to === undefined) return false;
+    pick(shown[(to + shown.length) % shown.length], focus);
+    return true;
+  };
+
+  list.addEventListener('keydown', (e) => {
+    const moved = go(
+      (i, n) =>
+        ({
+          ArrowDown: i + 1,
+          ArrowRight: i + 1,
+          ArrowUp: i - 1,
+          ArrowLeft: i - 1,
+          Home: 0,
+          End: n - 1,
+        })[e.key],
+      true,
     );
-    star.style.setProperty('--o', (0.2 + rand() * 0.6).toFixed(2));
-    if (rand() < 0.3) {
-      star.classList.add('twinkle');
-      star.style.setProperty('--tw', `${(rand() * 6).toFixed(2)}s`);
-    }
-  }
-}
-
-function setup() {
-  const svg = tree.querySelector('svg');
-  const nodes = new Map([...tree.querySelectorAll('[data-node]')].map((n) => [n.dataset.node, n]));
-  const pos = (n) => {
-    const s = getComputedStyle(n);
-    return [Number(s.getPropertyValue('--x')), Number(s.getPropertyValue('--y'))];
-  };
-  const depth = (n) => (n.dataset.parent ? 1 + depth(nodes.get(n.dataset.parent)) : 0);
-
-  sky(svg, pos(tree.querySelector('.keystone')));
-
-  // One group per link: the dim wire, the lit flow drawn over it, and a pulse running along it.
-  const links = new Map();
-  for (const [id, n] of nodes) {
-    n.style.setProperty('--d', depth(n));
-    const parent = nodes.get(n.dataset.parent);
-    if (!parent) continue;
-    const [x1, y1] = pos(parent);
-    const [x2, y2] = pos(n);
-    const g = draw('g', { class: 'link' }, svg);
-    g.style.setProperty('--d', depth(n));
-    for (const part of ['wire', 'flow', 'pulse']) {
-      draw('line', { class: part, x1, y1, x2, y2, pathLength: 1 }, g);
-    }
-    links.set(id, g);
-  }
-
-  /** Marks the path from the keystone to `id` with `cls` (and clears it everywhere else). */
-  const mark = (cls, id) => {
-    const on = new Set();
-    for (let n = nodes.get(id); n; n = nodes.get(n.dataset.parent)) on.add(n.dataset.node);
-    for (const [key, n] of nodes) n.classList.toggle(cls, on.has(key));
-    for (const [key, g] of links) g.classList.toggle(cls, on.has(key));
-  };
-
-  const constellation = tree.closest('[data-switcher]') ?? tree;
-  const selected = tree.querySelector('[aria-selected="true"]');
-  if (selected) mark('is-lit', selected.dataset.node);
-  constellation.addEventListener('switch', (e) => {
-    // The first path is drawn after the load sequence; later ones straight away.
-    if (tree.classList.contains('is-in')) tree.classList.add('is-settled');
-    mark('is-lit', e.detail.dataset.node);
+    if (moved) e.preventDefault();
   });
 
-  for (const button of tree.querySelectorAll('button[data-node]')) {
-    button.addEventListener('pointerenter', () => mark('is-preview', button.dataset.node));
-    button.addEventListener('pointerleave', () => mark('is-preview', null));
+  for (const b of roster.querySelectorAll('[data-step]')) {
+    b.addEventListener('click', () => go((i) => i + Number(b.dataset.step), false));
   }
-}
 
-if (tree) setup();
+  league.addEventListener('change', () => {
+    for (const c of chars) c.hidden = league.value !== 'all' && c.dataset.cat !== league.value;
+    const current = chars.find((c) => c.getAttribute('aria-selected') === 'true');
+    if (current.hidden) pick(chars.find((c) => !c.hidden));
+  });
+
+  roster.hidden = false;
+  root.classList.add('is-live');
+  pick(chars[0]);
+}

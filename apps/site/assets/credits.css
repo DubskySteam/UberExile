@@ -1,177 +1,195 @@
-/* Credits: a passive-tree constellation (UberExile keystone, four clusters) beside the tooltip of
-   the selected credit. This file holds the layout and the nodes; the sky, the links and the
-   allocation motion are in credits-sky.css. Narrow screens and no-JS get the tooltips as a list. */
-.constellation {
-  display: grid;
-  grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
-  gap: 3rem;
-  align-items: center;
-  padding-bottom: 5rem;
+/* Credits as the character select screen. With JS (credits.js) the page is one scene: the picked
+   credit stands in the firelight as its emblem on a turning rune circle, its item tooltip says
+   what we use, embers drift over it (embers.js), the roster sits in a framed panel on the right
+   (credits-roster.css) and Visit takes the place of Play. Without JS every credit is shown as a
+   tooltip with its emblem, one after another. */
+.select {
+  --hue: 35;
+  width: min(72rem, 100% - 2.5rem);
+  margin: 0 auto 4rem;
 }
 
-.tree {
-  position: relative;
-  isolation: isolate;
-  aspect-ratio: 1000 / 740;
-  margin: 1.5rem 3rem 2.5rem;
+.select-head {
+  padding-block: 3rem 1.5rem;
 }
 
-.tree svg {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  overflow: visible;
-}
-
-.tree [data-node] {
-  position: absolute;
-  left: calc(var(--x) * 0.1%);
-  top: calc(var(--y) / 7.4 * 1%);
-  translate: -50% -50%;
-  padding: 0;
-  border: 0;
-  background: none;
+.select-head p {
+  max-width: 34rem;
+  margin: 0.6rem 0 0;
   color: var(--muted);
-  font: inherit;
 }
 
-/* Nodes: small passives, larger notables with a gold rim, and the keystone in the middle. */
-.dot {
-  position: relative;
-  display: block;
-  width: 1.4rem;
-  height: 1.4rem;
-  border-radius: 50%;
-  border: 2px solid #6b5a43;
-  background: radial-gradient(circle at 40% 35%, #3a2e21, #120f0c 75%);
-  box-shadow: inset 0 0 6px #000;
-  transition:
-    border-color 200ms,
-    box-shadow 200ms,
-    scale 200ms var(--ease-out);
-}
-
-.notable .dot {
-  width: 2.2rem;
-  height: 2.2rem;
-  border: 3px double #8a6d44;
-  box-shadow:
-    0 0 0 3px #0f0d0b,
-    0 0 0 4px #4a3a28,
-    inset 0 0 8px #000;
-}
-
-.label {
-  position: absolute;
-  top: calc(100% + 0.3rem);
-  left: 50%;
-  translate: -50% 0;
-  white-space: nowrap;
-  font-size: 0.8rem;
-  text-shadow:
-    0 0 4px var(--bg),
-    0 0 10px var(--bg),
-    0 1px 2px var(--bg);
-  transition: color 200ms;
-}
-
-.notable .label {
-  font-size: 0.86rem;
-  font-weight: 600;
-}
-
-.hub .dot {
-  width: 1.05rem;
-  height: 1.05rem;
-  border-color: #7a5a3a;
-}
-
-.hub .label {
-  font: italic 0.95rem var(--serif);
-  color: var(--unique);
-}
-
-.keystone .dot {
+.stage {
+  --hue: 35;
   display: grid;
-  place-items: center;
-  width: 5rem;
-  height: 5rem;
-  border: 3px double var(--accent);
+  grid-template-columns: 14rem minmax(0, 26rem);
+  gap: 2rem;
+  align-items: center;
+  margin-bottom: 2.5rem;
+}
+
+.stage[data-cat="formulas"],
+.select[data-cat="formulas"],
+.char[data-cat="formulas"] {
+  --hue: 175;
+}
+
+.stage[data-cat="data"],
+.select[data-cat="data"],
+.char[data-cat="data"] {
+  --hue: 40;
+}
+
+.stage[data-cat="tools"],
+.select[data-cat="tools"],
+.char[data-cat="tools"] {
+  --hue: 20;
+}
+
+.stage[data-cat="game"],
+.select[data-cat="game"],
+.char[data-cat="game"] {
+  --hue: 220;
+}
+
+/* The "character": the credit's emblem, glowing in its colour. */
+.figure {
+  position: relative;
+  color: hsl(var(--hue) 70% 86%);
+}
+
+.figure svg {
+  position: relative;
+  z-index: 1;
+}
+
+:is(.figure, .char-portrait) svg {
+  display: block;
+  width: 100%;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 0 6px hsl(var(--hue) 80% 70% / 0.85));
+}
+
+:is(.figure, .char-portrait) .bold {
+  stroke-width: 5;
+}
+
+:is(.figure, .char-portrait) .fill {
+  fill: hsl(var(--hue) 40% 12% / 0.75);
+}
+
+:is(.figure, .char-portrait) :is(.dot, text) {
+  fill: currentColor;
+}
+
+:is(.figure, .char-portrait) text {
+  stroke: none;
+  font: 600 54px var(--serif);
+}
+
+:is(.figure, .char-portrait) .code {
+  font: 600 40px var(--mono);
+}
+
+:is(.figure, .char-portrait) .sock-r {
+  stroke: #e0574a;
+  fill: #5a1a14;
+}
+
+:is(.figure, .char-portrait) .sock-g {
+  stroke: #7cc455;
+  fill: #1f3a14;
+}
+
+:is(.figure, .char-portrait) .sock-b {
+  stroke: #5f93e6;
+  fill: #14244a;
+}
+
+/* Rune circle on the ground, tilted flat; its inner ring turns slowly. */
+.circle {
+  position: absolute;
+  left: 50%;
+  top: calc(100% - 0.25rem);
+  width: 92%;
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  transform: rotateX(76deg);
+  border: 2px solid hsl(var(--hue) 60% 62% / 0.75);
+  border-radius: 50%;
   box-shadow:
-    0 0 0 6px #0f0d0b,
-    0 0 0 7px #5a3a20,
-    0 0 40px #c8a45a55,
-    0 0 90px #c7773a33;
+    0 0 18px hsl(var(--hue) 70% 55% / 0.6),
+    inset 0 0 40px hsl(var(--hue) 70% 50% / 0.35);
 }
 
-.keystone img {
-  width: 2.6rem;
-  height: 2.6rem;
+.circle::before {
+  content: "";
+  position: absolute;
+  inset: 9%;
+  border: 2px dashed hsl(var(--hue) 70% 70% / 0.7);
+  border-radius: 50%;
+  animation: rune-turn 40s linear infinite;
 }
 
-.keystone .label {
-  font: 600 1.05rem var(--serif);
-  color: var(--text);
+@keyframes rune-turn {
+  to {
+    rotate: 360deg;
+  }
 }
 
-button[data-node] {
-  cursor: pointer;
+.stage .tip {
+  text-align: center;
 }
 
-button[data-node]:focus-visible {
-  outline: none;
+.stage .tip-head p {
+  font-size: 1rem;
 }
 
-button[data-node]:focus-visible .dot {
-  outline: 2px solid var(--accent-strong);
-  outline-offset: 5px;
+.flavour {
+  color: #b46a32;
+  font-family: var(--serif);
+  font-style: italic;
 }
 
-button[data-node]:hover .dot {
-  scale: 1.15;
-  border-color: var(--accent);
-}
-
-[data-node].is-preview .label,
-[data-node].is-lit .label {
-  color: var(--text);
-}
-
-.credit-panels .tip-body a {
+.tip-links {
   font-size: 0.9rem;
 }
 
-@media (max-width: 56rem) {
-  .constellation {
-    grid-template-columns: 1fr;
-  }
-
-  .tree {
-    display: none;
-  }
-
-  .js .credit-panels > * {
-    grid-area: auto;
-    opacity: 1;
-    visibility: visible;
-    transform: none;
-  }
-
-  .credit-panels {
-    gap: 1.5rem;
-  }
+/* Play, as in game: a framed button, here it visits the project. */
+.play {
+  display: block;
+  padding: 0.75rem 2rem 0.8rem;
+  border: 1px solid #000;
+  background: linear-gradient(#5b4526, #2e2213);
+  box-shadow:
+    inset 0 0 0 1px #c9a464,
+    inset 0 0 0 3px #2a1f12,
+    0 0 1.5rem -0.3rem #e2bf7055;
+  color: #fbe9bd;
+  font: 600 1.45rem var(--serif);
+  font-variant: small-caps;
+  letter-spacing: 0.06em;
+  text-align: center;
+  text-decoration: none;
 }
 
-html:not(.js) .tree {
-  display: none;
+.play:hover {
+  background: linear-gradient(#6e5530, #3a2b17);
+  color: #fff;
 }
 
-html:not(.js) .constellation {
-  grid-template-columns: 1fr;
+.stage > .play {
+  grid-column: 2;
+  justify-self: start;
+  min-width: 12rem;
 }
 
-html:not(.js) .credit-panels {
-  grid-template-columns: repeat(auto-fill, minmax(20rem, 1fr));
-  gap: 1.5rem;
+@media (prefers-reduced-motion: reduce) {
+  .circle::before {
+    animation: none;
+  }
 }
