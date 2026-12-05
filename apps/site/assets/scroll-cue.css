@@ -1,0 +1,127 @@
+/* "Scroll down for all eight tools": the hero fills the screen, so say there is more under it.
+   Under the copy column (the tooltip covers the middle). A ring sends out ripples while two
+   chevrons fall through it, then the cue fades out as the hero scrolls away (--p, hero.js).
+   Narrow screens drop it: the tools already show below the hero there. */
+.scroll-cue {
+  position: absolute;
+  left: max(1.25rem, 50% - 36rem);
+  bottom: 1.75rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  color: var(--text);
+  font: 600 1.05rem var(--sans);
+  text-decoration: none;
+  opacity: calc(1 - var(--p) * 6);
+}
+
+.scroll-cue-ring {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 3.25rem;
+  height: 3.25rem;
+  border: 1px solid var(--accent-strong);
+  border-radius: 50%;
+  background: radial-gradient(circle, #e2bf7033, #c8a45a14 70%);
+  box-shadow:
+    0 0 1.4rem -0.2rem #e2bf7080,
+    inset 0 0 0.8rem -0.3rem #e2bf7080;
+  transition:
+    transform 200ms var(--ease-out),
+    background 200ms;
+}
+
+/* Two ripples, half a beat apart. */
+.scroll-cue-ring::before,
+.scroll-cue-ring::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border: 1px solid var(--accent-strong);
+  border-radius: 50%;
+  opacity: 0;
+}
+
+.scroll-cue svg {
+  width: 1.5rem;
+  height: 1.5rem;
+  overflow: visible;
+  fill: none;
+  stroke: var(--accent-strong);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.scroll-cue-text {
+  text-shadow: 0 0 1rem #0f0d0b;
+}
+
+.scroll-cue:hover {
+  color: var(--accent-strong);
+}
+
+.scroll-cue:hover .scroll-cue-ring {
+  transform: translateY(0.2rem);
+  background: radial-gradient(circle, #e2bf7055, #c8a45a26 70%);
+}
+
+/* With JS the cue arrives last in the hero's load sequence, then keeps moving. */
+.js .scroll-cue {
+  animation: rise 700ms var(--ease-out) 1800ms backwards;
+}
+
+.js .scroll-cue-ring::before {
+  animation: cue-ripple 2.4s var(--ease-out) 2.4s infinite;
+}
+
+.js .scroll-cue-ring::after {
+  animation: cue-ripple 2.4s var(--ease-out) 3.2s infinite;
+}
+
+.js .scroll-cue path {
+  animation: cue-fall 1.6s ease-in-out 2.4s infinite;
+}
+
+.js .scroll-cue path + path {
+  animation-delay: 2.6s;
+}
+
+@keyframes cue-ripple {
+  0% {
+    opacity: 0.7;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.9);
+  }
+}
+
+@keyframes cue-fall {
+  0%,
+  100% {
+    opacity: 0.25;
+    transform: translateY(-0.2rem);
+  }
+  45% {
+    opacity: 1;
+    transform: translateY(0.25rem);
+  }
+}
+
+@media (max-width: 56rem) {
+  .scroll-cue {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .js .scroll-cue,
+  .js .scroll-cue-ring::before,
+  .js .scroll-cue-ring::after,
+  .js .scroll-cue path {
+    animation: none;
+  }
+}
