@@ -22,16 +22,18 @@
     <link rel="stylesheet" href="assets/site.css" />
     <link rel="stylesheet" href="assets/tooltip.css" />
     <link rel="stylesheet" href="assets/credits.css" />
-    <link rel="stylesheet" href="assets/credits-sky.css" />
+    <link rel="stylesheet" href="assets/credits-scene.css" />
+    <link rel="stylesheet" href="assets/credits-roster.css" />
     <script>
       document.documentElement.classList.add('js');
     </script>
     <script src="assets/project.js" defer></script>
     <script src="assets/site.js" defer></script>
-    <script src="assets/ui.js" defer></script>
+    <script src="assets/embers.js" defer></script>
     <script src="assets/credits.js" defer></script>
   </head>
-  <body>
+  <body class="credits">
+    <canvas class="embers" aria-hidden="true"></canvas>
     <a class="skip" href="#main">Skip to content</a>
     <header class="bar">
       <div class="wrap">
@@ -46,172 +48,164 @@
       </div>
     </header>
 
-    <main id="main" class="wrap">
-      <div class="page-head">
-        <h1>Credits and inspirations</h1>
-        <p>
-          UberExile stands on years of work by the Path of Exile community. Every node is a
-          project whose formulas, data or ideas we built on; the larger ones are those we lean on
-          most. Pick one to see what we owe it.
-        </p>
-      </div>
-
-      <div class="constellation" data-switcher data-activate="click" data-autoplay="7000">
-        <div class="tree" data-tree data-reveal role="tablist" aria-label="Credits">
-          <svg viewBox="0 0 1000 740" preserveAspectRatio="none" aria-hidden="true"></svg>
-          <span class="keystone" data-node="ux" style="--x: 500; --y: 350" aria-hidden="true"><span class="dot"><img src="assets/icon-128.png" alt="" /></span><span class="label">UberExile</span></span>
-          <span class="hub" data-node="formulas" data-parent="ux" style="--x: 300; --y: 215" aria-hidden="true"><span class="dot"></span><span class="label">Formulas</span></span>
-          <span class="hub" data-node="data" data-parent="ux" style="--x: 700; --y: 215" aria-hidden="true"><span class="dot"></span><span class="label">Game data</span></span>
-          <span class="hub" data-node="tools" data-parent="ux" style="--x: 300; --y: 505" aria-hidden="true"><span class="dot"></span><span class="label">Showed the way</span></span>
-          <span class="hub" data-node="game" data-parent="ux" style="--x: 700; --y: 505" aria-hidden="true"><span class="dot"></span><span class="label">The game</span></span>
-          <button type="button" class="notable" data-node="siveran" data-parent="formulas" role="tab" aria-controls="c-siveran" aria-selected="true" style="--x: 85; --y: 215"><span class="dot"></span><span class="label">Siveran's calculator</span></button>
-          <button type="button" data-node="vendor" data-parent="formulas" role="tab" aria-controls="c-vendor" style="--x: 150; --y: 80"><span class="dot"></span><span class="label">poe-vendor-string</span></button>
-          <button type="button" data-node="stash" data-parent="formulas" role="tab" aria-controls="c-stash" style="--x: 330; --y: 45"><span class="dot"></span><span class="label">poe-stash-regex-search</span></button>
-          <button type="button" data-node="vhpg" data-parent="formulas" role="tab" aria-controls="c-vhpg" style="--x: 150; --y: 350"><span class="dot"></span><span class="label">VHPG Regex Stash</span></button>
-          <button type="button" data-node="wiki" data-parent="data" role="tab" aria-controls="c-wiki" style="--x: 670; --y: 45"><span class="dot"></span><span class="label">PoE Wiki</span></button>
-          <button type="button" data-node="poedb" data-parent="data" role="tab" aria-controls="c-poedb" style="--x: 850; --y: 80"><span class="dot"></span><span class="label">poedb</span></button>
-          <button type="button" class="notable" data-node="repoe" data-parent="data" role="tab" aria-controls="c-repoe" style="--x: 915; --y: 215"><span class="dot"></span><span class="label">RePoE</span></button>
-          <button type="button" class="notable" data-node="ninja" data-parent="data" role="tab" aria-controls="c-ninja" style="--x: 850; --y: 350"><span class="dot"></span><span class="label">poe.ninja</span></button>
-          <button type="button" class="notable" data-node="apt" data-parent="tools" role="tab" aria-controls="c-apt" style="--x: 127; --y: 529"><span class="dot"></span><span class="label">Awakened PoE Trade</span></button>
-          <button type="button" data-node="mercury" data-parent="tools" role="tab" aria-controls="c-mercury" style="--x: 234; --y: 667"><span class="dot"></span><span class="label">MercuryTrade</span></button>
-          <button type="button" data-node="forum" data-parent="game" role="tab" aria-controls="c-forum" style="--x: 766; --y: 667"><span class="dot"></span><span class="label">Forum players</span></button>
-          <button type="button" class="notable" data-node="ggg" data-parent="game" role="tab" aria-controls="c-ggg" style="--x: 873; --y: 529"><span class="dot"></span><span class="label">Grinding Gear Games</span></button>
+    <main id="main">
+      <section class="select" data-select aria-labelledby="credits-title">
+        <div class="select-head">
+          <h1 id="credits-title">Credits and inspirations</h1>
+          <p>UberExile stands on years of work by the Path of Exile community. Pick a character to see exactly what we use from that project.</p>
         </div>
-
-        <div class="panels credit-panels">
-          <article class="tip" id="c-siveran" role="tabpanel">
-            <div class="tip-head"><h2>Siveran's Chromatic Calculator</h2><p>Formulas</p></div>
-            <div class="tip-body">
-              <p class="prop">Used in: <b>Socket Helper</b></p>
-              <hr />
-              <p class="mod">Our chromatic odds follow its probability model</p>
-              <p class="mod">The community's reference for socket colour maths</p>
-              <hr />
-              <a href="https://siveran.github.io/calc.html">Open the calculator</a> ·
-              <a href="https://github.com/Siveran/siveran.github.io">Source</a>
+        <div class="stages">
+          <article class="stage" id="st-ggg" data-cat="game">
+            <div class="figure" aria-hidden="true"><svg viewBox="0 0 200 140" aria-hidden="true"><path d="M0 118 L46 70 L70 92 L104 46 L140 96 L160 80 L200 118 Z" class="fill"/><path d="M0 118 L46 70 L70 92 L104 46 L140 96 L160 80 L200 118"/><circle cx="150" cy="38" r="14"/><path d="M150 14v-6M150 68v-6M126 38h-6M180 38h-6M133 21l-4-4M171 59l-4-4M167 21l4-4M129 59l4-4"/></svg><span class="circle"></span></div>
+            <div class="tip">
+              <div class="tip-head"><h2>Grinding Gear Games</h2><p>Creators of Wraeclast</p></div>
+              <div class="tip-body">
+                <p class="prop">League: <b>The game</b></p>
+                <p class="prop">In: <b>every tool</b></p>
+                <hr /><p class="mod">Path of Exile itself</p><p class="mod">The official trade site and its API, for rare price checks</p><p class="mod">The game text in our map search and trade filters</p><hr /><p class="tip-links"><a href="https://www.pathofexile.com/developer/docs">Developer docs</a></p>
+              </div>
             </div>
+            <a class="play" href="https://www.pathofexile.com/">Visit</a>
           </article>
-          <article class="tip" id="c-vendor" role="tabpanel">
-            <div class="tip-head"><h2>poe-vendor-string</h2><p>Formulas</p></div>
-            <div class="tip-body">
-              <p class="prop">By: <b>veiset</b></p>
-              <p class="prop">Used in: <b>Regex Generator</b></p>
-              <hr />
-              <p class="mod">Its link and colour patterns shaped our vendor tab</p>
-              <hr />
-              <a href="https://github.com/veiset/poe-vendor-string">Visit on GitHub</a>
+          <article class="stage" id="st-ninja" data-cat="data">
+            <div class="figure" aria-hidden="true"><svg viewBox="0 0 200 140" aria-hidden="true"><path d="M24 112h152M24 112V22"/><path d="M30 100 L62 84 L88 92 L118 58 L144 66 L172 30" class="bold"/><circle cx="172" cy="30" r="5" class="dot"/><ellipse cx="62" cy="118" rx="18" ry="5"/><ellipse cx="62" cy="112" rx="18" ry="5"/></svg><span class="circle"></span></div>
+            <div class="tip">
+              <div class="tip-head"><h2>poe.ninja</h2><p>Market Oracle</p></div>
+              <div class="tip-body">
+                <p class="prop">League: <b>Game data</b></p><p class="prop">By: <b>rasmuskl</b></p>
+                <p class="prop">In: <b>Item Inspector</b></p>
+                <hr /><p class="mod">Every price and price history in the Item Inspector</p>
+              </div>
             </div>
+            <a class="play" href="https://poe.ninja/">Visit</a>
           </article>
-          <article class="tip" id="c-stash" role="tabpanel">
-            <div class="tip-head"><h2>poe-stash-regex-search</h2><p>Formulas</p></div>
-            <div class="tip-body">
-              <p class="prop">By: <b>michaelschufi</b></p>
-              <p class="prop">Used in: <b>Regex Generator</b></p>
-              <hr />
-              <p class="mod">Documented how stash search treats regex, case and negation</p>
-              <hr />
-              <a href="https://github.com/michaelschufi/poe-stash-regex-search">Visit on GitHub</a>
+          <article class="stage" id="st-repoe" data-cat="data">
+            <div class="figure" aria-hidden="true"><svg viewBox="0 0 200 140" aria-hidden="true"><path d="M48 26h96c8 0 12 6 12 12v70c0 6-4 10-10 10H54c-6 0-10-4-10-10V30"/><path d="M44 30c0-8 14-8 14 0v84"/><path d="M72 52h64M72 66h56M72 80h64M72 94h40"/></svg><span class="circle"></span></div>
+            <div class="tip">
+              <div class="tip-head"><h2>RePoE</h2><p>Data Miner</p></div>
+              <div class="tip-body">
+                <p class="prop">League: <b>Game data</b></p>
+                <p class="prop">In: <b>Regex Generator</b></p>
+                <hr /><p class="mod">Every map mod and map name in the map search, generated from its export of the game data</p>
+              </div>
             </div>
+            <a class="play" href="https://repoe-fork.github.io/">Visit</a>
           </article>
-          <article class="tip" id="c-vhpg" role="tabpanel">
-            <div class="tip-head"><h2>VHPG PoE Regex Stash</h2><p>Formulas</p></div>
-            <div class="tip-body">
-              <p class="prop">Used in: <b>Regex Generator</b></p>
-              <hr />
-              <p class="mod">Socket search examples we checked our patterns against</p>
-              <hr />
-              <a href="https://www.vhpg.com/poe-regex-stash/">Visit VHPG</a>
+          <article class="stage" id="st-siveran" data-cat="formulas">
+            <div class="figure" aria-hidden="true"><svg viewBox="0 0 200 140" aria-hidden="true"><path d="M58 70h28M114 70h28" class="bold"/><circle cx="44" cy="70" r="18" class="sock-r"/><circle cx="100" cy="70" r="18" class="sock-g"/><circle cx="156" cy="70" r="18" class="sock-b"/></svg><span class="circle"></span></div>
+            <div class="tip">
+              <div class="tip-head"><h2>Siveran&#x27;s Chromatic Calculator</h2><p>Chromatic Theorist</p></div>
+              <div class="tip-body">
+                <p class="prop">League: <b>Formulas</b></p><p class="prop">By: <b>Siveran</b></p>
+                <p class="prop">In: <b>Socket Helper</b></p>
+                <hr /><p class="mod">Its colour-weight formula and the three constants in it, behind our chromatic odds</p><p class="mod">Its correction for a Chromatic Orb never giving the same colours twice</p><p class="mod">The crafting bench recipe costs</p><hr /><p class="tip-links"><a href="https://github.com/Siveran/siveran.github.io">Source</a></p>
+              </div>
             </div>
+            <a class="play" href="https://siveran.github.io/calc.html">Visit</a>
           </article>
-          <article class="tip" id="c-wiki" role="tabpanel">
-            <div class="tip-head"><h2>Path of Exile Wiki</h2><p>Game data</p></div>
-            <div class="tip-body">
-              <p class="prop">Used in: <b>Socket Helper</b></p>
-              <hr />
-              <p class="mod">Chromatic Orb and crafting mechanics</p>
-              <hr />
-              <a href="https://www.poewiki.net/">Visit the wiki</a>
+          <article class="stage" id="st-apt" data-cat="tools">
+            <div class="figure" aria-hidden="true"><svg viewBox="0 0 200 140" aria-hidden="true"><rect x="22" y="22" width="156" height="96" rx="4"/><path d="M22 38h156"/><rect x="104" y="54" width="62" height="52" rx="3" class="fill"/><path d="M112 68h40M112 80h30M112 92h44"/><path d="M60 96l-18 14M52 78a16 16 0 1 0 0.1 0" /></svg><span class="circle"></span></div>
+            <div class="tip">
+              <div class="tip-head"><h2>Awakened PoE Trade</h2><p>Trailblazer</p></div>
+              <div class="tip-body">
+                <p class="prop">League: <b>Showed the way</b></p><p class="prop">By: <b>SnosMe</b></p>
+                <p class="prop">In: <b>Item Inspector</b></p>
+                <hr /><p class="mod">Which stats the trade site&#x27;s totals add up (life counts half the Strength, for example), for our rare price checks</p><hr /><p class="flavour">We used it for years, and it set the bar for price checks over the game.</p>
+              </div>
             </div>
+            <a class="play" href="https://github.com/SnosMe/awakened-poe-trade">Visit</a>
           </article>
-          <article class="tip" id="c-poedb" role="tabpanel">
-            <div class="tip-head"><h2>poedb</h2><p>Game data</p></div>
-            <div class="tip-body">
-              <p class="prop">Used in: <b>Socket Helper, Hotkeys</b></p>
-              <hr />
-              <p class="mod">Crafting bench recipes and their costs</p>
-              <p class="mod">The full list of chat commands</p>
-              <hr />
-              <a href="https://poedb.tw/">Visit poedb</a>
+          <article class="stage" id="st-poere" data-cat="formulas">
+            <div class="figure" aria-hidden="true"><svg viewBox="0 0 200 140" aria-hidden="true"><circle cx="78" cy="30" r="12"/><circle cx="122" cy="30" r="12"/><circle cx="78" cy="70" r="12"/><circle cx="122" cy="70" r="12"/><circle cx="78" cy="110" r="12"/><circle cx="122" cy="110" r="12"/><path d="M90 30h20M78 42v16M90 70h20M122 82v16M90 110h20" class="bold"/></svg><span class="circle"></span></div>
+            <div class="tip">
+              <div class="tip-head"><h2>poe.re</h2><p>Pattern Smith</p></div>
+              <div class="tip-body">
+                <p class="prop">League: <b>Formulas</b></p><p class="prop">By: <b>veiset</b></p>
+                <p class="prop">In: <b>Regex Generator</b></p>
+                <hr /><p class="mod">The four linked-socket patterns in our vendor search, taken as they are (from poe-vendor-string, as the project was called then)</p>
+              </div>
             </div>
+            <a class="play" href="https://github.com/veiset/poe.re">Visit</a>
           </article>
-          <article class="tip" id="c-repoe" role="tabpanel">
-            <div class="tip-head"><h2>RePoE</h2><p>Game data</p></div>
-            <div class="tip-body">
-              <p class="prop">Used in: <b>Regex Generator</b></p>
-              <hr />
-              <p class="mod">Every map mod and map name comes from its game data export</p>
-              <hr />
-              <a href="https://repoe-fork.github.io/">Visit RePoE</a>
+          <article class="stage" id="st-mercury" data-cat="tools">
+            <div class="figure" aria-hidden="true"><svg viewBox="0 0 200 140" aria-hidden="true"><path d="M30 34h140v62H96l-26 22V96H30z"/><path d="M58 58h84M58 74h56"/><text x="40" y="66">@</text></svg><span class="circle"></span></div>
+            <div class="tip">
+              <div class="tip-head"><h2>MercuryTrade</h2><p>Trade Herald</p></div>
+              <div class="tip-body">
+                <p class="prop">League: <b>Showed the way</b></p><p class="prop">By: <b>Exslims</b></p>
+                <p class="prop">In: <b>Trade Manager</b></p>
+                <hr /><p class="mod">Its whisper templates, to learn the formats of trade whispers</p><hr /><p class="flavour">We used it for years: the classic trade notification overlay.</p>
+              </div>
             </div>
+            <a class="play" href="https://github.com/Exslims/MercuryTrade">Visit</a>
           </article>
-          <article class="tip" id="c-ninja" role="tabpanel">
-            <div class="tip-head"><h2>poe.ninja</h2><p>Game data</p></div>
-            <div class="tip-body">
-              <p class="prop">Used in: <b>Item Inspector</b></p>
-              <hr />
-              <p class="mod">Every price and price history you see</p>
-              <hr />
-              <a href="https://poe.ninja/">Visit poe.ninja</a>
+          <article class="stage" id="st-stash" data-cat="formulas">
+            <div class="figure" aria-hidden="true"><svg viewBox="0 0 200 140" aria-hidden="true"><path d="M26 26h96v96H26zM26 58h96M26 90h96M58 26v96M90 26v96"/><circle cx="130" cy="64" r="28" class="fill"/><circle cx="130" cy="64" r="28"/><path d="M150 84l24 24" class="bold"/></svg><span class="circle"></span></div>
+            <div class="tip">
+              <div class="tip-head"><h2>poe-stash-regex-search</h2><p>Search Scholar</p></div>
+              <div class="tip-body">
+                <p class="prop">League: <b>Formulas</b></p><p class="prop">By: <b>michaelschufi</b></p>
+                <p class="prop">In: <b>Regex Generator</b></p>
+                <hr /><p class="mod">Its notes on how stash search treats regex, letter case and negation</p>
+              </div>
             </div>
+            <a class="play" href="https://github.com/michaelschufi/poe-stash-regex-search">Visit</a>
           </article>
-          <article class="tip" id="c-apt" role="tabpanel">
-            <div class="tip-head"><h2>Awakened PoE Trade</h2><p>Showed the way</p></div>
-            <div class="tip-body">
-              <p class="prop">By: <b>SnosMe</b></p>
-              <p class="prop">Inspired: <b>Item Inspector, Overlays</b></p>
-              <hr />
-              <p class="mod">Set the bar for price checks over the game</p>
-              <p class="mod">Showed how an overlay can follow the game window</p>
-              <hr />
-              <a href="https://github.com/SnosMe/awakened-poe-trade">Visit on GitHub</a>
+          <article class="stage" id="st-wiki" data-cat="data">
+            <div class="figure" aria-hidden="true"><svg viewBox="0 0 200 140" aria-hidden="true"><path d="M100 36c-20-12-48-12-72-4v84c24-8 52-8 72 4 20-12 48-12 72-4V32c-24-8-52-8-72 4z"/><path d="M100 36v84"/><path d="M42 54c14-4 30-4 44 0M42 72c14-4 30-4 44 0M114 54c14-4 30-4 44 0M114 72c14-4 30-4 44 0"/></svg><span class="circle"></span></div>
+            <div class="tip">
+              <div class="tip-head"><h2>Path of Exile Wiki</h2><p>Loremaster</p></div>
+              <div class="tip-body">
+                <p class="prop">League: <b>Game data</b></p>
+                <p class="prop">In: <b>Socket Helper, Hotkeys</b></p>
+                <hr /><p class="mod">The Chromatic Orb bench costs, which match the ones we use</p><p class="mod">What chat commands such as /hideout do</p>
+              </div>
             </div>
+            <a class="play" href="https://www.poewiki.net/">Visit</a>
           </article>
-          <article class="tip" id="c-mercury" role="tabpanel">
-            <div class="tip-head"><h2>MercuryTrade</h2><p>Showed the way</p></div>
-            <div class="tip-body">
-              <p class="prop">By: <b>Exslims</b></p>
-              <p class="prop">Inspired: <b>Trade Manager</b></p>
-              <hr />
-              <p class="mod">The classic trade notification overlay</p>
-              <p class="mod">Its whisper templates helped us read the trade formats</p>
-              <hr />
-              <a href="https://github.com/Exslims/MercuryTrade">Visit on GitHub</a>
+          <article class="stage" id="st-poedb" data-cat="data">
+            <div class="figure" aria-hidden="true"><svg viewBox="0 0 200 140" aria-hidden="true"><ellipse cx="100" cy="30" rx="50" ry="12"/><path d="M50 30v80c0 7 22 12 50 12s50-5 50-12V30"/><path d="M50 56c0 7 22 12 50 12s50-5 50-12M50 82c0 7 22 12 50 12s50-5 50-12"/></svg><span class="circle"></span></div>
+            <div class="tip">
+              <div class="tip-head"><h2>poedb</h2><p>Archivist</p></div>
+              <div class="tip-body">
+                <p class="prop">League: <b>Game data</b></p>
+                <p class="prop">In: <b>Socket Helper, Hotkeys</b></p>
+                <hr /><p class="mod">Its commands page, to confirm the chat commands we use exist</p><p class="mod">Its crafting bench page, to cross-check socket recipes (none of its data ships)</p>
+              </div>
             </div>
+            <a class="play" href="https://poedb.tw/">Visit</a>
           </article>
-          <article class="tip" id="c-forum" role="tabpanel">
-            <div class="tip-head"><h2>Forum players</h2><p>The game</p></div>
-            <div class="tip-body">
-              <p class="prop">Used in: <b>Trade Manager, Dashboard</b></p>
-              <hr />
-              <p class="mod">Posted the real log lines and whispers our parsers are tested against</p>
-              <hr />
-              <a href="https://www.pathofexile.com/forum">Path of Exile forums</a>
+          <article class="stage" id="st-vhpg" data-cat="formulas">
+            <div class="figure" aria-hidden="true"><svg viewBox="0 0 200 140" aria-hidden="true"><text x="100" y="82" text-anchor="middle" class="code">[rgbw]-</text></svg><span class="circle"></span></div>
+            <div class="tip">
+              <div class="tip-head"><h2>VHPG PoE Regex Stash</h2><p>Pattern Scout</p></div>
+              <div class="tip-body">
+                <p class="prop">League: <b>Formulas</b></p>
+                <p class="prop">In: <b>Regex Generator</b></p>
+                <hr /><p class="mod">A socket search example, compared with ours while researching the search syntax</p>
+              </div>
             </div>
-          </article>
-          <article class="tip" id="c-ggg" role="tabpanel">
-            <div class="tip-head"><h2>Grinding Gear Games</h2><p>The game</p></div>
-            <div class="tip-body">
-              <p class="prop">Used in: <b>everything</b></p>
-              <hr />
-              <p class="mod">Path of Exile itself</p>
-              <p class="mod">The public trade site and the developer documentation</p>
-              <hr />
-              <a href="https://www.pathofexile.com/">pathofexile.com</a> ·
-              <a href="https://www.pathofexile.com/developer/docs">Developer docs</a>
-            </div>
+            
           </article>
         </div>
-      </div>
+        <div class="roster" data-roster hidden>
+          <ul class="chars">
+            <li><button type="button" class="char" data-cat="game" aria-controls="st-ggg" hidden><span class="char-portrait"></span><span class="char-name">Grinding Gear Games</span><span class="char-class">Level 100 Creators of Wraeclast</span><span class="char-league">The game</span></button></li>
+            <li><button type="button" class="char" data-cat="data" aria-controls="st-ninja" hidden><span class="char-portrait"></span><span class="char-name">poe.ninja</span><span class="char-class">Level 100 Market Oracle</span><span class="char-league">Game data</span></button></li>
+            <li><button type="button" class="char" data-cat="data" aria-controls="st-repoe" hidden><span class="char-portrait"></span><span class="char-name">RePoE</span><span class="char-class">Level 100 Data Miner</span><span class="char-league">Game data</span></button></li>
+            <li><button type="button" class="char" data-cat="formulas" aria-controls="st-siveran" hidden><span class="char-portrait"></span><span class="char-name">Siveran&#x27;s Chromatic Calculator</span><span class="char-class">Level 100 Chromatic Theorist</span><span class="char-league">Formulas</span></button></li>
+            <li><button type="button" class="char" data-cat="tools" aria-controls="st-apt" hidden><span class="char-portrait"></span><span class="char-name">Awakened PoE Trade</span><span class="char-class">Level 100 Trailblazer</span><span class="char-league">Showed the way</span></button></li>
+            <li><button type="button" class="char" data-cat="formulas" aria-controls="st-poere" hidden><span class="char-portrait"></span><span class="char-name">poe.re</span><span class="char-class">Level 100 Pattern Smith</span><span class="char-league">Formulas</span></button></li>
+            <li><button type="button" class="char" data-cat="tools" aria-controls="st-mercury" hidden><span class="char-portrait"></span><span class="char-name">MercuryTrade</span><span class="char-class">Level 100 Trade Herald</span><span class="char-league">Showed the way</span></button></li>
+            <li><button type="button" class="char" data-cat="formulas" aria-controls="st-stash" hidden><span class="char-portrait"></span><span class="char-name">poe-stash-regex-search</span><span class="char-class">Level 100 Search Scholar</span><span class="char-league">Formulas</span></button></li>
+            <li><button type="button" class="char" data-cat="data" aria-controls="st-wiki" hidden><span class="char-portrait"></span><span class="char-name">Path of Exile Wiki</span><span class="char-class">Level 100 Loremaster</span><span class="char-league">Game data</span></button></li>
+            <li><button type="button" class="char" data-cat="data" aria-controls="st-poedb" hidden><span class="char-portrait"></span><span class="char-name">poedb</span><span class="char-class">Level 100 Archivist</span><span class="char-league">Game data</span></button></li>
+            <li><button type="button" class="char" data-cat="formulas" aria-controls="st-vhpg" hidden><span class="char-portrait"></span><span class="char-name">VHPG PoE Regex Stash</span><span class="char-class">Level 100 Pattern Scout</span><span class="char-league">Formulas</span></button></li>
+          </ul>
+          <label class="league"><span>League:</span><select data-league><option value="all">All leagues</option><option value="formulas">Formulas</option><option value="data">Game data</option><option value="tools">Showed the way</option><option value="game">The game</option></select></label>
+          <div class="deck"><button type="button" class="cmd" data-step="-1">Previous</button><span class="knot" aria-hidden="true"></span><button type="button" class="cmd" data-step="1">Next</button><span class="knot" aria-hidden="true"></span><a class="cmd" data-play href="https://www.pathofexile.com/">Visit</a></div>
+        </div>
+      </section>
     </main>
 
     <footer class="foot">

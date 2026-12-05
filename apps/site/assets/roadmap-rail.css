@@ -1,0 +1,267 @@
+/* Roadmap rail (built by roadmap.js, so it never exists without JS): the stops newest first on a
+   spine, grouped into "Up next" and one group per year. The spine is dashed through what is
+   planned and solid gold from the latest release down to the start. The panel's controls are
+   in roadmap-controls.css. */
+
+.roadmap.is-live {
+  display: grid;
+  grid-template-columns: minmax(16rem, 20rem) minmax(0, 1fr);
+  gap: 2.5rem;
+  align-items: start;
+  margin-bottom: 2.5rem;
+}
+
+.rail {
+  position: sticky;
+  top: 1.5rem;
+}
+
+.rail-list {
+  display: grid;
+}
+
+.rail-group {
+  position: relative;
+  margin: 0;
+  padding: 0.7rem 0 0.25rem 2.4rem;
+  color: var(--accent);
+  font: italic 600 1rem var(--serif);
+}
+
+.rail-group:first-child {
+  padding-top: 0;
+}
+
+.rail-group[data-group="next"] {
+  color: var(--muted);
+}
+
+.r-stop {
+  --c: var(--accent);
+  position: relative;
+  display: grid;
+  grid-template-columns: 1.75rem auto minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 0 0.55rem;
+  padding: 0.42rem 0.75rem 0.42rem 0;
+  border: 0;
+  border-radius: 0 3px 3px 0;
+  background: none;
+  color: var(--text);
+  font: inherit;
+  font-size: 0.95rem;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    background-color 160ms,
+    opacity 200ms;
+}
+
+.r-stop[data-status="planned"] {
+  --c: #7a6c59;
+}
+
+.r-stop[data-status="blocked"] {
+  --c: var(--socket-r);
+}
+
+/* The spine runs through every row and group label; the first and last rows only draw half. */
+.r-stop::before,
+.rail-group::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(0.875rem - 1px);
+  width: 2px;
+  background: linear-gradient(var(--accent), var(--accent-strong));
+  box-shadow: 0 0 8px #e2bf7055;
+}
+
+.r-stop:is([data-status="planned"], [data-status="blocked"])::before,
+.rail-group[data-group="next"]::before {
+  background: repeating-linear-gradient(180deg, #4a3f31 0 5px, transparent 5px 10px);
+  box-shadow: none;
+}
+
+.r-stop.is-first::before,
+.rail-group:first-child::before {
+  top: 50%;
+}
+
+.r-stop.is-last::before {
+  bottom: 50%;
+}
+
+.r-node {
+  align-self: center;
+  justify-self: center;
+  width: 0.7rem;
+  height: 0.7rem;
+  transform: rotate(45deg);
+  border: 2px solid var(--c);
+  background: var(--bg);
+  z-index: 1;
+  transition: transform 200ms var(--ease-out);
+}
+
+.r-stop[data-status="shipped"] .r-node {
+  background: var(--accent);
+}
+
+.r-stop[data-status="start"] .r-node {
+  border-radius: 50%;
+  background: var(--accent-strong);
+  box-shadow: 0 0 10px #e2bf70aa;
+}
+
+.r-stop.is-latest .r-node {
+  animation: beacon 2.4s ease-out infinite;
+}
+
+@keyframes beacon {
+  0% {
+    box-shadow: 0 0 0 0 #e2bf70aa;
+  }
+  70%,
+  100% {
+    box-shadow: 0 0 0 10px #e2bf7000;
+  }
+}
+
+.r-ver {
+  color: var(--accent-strong);
+  font: 600 1rem var(--serif);
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+.r-title {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.r-stop:not([data-status="shipped"]) .r-title {
+  color: var(--muted);
+}
+
+.r-when {
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+.r-stop:hover {
+  background: #ffffff08;
+}
+
+.r-stop:hover .r-node {
+  transform: rotate(45deg) scale(1.25);
+}
+
+.r-stop[aria-selected="true"] {
+  background: linear-gradient(90deg, #2a211300, #2a2113 2.2rem);
+}
+
+.r-stop[aria-selected="true"] .r-title {
+  color: var(--accent-strong);
+}
+
+.r-stop[aria-selected="true"] .r-node {
+  transform: rotate(45deg) scale(1.2);
+  box-shadow:
+    0 0 0 3px var(--bg),
+    0 0 0 4px var(--c);
+}
+
+/* A bar on the right edge points the picked row at the panel. */
+.r-stop[aria-selected="true"]::after {
+  content: "";
+  position: absolute;
+  top: 0.35rem;
+  bottom: 0.35rem;
+  right: 0;
+  width: 2px;
+  background: var(--accent-strong);
+  box-shadow: 0 0 10px #e2bf70aa;
+}
+
+.r-stop.is-dim {
+  opacity: 0.32;
+}
+
+.r-stop.is-match .r-node {
+  box-shadow: 0 0 10px var(--accent-strong);
+}
+
+.js .rail-list > * {
+  animation: rail-in 420ms var(--ease-out) backwards;
+  animation-delay: calc(var(--i, 0) * 35ms);
+}
+
+@keyframes rail-in {
+  from {
+    opacity: 0;
+    transform: translateX(-0.5rem);
+  }
+}
+
+/* Narrow screens: the rail turns into a row of stops that scrolls sideways above the panel. */
+@media (max-width: 56rem) {
+  .roadmap.is-live {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.25rem;
+  }
+
+  .rail {
+    position: static;
+  }
+
+  .rail-list {
+    display: flex;
+    align-items: center;
+    overflow-x: auto;
+    margin-inline: -1.25rem;
+    padding: 0.2rem 1.25rem 0.5rem;
+    scrollbar-width: none;
+  }
+
+  .rail-group {
+    flex: none;
+    padding: 0 0.5rem 0 0.75rem;
+    font-size: 0.9rem;
+  }
+
+  .rail-group:first-child {
+    padding-left: 0;
+  }
+
+  .r-stop {
+    flex: none;
+    grid-template-columns: auto auto;
+    gap: 0.45rem;
+    padding: 0.35rem 0.7rem;
+    border-radius: 999px;
+  }
+
+  .r-stop::before,
+  .rail-group::before,
+  .r-stop::after,
+  .r-when {
+    display: none;
+  }
+
+  .r-stop:has(.r-ver) .r-title {
+    display: none;
+  }
+
+  .r-stop[aria-selected="true"] {
+    background: #2a2113;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .r-stop.is-latest .r-node,
+  .js .rail-list > * {
+    animation: none;
+  }
+}

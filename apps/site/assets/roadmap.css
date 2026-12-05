@@ -1,12 +1,11 @@
-/* Roadmap: a vertical timeline, past at the top. Each stop has its month, a diamond on the spine
-   and a card; the spine is solid gold through what shipped and dashed after. Filters and the
-   open/close toggles exist only with JS (roadmap.js); without it every stop is shown open.
-   The filter bar is in roadmap-filters.css. */
+/* Roadmap stops, newest first. Without JS they are a plain list of open cards. With JS
+   (roadmap.js) a rail of stops sits on the left (roadmap-rail.css) and the stops share one panel
+   cell on the right, only the picked one shown. */
 
-/* Timeline */
 .timeline {
-  --date: 6.5rem;
-  --rail: 2.5rem;
+  --c: var(--border);
+  display: grid;
+  gap: 1rem;
   margin: 0 0 3rem;
   padding: 0;
   list-style: none;
@@ -14,22 +13,11 @@
 
 .stop {
   --c: var(--border);
-  position: relative;
-  display: grid;
-  grid-template-columns: var(--date) var(--rail) minmax(0, 1fr);
-  padding-bottom: 1.5rem;
 }
 
-.stop[hidden] {
-  display: none;
-}
-
-.stop[data-status="shipped"] {
+.stop[data-status="shipped"],
+.stop[data-status="start"] {
   --c: var(--accent);
-}
-
-.stop[data-status="next"] {
-  --c: var(--accent-strong);
 }
 
 .stop[data-status="planned"] {
@@ -40,77 +28,14 @@
   --c: var(--socket-r);
 }
 
-/* The spine: a segment from this stop's diamond down to the next one. */
-.stop:not(:last-child)::before {
-  content: "";
-  position: absolute;
-  top: 1.6rem;
-  bottom: -0.2rem;
-  left: calc(var(--date) + var(--rail) / 2 - 1px);
-  width: 2px;
-  background: repeating-linear-gradient(180deg, #4a3f31 0 6px, transparent 6px 12px);
-}
-
-.stop[data-status="shipped"]::before {
-  background: linear-gradient(var(--accent), var(--accent-strong));
-  box-shadow: 0 0 10px #e2bf7066;
-}
-
-.when {
-  grid-column: 1;
-  margin: 0.75rem 0 0;
-  padding-right: 0.5rem;
-  color: var(--muted);
-  font-size: 0.88rem;
-  text-align: right;
-  white-space: nowrap;
-}
-
-.node {
-  grid-column: 2;
-  justify-self: center;
-  width: 1rem;
-  height: 1rem;
-  margin-top: 0.95rem;
-  transform: rotate(45deg);
-  border: 2px solid var(--c);
-  background: var(--bg);
-  z-index: 1;
-}
-
-.stop[data-status="shipped"] .node {
-  background: var(--accent);
-  box-shadow: 0 0 12px #e2bf7088;
-}
-
-.stop[data-status="next"] .node {
-  animation: beacon 2.2s ease-out infinite;
-}
-
-@keyframes beacon {
-  0% {
-    box-shadow: 0 0 0 0 #e2bf70aa;
-  }
-  70%,
-  100% {
-    box-shadow: 0 0 0 12px #e2bf7000;
-  }
-}
-
 /* Card */
 .card {
-  grid-column: 3;
-  padding: 0.85rem 1.1rem 0.95rem;
+  position: relative;
+  height: 100%;
+  padding: 1.1rem 1.4rem 1.2rem;
   border: 1px solid var(--border);
   border-left: 2px solid var(--c);
   background: var(--panel);
-}
-
-.stop[data-current] .card {
-  border-color: var(--frame);
-  border-left-color: var(--accent-strong);
-  background: linear-gradient(100deg, #2a2113, var(--panel) 55%);
-  box-shadow: 0 0 2.5rem -1rem #e2bf7055;
 }
 
 .card-head {
@@ -118,33 +43,37 @@
   flex-wrap: wrap;
   align-items: baseline;
   justify-content: space-between;
-  gap: 0.25rem 1rem;
+  gap: 0.25rem 1.5rem;
 }
 
 .card h2 {
-  font-size: 1.25rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 0.6rem;
+  font-size: 1.35rem;
 }
 
 .card h2 .icon {
-  width: 1rem;
-  height: 1rem;
-  margin-right: 0.4rem;
-  vertical-align: -0.1em;
+  align-self: center;
+  width: 1.1rem;
+  height: 1.1rem;
+  color: var(--c);
 }
 
 .ver {
   color: var(--accent-strong);
-  font-variant-numeric: tabular-nums;
+  font-variant-numeric: lining-nums tabular-nums;
 }
 
-.stop:not([data-status="shipped"]) .ver {
-  color: var(--text);
+.meta {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.88rem;
 }
 
 .badge {
-  margin: 0;
   color: var(--c);
-  font-size: 0.82rem;
   font-weight: 600;
 }
 
@@ -152,97 +81,65 @@
   color: var(--muted);
 }
 
+.badge + .when::before {
+  content: "· ";
+}
+
 .summary {
-  margin: 0.2rem 0 0;
+  margin: 0.35rem 0 0;
+  max-width: 46rem;
   color: var(--muted);
 }
 
 .tools {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.3rem 0.9rem;
-  margin: 0.55rem 0 0;
+  gap: 0.4rem 0.9rem;
+  margin: 0.8rem 0 0;
   padding: 0;
   list-style: none;
-  color: var(--muted);
-  font-size: 0.8rem;
 }
 
 .tools li {
   display: inline-flex;
   align-items: center;
-  gap: 0.3rem;
+  gap: 0.35rem;
+  color: var(--muted);
+  font-size: 0.82rem;
 }
 
 .card .tools .icon {
-  width: 0.95rem;
-  height: 0.95rem;
+  width: 1rem;
+  height: 1rem;
   color: var(--accent);
 }
 
 .points {
-  margin: 0;
-  padding: 0 0 0 1.05rem;
-  color: var(--text);
-  font-size: 0.93rem;
+  margin: 0.9rem 0 0;
+  padding: 0;
+  max-width: 46rem;
+  list-style: none;
+}
+
+.points li {
+  position: relative;
+  padding-left: 1.2rem;
 }
 
 .points li + li {
-  margin-top: 0.2rem;
+  margin-top: 0.3rem;
 }
 
-/* Spacing on the first item, not the list: padding would survive the collapse. */
-.points li:first-child {
-  margin-top: 0.7rem;
-}
-
-/* With JS the heading is a button that opens the details (grid rows animate 0fr → 1fr). */
-.toggle {
-  display: inline-flex;
-  align-items: baseline;
-  gap: 0.35rem;
-  padding: 0;
-  border: 0;
-  background: none;
-  color: inherit;
-  font: inherit;
-  text-align: left;
-  cursor: pointer;
-}
-
-.toggle::after {
+.points li::before {
   content: "";
-  align-self: center;
-  width: 0.45rem;
-  height: 0.45rem;
-  margin-left: 0.35rem;
-  border-right: 2px solid var(--muted);
-  border-bottom: 2px solid var(--muted);
-  transform: rotate(-45deg);
-  transition: transform 220ms var(--ease-out);
-}
-
-.is-open .toggle::after {
+  position: absolute;
+  left: 0.1rem;
+  top: 0.62em;
+  width: 0.38rem;
+  height: 0.38rem;
   transform: rotate(45deg);
-}
-
-.toggle:hover {
-  color: var(--accent-strong);
-}
-
-.js .details {
-  display: grid;
-  grid-template-rows: 0fr;
-  transition: grid-template-rows 280ms var(--ease-out);
-}
-
-.js .is-open .details {
-  grid-template-rows: 1fr;
-}
-
-.js .details > .points {
-  min-height: 0;
-  overflow: hidden;
+  background: var(--c);
+  opacity: 0.8;
 }
 
 .ideas {
@@ -250,44 +147,85 @@
   color: var(--muted);
 }
 
-@media (max-width: 40rem) {
-  .timeline {
-    --rail: 1.75rem;
-  }
+/* The panel (JS, wide screens: roadmap-rail.css lays out the two columns). Every stop sits in
+   the same grid cell, so the panel keeps the height of the longest one and never jumps. */
+.roadmap.is-live .timeline {
+  grid-template-areas: "panel";
+  margin: 0;
+}
 
-  .stop {
-    grid-template-columns: var(--rail) minmax(0, 1fr);
-  }
+.roadmap.is-live .stop {
+  grid-area: panel;
+  visibility: hidden;
+}
 
-  .stop:not(:last-child)::before {
-    left: calc(var(--rail) / 2 - 1px);
-  }
+.roadmap.is-live .stop.is-active {
+  visibility: visible;
+}
 
-  .when {
-    grid-column: 2;
-    grid-row: 1;
-    margin: 0.55rem 0 0.35rem;
-    text-align: left;
-  }
+.roadmap.is-live .card {
+  display: flex;
+  flex-direction: column;
+  padding: 1.6rem 2rem 1.3rem;
+  border: 1px solid var(--frame);
+  background:
+    radial-gradient(ellipse 60% 70% at 0% 0%, #e2bf7014, transparent 70%), var(--panel-deep);
+  box-shadow: 0 1.5rem 3rem -1.5rem #000;
+}
 
-  .node {
-    grid-column: 1;
-    grid-row: 1;
-    margin-top: 0.75rem;
-  }
+.roadmap.is-live .card::before {
+  content: "";
+  position: absolute;
+  inset: -1px auto -1px -1px;
+  width: 2px;
+  background: var(--c);
+  box-shadow: 0 0 14px var(--c);
+}
 
-  .card {
-    grid-column: 2;
+.roadmap.is-live .card h2 {
+  font-size: clamp(1.6rem, 2.6vw, 2.1rem);
+}
+
+.roadmap.is-live .ver {
+  font-size: 1.6em;
+  line-height: 1;
+}
+
+.roadmap.is-live .summary {
+  margin-top: 0.6rem;
+  color: var(--text);
+  font-size: 1.12rem;
+}
+
+.roadmap.is-live .tools {
+  gap: 0.4rem;
+}
+
+.roadmap.is-live .points {
+  margin-top: 1.2rem;
+}
+
+.is-active .card > * {
+  animation: stop-in 320ms var(--ease-out) backwards;
+}
+
+.is-active .card > :nth-child(2) {
+  animation-delay: 40ms;
+}
+
+.is-active .card > :nth-child(n + 3) {
+  animation-delay: 80ms;
+}
+
+@keyframes stop-in {
+  from {
+    opacity: 0;
+    transform: translateY(calc(var(--dir, 1) * 0.5rem));
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .stop[data-status="next"] .node {
+  .is-active .card > * {
     animation: none;
-  }
-
-  .js .details,
-  .toggle::after {
-    transition: none;
   }
 }

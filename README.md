@@ -205,13 +205,15 @@ Types: `feat` · `fix` · `perf` · `refactor` · `test` · `docs` · `build` ·
 
 UberExile builds on years of work by the Path of Exile community. Most of the features already exist in some form or the other in various other applications, many of which I used myself for years. Every project that had any sort of influence, inspiration or solution for UberExile I listed here (If you think I forgot a project, feel free to message me or open a PR):
 
-- [**poe.ninja**](https://poe.ninja) by rasmuskl, for every price and price history in the Item Inspector
-- [**RePoE**](https://repoe-fork.github.io/), whose game data export supplies the map mods in the Regex Generator
-- [**Siveran's Chromatic Calculator**](https://siveran.github.io/calc.html), the probability model behind the Socket Helper
-- [**poe-vendor-string**](https://github.com/veiset/poe-vendor-string) by veiset and [**poe-stash-regex-search**](https://github.com/michaelschufi/poe-stash-regex-search) by michaelschufi, for vendor patterns and additional inspiration
-- [**poedb**](https://poedb.tw/) and the [**Path of Exile Wiki**](https://www.poewiki.net/), for bench recipes, chat commands and crafting mechanics
-- [**Awakened PoE Trade**](https://github.com/SnosMe/awakened-poe-trade) by SnosMe and [**MercuryTrade**](https://github.com/Exslims/MercuryTrade) by Exslims. I've used both of these applications for years and they influenced me a lot when thinking about how to make the process of trade league faster, easier and more enjoyable.
-- [**Grinding Gear Games**](https://www.pathofexile.com/), for the game and its public trade and developer APIs
+- [**poe.ninja**](https://poe.ninja) by rasmuskl. Every price and price history in the Item Inspector comes from there.
+- [**RePoE**](https://repoe-fork.github.io/). The map mods and map names in the Regex Generator's map search come from its game data export.
+- [**Siveran's Chromatic Calculator**](https://siveran.github.io/calc.html). The Socket Helper's odds are built on its colour formula, including the bit that handles a Chromatic Orb never giving you the same colours twice, and the bench costs come from it too.
+- [**poe.re**](https://github.com/veiset/poe.re) by veiset (it used to be called poe-vendor-string). The four linked-socket patterns in the vendor search are taken straight from it, under its AGPL-3.0 licence.
+- [**poe-stash-regex-search**](https://github.com/michaelschufi/poe-stash-regex-search) by michaelschufi. Its notes on how the stash search handles regex were really useful when I built the Regex Generator.
+- The [**Path of Exile Wiki**](https://www.poewiki.net/) and [**poedb**](https://poedb.tw/), which I used to double-check things like bench costs, socket recipes and chat commands while building the tools. Nothing from either ships with the app.
+- **VHPG PoE Regex Stash** (the site is offline now). I compared my socket searches against one of its examples.
+- [**Awakened PoE Trade**](https://github.com/SnosMe/awakened-poe-trade) by SnosMe and [**MercuryTrade**](https://github.com/Exslims/MercuryTrade) by Exslims. The rare price check adds up stats the same way Awakened PoE Trade does, and I looked at MercuryTrade's whisper templates to get the trade whisper format right. I've used both of these applications for years and they influenced me a lot when thinking about how to make the process of trade league faster, easier and more enjoyable.
+- [**Grinding Gear Games**](https://www.pathofexile.com/), for the game itself and the official trade site and its API
 
 A more in-depth version of what each project contributed is on the [credits page](https://uberexile.dubsky.dev/credits.html) of the website. Licences and data terms are in [docs/legal/third-party.md](docs/legal/third-party.md).
 
