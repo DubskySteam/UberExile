@@ -10,6 +10,7 @@ import { findFeature } from '../registry';
 import { SettingsPage } from '../settings/SettingsPage';
 import { UpdatePrompt } from '../update/UpdatePrompt';
 import { Sidebar } from './Sidebar';
+import { TitleBar } from './titlebar/TitleBar';
 
 function FeaturePage({ id }: { id: string }) {
   const game = useSettings((s) => s.settings.game);
@@ -59,14 +60,17 @@ function ActivePage() {
 export function MainShell() {
   return (
     <QueryClientProvider client={queryClient}>
-      <div className="flex h-screen overflow-hidden">
-        <Sidebar />
-        {/* Pages fit without scrolling (page-fit rule); the scroll is a small-window fallback.
-            min-w-0 keeps a wide page from pushing <main> past the window, where it would be cut. */}
-        <main className="min-w-0 flex-1 overflow-y-auto p-6">
-          <ActivePage />
-        </main>
-        <UpdatePrompt />
+      <div className="flex h-screen flex-col overflow-hidden">
+        <TitleBar />
+        <div className="flex min-h-0 flex-1">
+          <Sidebar />
+          {/* Pages fit without scrolling (page-fit rule); the scroll is a small-window fallback.
+              min-w-0 keeps a wide page from pushing <main> past the window, where it would be cut. */}
+          <main className="min-w-0 flex-1 overflow-y-auto p-6">
+            <ActivePage />
+          </main>
+          <UpdatePrompt />
+        </div>
       </div>
     </QueryClientProvider>
   );
