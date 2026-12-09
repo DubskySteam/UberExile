@@ -1,0 +1,1 @@
+- The main window has its own title bar in the style of the game, with gold ornaments and diamond buttons. It shows at a glance whether the game is running and in focus and whether the game log is being read.
