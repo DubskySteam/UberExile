@@ -1,1 +1,0 @@
-- Path of Exile 2: the app now follows which zone you are in, so the dashboard, the session tracker and Discord presence update as you travel. Opening and closing the world map no longer counts as a new visit.

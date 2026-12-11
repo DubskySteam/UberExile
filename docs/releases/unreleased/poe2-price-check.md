@@ -1,1 +1,0 @@
-- Path of Exile 2: the price check now searches the trade site for rare, magic and unique items and shows the cheapest listings in the currency they're listed in.
