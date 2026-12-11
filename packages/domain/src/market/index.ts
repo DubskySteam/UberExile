@@ -36,6 +36,7 @@ export {
 export { ninjaLeagueSlug, ninjaPageUrl } from './ninja/ninja-links';
 export {
   TRADE_POE1_PAGE_BASE,
+  TRADE_POE2_PAGE_BASE,
   TRADE_SITE_SUPPORT,
   type TradeSiteSupport,
 } from './trade-site/games';

@@ -4,16 +4,27 @@ import { tradeExchangeUrl, tradeQueryUrl } from './trade-links';
 import { tradeCategoryFor } from './trade-options';
 
 describe('trade site per game', () => {
-  it('supports item search and links for PoE1 only', () => {
-    expect(TRADE_SITE_SUPPORT.poe1).toMatchObject({ itemSearch: true });
-    expect(TRADE_SITE_SUPPORT.poe1.pageBase).not.toBeNull();
-    expect(TRADE_SITE_SUPPORT.poe2).toEqual({ pageBase: null, itemSearch: false });
+  it('supports item search and links for both games', () => {
+    expect(TRADE_SITE_SUPPORT.poe1).toMatchObject({ itemSearch: true, pageRealm: null });
+    expect(TRADE_SITE_SUPPORT.poe2).toMatchObject({ itemSearch: true, pageRealm: 'poe2' });
   });
 
-  it('builds no links or categories for PoE2', () => {
-    expect(tradeExchangeUrl('poe2', 'Standard', 'divine')).toBeNull();
-    expect(tradeQueryUrl('poe2', 'Standard', { query: {} })).toBeNull();
-    expect(tradeCategoryFor('poe2', 'Daggers')).toBeNull();
-    expect(tradeCategoryFor('poe1', 'Daggers')).not.toBeNull();
+  it('puts the realm into PoE2 page links only', () => {
+    expect(tradeExchangeUrl('poe2', 'Standard', 'divine')).toMatch(
+      /^https:\/\/www\.pathofexile\.com\/trade2\/exchange\/poe2\/Standard\?q=/,
+    );
+    expect(tradeQueryUrl('poe2', 'Standard', { query: {} })).toMatch(
+      /^https:\/\/www\.pathofexile\.com\/trade2\/search\/poe2\/Standard\?q=/,
+    );
+    expect(tradeQueryUrl('poe1', 'Standard', { query: {} })).toMatch(
+      /^https:\/\/www\.pathofexile\.com\/trade\/search\/Standard\?q=/,
+    );
+  });
+
+  it('maps item classes per game', () => {
+    expect(tradeCategoryFor('poe2', 'Crossbows')).toBe('weapon.crossbow');
+    expect(tradeCategoryFor('poe1', 'Crossbows')).toBeNull();
+    expect(tradeCategoryFor('poe2', 'Jewels')).toBe('jewel');
+    expect(tradeCategoryFor('poe1', 'Jewels')).toBe('jewel.base');
   });
 });

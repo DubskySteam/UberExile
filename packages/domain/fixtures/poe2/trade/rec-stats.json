@@ -1,0 +1,109 @@
+{
+  "result": [
+    {
+      "id": "explicit",
+      "label": "Explicit",
+      "entries": [
+        {
+          "id": "explicit.stat_3299347043",
+          "text": "# to maximum Life",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_328541901",
+          "text": "# to Intelligence",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_4080418644",
+          "text": "# to Strength",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_803737631",
+          "text": "# to Accuracy Rating",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_1509134228",
+          "text": "#% increased Physical Damage",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_691932474",
+          "text": "# to Accuracy Rating (Local)",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_2144192055",
+          "text": "# to Evasion Rating",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_3489782002",
+          "text": "# to maximum Energy Shield",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_737908626",
+          "text": "#% increased Critical Hit Chance for Spells",
+          "type": "explicit"
+        }
+      ]
+    },
+    {
+      "id": "implicit",
+      "label": "Implicit",
+      "entries": [
+        {
+          "id": "implicit.stat_1980802737",
+          "text": "Grenade Skills Fire an additional Projectile",
+          "type": "implicit"
+        }
+      ]
+    },
+    {
+      "id": "fractured",
+      "label": "Fractured",
+      "entries": [
+        {
+          "id": "fractured.stat_210067635",
+          "text": "#% increased Attack Speed (Local)",
+          "type": "fractured"
+        },
+        {
+          "id": "fractured.stat_681332047",
+          "text": "#% increased Attack Speed",
+          "type": "fractured"
+        }
+      ]
+    },
+    {
+      "id": "rune",
+      "label": "Augment",
+      "entries": [
+        {
+          "id": "rune.stat_3523867985",
+          "text": "#% increased Armour, Evasion and Energy Shield",
+          "type": "augment"
+        },
+        {
+          "id": "rune.stat_1509134228",
+          "text": "#% increased Physical Damage",
+          "type": "augment"
+        }
+      ]
+    },
+    {
+      "id": "desecrated",
+      "label": "Desecrated",
+      "entries": [
+        {
+          "id": "desecrated.stat_1940865751",
+          "text": "Adds # to # Physical Damage",
+          "type": "desecrated"
+        }
+      ]
+    }
+  ]
+}

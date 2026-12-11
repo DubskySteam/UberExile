@@ -26,7 +26,9 @@ export type ModifierSource =
   | 'fractured'
   | 'scourge'
   | 'crucible'
-  | 'rune';
+  | 'rune'
+  /** PoE2 desecrated mods: explicit mods with their own trade stat group. */
+  | 'desecrated';
 
 export interface ItemModifier {
   source: ModifierSource;

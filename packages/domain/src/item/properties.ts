@@ -25,7 +25,7 @@ function valueAfter(line: string, keyword: string): string | null {
   return line.startsWith(keyword) ? line.slice(keyword.length).trim() : null;
 }
 
-/** `R-R-B G` → [['R','R','B'],['G']]. Unknown colour tokens are dropped. PoE1 only; PoE2 rune sockets aren't parsed yet. */
+/** `R-R-B G` → [['R','R','B'],['G']]. Unknown colour tokens are dropped, so PoE2 rune sockets (`S S`) give null. */
 export function parseSockets(value: string): SocketGroup[] | null {
   const groups = value
     .split(/\s+/)
@@ -45,10 +45,10 @@ function readBlockRequirement(line: string, req: ItemRequirements): void {
   if (attr) req[attr] = value;
 }
 
-/** Compact line: `Requires Level 62, 180 Str, 40 Int` (optionally `Requires:`). */
+/** Compact line: `Requires Level 62, 180 Str, 40 Int` (optionally `Requires:`; PoE2 adds `(unmet)`). */
 function readCompactRequirements(value: string, req: ItemRequirements): void {
   for (const part of value.replace(/^:/, '').split(',')) {
-    const p = part.trim();
+    const p = part.replace(/\s*\(unmet\)/g, '').trim();
     const level = /^Level\s+(\d+)/.exec(p);
     if (level?.[1]) {
       req.level = Number(level[1]);

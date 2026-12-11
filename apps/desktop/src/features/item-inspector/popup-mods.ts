@@ -9,6 +9,8 @@ const SOURCE_TAG: Record<string, string> = {
   fractured: 'fractured',
   enchant: 'enchant',
   scourge: 'scourge',
+  desecrated: 'desecrated',
+  rune: 'augment',
 };
 
 /** A mod's tag: its source when not explicit, else its tier (advanced copy only). */

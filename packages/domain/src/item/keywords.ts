@@ -32,6 +32,9 @@ export const MOD_SOURCE_TAGS: [tag: string, source: ModifierSource][] = [
   ['(scourge)', 'scourge'],
   ['(crucible)', 'crucible'],
   ['(rune)', 'rune'],
+  // PoE2 (Likely, from other tools' real samples).
+  ['(added rune)', 'rune'],
+  ['(desecrated)', 'desecrated'],
 ];
 
 /** Lines that form flag-only sections. Only Corrupted/Mirrored/Unidentified are mapped to `flags` so far. */
