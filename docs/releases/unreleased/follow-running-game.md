@@ -1,0 +1,1 @@
+- The app now switches between Path of Exile 1 and 2 by itself when you start the other game, so the log, league and price check always match the game you're playing.

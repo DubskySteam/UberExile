@@ -22,6 +22,7 @@ export function GeneralSection() {
             </Button>
           ))}
         </div>
+        <p className="mt-2 text-xs text-muted">Switches by itself when you start the other game.</p>
       </Card>
 
       <Card title="Character">
