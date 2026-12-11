@@ -64,14 +64,13 @@ describe('tradeSearchUrl', () => {
     }
   });
 
-  it('gives null for rare/magic/normal, nameless uniques, PoE2 and empty leagues', () => {
+  it('gives null for rare/magic/normal, nameless uniques and empty leagues', () => {
     expect(
       tradeSearchUrl('poe1', 'Standard', item('Rare', 'Simple Robe', 'Doom Shell')),
     ).toBeNull();
     expect(tradeSearchUrl('poe1', 'Standard', item('Magic', 'Simple Robe'))).toBeNull();
     expect(tradeSearchUrl('poe1', 'Standard', item('Normal', 'Simple Robe'))).toBeNull();
     expect(tradeSearchUrl('poe1', 'Standard', item('Unique', 'Simple Robe'))).toBeNull();
-    expect(tradeSearchUrl('poe2', 'Standard', item('Currency', 'Divine Orb'))).toBeNull();
     expect(tradeSearchUrl('poe1', ' ', item('Currency', 'Divine Orb'))).toBeNull();
     expect(tradeSearchUrl('poe1', 'SSF Standard', item('Currency', 'Divine Orb'))).toBeNull();
     expect(tradeSearchUrl('poe1', 'Standard', item(null, 'Simple Robe'))).toBeNull();

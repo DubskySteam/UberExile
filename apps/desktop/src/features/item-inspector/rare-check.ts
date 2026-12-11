@@ -2,12 +2,13 @@
 // Per check or "Search" click: ONE search + ONE listings request, plus the cached stats and divine
 // rate, all through the shared rate-limited httpFetch. No game input.
 import type { GameId } from '@uberexile/domain';
-import type { ParsedItem } from '@uberexile/domain/item';
+import type { ItemRarity, ParsedItem } from '@uberexile/domain/item';
 import {
   buildTradeQuery,
   type ChaosRates,
   defaultTradeOptions,
   defaultTradeRows,
+  NINJA_SITES,
   ratesFor,
   summarizeListings,
   TradeError,
@@ -34,14 +35,29 @@ export interface RareDeps {
 }
 
 /**
- * Identified PoE1 rares are searched on trade; magic items too when their class has a trade
- * category (equipment, searched by category + mods; magic maps etc. stay on poe.ninja).
+ * Rarities always searched on trade. PoE2 uniques too: poe.ninja has no PoE2 unique prices.
+ */
+const TRADE_RARITIES: Readonly<Record<GameId, readonly ItemRarity[]>> = {
+  poe1: ['Rare'],
+  poe2: ['Rare', 'Unique'],
+};
+
+/**
+ * Identified rares (and PoE2 uniques) are searched on trade; magic items too when their class has
+ * a trade category (equipment, searched by category + mods; magic maps etc. stay on poe.ninja).
  */
 export const isTradeSearch = (item: ParsedItem): boolean =>
-  item.game === 'poe1' &&
   !item.flags.unidentified &&
-  (item.rarity === 'Rare' ||
+  item.rarity !== null &&
+  (TRADE_RARITIES[item.game].includes(item.rarity) ||
     (item.rarity === 'Magic' && tradeCategoryFor(item.game, item.itemClass) !== null));
+
+/**
+ * Uniques are found by name and base; their mod rows start unticked so the first search shows
+ * every copy, and the page can narrow by rolls.
+ */
+const startRows = (item: ParsedItem, rows: TradeFilterRow[]): TradeFilterRow[] =>
+  item.rarity === 'Unique' ? rows.map((r) => ({ ...r, enabled: false })) : rows;
 
 const ERROR_TEXT: Partial<Record<TradeError['kind'], string>> = {
   'rate-limited': 'The trade site asked us to slow down. Try again in a minute.',
@@ -74,7 +90,7 @@ export async function priceRare(
     if (refine) ({ rows, unmapped } = refine);
     else {
       const filters = tradeFiltersFor(item, await deps.stats(game));
-      rows = defaultTradeRows(filters);
+      rows = startRows(item, defaultTradeRows(filters));
       unmapped = filters.filter((f) => f.statId === null).map((f) => f.text);
     }
     const query = buildTradeQuery(item, rows, tradeQueryOptions(item, options));
@@ -92,22 +108,27 @@ export async function priceRare(
     const [search, rates] = await Promise.all([
       deps.search(game, league, query),
       // Without rates only listings in other currencies lose their chaos value; the search
-      // still counts.
-      deps.chaosRates(game, league).catch((e: unknown): ChaosRates => {
-        console.warn('rare check: no currency rates', e);
-        return { chaos: 1 };
-      }),
+      // still counts. Games without a rate source (PoE2, priced in exalted) get no summary:
+      // the cheapest listing is shown as listed.
+      NINJA_SITES[game]
+        ? deps.chaosRates(game, league).catch((e: unknown): ChaosRates => {
+            console.warn('rare check: no currency rates', e);
+            return { chaos: 1 };
+          })
+        : null,
     ]);
-    const divineChaos = rates.divine ?? null;
+    const divineChaos = rates?.divine ?? null;
     trade = { ...empty, total: search.total, divineChaos };
     const listings = await deps.listings(game, search);
-    trade = {
-      ...trade,
-      listings,
-      divineChaos,
-      rates: ratesFor(listings, rates),
-      summary: summarizeListings(listings, rates),
-    };
+    trade = rates
+      ? {
+          ...trade,
+          listings,
+          divineChaos,
+          rates: ratesFor(listings, rates),
+          summary: summarizeListings(listings, rates),
+        }
+      : { ...trade, listings, rates: {} };
   } catch (e) {
     return { ...head, status: 'error', message: errorText(e), trade };
   }

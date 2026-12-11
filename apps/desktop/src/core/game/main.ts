@@ -1,4 +1,6 @@
-// Main window only: the trade league per game, and starting and stopping the game.
+// Main window only: the trade league per game, following the running game, and starting and
+// stopping the game.
+export { type GameFollowDeps, gameToFollow, startGameFollow } from './follow';
 export {
   type GameButtonMode,
   gameButtonMode,

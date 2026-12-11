@@ -61,6 +61,7 @@ const MOD_GROUP: Record<ModifierSource, ModGroup> = {
   fractured: 'explicit',
   crucible: 'explicit',
   rune: 'explicit',
+  desecrated: 'explicit',
 };
 const GROUP_ORDER: readonly ModGroup[] = ['enchant', 'implicit', 'explicit'];
 

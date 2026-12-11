@@ -1,13 +1,22 @@
 // Dashboard hero: who, where and for how long, at one glance.
+import type { GameId } from '@uberexile/domain';
 import type { SessionState } from '@uberexile/domain/session';
 import { RotateCcw } from 'lucide-react';
-import { sessionStore } from '@/core/session/main';
-import { formatDuration } from '@/shared/lib/time';
+import { displayedCharacter, lastCharacterStore, sessionStore } from '@/core/session/main';
+import { formatAgo, formatDuration } from '@/shared/lib/time';
 import { Badge, Button } from '@/shared/ui';
 import { AREA_KIND_LABEL } from '../format';
 
-export function Hero({ session, now }: { session: SessionState; now: number }) {
-  const c = session.character;
+interface HeroProps {
+  session: SessionState;
+  game: GameId;
+  now: number;
+}
+
+export function Hero({ session, game, now }: HeroProps) {
+  const stored = lastCharacterStore.useStore((s) => s.value);
+  const shown = displayedCharacter(session, stored, game);
+  const c = shown?.character;
   const z = session.zone;
   const kind = z ? AREA_KIND_LABEL[z.kind] : null;
   return (
@@ -19,6 +28,15 @@ export function Hero({ session, now }: { session: SessionState; now: number }) {
               <span className="font-medium">{c.name}</span>
               {c.characterClass && <span className="text-muted"> · {c.characterClass}</span>}
               {c.level !== null && <span className="text-accent"> · Lv {c.level}</span>}
+              {shown?.seenAt != null && (
+                <span
+                  className="text-muted"
+                  title="From an earlier session; updates on the next level-up"
+                >
+                  {' '}
+                  · last seen {formatAgo(now - shown.seenAt)}
+                </span>
+              )}
             </>
           ) : (
             <span className="text-muted">Character not seen yet</span>

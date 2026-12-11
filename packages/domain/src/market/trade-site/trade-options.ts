@@ -11,7 +11,7 @@ import type { TradeQueryOptions } from './trade-search';
  * `weapon.staff`, ...) where the API has them, so a search never misses the item's own class.
  * `Thrusting One Hand Swords` → `weapon.rapier` is not confirmed yet.
  */
-const CATEGORY_BY_CLASS: Readonly<Record<string, string>> = {
+const POE1_CATEGORY_BY_CLASS: Readonly<Record<string, string>> = {
   'Body Armours': 'armour.chest',
   Boots: 'armour.boots',
   Gloves: 'armour.gloves',
@@ -46,10 +46,58 @@ const CATEGORY_BY_CLASS: Readonly<Record<string, string>> = {
   'Utility Flasks': 'flask',
 };
 
-/** Trade category id for an item class; null when unknown (maps, gems, currency, PoE2, ...). */
+/**
+ * PoE2 classes → the trade2 category ids (ids checked against `/data/filters`, class names against
+ * the game's item class list, both on 2026-12-11). An unknown class just leaves the category
+ * empty, and the search then narrows by base type instead.
+ */
+const POE2_CATEGORY_BY_CLASS: Readonly<Record<string, string>> = {
+  'Body Armours': 'armour.chest',
+  Boots: 'armour.boots',
+  Gloves: 'armour.gloves',
+  Helmets: 'armour.helmet',
+  Shields: 'armour.shield',
+  Bucklers: 'armour.buckler',
+  Foci: 'armour.focus',
+  Quivers: 'armour.quiver',
+  Rings: 'accessory.ring',
+  Amulets: 'accessory.amulet',
+  Belts: 'accessory.belt',
+  Bows: 'weapon.bow',
+  Crossbows: 'weapon.crossbow',
+  Claws: 'weapon.claw',
+  Daggers: 'weapon.dagger',
+  Wands: 'weapon.wand',
+  Sceptres: 'weapon.sceptre',
+  Staves: 'weapon.staff',
+  Quarterstaves: 'weapon.warstaff',
+  Spears: 'weapon.spear',
+  Flails: 'weapon.flail',
+  Talismans: 'weapon.talisman',
+  Traps: 'weapon.trap',
+  'One Hand Swords': 'weapon.onesword',
+  'Two Hand Swords': 'weapon.twosword',
+  'One Hand Axes': 'weapon.oneaxe',
+  'Two Hand Axes': 'weapon.twoaxe',
+  'One Hand Maces': 'weapon.onemace',
+  'Two Hand Maces': 'weapon.twomace',
+  'Fishing Rods': 'weapon.rod',
+  Jewels: 'jewel',
+  'Abyss Jewels': 'jewel',
+  'Life Flasks': 'flask.life',
+  'Mana Flasks': 'flask.mana',
+  Charms: 'flask.charm',
+};
+
+const CATEGORY_BY_CLASS: Readonly<Record<GameId, Readonly<Record<string, string>>>> = {
+  poe1: POE1_CATEGORY_BY_CLASS,
+  poe2: POE2_CATEGORY_BY_CLASS,
+};
+
+/** Trade category id for an item class; null when unknown (maps, gems, currency, ...). */
 export function tradeCategoryFor(game: GameId, itemClass: string | null): string | null {
   if (!TRADE_SITE_SUPPORT[game].itemSearch || !itemClass) return null;
-  return CATEGORY_BY_CLASS[itemClass] ?? null;
+  return CATEGORY_BY_CLASS[game][itemClass] ?? null;
 }
 
 /** What the refine panel edits besides the stat rows. */
@@ -68,13 +116,13 @@ export const baseTypeKnown = (item: ParsedItem): boolean => item.rarity !== 'Mag
 /**
  * Defaults: category + rarity + mods. Base, item level and level requirement start off (the mods
  * set the price) but are prefilled; without a known category the base stays on (else the search
- * would cover every item class).
+ * would cover every item class). Uniques always keep their base: name + base is the search.
  */
 export function defaultTradeOptions(item: ParsedItem): TradeSearchOptions {
   const category = tradeCategoryFor(item.game, item.itemClass);
   return {
     category,
-    matchBase: category === null && baseTypeKnown(item),
+    matchBase: (item.rarity === 'Unique' || category === null) && baseTypeKnown(item),
     ilvl: { enabled: false, min: item.itemLevel },
     reqLevel: { enabled: false, max: item.requirements.level ?? null },
   };

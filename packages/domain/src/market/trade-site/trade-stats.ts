@@ -53,7 +53,7 @@ export interface TradeStatFilter {
 const TOKEN = /#|\d+(?:\.\d+)?/g;
 const NUMBER = /\d+(?:\.\d+)?/g;
 
-/** Item mod source → stat groups to look in, in order. Crucible/rune trees have no text stats. */
+/** Item mod source → stat groups to look in, in order. Crucible trees have no text stats. */
 const GROUPS_BY_SOURCE: Record<ModifierSource, readonly string[]> = {
   explicit: ['explicit'],
   implicit: ['implicit'],
@@ -62,7 +62,9 @@ const GROUPS_BY_SOURCE: Record<ModifierSource, readonly string[]> = {
   enchant: ['enchant'],
   scourge: ['scourge'],
   crucible: [],
-  rune: [],
+  // PoE2 rune and soul core mods (trade group "Augment"); PoE1 has no such group.
+  rune: ['rune'],
+  desecrated: ['desecrated', 'explicit'],
 };
 
 /** Property labels that make `(Local)` stats apply (English client). */
@@ -80,7 +82,11 @@ const VARIANTS: [from: RegExp, to: string, factor: -1][] = [
   [/\bless\b/, 'more', -1],
 ];
 
-const keyOf = (group: string, text: string) => `${group}|${text.replace(TOKEN, '#')}`;
+/** Lookup key: every number as `#`; for games whose stat texts drop it, a `+` before a number too. */
+const keyOf = (game: GameId, group: string, text: string) => {
+  const key = text.replace(TOKEN, '#');
+  return `${group}|${TRADE_SITE_SUPPORT[game].statTextDropsPlus ? key.replace(/\+#/g, '#') : key}`;
+};
 
 /** Builds the lookup from a `/data/stats` response. Throws `TradeError('schema')` on a bad shape. */
 export function buildStatIndex(game: GameId, raw: unknown): TradeStatIndex {
@@ -95,7 +101,7 @@ export function buildStatIndex(game: GameId, raw: unknown): TradeStatIndex {
       const text = entry.text.trim();
       const slots = [...text.matchAll(TOKEN)].map((m) => (m[0] === '#' ? null : Number(m[0])));
       const stat: TradeStat = { id: entry.id, text, group: group.id, slots };
-      const key = keyOf(group.id, text);
+      const key = keyOf(game, group.id, text);
       const list = byKey.get(key);
       if (list) list.push(stat);
       else byKey.set(key, [stat]);
@@ -105,7 +111,7 @@ export function buildStatIndex(game: GameId, raw: unknown): TradeStatIndex {
   return { game, byKey, size };
 }
 
-/** GET `/data/stats` (≈2 MB, cache it for hours). PoE1 only so far. Throws `TradeError`. */
+/** GET `/data/stats` (≈2 MB, cache it for hours). Throws `TradeError`. */
 export async function fetchTradeStats(fetch: FetchLike, game: GameId): Promise<TradeStatIndex> {
   if (!TRADE_SITE_SUPPORT[game].itemSearch)
     throw new TradeError('unsupported-game', `trade stats for ${game} are not supported yet`);
@@ -130,7 +136,7 @@ interface Hit {
 /** Exact text lookup in one group; literal numbers must match too. */
 function lookup(index: TradeStatIndex, group: string, text: string): Hit | null {
   const numbers = [...text.matchAll(NUMBER)].map((m) => Number(m[0]));
-  for (const stat of index.byKey.get(keyOf(group, text)) ?? []) {
+  for (const stat of index.byKey.get(keyOf(index.game, group, text)) ?? []) {
     if (stat.slots.length !== numbers.length) continue;
     if (stat.slots.some((s, i) => s !== null && s !== numbers[i])) continue;
     return { stat, values: numbers.filter((_, i) => stat.slots[i] === null) };

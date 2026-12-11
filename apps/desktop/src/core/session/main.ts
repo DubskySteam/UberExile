@@ -1,3 +1,10 @@
-// Main window only: the session tracker and its synced store.
+// Main window only: the session tracker, its synced store and the last character per game.
+export {
+  displayedCharacter,
+  LAST_CHARACTER_FILE,
+  type LastCharacter,
+  type LastCharacters,
+  lastCharacterStore,
+} from './last-character';
 export { startSessionSync } from './start';
 export { type SessionDeps, sessionStore, startSessionTracking } from './tracker';

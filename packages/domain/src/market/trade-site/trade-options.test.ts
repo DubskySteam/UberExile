@@ -33,10 +33,10 @@ describe('tradeCategoryFor', () => {
     expect(tradeCategoryFor('poe1', 'Utility Flasks')).toBe('flask');
   });
 
-  it('returns null for unknown classes, no class and PoE2', () => {
+  it('returns null for unknown classes and no class', () => {
     expect(tradeCategoryFor('poe1', 'Maps')).toBeNull();
     expect(tradeCategoryFor('poe1', null)).toBeNull();
-    expect(tradeCategoryFor('poe2', 'Rings')).toBeNull();
+    expect(tradeCategoryFor('poe2', 'Waystones')).toBeNull();
   });
 });
 

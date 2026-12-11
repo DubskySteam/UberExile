@@ -146,3 +146,38 @@ describe('areaKind', () => {
     expect(areaKind('poe1', 'The Coast', '1_1_2')).toBe('other');
   });
 });
+
+describe('reduceSession with real PoE2 lines', () => {
+  const poe2 = { game: 'poe2' as const };
+  const events = readFixture('poe2', 'logs', 'rec-zones.txt')
+    .split('\n')
+    .flatMap((l) => parseLogEvent(l, 'poe2')?.event ?? []);
+
+  it('counts one visit per generated area, ignoring world-map and login repeats', () => {
+    const s = run(events, poe2);
+    expect(s.zone).toMatchObject({
+      name: 'Clearfell Encampment',
+      areaId: 'G1_town',
+      areaLevel: 15,
+      kind: 'town',
+    });
+    expect(s.recentZones.map((z) => [z.name, z.areaId])).toEqual([
+      ['The Ardura Caravan', 'G2_town'],
+      ['Clearfell Encampment', 'G1_town'],
+      ['The Riverbank', 'G1_1'],
+    ]);
+  });
+
+  it('still takes a repeated name as a new visit after a new generation', () => {
+    const s = run(
+      [gen('G1_1', 1, 1), enter('The Riverbank'), gen('G1_1', 2, 1), enter('The Riverbank')],
+      poe2,
+    );
+    expect(s.recentZones).toHaveLength(1);
+  });
+
+  it('keeps PoE1 behaviour: a repeated name without generation is a new visit', () => {
+    const s = run([enter('Highgate'), enter('Highgate')]);
+    expect(s.recentZones).toHaveLength(1);
+  });
+});

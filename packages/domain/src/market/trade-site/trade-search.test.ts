@@ -84,8 +84,12 @@ describe('buildTradeQuery', () => {
     expect(query.type).toBeUndefined();
   });
 
-  it('adds no rarity filter for uniques or unknown rarity (uniques are priced via poe.ninja)', () => {
-    expect(buildTradeQuery({ ...ring(), rarity: 'Unique' }, []).query.filters).toBeUndefined();
+  it('searches uniques by name, base and rarity; no rarity filter without a rarity', () => {
+    const unique = buildTradeQuery({ ...ring(), rarity: 'Unique', name: 'Bereks Grip' }, []);
+    expect(unique.query).toMatchObject({ name: 'Bereks Grip', type: ring().baseType });
+    expect(unique.query.filters).toEqual({
+      type_filters: { filters: { rarity: { option: 'unique' } } },
+    });
     expect(buildTradeQuery({ ...ring(), rarity: null }, []).query.filters).toBeUndefined();
     expect(buildTradeQuery({ ...ring(), rarity: 'Magic' }, []).query.filters).toEqual({
       type_filters: { filters: { rarity: { option: 'magic' } } },
@@ -102,7 +106,6 @@ describe('buildTradeQuery', () => {
   it('builds a trade page link from the same body', () => {
     const url = tradeQueryUrl('poe1', 'Standard', buildTradeQuery(ring(), []));
     expect(url?.startsWith('https://www.pathofexile.com/trade/search/Standard?q=')).toBe(true);
-    expect(tradeQueryUrl('poe2', 'Standard', {})).toBeNull();
     expect(tradeQueryUrl('poe1', 'SSF Standard', {})).toBeNull();
   });
 });
@@ -124,10 +127,6 @@ describe('searchTrade', () => {
   });
 
   it.each([
-    [
-      'unsupported-game',
-      () => searchTrade(fakeFetch(SEARCH), 'poe2', 'Standard', buildTradeQuery(ring(), [])),
-    ],
     [
       'schema',
       () => searchTrade(fakeFetch({ id: 1 }), 'poe1', 'Standard', buildTradeQuery(ring(), [])),
@@ -183,14 +182,11 @@ describe('fetchTradeListings', () => {
     expect(listing?.price).toBeNull();
   });
 
-  it('fails with a typed error on a bad response or PoE2', async () => {
+  it('fails with a typed error on a bad response', async () => {
     await expect(
       fetchTradeListings(fakeFetch({ result: 'x' }), 'poe1', search),
     ).rejects.toMatchObject({
       kind: 'schema',
-    });
-    await expect(fetchTradeListings(fakeFetch(FETCH), 'poe2', search)).rejects.toMatchObject({
-      kind: 'unsupported-game',
     });
   });
 });

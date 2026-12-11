@@ -44,6 +44,12 @@ export interface SessionState {
   pending: { areaId: string; level: number; seed: number } | null;
 }
 
+/**
+ * PoE2 logs the current zone's name again when the world map closes. Only a name that follows a
+ * new `area.generated` is a new visit there.
+ */
+const REPEATS_ZONE_ON_MAP_CLOSE: Readonly<Record<GameId, boolean>> = { poe1: false, poe2: true };
+
 /** Kept so the page can still list ~10 after hiding hideouts and towns. */
 export const MAX_RECENT_ZONES = 30;
 export const MAX_MAP_RUNS = 200;
@@ -83,6 +89,8 @@ export function reduceSession(
     case 'area.generated':
       return { ...s, pending: { areaId: event.areaId, level: event.level, seed: event.seed } };
     case 'area.entered':
+      if (REPEATS_ZONE_ON_MAP_CLOSE[opts.game] && !s.pending && s.zone?.name === event.area)
+        return s;
       return enterArea(s, event.area, now, opts.game);
     case 'character.level-up': {
       if (!isOwn(s, event.character, opts)) return s;

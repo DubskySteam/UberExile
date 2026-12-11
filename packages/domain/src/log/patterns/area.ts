@@ -1,14 +1,30 @@
 import type { LogPattern } from '../types';
 
-// ": You have entered Lioneye's Watch." English client only for now.
+// ": You have entered Lioneye's Watch." English client only for now. PoE2 never writes this line.
 const AREA_ENTERED_RE = /^: You have entered (.+)\.$/;
 
 export const areaEnteredPattern: LogPattern = {
   id: 'area-entered',
-  games: ['poe1', 'poe2'],
+  games: ['poe1'],
   match(message) {
     const area = AREA_ENTERED_RE.exec(message)?.[1];
     return area ? { type: 'area.entered', area } : null;
+  },
+};
+
+// PoE2 names the zone in a scene line instead: `[SCENE] Set Source [Clearfell Encampment]` (INFO),
+// checked against real logs. `(null)` and `(unknown)` are loading and login states, `Act 2` is the
+// world map being opened; none of them is a zone. Closing the world map repeats the current zone
+// name, which the session tracker ignores because no `Generating level` line came before it.
+const SCENE_SOURCE_RE = /^\[SCENE\] Set Source \[(.+)\]\s*$/;
+const NOT_A_ZONE_RE = /^(?:\(null\)|\(unknown\)|Act \d+)$/;
+
+export const areaScenePattern: LogPattern = {
+  id: 'area-scene',
+  games: ['poe2'],
+  match(message) {
+    const area = SCENE_SOURCE_RE.exec(message)?.[1];
+    return area && !NOT_A_ZONE_RE.test(area) ? { type: 'area.entered', area } : null;
   },
 };
 

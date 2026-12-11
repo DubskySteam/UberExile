@@ -222,7 +222,6 @@ describe('fetchTradeStats', () => {
   });
 
   it.each([
-    ['unsupported-game', () => fetchTradeStats(fakeFetch(STATS), 'poe2')],
     ['http', () => fetchTradeStats(fakeFetch({}, 503), 'poe1')],
     ['network', () => fetchTradeStats(fakeFetch(new Error('offline')), 'poe1')],
     ['rate-limited', () => fetchTradeStats(fakeFetch(new RateLimitedError(60_000)), 'poe1')],

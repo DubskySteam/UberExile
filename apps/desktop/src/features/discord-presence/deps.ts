@@ -2,7 +2,7 @@
 import { useGameWindow } from '@/core/game';
 import { getLeague, useLeagues } from '@/core/game/main';
 import { commands, errorMessage, events } from '@/core/ipc';
-import { sessionStore } from '@/core/session/main';
+import { displayedCharacter, lastCharacterStore, sessionStore } from '@/core/session/main';
 import { getFeatureSettings, subscribeFeatureSettings, useSettings } from '@/core/settings';
 import { discordPresenceOwner } from './settings';
 import type { PresenceDeps } from './store';
@@ -26,7 +26,13 @@ export const tauriPresenceDeps: PresenceDeps = {
     }
   },
   settings: () => getFeatureSettings(discordPresenceOwner),
-  session: () => sessionStore.getState(),
+  // Before a level-up this session, the character the log showed last time.
+  session: () => {
+    const s = sessionStore.getState();
+    const game = useSettings.getState().settings.game;
+    const shown = displayedCharacter(s, lastCharacterStore.useStore.getState().value, game);
+    return shown ? { ...s, character: shown.character } : s;
+  },
   gameRunning: () => useGameWindow.getState().state !== 'notRunning',
   league: (game) => getLeague(game) || null,
   subscribe(listener) {
@@ -36,6 +42,7 @@ export const tauriPresenceDeps: PresenceDeps = {
       useSettings.subscribe(listener),
       useLeagues.subscribe(listener),
       sessionStore.useStore.subscribe(listener),
+      lastCharacterStore.useStore.subscribe(listener),
     ];
     return () => {
       for (const off of offs) off();

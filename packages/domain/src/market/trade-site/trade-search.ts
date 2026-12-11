@@ -39,6 +39,8 @@ export interface TradeQueryOptions {
 }
 
 type MinMax = { min?: number; max?: number };
+/** `ilvl` sits here in PoE2 and in `misc_filters` in PoE1 (see TRADE_SITE_SUPPORT). */
+type TypeFilters = { rarity?: { option: string }; category?: { option: string }; ilvl?: MinMax };
 
 /**
  * Trade `status.option` ids (checked against `/data/filters` on 2026-12-04): `available` =
@@ -54,10 +56,12 @@ export const BUYABLE_STATUS: TradeStatus = 'available';
 export interface TradeQuery {
   query: {
     status: { option: TradeStatus };
+    /** Unique name; uniques are searched by name + base. */
+    name?: string;
     type?: string;
     stats: { type: 'and'; filters: { id: string; value?: { min?: number; max?: number } }[] }[];
     filters?: {
-      type_filters?: { filters: { rarity?: { option: string }; category?: { option: string } } };
+      type_filters?: { filters: TypeFilters };
       misc_filters?: { filters: { ilvl: MinMax } };
       req_filters?: { filters: { lvl: MinMax } };
     };
@@ -100,8 +104,9 @@ export interface TradePriceSummary {
   medianChaos: number | null;
 }
 
-/** Item rarity → trade `rarity` option; uniques are priced via poe.ninja, others unsupported. */
+/** Item rarity → trade `rarity` option. */
 const RARITY_OPTION: Partial<Record<ItemRarity, string>> = {
+  Unique: 'unique',
   Rare: 'rare',
   Magic: 'magic',
   Normal: 'normal',
@@ -149,14 +154,18 @@ export function buildTradeQuery(
     status: { option: opts.online === false ? 'any' : BUYABLE_STATUS },
     stats: [{ type: 'and', filters: stats }],
   };
+  if (item.rarity === 'Unique' && item.name) query.name = item.name;
   if (opts.matchBase !== false && item.rarity !== 'Magic' && item.baseType)
     query.type = item.baseType;
   const scope: NonNullable<TradeQuery['query']['filters']> = {};
-  const type: { rarity?: { option: string }; category?: { option: string } } = {};
+  const type: TypeFilters = {};
   if (rarity) type.rarity = { option: rarity };
   if (opts.category) type.category = { option: opts.category };
-  if (type.rarity || type.category) scope.type_filters = { filters: type };
-  if (finite(opts.ilvlMin)) scope.misc_filters = { filters: { ilvl: { min: opts.ilvlMin } } };
+  const ilvlInType = TRADE_SITE_SUPPORT[item.game].ilvlFilterGroup === 'type_filters';
+  if (finite(opts.ilvlMin) && ilvlInType) type.ilvl = { min: opts.ilvlMin };
+  if (Object.keys(type).length > 0) scope.type_filters = { filters: type };
+  if (finite(opts.ilvlMin) && !ilvlInType)
+    scope.misc_filters = { filters: { ilvl: { min: opts.ilvlMin } } };
   if (finite(opts.reqLevelMax)) scope.req_filters = { filters: { lvl: { max: opts.reqLevelMax } } };
   if (Object.keys(scope).length > 0) query.filters = scope;
   return { query, sort: { price: 'asc' } };
@@ -280,7 +289,12 @@ export type TradeFilterRow = Omit<TradeStatFilter, 'source'> &
 /** Default min = this share of the rolled value, so near-identical items are found too. */
 export const DEFAULT_MIN_FACTOR = 0.8;
 /** Sources enabled by default; implicits and enchants are shown but start unticked. */
-const DEFAULT_ENABLED: ReadonlySet<string> = new Set(['explicit', 'crafted', 'fractured']);
+const DEFAULT_ENABLED: ReadonlySet<string> = new Set([
+  'explicit',
+  'crafted',
+  'fractured',
+  'desecrated',
+]);
 
 /** Integer rolls stay integers; decimal rolls (leech 0.6 %) keep one decimal. */
 const scaledMin = (rolled: number) => {

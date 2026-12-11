@@ -1,0 +1,1 @@
+- The dashboard and Discord presence remember your last character for each game, so it shows right after starting the app instead of only after your next level-up.

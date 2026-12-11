@@ -2,7 +2,7 @@
 // Order comes from `after`, not from the position in this list.
 import { startAppFeatures } from '@/core/feature';
 import { startGameWindowTracking } from '@/core/game';
-import { startGameExeMemory, startLeagueSync } from '@/core/game/main';
+import { startGameExeMemory, startGameFollow, startLeagueSync } from '@/core/game/main';
 import { startHotkeys } from '@/core/hotkeys';
 import { startLogBus, startLogPathSync, startLogTailState } from '@/core/log';
 import { startHttpStatusSync, startNetMonitor } from '@/core/net/main';
@@ -43,9 +43,15 @@ export const MAIN_SERVICES: readonly BootService[] = [
   { id: 'net-monitor', after: S, start: startNetMonitor },
   { id: 'game-window', start: startGameWindowTracking },
   { id: 'game-exe', after: [...S, 'game-window'], start: startGameExeMemory },
+  // The selected game follows the running one; features, log and league react to the switch.
+  { id: 'game-follow', after: [...S, 'game-window'], start: () => startGameFollow() },
   { id: 'log-tail', start: startLogTailState },
   // Detecting the path starts tailing, so the bus and the tail state come first.
-  { id: 'log-path', after: [...S, 'game-window', 'log-bus', 'log-tail'], start: startLogPathSync },
+  {
+    id: 'log-path',
+    after: [...S, 'game-window', 'game-follow', 'log-bus', 'log-tail'],
+    start: startLogPathSync,
+  },
   { id: 'leagues', after: S, start: () => startLeagueSync() },
 
   { id: 'hotkeys', after: S, start: () => startHotkeys(FEATURES) },
@@ -72,6 +78,7 @@ export const MAIN_SERVICES: readonly BootService[] = [
       'hotkeys',
       'widget-catalog',
       'game-window',
+      'game-follow',
       'leagues',
     ],
     start: () => {

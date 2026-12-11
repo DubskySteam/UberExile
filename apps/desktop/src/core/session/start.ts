@@ -1,12 +1,13 @@
 // Main window only: the session tracker wired to settings and the log bus.
 import { onLogEvent } from '@/core/log';
 import { useSettings } from '@/core/settings';
-import { startSessionTracking } from './tracker';
+import { startLastCharacterMemory } from './last-character';
+import { sessionStore, startSessionTracking } from './tracker';
 
 /** Boot service: tracks the play session for the current game. Returns a disposer. */
 export function startSessionSync(): () => void {
   const settings = () => useSettings.getState().settings;
-  return startSessionTracking({
+  const stopTracking = startSessionTracking({
     getGame: () => settings().game,
     ownName: () => settings().characterName,
     onGameChange: (listener) =>
@@ -16,4 +17,14 @@ export function startSessionSync(): () => void {
     onLogEvent,
     now: Date.now,
   });
+  const stopMemory = startLastCharacterMemory({
+    game: () => settings().game,
+    session: () => sessionStore.useStore.getState(),
+    onSessionChange: (listener) => sessionStore.useStore.subscribe(listener),
+    now: Date.now,
+  });
+  return () => {
+    stopMemory();
+    stopTracking();
+  };
 }
