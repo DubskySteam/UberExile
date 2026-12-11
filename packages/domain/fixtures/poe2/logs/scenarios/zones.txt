@@ -1,0 +1,16 @@
+# sim-log scenario (synthetic, shaped like real PoE2 lines): campaign zones, the world map and a town.
+[SCENE] Set Source [(null)]
+[DEBUG] Generating level 1 area "G1_1" with seed 1425681286
+[SCENE] Set Source [The Riverbank]
+: Exile (Mercenary) is now level 2
+[SCENE] Set Source [Act 1]
+[SCENE] Set Source [(null)]
+[SCENE] Set Source [The Riverbank]
+[DEBUG] Generating level 15 area "G1_town" with seed 1
+[SCENE] Set Source [(null)]
+[SCENE] Set Source [Clearfell Encampment]
+[DEBUG] Generating level 2 area "G1_2" with seed 969855940
+[SCENE] Set Source [Clearfell]
+: Exile has been slain.
+[DEBUG] Generating level 15 area "G1_town" with seed 1
+[SCENE] Set Source [Clearfell Encampment]

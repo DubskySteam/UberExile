@@ -1,0 +1,37 @@
+2025/08/27 20:29:55 31094187 775aec31 [INFO Client 3200] [SCENE] Set Source [(unknown)]
+2025/08/27 20:29:55 31094234 99240e15 [DEBUG Client 3200] [SCENE] Height Map Texture: 525 x 3000
+2025/08/27 20:31:24 31183109 775aec31 [INFO Client 3200] [SCENE] Set Source [(null)]
+2025/08/27 20:31:24 31183171 91c6dab [INFO Client 3200] Connecting to instance server at 203.0.113.10:21360 
+2025/08/27 20:31:24 31183203 91c690b [DEBUG Client 3200] Connect time to instance server was 16ms
+2025/08/27 20:31:24 31183234 2caa1b17 [DEBUG Client 3200] Generating level 1 area "G1_1" with seed 1425681286
+2025/08/27 20:31:25 31184687 775aec31 [INFO Client 3200] [SCENE] Set Source [The Riverbank]
+2025/08/27 20:31:25 31184750 99240e15 [DEBUG Client 3200] [SCENE] Height Map Texture: 690 x 780
+2025/08/27 20:31:59 31218656 775aec31 [INFO Client 3200] [SCENE] Set Source [(unknown)]
+2025/08/27 20:31:59 31218734 99240e15 [DEBUG Client 3200] [SCENE] Height Map Texture: 690 x 780
+2025/08/27 20:34:08 31346921 775aec31 [INFO Client 3200] [SCENE] Set Source [The Riverbank]
+2025/08/27 20:34:08 31346984 99240e15 [DEBUG Client 3200] [SCENE] Height Map Texture: 690 x 780
+2025/08/27 20:39:06 31645015 775aec31 [INFO Client 3200] [SCENE] Set Source [Act 1]
+2025/08/27 20:39:06 31645062 99240e15 [DEBUG Client 3200] [SCENE] Height Map Texture: 705 x 465
+2025/08/27 20:39:10 31649343 775aec31 [INFO Client 3200] [SCENE] Set Source [(null)]
+2025/08/27 20:39:10 31649343 775aec31 [INFO Client 3200] [SCENE] Set Source [The Riverbank]
+2025/08/27 20:39:10 31649390 99240e15 [DEBUG Client 3200] [SCENE] Height Map Texture: 690 x 780
+2025/08/27 20:39:24 31662984 91c6dab [INFO Client 3200] Connecting to instance server at 203.0.113.20:21360 
+2025/08/27 20:39:24 31663015 91c690b [DEBUG Client 3200] Connect time to instance server was 31ms
+2025/08/27 20:39:24 31663046 2caa1b17 [DEBUG Client 3200] Generating level 15 area "G1_town" with seed 1
+2025/08/27 20:39:26 31664906 775aec31 [INFO Client 3200] [SCENE] Set Source [(null)]
+2025/08/27 20:39:26 31664937 775aec31 [INFO Client 3200] [SCENE] Set Source [Clearfell Encampment]
+2025/08/27 20:39:26 31664937 99240e15 [DEBUG Client 3200] [SCENE] Height Map Texture: 330 x 300
+2026/12/09 22:44:23 34133406 7fbd1225 [INFO Client 16808] [SCENE] Set Source [(null)]
+2026/12/09 22:44:23 34133437 91c6ce9 [INFO Client 16808] Connecting to instance server at 203.0.113.30:21360 
+2026/12/09 22:44:23 34133468 91c63eb [DEBUG Client 16808] Connect time to instance server was 31ms
+2026/12/09 22:44:23 34133515 2caa22f9 [DEBUG Client 16808] Generating level 32 area "G2_town" with seed 1
+2026/12/09 22:44:24 34134937 7fbd1225 [INFO Client 16808] [SCENE] Set Source [The Ardura Caravan]
+2026/12/09 22:45:17 34187281 4cba6a95 [INFO Client 16808] [LOADING SCREEN] (The Ardura Caravan) Duration = 53.836 seconds
+2026/12/09 22:46:31 34261328 7fbd1225 [INFO Client 16808] [SCENE] Set Source [Act 2]
+2026/12/09 22:46:35 34265953 7fbd1225 [INFO Client 16808] [SCENE] Set Source [Act 1]
+2026/12/09 22:46:39 34269828 91c6ce9 [INFO Client 16808] Connecting to instance server at 203.0.113.40:21360 
+2026/12/09 22:46:39 34269937 91c63eb [DEBUG Client 16808] Connect time to instance server was 15ms
+2026/12/09 22:46:39 34270046 2caa22f9 [DEBUG Client 16808] Generating level 15 area "G1_town" with seed 1
+2026/12/09 22:46:40 34270437 7fbd1225 [INFO Client 16808] [SCENE] Set Source [(null)]
+2026/12/09 22:46:40 34270437 7fbd1225 [INFO Client 16808] [SCENE] Set Source [Clearfell Encampment]
+2026/12/09 22:46:59 34289796 4cba6a95 [INFO Client 16808] [LOADING SCREEN] (Clearfell Encampment) Duration = 19.9779 seconds
