@@ -42,7 +42,7 @@ export function DashboardPage() {
   const data = trackerData(session, history, game, league, now);
   return (
     <div className="@container flex min-h-0 flex-1 flex-col gap-4">
-      <Hero session={session} now={now} />
+      <Hero session={session} game={game} now={now} />
       <Numbers session={session} data={data} now={now} />
       <div className="grid min-h-0 flex-1 grid-cols-[3fr_2fr] grid-rows-[minmax(0,1fr)] gap-4">
         <MapTracker data={data} league={league} />
