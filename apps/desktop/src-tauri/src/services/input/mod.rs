@@ -97,6 +97,21 @@ impl GameInput {
     }
 }
 
+/// Waits (bounded) until the key of the hotkey that started this input is up. Sending input
+/// releases the hotkey's modifiers; a key still held would then auto-repeat into the game as a
+/// plain key. Input started by a click finds nothing held and goes on at once.
+#[cfg(windows)]
+fn wait_for_hotkey_release(app: &AppHandle) {
+    use crate::services::held_keys::{POLL_INTERVAL, RELEASE_TIMEOUT, wait_until_released};
+
+    let released = wait_until_released(RELEASE_TIMEOUT, POLL_INTERVAL, || {
+        crate::services::hotkeys::key_held(app)
+    });
+    if !released {
+        log::info!("input: hotkey key still held after {RELEASE_TIMEOUT:?}, sending anyway");
+    }
+}
+
 #[cfg(windows)]
 fn clip_err(e: tauri_plugin_clipboard_manager::Error) -> AppError {
     AppError::Io(format!("clipboard: {e}"))
@@ -120,6 +135,7 @@ pub fn send_chat(
         // command text, which then stays in the clipboard; clearing would not bring it back.
         let saved = clipboard.read_text().ok();
         clipboard.write_text(text).map_err(clip_err)?;
+        wait_for_hotkey_release(app);
         let result = win32::focus_and_paste(&target);
         std::thread::sleep(RESTORE_DELAY);
         match saved {

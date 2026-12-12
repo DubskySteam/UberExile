@@ -4,6 +4,7 @@ pub mod aspect_lock;
 pub mod discord_rpc;
 pub mod game_process;
 pub mod game_window;
+pub mod held_keys;
 pub mod hotkeys;
 pub mod input;
 pub mod log_path;

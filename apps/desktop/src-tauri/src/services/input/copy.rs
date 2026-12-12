@@ -88,6 +88,7 @@ pub fn copy_item(
         }
         let clipboard = app.clipboard();
         let saved = clipboard.read_text().ok();
+        super::wait_for_hotkey_release(app);
         let start_seq = win32::clipboard_sequence();
         win32::press_copy(advanced)?;
         let text = wait_for_new_text(
