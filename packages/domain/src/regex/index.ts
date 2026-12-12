@@ -8,12 +8,13 @@ export {
   type PatternIssue,
   type TermOp,
 } from './custom';
+export { MAP_ITEM_TEXT } from './map-item-text';
 export {
   buildMapSearch,
   containingMods,
-  MAP_ITEM_TEXT,
   MAP_MOD_SETS,
   MAP_MODS,
+  MAP_QUANTITY_FILTER,
   type MapMod,
   type MapModSet,
   type MapSearch,
@@ -36,6 +37,7 @@ export {
 export {
   buildVendorSearch,
   gemLevels,
+  HAS_LINKED_SOCKETS,
   linkedColours,
   linkedSockets,
   movementSpeed,

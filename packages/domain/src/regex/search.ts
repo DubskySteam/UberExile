@@ -1,14 +1,14 @@
 import type { GameId } from '../game';
 
 // In-game search box regex helpers. The syntax rules come from community tools and testing;
-// the PoE2 character limit isn't confirmed.
+// the PoE2 character limit isn't confirmed in game yet.
 
 /**
  * Max characters the in-game search box accepts (quotes count).
- * PoE1: 250, checked in game on 2026-11-21. PoE2: 50 or 250 (reports differ), so we keep to
- * the lower one.
+ * PoE1: 250, checked in game on 2026-11-21. PoE2: 250 since patch 0.5.0, whose notes raised
+ * "the maximum character limit of search textboxes" from 48 to 250 (not checked in game yet).
  */
-export const SEARCH_MAX_LENGTH: Record<GameId, number> = { poe1: 250, poe2: 50 };
+export const SEARCH_MAX_LENGTH: Record<GameId, number> = { poe1: 250, poe2: 250 };
 
 export interface SearchTerm {
   /**

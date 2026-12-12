@@ -1,0 +1,1 @@
+- Path of Exile 2: the Regex Generator works for the second game. Pick waystone and tablet mods to want or avoid, and search vendors for movement speed and skill levels.

@@ -7,9 +7,12 @@ import { anyOf, type BuiltSearch, buildSearch, type SearchTerm } from './search'
 // Line formats follow the item clipboard text (`Sockets: R-G-B B`), mod text comes from RePoE.
 // Whether the game matches per line, and whether it supports `\w`, hasn't been checked yet.
 
+/** Whether the game's items have linked, coloured sockets (PoE2 items have neither). */
+export const HAS_LINKED_SOCKETS: Record<GameId, boolean> = { poe1: true, poe2: false };
+
 function assertSockets(game: GameId): void {
   // Programmer error: the UI must not offer socket builders where sockets have no colours/links.
-  if (game !== 'poe1') throw new Error(`${game} has no linked coloured sockets`);
+  if (!HAS_LINKED_SOCKETS[game]) throw new Error(`${game} has no linked coloured sockets`);
 }
 
 /**
@@ -60,15 +63,15 @@ export function linkedColours(colours: string, game: GameId): SearchTerm {
  * `N% increased Movement Speed` with N >= min (1-99). `i\w+ mov` skips
  * "increased Damage with Movement Skills"; it also matches the conditional variants
  * ("... if you haven't been Hit Recently"), minion movement speed and (rare false hit)
- * "increased Movement Skill Mana Cost". PoE1 mod text; PoE2 assumed the same (unverified).
+ * "increased Movement Skill Mana Cost". PoE2 1.0 items use the same wording (game data export).
  */
 export function movementSpeed(min: number, _game: GameId): SearchTerm {
   return { pattern: `${atLeast(min, { digit: '\\d', maxDigits: 2 })}% i\\w+ mov` };
 }
 
 /**
- * `+N to Level of ... Gems` (socketed or "all X Skill Gems") with N >= min (1-9).
- * PoE1 mod text; PoE2 assumed the same (unverified).
+ * `+N to Level of ... Gems` (socketed or "all X Skill Gems") with N >= min (1-9). PoE2 1.0
+ * items read `+N to Level of all Spell Skills` and the like, which `to le` matches too.
  */
 export function gemLevels(min: number, _game: GameId): SearchTerm {
   return { pattern: `\\+${atLeast(min, { maxDigits: 1 })} to le` };

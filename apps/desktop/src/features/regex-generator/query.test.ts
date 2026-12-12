@@ -30,13 +30,35 @@ describe('buildQuery', () => {
     expect(v.query).toBe('');
   });
 
-  it('turns builder errors into an error instead of throwing', () => {
-    const poe2 = buildQuery({ tab: 'maps', state: maps }, 'poe2');
-    expect(poe2).toMatchObject({ query: '', error: expect.stringMatching(/poe2/i) });
-    const v = buildQuery({ tab: 'vendor', state: { ...vendor, links: 2 } }, 'poe1');
-    expect(v).toMatchObject({ query: '', error: null });
-    const bad = buildQuery({ tab: 'vendor', state: { ...vendor, links: 3 } }, 'poe2');
-    expect(bad.error).toMatch(/poe2/);
+  it('builds PoE2 waystone queries with the PoE2 limit', () => {
+    const w = buildQuery(
+      { tab: 'maps', state: { ...maps, set: 'waystone', avoid: ['MapPlayerMaximumResists'] } },
+      'poe2',
+    );
+    expect(w).toMatchObject({ query: '"!m p"', max: 250, error: null });
+    const t = buildQuery(
+      { tab: 'maps', state: { ...maps, set: 'tablet', want: ['MapAdditionalShrine'] } },
+      'poe2',
+    );
+    expect(t).toMatchObject({ error: null, unmatched: [] });
+    expect(t.query).not.toBe('');
+  });
+
+  it('starts PoE1 map selections over on waystones and ignores what PoE2 lacks', () => {
+    const fromPoe1 = { ...maps, avoid: ['MapHexproofMapWorlds'], minQuantity: 70 };
+    expect(buildQuery({ tab: 'maps', state: fromPoe1 }, 'poe2')).toMatchObject({
+      query: '',
+      error: null,
+    });
+    const sockets = { ...vendor, links: 4, colours: 'rgb', movementSpeed: 25 };
+    const v = buildQuery({ tab: 'vendor', state: sockets }, 'poe2');
+    // Movement speed only: the links and colours are dropped.
+    expect(v).toMatchObject({ query: '"([3-9]\\d|2[5-9])% i\\w+ mov"', error: null });
+    const w = buildQuery(
+      { tab: 'maps', state: { ...maps, set: 'waystone', minQuantity: 70 } },
+      'poe2',
+    );
+    expect(w).toMatchObject({ query: '', error: null });
   });
 
   it('builds custom terms, flags them above the limit and counts broken terms', () => {

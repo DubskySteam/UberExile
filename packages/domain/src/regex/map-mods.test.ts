@@ -1,10 +1,10 @@
 import { describe, expect, it } from 'vitest';
 import { NotImplementedError } from '../errors';
-import poe2Data from './data/poe2-waystone-mods.json';
+import poe2Data from './data/poe2-map-mods.json';
+import { MAP_ITEM_TEXT } from './map-item-text';
 import {
   buildMapSearch,
   containingMods,
-  MAP_ITEM_TEXT,
   MAP_MODS,
   type MapMod,
   type MapModSet,
@@ -165,7 +165,6 @@ describe('buildMapSearch', () => {
 
 describe('PoE2 waystone data', () => {
   const mods = MAP_MODS.waystone;
-  const fragments = mapModFragments('waystone');
 
   it('has the 1.0 prefixes and suffixes with reward lines split off', () => {
     expect(mods.filter((m) => m.kind === 'prefix')).toHaveLength(14);
@@ -183,11 +182,60 @@ describe('PoE2 waystone data', () => {
   });
 });
 
-describe.each<MapModSet>(['map', 'uber', 'waystone'])('item text (%s)', (set) => {
+describe('PoE2 tablet data', () => {
+  const mods = MAP_MODS.tablet;
+  const fragments = mapModFragments('tablet');
+
+  it('has the 1.0 mods of every tablet type in one set', () => {
+    expect(mods.filter((m) => m.kind === 'prefix')).toHaveLength(13);
+    expect(mods.filter((m) => m.kind === 'suffix')).toHaveLength(73);
+    const has = (text: string) => mods.some((m) => m.lines.some((l) => l.includes(text)));
+    for (const type of ['Breach', 'Expedition', 'Delirium', 'Ritual', 'Map Bosses', 'Abyss']) {
+      expect(has(type), type).toBe(true);
+    }
+    // Weighted 0 on every tablet: never rolls.
+    expect(mods.map((m) => m.id)).not.toContain('TowerRareAdditionalModChance');
+    for (const m of mods) expect(m.lines.join('\n')).not.toMatch(/[[\]()]|\d/);
+  });
+
+  it('has no fragment only for lines that sit inside a longer one', () => {
+    // "Monsters have #% increased Effectiveness" is part of the Abyss line, and "Azmeri Spirit"
+    // of "Azmeri Spirits": no substring tells them apart.
+    const none = [...fragments].filter(([, f]) => f === null).map(([id]) => id);
+    expect(none.sort()).toEqual(['MapAdditionalAzmeriWisp', 'MapMonsterEffectiveness']);
+  });
+
+  it('keeps fragments unique across tablet types', () => {
+    // A Breach search must not light up a Ritual tablet in the same stash.
+    for (const [id, fragment] of fragments) {
+      if (fragment === null) continue;
+      const hits = mods.filter((m) => m.lines.some((l) => lineMatches(fragment, l)));
+      const containing = containingMods(mods.find((m) => m.id === id) as MapMod, mods);
+      expect(hits.length, `${id}: ${fragment}`).toBe(1 + containing.length);
+    }
+  });
+
+  it('guards tablet names and implicit lines', () => {
+    const text = MAP_ITEM_TEXT.tablet;
+    expect(text).toEqual(expect.arrayContaining(['Breach Tablet', '# uses remaining']));
+    expect(text).toContain('Adds an Otherworldy Breach to a Map');
+  });
+
+  it('builds a tablet search', () => {
+    const shrine = mods.find((m) => m.lines[0] === 'Map contains an additional Shrine');
+    expect(shrine).toBeDefined();
+    const s = buildMapSearch({ set: 'tablet', want: [shrine?.id ?? ''] }, 'poe2');
+    expect(s.query).not.toBe('');
+    expect(s.unmatched).toEqual([]);
+  });
+});
+
+describe.each<MapModSet>(['map', 'uber', 'waystone', 'tablet'])('item text (%s)', (set) => {
   it('is never matched by a fragment', () => {
     for (const [id, fragment] of mapModFragments(set)) {
+      if (fragment === null) continue;
       for (const line of MAP_ITEM_TEXT[set]) {
-        expect(lineMatches(fragment ?? '', line), `${id}: ${line}`).toBe(false);
+        expect(lineMatches(fragment, line), `${id}: ${line}`).toBe(false);
       }
     }
   });

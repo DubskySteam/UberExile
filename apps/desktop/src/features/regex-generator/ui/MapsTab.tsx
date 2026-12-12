@@ -1,7 +1,9 @@
-import { POE1_MAP_MODS } from '@uberexile/domain/regex';
+import type { GameId } from '@uberexile/domain';
+import { MAP_MOD_SETS, MAP_MODS, MAP_QUANTITY_FILTER } from '@uberexile/domain/regex';
 import { Search } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import { Button, Input, Segmented } from '@/shared/ui';
+import { MAP_SET_LABEL } from '../map-sets';
 import { clampInt, modMark, toggleChip, toggleModMark } from '../selection';
 import type { MapsState } from '../settings';
 import { MapModRow } from './MapModRow';
@@ -13,14 +15,17 @@ export function modLabel(lines: readonly string[]): string {
 const QUANTITY_CHIPS = [50, 70, 80, 90, 100, 120] as const;
 
 export function MapsTab({
+  game,
   state,
   onChange,
 }: {
+  game: GameId;
   state: MapsState;
   onChange: (next: MapsState) => void;
 }) {
   const [filter, setFilter] = useState('');
-  const mods = POE1_MAP_MODS[state.set];
+  const mods = MAP_MODS[state.set];
+  const sets = MAP_MOD_SETS[game];
   const shown = useMemo(() => {
     const f = filter.trim().toLowerCase();
     return f ? mods.filter((m) => modLabel(m.lines).toLowerCase().includes(f)) : mods;
@@ -28,15 +33,14 @@ export function MapsTab({
   return (
     <div className="flex min-h-0 flex-1 flex-col gap-2">
       <div className="flex shrink-0 flex-wrap items-center gap-x-4 gap-y-2 text-sm">
-        <Segmented
-          aria-label="Map tier"
-          value={state.set}
-          onChange={(set) => onChange({ ...state, set, avoid: [], want: [] })}
-          options={[
-            { value: 'map', label: 'Tier 1-16' },
-            { value: 'uber', label: 'Tier 17' },
-          ]}
-        />
+        {sets.length > 1 && (
+          <Segmented
+            aria-label="Item type"
+            value={state.set}
+            onChange={(set) => onChange({ ...state, set, avoid: [], want: [] })}
+            options={sets.map((set) => ({ value: set, label: MAP_SET_LABEL[set] }))}
+          />
+        )}
         <span className="flex items-center gap-2">
           <span className="text-muted">Wanted mods:</span>
           <Segmented
@@ -49,30 +53,36 @@ export function MapsTab({
             ]}
           />
         </span>
-        <span className="flex flex-wrap items-center gap-1">
-          <span className="mr-1 text-muted">Quantity ≥</span>
-          {QUANTITY_CHIPS.map((q) => (
-            <Button
-              key={q}
-              variant={state.minQuantity === q ? 'primary' : 'ghost'}
-              aria-pressed={state.minQuantity === q}
-              className="px-2 py-1"
-              onClick={() => onChange({ ...state, minQuantity: toggleChip(state.minQuantity, q) })}
-            >
-              {q}%
-            </Button>
-          ))}
-          <Input
-            width="w-20"
-            type="number"
-            min={0}
-            max={999}
-            aria-label="Custom minimum quantity"
-            value={state.minQuantity || ''}
-            placeholder="other"
-            onChange={(e) => onChange({ ...state, minQuantity: clampInt(e.target.value, 0, 999) })}
-          />
-        </span>
+        {MAP_QUANTITY_FILTER[game] && (
+          <span className="flex flex-wrap items-center gap-1">
+            <span className="mr-1 text-muted">Quantity ≥</span>
+            {QUANTITY_CHIPS.map((q) => (
+              <Button
+                key={q}
+                variant={state.minQuantity === q ? 'primary' : 'ghost'}
+                aria-pressed={state.minQuantity === q}
+                className="px-2 py-1"
+                onClick={() =>
+                  onChange({ ...state, minQuantity: toggleChip(state.minQuantity, q) })
+                }
+              >
+                {q}%
+              </Button>
+            ))}
+            <Input
+              width="w-20"
+              type="number"
+              min={0}
+              max={999}
+              aria-label="Custom minimum quantity"
+              value={state.minQuantity || ''}
+              placeholder="other"
+              onChange={(e) =>
+                onChange({ ...state, minQuantity: clampInt(e.target.value, 0, 999) })
+              }
+            />
+          </span>
+        )}
       </div>
 
       <div className="flex shrink-0 gap-2">
