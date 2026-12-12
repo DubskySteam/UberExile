@@ -1,8 +1,11 @@
 import { describe, expect, it } from 'vitest';
 import { NotImplementedError } from '../errors';
+import poe2Data from './data/poe2-waystone-mods.json';
 import {
   buildMapSearch,
   containingMods,
+  MAP_ITEM_TEXT,
+  MAP_MODS,
   type MapMod,
   type MapModSet,
   mapModFragments,
@@ -17,8 +20,8 @@ const lineMatches = (fragment: string, line: string) =>
 const modMatches = (fragment: string, mod: MapMod) =>
   mod.lines.some((l) => lineMatches(fragment, l));
 
-describe.each<MapModSet>(['map', 'uber'])('map mod fragments (%s)', (set) => {
-  const mods = POE1_MAP_MODS[set];
+describe.each<MapModSet>(['map', 'uber', 'waystone'])('map mod fragments (%s)', (set) => {
+  const mods = MAP_MODS[set];
   const fragments = mapModFragments(set);
 
   it('has data with unique ids', () => {
@@ -150,7 +153,42 @@ describe('buildMapSearch', () => {
     expect(r.length).toBe(r.query.length);
   });
 
-  it('has no PoE2 map mod data yet', () => {
-    expect(() => buildMapSearch({}, 'poe2')).toThrow(NotImplementedError);
+  it('searches PoE2 waystones by their own mods, without quantity thresholds yet', () => {
+    const r = buildMapSearch({ avoid: ['MapPlayerMaximumResists'] }, 'poe2');
+    const fragment = mapModFragments('waystone').get('MapPlayerMaximumResists');
+    expect(r.query).toBe(`"!${fragment}"`);
+    expect(() => buildMapSearch({ minQuantity: 50 }, 'poe2')).toThrow(NotImplementedError);
+    expect(() => buildMapSearch({ set: 'map' }, 'poe2')).toThrow(/not a poe2 set/);
+    expect(() => buildMapSearch({ set: 'waystone' }, 'poe1')).toThrow(/not a poe1 set/);
+  });
+});
+
+describe('PoE2 waystone data', () => {
+  const mods = MAP_MODS.waystone;
+  const fragments = mapModFragments('waystone');
+
+  it('has the 1.0 prefixes and suffixes with reward lines split off', () => {
+    expect(mods.filter((m) => m.kind === 'prefix')).toHaveLength(14);
+    expect(mods.filter((m) => m.kind === 'suffix')).toHaveLength(18);
+    expect(poe2Data.rewardLines).toContain('#% more Waystones found in Area');
+    for (const m of mods) expect(m.lines.join('\n')).not.toMatch(/found in (this )?Area|[[\]]/);
+  });
+
+  it('guards reward lines, waystone names and headers', () => {
+    const text = MAP_ITEM_TEXT.waystone;
+    for (const line of [...poe2Data.rewardLines, ...poe2Data.waystoneNames]) {
+      expect(text).toContain(line);
+    }
+    expect(text).toEqual(expect.arrayContaining(['Waystone Drop Chance: #%', 'Item Rarity: #%']));
+  });
+});
+
+describe.each<MapModSet>(['map', 'uber', 'waystone'])('item text (%s)', (set) => {
+  it('is never matched by a fragment', () => {
+    for (const [id, fragment] of mapModFragments(set)) {
+      for (const line of MAP_ITEM_TEXT[set]) {
+        expect(lineMatches(fragment ?? '', line), `${id}: ${line}`).toBe(false);
+      }
+    }
   });
 });

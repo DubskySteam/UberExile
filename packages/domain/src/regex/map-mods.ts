@@ -1,12 +1,15 @@
 import { NotImplementedError } from '../errors';
 import type { GameId } from '../game';
 import data from './data/poe1-map-mods.json';
+import poe2Data from './data/poe2-waystone-mods.json';
 import { atLeast } from './numbers';
 import { anyOf, type BuiltSearch, buildSearch, type SearchTerm } from './search';
 
-// Map mod search strings. Data: data/poe1-map-mods.json (gen: `pnpm gen:map-mods`).
+// Map mod search strings. Data: data/poe1-map-mods.json and data/poe2-waystone-mods.json
+// (gen: `pnpm gen:map-mods <export> [--game poe2]`).
 
-export type MapModSet = 'map' | 'uber';
+export type Poe1MapModSet = 'map' | 'uber';
+export type MapModSet = Poe1MapModSet | 'waystone';
 
 export interface MapMod {
   id: string;
@@ -15,16 +18,27 @@ export interface MapMod {
   lines: string[];
 }
 
-export const POE1_MAP_MODS: Record<MapModSet, readonly MapMod[]> = data.sets as Record<
-  MapModSet,
+export const POE1_MAP_MODS: Record<Poe1MapModSet, readonly MapMod[]> = data.sets as Record<
+  Poe1MapModSet,
   MapMod[]
 >;
+
+export const MAP_MODS: Record<MapModSet, readonly MapMod[]> = {
+  ...POE1_MAP_MODS,
+  waystone: poe2Data.sets.waystone as MapMod[],
+};
+
+/** The sets each game's items roll from; the first is the default. */
+export const MAP_MOD_SETS: Record<GameId, readonly MapModSet[]> = {
+  poe1: ['map', 'uber'],
+  poe2: ['waystone'],
+};
 
 /**
  * Text that can also appear on a map item and must never be matched by a fragment:
  * reward lines and map names. Whether header properties can match hasn't been checked yet.
  */
-const MAP_ITEM_TEXT: readonly string[] = [
+const POE1_ITEM_TEXT: readonly string[] = [
   ...data.rewardLines,
   ...data.mapNames,
   'Map Tier: #',
@@ -42,6 +56,42 @@ const MAP_ITEM_TEXT: readonly string[] = [
   'Unidentified',
   'Travel to this Map by using it in a personal Map Device. Maps can only be used once.',
 ];
+
+/**
+ * The same for waystones: their reward lines and names, and header lines as community search
+ * guides match them (`Waystone Drop Chance:`, `Item Rarity:`); the exact header set is not
+ * checked against a real copy yet, so it errs on the side of more text.
+ */
+const POE2_WAYSTONE_TEXT: readonly string[] = [
+  ...poe2Data.rewardLines,
+  ...poe2Data.waystoneNames,
+  'Waystone Tier: #',
+  'Waystone Drop Chance: #%',
+  'Item Rarity: #%',
+  'Monster Pack Size: #%',
+  'Monster Effectiveness: #%',
+  'Magic Monsters: #%',
+  'Rare Monsters: #%',
+  'Revives Available: #',
+  'Item Level: #',
+  'Item Class: Waystones',
+  'Rarity: Normal',
+  'Rarity: Magic',
+  'Rarity: Rare',
+  'Rarity: Unique',
+  'Corrupted',
+  'Unidentified',
+  // The description and rare name lines are not known yet: assume they may hold either.
+  ',',
+  "'",
+];
+
+/** Per set: text on the item besides its mods, which no fragment may match. */
+export const MAP_ITEM_TEXT: Record<MapModSet, readonly string[]> = {
+  map: POE1_ITEM_TEXT,
+  uber: POE1_ITEM_TEXT,
+  waystone: POE2_WAYSTONE_TEXT,
+};
 
 /**
  * Characters a fragment may use: letters, space, `'` and `,`. No regex specials and no digits
@@ -148,8 +198,8 @@ const fragmentCache = new Map<MapModSet, Map<string, string | null>>();
 export function mapModFragments(set: MapModSet): ReadonlyMap<string, string | null> {
   let cached = fragmentCache.get(set);
   if (!cached) {
-    const mods = POE1_MAP_MODS[set];
-    cached = new Map(mods.map((m) => [m.id, shortestUniqueFragment(m, mods, MAP_ITEM_TEXT)]));
+    const mods = MAP_MODS[set];
+    cached = new Map(mods.map((m) => [m.id, shortestUniqueFragment(m, mods, MAP_ITEM_TEXT[set])]));
     fragmentCache.set(set, cached);
   }
   return cached;
@@ -157,7 +207,7 @@ export function mapModFragments(set: MapModSet): ReadonlyMap<string, string | nu
 
 /** Per mod id: ids of other mods its fragment also matches (see `containingMods`). */
 export function mapModOverlaps(set: MapModSet): ReadonlyMap<string, readonly string[]> {
-  const mods = POE1_MAP_MODS[set];
+  const mods = MAP_MODS[set];
   return new Map(mods.map((m) => [m.id, containingMods(m, mods).map((c) => c.id)]));
 }
 
@@ -171,7 +221,7 @@ export interface MapSearchOptions {
   /** Mod ids the map should have: `all` (default) = every one (AND), `any` = at least one (OR). */
   want?: readonly string[];
   wantMode?: 'any' | 'all';
-  /** Minimum Item Quantity in percent. */
+  /** Minimum Item Quantity in percent (PoE1 maps only). */
   minQuantity?: number;
 }
 
@@ -184,8 +234,13 @@ export interface MapSearch extends BuiltSearch {
 
 /** Builds a map search: `"!a|b" "c|d" "tity: \+(...)%"`. */
 export function buildMapSearch(opts: MapSearchOptions, game: GameId): MapSearch {
-  if (game !== 'poe1') throw new NotImplementedError('PoE2 map mod search');
-  const set = opts.set ?? 'map';
+  const sets = MAP_MOD_SETS[game];
+  const set = opts.set ?? sets[0] ?? 'map';
+  if (!sets.includes(set)) throw new Error(`map mod set ${set} is not a ${game} set`);
+  const wantsQuantity = opts.minQuantity !== undefined && opts.minQuantity > 0;
+  if (wantsQuantity && game !== 'poe1') {
+    throw new NotImplementedError('PoE2 waystone thresholds');
+  }
   const fragments = mapModFragments(set);
   const overlaps = mapModOverlaps(set);
   const selected = new Set([...(opts.avoid ?? []), ...(opts.want ?? [])]);
@@ -208,8 +263,8 @@ export function buildMapSearch(opts: MapSearchOptions, game: GameId): MapSearch 
   if (opts.wantMode === 'any') {
     if (want.length > 0) terms.push({ pattern: anyOf(want) });
   } else terms.push(...want.map((pattern) => ({ pattern })));
-  if (opts.minQuantity !== undefined && opts.minQuantity > 0) {
-    terms.push({ pattern: `${QUANTITY_PREFIX}${atLeast(opts.minQuantity)}%` });
+  if (wantsQuantity) {
+    terms.push({ pattern: `${QUANTITY_PREFIX}${atLeast(opts.minQuantity ?? 0)}%` });
   }
   return { ...buildSearch(terms, game), unmatched, alsoMatches: [...alsoMatches] };
 }
