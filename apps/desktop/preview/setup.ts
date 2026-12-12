@@ -58,4 +58,4 @@ Object.assign(window, {
   },
 });
 
-console.info(`[preview] scenario "${scenarioName}" (?scenario=live|fresh|showcase&page=<id>)`);
+console.info(`[preview] scenario "${scenarioName}" (?scenario=live|fresh|showcase|poe2&page=<id>)`);

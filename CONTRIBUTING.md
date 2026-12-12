@@ -47,9 +47,9 @@ pnpm install
 pnpm dev
 ```
 
-For UI work you don't need Rust or the game: `pnpm preview` serves the main window at <http://localhost:1430> in your browser, with the desktop side faked. `?scenario=fresh` shows a first start instead of a running game, and `?page=trade-manager` (or any tool id, `settings`) opens that page directly.
+For UI work you don't need Rust or the game: `pnpm preview` serves the main window at <http://localhost:1430> in your browser, with the desktop side faked. `?scenario=fresh` shows a first start instead of a running game, `?scenario=poe2` a running Path of Exile 2, and `?page=trade-manager` (or any tool id, `settings`) opens that page directly.
 
-Pages have to fit a 1280×720 window without scrolling. `pnpm test:pages` checks that for every page in both scenarios (CI runs it too) and saves a screenshot of each to `apps/desktop/test-results/pages/`. The first run needs a browser: `pnpm -F @uberexile/desktop exec playwright install chromium`.
+Pages have to fit a 1280×720 window without scrolling. `pnpm test:pages` checks that for every page in every scenario (CI runs it too) and saves a screenshot of each to `apps/desktop/test-results/pages/`. The first run needs a browser: `pnpm -F @uberexile/desktop exec playwright install chromium`.
 
 ## Testing without the game
 
