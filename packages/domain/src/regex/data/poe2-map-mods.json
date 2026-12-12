@@ -1,0 +1,685 @@
+{
+  "source": "RePoE fork export (https://repoe-fork.github.io/) mods.min.json + base_items.min.json",
+  "gameVersion": "1.0.0.2.4",
+  "generated": "2026-12-12",
+  "note": "Numbers replaced by #. Reward lines removed from mods and listed in rewardLines.",
+  "sets": {
+    "waystone": [
+      {
+        "id": "MapMonsterAccuracy",
+        "kind": "prefix",
+        "lines": ["Monsters have #% increased Accuracy Rating"]
+      },
+      {
+        "id": "MapMonsterArmourBreak",
+        "kind": "prefix",
+        "lines": ["Monsters Break Armour equal to #% of Physical Damage dealt"]
+      },
+      {
+        "id": "MapMonsterArmoured",
+        "kind": "suffix",
+        "lines": ["Monsters are Armoured"]
+      },
+      {
+        "id": "MapMonsterBleeding",
+        "kind": "prefix",
+        "lines": ["Monsters have #% chance to inflict Bleeding on Hit"]
+      },
+      {
+        "id": "MapMonsterCritIncrease",
+        "kind": "prefix",
+        "lines": [
+          "Monsters have #% increased Critical Hit Chance",
+          "Monsters have #% Critical Damage Bonus"
+        ]
+      },
+      {
+        "id": "MapMonsterDamageAsChaos",
+        "kind": "prefix",
+        "lines": ["Monsters deal #% of Damage as Extra Chaos"]
+      },
+      {
+        "id": "MapMonsterDamageAsCold",
+        "kind": "prefix",
+        "lines": ["Monsters deal #% of Damage as Extra Cold"]
+      },
+      {
+        "id": "MapMonsterDamageAsFire",
+        "kind": "prefix",
+        "lines": ["Monsters deal #% of Damage as Extra Fire"]
+      },
+      {
+        "id": "MapMonsterDamageAsLightning",
+        "kind": "prefix",
+        "lines": ["Monsters deal #% of Damage as Extra Lightning"]
+      },
+      {
+        "id": "MapMonsterDamageIncrease",
+        "kind": "prefix",
+        "lines": ["#% increased Monster Damage"]
+      },
+      {
+        "id": "MapMonsterElementAilmentChance",
+        "kind": "suffix",
+        "lines": ["Monster have #% increased Elemental Ailment Application"]
+      },
+      {
+        "id": "MapMonsterElementalResistances",
+        "kind": "suffix",
+        "lines": ["#% Monster Elemental Resistances"]
+      },
+      {
+        "id": "MapMonsterEnergyShield",
+        "kind": "suffix",
+        "lines": ["Monsters gain #% of maximum Life as Extra maximum Energy Shield"]
+      },
+      {
+        "id": "MapMonsterEvasive",
+        "kind": "suffix",
+        "lines": ["Monsters are Evasive"]
+      },
+      {
+        "id": "MapMonsterLifeIncrease",
+        "kind": "prefix",
+        "lines": ["#% more Monster Life"]
+      },
+      {
+        "id": "MapMonsterPoisoning",
+        "kind": "prefix",
+        "lines": ["Monsters have #% chance to Poison on Hit"]
+      },
+      {
+        "id": "MapMonstersBaseSelfCriticalMultiplier",
+        "kind": "suffix",
+        "lines": ["Monsters take #% reduced Extra Damage from Critical Hits"]
+      },
+      {
+        "id": "MapMonstersCurseEffectOnSelf",
+        "kind": "suffix",
+        "lines": ["#% less effect of Curses on Monsters"]
+      },
+      {
+        "id": "MapMonstersElementalPenetration",
+        "kind": "prefix",
+        "lines": ["Monster Damage Penetrates #% Elemental Resistances"]
+      },
+      {
+        "id": "MapMonsterSpeedIncrease",
+        "kind": "prefix",
+        "lines": ["Monsters have #% increased Attack, Cast and Movement Speed"]
+      },
+      {
+        "id": "MapMonsterStunAilmentThreshold",
+        "kind": "suffix",
+        "lines": [
+          "Monsters have #% increased Stun Threshold",
+          "Monsters have #% increased Ailment Threshold"
+        ]
+      },
+      {
+        "id": "MapMonsterStunBuildup",
+        "kind": "prefix",
+        "lines": ["Monsters have #% increased Stun Buildup"]
+      },
+      {
+        "id": "MapPlayerCooldownRecovery",
+        "kind": "suffix",
+        "lines": ["Players have #% less Cooldown Recovery Rate"]
+      },
+      {
+        "id": "MapPlayerElementalWeakness",
+        "kind": "suffix",
+        "lines": ["Players are periodically Cursed with Elemental Weakness"]
+      },
+      {
+        "id": "MapPlayerEnfeeble",
+        "kind": "suffix",
+        "lines": ["Players are periodically Cursed with Enfeeble"]
+      },
+      {
+        "id": "MapPlayerFlaskChargeGain",
+        "kind": "suffix",
+        "lines": ["Players gain #% reduced Flask Charges"]
+      },
+      {
+        "id": "MapPlayerMaximumResists",
+        "kind": "suffix",
+        "lines": ["#% maximum Player Resistances"]
+      },
+      {
+        "id": "MapPlayerRecoveryRate",
+        "kind": "suffix",
+        "lines": ["Players have #% less Recovery Rate of Life and Energy Shield"]
+      },
+      {
+        "id": "MapPlayerTemporalChains",
+        "kind": "suffix",
+        "lines": ["Players are periodically Cursed with Temporal Chains"]
+      },
+      {
+        "id": "MapSpreadBurningGround",
+        "kind": "suffix",
+        "lines": ["Area has patches of Ignited Ground"]
+      },
+      {
+        "id": "MapSpreadChilledGround",
+        "kind": "suffix",
+        "lines": ["Area has patches of Chilled Ground"]
+      },
+      {
+        "id": "MapSpreadShockedGround",
+        "kind": "suffix",
+        "lines": ["Area has patches of Shocked Ground"]
+      }
+    ],
+    "tablet": [
+      {
+        "id": "Abyss4AdditionalChance",
+        "kind": "suffix",
+        "lines": ["Map has #% chance to contain four additional Abysses"]
+      },
+      {
+        "id": "AbyssAdditionalChance",
+        "kind": "suffix",
+        "lines": ["Map contains an additional Abyss"]
+      },
+      {
+        "id": "AbyssDepthsChance",
+        "kind": "suffix",
+        "lines": ["Abysses in Map have #% increased chance to lead to an Abyssal Depths"]
+      },
+      {
+        "id": "AbyssEffectivenessPerChasm",
+        "kind": "suffix",
+        "lines": ["Abyssal Monsters have #% increased Effectiveness for each closed Pit, up to #%"]
+      },
+      {
+        "id": "AbyssExtraModifiers",
+        "kind": "suffix",
+        "lines": ["#% increased chance for Abyssal monsters in Map to have Abyssal Modifiers"]
+      },
+      {
+        "id": "AbyssExtraTickets",
+        "kind": "suffix",
+        "lines": ["#% increased chance for Desecrated Currency from Abysses in Map"]
+      },
+      {
+        "id": "AbyssIncreasedRewards",
+        "kind": "suffix",
+        "lines": ["Abyss Pits in Map are twice as likely to have Rewards"]
+      },
+      {
+        "id": "AbyssMonsterIncrease",
+        "kind": "suffix",
+        "lines": ["Abysses in Map spawn #% increased Monsters"]
+      },
+      {
+        "id": "AbyssRareMonsterIncrease",
+        "kind": "suffix",
+        "lines": ["# additional Rare Monsters are spawned from Abysses in Map"]
+      },
+      {
+        "id": "BreachAdditionalRares",
+        "kind": "suffix",
+        "lines": ["Unstable Breaches in Map spawn # additional Rare Monsters when Stabilised"]
+      },
+      {
+        "id": "BreachBossChance",
+        "kind": "suffix",
+        "lines": [
+          "Unstable Breaches in Map have #% increased chance to contain Vruun, Marshal of Xesht"
+        ]
+      },
+      {
+        "id": "BreachHivebloodQuantity",
+        "kind": "suffix",
+        "lines": ["#% increased Quantity of Hiveblood found in Map"]
+      },
+      {
+        "id": "BreachMonsterQuantity",
+        "kind": "suffix",
+        "lines": ["Breaches in Map have #% increased Pack Size"]
+      },
+      {
+        "id": "BreachRareMonsterPotency",
+        "kind": "suffix",
+        "lines": ["#% increased Effectiveness of Rare Breach Monsters in Map"]
+      },
+      {
+        "id": "BreachWombgiftLevelChance",
+        "kind": "suffix",
+        "lines": ["Wombgifts have #% chance to drop one Level higher in Map"]
+      },
+      {
+        "id": "BreachWombgiftQuantity",
+        "kind": "suffix",
+        "lines": ["#% increased Quantity of Wombgifts found in Map"]
+      },
+      {
+        "id": "DeliriumAdditionalShardsChance",
+        "kind": "suffix",
+        "lines": ["Delirium Fog in Map spawns #% increased Mirror Shards"]
+      },
+      {
+        "id": "DeliriumBossChance",
+        "kind": "suffix",
+        "lines": ["Delirium Encounters in Map are #% more likely to spawn Unique Bosses"]
+      },
+      {
+        "id": "DeliriumDifficultyIncrease",
+        "kind": "suffix",
+        "lines": ["Delirium Fog in Map applies #% increased Deliriousness to Players"]
+      },
+      {
+        "id": "DeliriumDoodadsIncrease",
+        "kind": "suffix",
+        "lines": ["Delirium Fog in Map spawns #% increased Fracturing Mirrors"]
+      },
+      {
+        "id": "DeliriumFogDissipationDelayNew",
+        "kind": "suffix",
+        "lines": ["Delirium Fog in Map lasts # additional seconds before dissipating"]
+      },
+      {
+        "id": "DeliriumFogPersistence",
+        "kind": "suffix",
+        "lines": ["Delirium Fog in Map dissipates #% slower"]
+      },
+      {
+        "id": "DeliriumMonsterSplinterIncrease",
+        "kind": "suffix",
+        "lines": ["#% increased Stack size of Simulacrum Splinters found in Map"]
+      },
+      {
+        "id": "DeliriumPackSizeIncrease",
+        "kind": "suffix",
+        "lines": ["Delirium Monsters in Map have #% increased Pack Size"]
+      },
+      {
+        "id": "DeliriumRareMonsterPause",
+        "kind": "suffix",
+        "lines": ["Slaying Rare Monsters in Map pauses the Delirium Mirror Timer for # seconds"]
+      },
+      {
+        "id": "Expedition2RunicModPassoverChance",
+        "kind": "suffix",
+        "lines": ["Verisium Remnants have #% chance to add an additional Runic Modifier in Map"]
+      },
+      {
+        "id": "ExpeditionAdditionalSentinels",
+        "kind": "suffix",
+        "lines": ["Expeditions contain # Additional Verisium Sentries in Map"]
+      },
+      {
+        "id": "ExpeditionBuriedStrongboxes",
+        "kind": "suffix",
+        "lines": ["Expeditions contain # buried Strongboxes in Map"]
+      },
+      {
+        "id": "ExpeditionChanceForTwinnedElites",
+        "kind": "suffix",
+        "lines": ["Expeditions have #% Surpassing chance to Duplicate Runic Monsters in Map"]
+      },
+      {
+        "id": "ExpeditionChanceForVerisiumRemnant",
+        "kind": "suffix",
+        "lines": ["Expeditions have #% Surpassing chance to contain an additional Verisium Remnant"]
+      },
+      {
+        "id": "ExpeditionExplosionRadius",
+        "kind": "suffix",
+        "lines": ["#% increased Expedition Explosive Area of Effect in Map"]
+      },
+      {
+        "id": "ExpeditionFrozenBosses",
+        "kind": "suffix",
+        "lines": ["Expeditions contain # Additional Boss encased in ice in Map"]
+      },
+      {
+        "id": "ExpeditionIncreasedMonsterRarity",
+        "kind": "suffix",
+        "lines": ["#% increased Expedition Monster Rarity in Map"]
+      },
+      {
+        "id": "ExpeditionIncreasedVerisium",
+        "kind": "suffix",
+        "lines": ["Monsters from Verisium Remnants drop #% increased Verisium"]
+      },
+      {
+        "id": "ExpeditionLogbookIncrease",
+        "kind": "suffix",
+        "lines": ["#% increased Quantity of Expedition Logbooks dropped by Runic Monsters in Map"]
+      },
+      {
+        "id": "ExpeditionRunicMonsters",
+        "kind": "suffix",
+        "lines": ["Map contains #% increased number of Runic Monster Markers"]
+      },
+      {
+        "id": "ExpeditionUnearthedRares",
+        "kind": "suffix",
+        "lines": ["The first # unearthed Runic Monsters will be Rare Monsters in Map"]
+      },
+      {
+        "id": "ExpeditionVaalRemnants",
+        "kind": "suffix",
+        "lines": ["Expeditions contain # Vaal Relics in Map"]
+      },
+      {
+        "id": "IncursionBossChance",
+        "kind": "suffix",
+        "lines": ["#% chance to add a Vaal Beacon Unique Monster to the Map"]
+      },
+      {
+        "id": "IncursionExtraPacks",
+        "kind": "suffix",
+        "lines": ["# extra pack of Monsters around Vaal Beacons in Map"]
+      },
+      {
+        "id": "IncursionExtraPacksChance",
+        "kind": "suffix",
+        "lines": ["#% chance for an extra packs of Monsters around Vaal Beacons in Map"]
+      },
+      {
+        "id": "IncursionPackSize",
+        "kind": "suffix",
+        "lines": ["#% increased Pack Size for Monsters around Vaal Beacons in Map"]
+      },
+      {
+        "id": "IncursionRareChestChance",
+        "kind": "suffix",
+        "lines": ["#% increased chance Vaal Beacon Chests are Rare in Map"]
+      },
+      {
+        "id": "IncursionSecondaryEncounters",
+        "kind": "suffix",
+        "lines": ["#% increased chance Vaal Beacons summon additional Monsters in Map"]
+      },
+      {
+        "id": "IncursionTokenChance",
+        "kind": "suffix",
+        "lines": ["#% chance to gain an additional Crystal from Vaal Beacons in Map"]
+      },
+      {
+        "id": "MapAdditionalAzmeriWisp",
+        "kind": "prefix",
+        "lines": ["Map contains # additional Azmeri Spirit"]
+      },
+      {
+        "id": "MapAdditionalEssence",
+        "kind": "prefix",
+        "lines": ["Map contains an additional Essence"]
+      },
+      {
+        "id": "MapAdditionalEssenceChance",
+        "kind": "suffix",
+        "lines": ["Map has #% increased chance to contain Essences"]
+      },
+      {
+        "id": "MapAdditionalExile",
+        "kind": "prefix",
+        "lines": ["Map is inhabited by # additional Rogue Exile"]
+      },
+      {
+        "id": "MapAdditionalExileChance",
+        "kind": "suffix",
+        "lines": ["Map has #% increased chance to contain Rogue Exiles"]
+      },
+      {
+        "id": "MapAdditionalModifier",
+        "kind": "suffix",
+        "lines": ["Map has # additional random Modifier"]
+      },
+      {
+        "id": "MapAdditionalShrine",
+        "kind": "suffix",
+        "lines": ["Map contains an additional Shrine"]
+      },
+      {
+        "id": "MapAdditionalShrineChance",
+        "kind": "suffix",
+        "lines": ["Map has #% increased chance to contain Shrines"]
+      },
+      {
+        "id": "MapAdditionalSpiritChance",
+        "kind": "suffix",
+        "lines": ["Map has #% increased chance to contain Azmeri Spirits"]
+      },
+      {
+        "id": "MapAdditionalStoneCircle",
+        "kind": "prefix",
+        "lines": ["Map contains an additional Summoning Circle"]
+      },
+      {
+        "id": "MapAdditionalStrongbox",
+        "kind": "suffix",
+        "lines": ["Map contains an additional Strongbox"]
+      },
+      {
+        "id": "MapAdditionalStrongboxChance",
+        "kind": "suffix",
+        "lines": ["Map has #% increased chance to contain Strongboxes"]
+      },
+      {
+        "id": "MapAdditionalUniqueMonsterModifier",
+        "kind": "suffix",
+        "lines": ["Unique Monsters have # additional Rare Modifier"]
+      },
+      {
+        "id": "MapBossAdditionalEssence",
+        "kind": "suffix",
+        "lines": ["Map contains # additional Essences"]
+      },
+      {
+        "id": "MapBossAdditionalShrine",
+        "kind": "suffix",
+        "lines": ["Map contains # additional Shrines"]
+      },
+      {
+        "id": "MapBossAdditionalSpirit",
+        "kind": "suffix",
+        "lines": ["Map contains # additional Azmeri Spirits"]
+      },
+      {
+        "id": "MapBossAdditionalStrongbox",
+        "kind": "suffix",
+        "lines": ["Map contains # additional Strongboxes"]
+      },
+      {
+        "id": "MapBossExperience",
+        "kind": "suffix",
+        "lines": ["Map Bosses grant #% increased Experience"]
+      },
+      {
+        "id": "MapBossQuantity",
+        "kind": "suffix",
+        "lines": ["#% increased Quantity of Items dropped by Map Bosses"]
+      },
+      {
+        "id": "MapBossRarity",
+        "kind": "suffix",
+        "lines": ["#% increased Rarity of Items dropped by Map Bosses"]
+      },
+      {
+        "id": "MapBossWaystoneChance",
+        "kind": "suffix",
+        "lines": ["#% increased Quantity of Waystones dropped by Map Bosses"]
+      },
+      {
+        "id": "MapDroppedGoldIncrease",
+        "kind": "prefix",
+        "lines": ["#% increased Gold found in Map"]
+      },
+      {
+        "id": "MapDroppedItemRarityIncrease",
+        "kind": "prefix",
+        "lines": ["#% increased Rarity of Items found in Map"]
+      },
+      {
+        "id": "MapDroppedMapsIncrease",
+        "kind": "suffix",
+        "lines": ["#% increased Quantity of Waystones found in Map"]
+      },
+      {
+        "id": "MapExperienceGainIncrease",
+        "kind": "prefix",
+        "lines": ["#% increased Experience gain in Map"]
+      },
+      {
+        "id": "MapMagicPackIncrease",
+        "kind": "prefix",
+        "lines": ["Map has #% increased Magic Monsters"]
+      },
+      {
+        "id": "MapMonsterEffectiveness",
+        "kind": "prefix",
+        "lines": ["Monsters have #% increased Effectiveness"]
+      },
+      {
+        "id": "MapMonsterRarityIncrease",
+        "kind": "prefix",
+        "lines": ["Map has #% increased Monster Rarity"]
+      },
+      {
+        "id": "MapPackSizeIncrease",
+        "kind": "prefix",
+        "lines": ["#% increased Pack Size in Map"]
+      },
+      {
+        "id": "MapRareChestCount",
+        "kind": "prefix",
+        "lines": ["Map contains # additional Rare Chests"]
+      },
+      {
+        "id": "MapRarePackIncrease",
+        "kind": "prefix",
+        "lines": ["Map has #% increased number of Rare Monsters"]
+      },
+      {
+        "id": "MapStoneCircleChance",
+        "kind": "suffix",
+        "lines": ["Map has #% increased chance to contain a Summoning Circle"]
+      },
+      {
+        "id": "RitualAdditionalReroll",
+        "kind": "suffix",
+        "lines": ["Ritual Altars in Map allow rerolling Favours # additional times"]
+      },
+      {
+        "id": "RitualChanceForNoCost",
+        "kind": "suffix",
+        "lines": ["Favours Rerolled at Ritual Altars in Map have #% chance to cost no Tribute"]
+      },
+      {
+        "id": "RitualDeferCostIncrease",
+        "kind": "suffix",
+        "lines": ["Deferring Favours at Ritual Altars in Map costs #% reduced Tribute"]
+      },
+      {
+        "id": "RitualDeferSpeed",
+        "kind": "suffix",
+        "lines": ["Favours Deferred at Ritual Altars in Map reappear #% sooner"]
+      },
+      {
+        "id": "RitualMagicMonsters",
+        "kind": "suffix",
+        "lines": ["Revived Monsters from Ritual Altars in Map have #% increased chance to be Rare"]
+      },
+      {
+        "id": "RitualOmenChance",
+        "kind": "suffix",
+        "lines": ["Ritual Favours in Map have #% increased chance to be Omens"]
+      },
+      {
+        "id": "RitualRareMonsters",
+        "kind": "suffix",
+        "lines": ["Revived Monsters from Ritual Altars in Map have #% increased chance to be Magic"]
+      },
+      {
+        "id": "RitualRerollCostIncrease",
+        "kind": "suffix",
+        "lines": ["Rerolling Favours at Ritual Altars in Map costs #% reduced Tribute"]
+      },
+      {
+        "id": "RitualTributeIncrease",
+        "kind": "suffix",
+        "lines": ["Monsters Sacrificed at Ritual Altars in Map grant #% increased Tribute"]
+      }
+    ]
+  },
+  "rewardLines": [
+    "#% more Magic and Rare Monsters",
+    "#% more Pack size",
+    "#% more Rarity of Items found in this Area",
+    "#% more Waystones found in Area",
+    "Monsters have #% more Effectiveness",
+    "Rare Monsters have #% more chance of Monster Modifiers"
+  ],
+  "waystoneNames": [
+    "Waystone (Tier 1)",
+    "Waystone (Tier 10)",
+    "Waystone (Tier 11)",
+    "Waystone (Tier 12)",
+    "Waystone (Tier 13)",
+    "Waystone (Tier 14)",
+    "Waystone (Tier 15)",
+    "Waystone (Tier 16)",
+    "Waystone (Tier 2)",
+    "Waystone (Tier 3)",
+    "Waystone (Tier 4)",
+    "Waystone (Tier 5)",
+    "Waystone (Tier 6)",
+    "Waystone (Tier 7)",
+    "Waystone (Tier 8)",
+    "Waystone (Tier 9)"
+  ],
+  "tabletNames": [
+    "Abyss Tablet",
+    "Breach Tablet",
+    "Delirium Tablet",
+    "Expedition Tablet",
+    "Irradiated Tablet",
+    "Overseer Tablet",
+    "Ritual Tablet",
+    "Temple Tablet"
+  ],
+  "tabletImplicits": [
+    "# use remaining",
+    "# uses remaining",
+    "#% increased Effect of Expedition Remnants in Map",
+    "#% increased Quantity of Breach Splinters dropped by Breach Monsters in Map",
+    "#% increased Quantity of Items found in Map",
+    "#% increased quantity of Expedition Artifacts dropped by Monsters in Map",
+    "Adds Abysses to a Map",
+    "Adds Irradiated to a Map",
+    "Adds Ritual Altars to a Map",
+    "Adds Vaal Beacons to a Map",
+    "Adds a Kalguuran Expedition to a Map",
+    "Adds a Mirror of Delirium to a Map",
+    "Adds an Otherworldy Breach to a Map",
+    "Breach Hives in Map have # additional waves of Hiveborn Monsters",
+    "Breaches in Map have #% increased Pack Size",
+    "Breaches in Map open and close #% faster",
+    "Breaches in Map spawn # additional Rare Monsters",
+    "Breaches in Map spawn #% increased Magic Monsters",
+    "Can Reroll Favours at Ritual Altars in your Maps twice as many times",
+    "Can only be applied to Precursor Tower Maps",
+    "Completing the Tower makes all nearby Maps accessible",
+    "Delirium Fog in Map applies #% increased Deliriousness to Players",
+    "Delirium Fog in your Maps never dissipates",
+    "Empowers the Map Boss of a Map",
+    "Expedition Monsters in your Maps spawn with half of their Life missing",
+    "Expeditions in Map have # Remnants",
+    "Favours at Ritual Altars in Area costs #% increased Tribute",
+    "If Map was not previously Irradiated, completing Map adds Irradiation instead",
+    "Map Bosses are Hunted by Azmeri Spirits",
+    "Map Bosses have # additional Modifier",
+    "Map contains # additional Abysses",
+    "Map has #% chance to contain an additional Breach",
+    "Map has #% chance to contain three additional Breaches",
+    "Map is overrun by the Abyssal",
+    "Runic Monsters in your Maps are Duplicated",
+    "Unstable Breaches in Map spawn # additional Rare Monsters when Stabilised",
+    "Unstable Breaches in Map take # additional seconds to collapse after timer is filled"
+  ]
+}

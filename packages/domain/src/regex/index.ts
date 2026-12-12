@@ -8,10 +8,10 @@ export {
   type PatternIssue,
   type TermOp,
 } from './custom';
+export { MAP_ITEM_TEXT } from './map-item-text';
 export {
   buildMapSearch,
   containingMods,
-  MAP_ITEM_TEXT,
   MAP_MOD_SETS,
   MAP_MODS,
   MAP_QUANTITY_FILTER,
