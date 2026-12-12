@@ -16,7 +16,7 @@ use tauri::{AppHandle, Manager};
 use tauri_plugin_global_shortcut::{GlobalShortcutExt, Shortcut, ShortcutEvent, ShortcutState};
 use tauri_specta::Event;
 
-use crate::error::AppResult;
+use crate::error::{AppError, AppResult};
 use crate::events::{HotkeyPressed, HotkeyReleased};
 
 #[derive(Default)]
@@ -73,7 +73,9 @@ pub fn set_bindings(app: &AppHandle, accelerators: Vec<String>) -> AppResult<Vec
             }
         }
     }
-    let host = app.state::<HotkeyHost>();
+    let host = app
+        .try_state::<HotkeyHost>()
+        .ok_or_else(|| AppError::Tauri("hotkeys are not ready yet".into()))?;
     *lock(&host.shared.wanted) = wanted;
     wake(app);
     Ok(rejected)

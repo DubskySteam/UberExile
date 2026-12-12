@@ -32,6 +32,15 @@ pub fn run() {
         .plugin(tauri_plugin_http::init())
         .plugin(tauri_plugin_opener::init())
         .plugin(tauri_plugin_updater::Builder::new().build())
+        // Managed on the builder, not in `setup`: the windows from the config are created
+        // before `setup` runs, so their first commands can arrive while it is still running.
+        .manage(services::overlay::OverlayHost::default())
+        .manage(services::log_tail::LogTail::default())
+        .manage(services::net_probe::NetProbe::default())
+        .manage(services::game_window::GameWindowTracker::default())
+        .manage(services::input::GameInput::default())
+        .manage(services::hotkeys::HotkeyHost::default())
+        .manage(services::discord_rpc::DiscordRpc::default())
         .invoke_handler(specta.invoke_handler())
         .setup(move |app| {
             specta.mount_events(app);
@@ -39,22 +48,15 @@ pub fn run() {
             services::main_window::init(app.handle());
             // 16:9 corner-only resize while the setting is on (TS sends the setting).
             services::aspect_lock::install(app.handle());
-            let overlay = services::overlay::OverlayHost::default();
-            overlay.start()?;
-            app.manage(overlay);
-            app.manage(services::log_tail::LogTail::default());
-            app.manage(services::net_probe::NetProbe::default());
-            let tracker = services::game_window::GameWindowTracker::default();
-            tracker.start(app.handle().clone())?;
-            app.manage(tracker);
-            app.manage(services::input::GameInput::default());
-            let hotkeys = services::hotkeys::HotkeyHost::default();
-            hotkeys.start(app.handle().clone())?;
-            app.manage(hotkeys);
-            let discord = services::discord_rpc::DiscordRpc::default();
-            discord.start(app.handle().clone())?;
-            app.manage(discord);
-            services::tray::init(app.handle())?;
+            let handle = app.handle();
+            app.state::<services::overlay::OverlayHost>().start()?;
+            app.state::<services::game_window::GameWindowTracker>()
+                .start(handle.clone())?;
+            app.state::<services::hotkeys::HotkeyHost>()
+                .start(handle.clone())?;
+            app.state::<services::discord_rpc::DiscordRpc>()
+                .start(handle.clone())?;
+            services::tray::init(handle)?;
             Ok(())
         })
         .on_window_event(|window, event| {
