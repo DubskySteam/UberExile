@@ -34,6 +34,9 @@ export const MAP_MOD_SETS: Record<GameId, readonly MapModSet[]> = {
   poe2: ['waystone'],
 };
 
+/** Whether `minQuantity` works: PoE2 waystone headers are not checked against a real copy yet. */
+export const MAP_QUANTITY_FILTER: Record<GameId, boolean> = { poe1: true, poe2: false };
+
 /**
  * Text that can also appear on a map item and must never be matched by a fragment:
  * reward lines and map names. Whether header properties can match hasn't been checked yet.
@@ -238,7 +241,7 @@ export function buildMapSearch(opts: MapSearchOptions, game: GameId): MapSearch 
   const set = opts.set ?? sets[0] ?? 'map';
   if (!sets.includes(set)) throw new Error(`map mod set ${set} is not a ${game} set`);
   const wantsQuantity = opts.minQuantity !== undefined && opts.minQuantity > 0;
-  if (wantsQuantity && game !== 'poe1') {
+  if (wantsQuantity && !MAP_QUANTITY_FILTER[game]) {
     throw new NotImplementedError('PoE2 waystone thresholds');
   }
   const fragments = mapModFragments(set);

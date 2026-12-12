@@ -62,6 +62,8 @@ describe('linkedColours', () => {
     expect(() => linkedColours('rx', 'poe1')).toThrow();
     expect(() => linkedColours('r', 'poe1')).toThrow();
     expect(() => linkedColours('rgbwr', 'poe1')).toThrow();
+    // PoE2 items have no linked sockets.
+    expect(() => linkedColours('rgb', 'poe2')).toThrow();
   });
 });
 

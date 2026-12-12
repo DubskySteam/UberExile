@@ -43,6 +43,11 @@ describe('buildSearch', () => {
     expect(fits).toMatchObject({ length: max, fits: true });
     expect(buildSearch([{ pattern: 'a'.repeat(max + 1) }], 'poe2').fits).toBe(false);
   });
+
+  it('allows PoE2 the same 250 characters since patch 0.5.0', () => {
+    expect(SEARCH_MAX_LENGTH.poe2).toBe(250);
+    expect(buildSearch([{ pattern: 'a'.repeat(250) }], 'poe2').fits).toBe(true);
+  });
 });
 
 describe('escapeTerm', () => {
