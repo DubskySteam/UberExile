@@ -1,0 +1,1 @@
+- Holding a hotkey a moment too long no longer sends its letter to the game after a price check or chat command, so with WASD movement in Path of Exile 2 the character stays put.

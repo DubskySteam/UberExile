@@ -11,6 +11,7 @@ use std::collections::{HashMap, HashSet};
 use std::str::FromStr;
 use std::sync::{Arc, Mutex, OnceLock};
 use std::thread::Thread;
+use std::time::Instant;
 
 use tauri::{AppHandle, Manager};
 use tauri_plugin_global_shortcut::{GlobalShortcutExt, Shortcut, ShortcutEvent, ShortcutState};
@@ -18,11 +19,14 @@ use tauri_specta::Event;
 
 use crate::error::{AppError, AppResult};
 use crate::events::{HotkeyPressed, HotkeyReleased};
+use crate::services::held_keys::HeldKeys;
 
 #[derive(Default)]
 struct Shared {
     /// Shortcut id → (shortcut, accelerator as TS sent it). Replaced by `set_bindings`.
     wanted: Mutex<HashMap<u32, (Shortcut, String)>>,
+    /// Bound keys that are down right now (input waits for them before releasing modifiers).
+    held: HeldKeys,
 }
 
 /// Managed state (`app.manage`).
@@ -76,9 +80,16 @@ pub fn set_bindings(app: &AppHandle, accelerators: Vec<String>) -> AppResult<Vec
     let host = app
         .try_state::<HotkeyHost>()
         .ok_or_else(|| AppError::Tauri("hotkeys are not ready yet".into()))?;
+    host.shared.held.retain(|id| wanted.contains_key(&id));
     *lock(&host.shared.wanted) = wanted;
     wake(app);
     Ok(rejected)
+}
+
+/// True while the key of a bound hotkey is still physically down (pressed in the last 2 s).
+pub fn key_held(app: &AppHandle) -> bool {
+    app.try_state::<HotkeyHost>()
+        .is_some_and(|h| h.shared.held.any_held(Instant::now()))
 }
 
 /// The map stays consistent even if a holder panicked, so recover instead of killing the worker.
@@ -91,6 +102,10 @@ pub fn on_shortcut(app: &AppHandle, shortcut: &Shortcut, event: ShortcutEvent) {
     let Some(host) = app.try_state::<HotkeyHost>() else {
         return;
     };
+    // Before the bindings check: a key may come up after its binding was removed.
+    if event.state == ShortcutState::Released {
+        host.shared.held.released(shortcut.id());
+    }
     let accelerator = {
         let wanted = lock(&host.shared.wanted);
         match wanted.get(&shortcut.id()) {
@@ -98,6 +113,9 @@ pub fn on_shortcut(app: &AppHandle, shortcut: &Shortcut, event: ShortcutEvent) {
             None => return,
         }
     };
+    if event.state == ShortcutState::Pressed {
+        host.shared.held.pressed(shortcut.id(), Instant::now());
+    }
     // A release is never dropped: whatever is in front now, the hold that began in game ends.
     if event.state == ShortcutState::Released {
         if let Err(e) = (HotkeyReleased { accelerator }).emit(app) {
