@@ -8,6 +8,7 @@ export const MAP_SET_LABEL: Record<MapModSet, string> = {
   map: 'Tier 1-16',
   uber: 'Tier 17',
   waystone: 'Waystones',
+  tablet: 'Tablets',
 };
 
 /**

@@ -35,7 +35,7 @@ export function MapsTab({
       <div className="flex shrink-0 flex-wrap items-center gap-x-4 gap-y-2 text-sm">
         {sets.length > 1 && (
           <Segmented
-            aria-label="Map tier"
+            aria-label="Item type"
             value={state.set}
             onChange={(set) => onChange({ ...state, set, avoid: [], want: [] })}
             options={sets.map((set) => ({ value: set, label: MAP_SET_LABEL[set] }))}

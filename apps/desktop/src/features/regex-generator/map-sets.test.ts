@@ -11,6 +11,8 @@ describe('mapsStateFor', () => {
     expect(mapsStateFor(uber, 'poe1')).toBe(uber);
     const waystone = { ...maps, set: 'waystone' as const, avoid: ['b'] };
     expect(mapsStateFor(waystone, 'poe2')).toBe(waystone);
+    const tablet = { ...maps, set: 'tablet' as const, want: ['c'] };
+    expect(mapsStateFor(tablet, 'poe2')).toBe(tablet);
   });
 
   it("starts the other game's draft over on this game's first set", () => {

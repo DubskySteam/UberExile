@@ -36,6 +36,12 @@ describe('buildQuery', () => {
       'poe2',
     );
     expect(w).toMatchObject({ query: '"!m p"', max: 250, error: null });
+    const t = buildQuery(
+      { tab: 'maps', state: { ...maps, set: 'tablet', want: ['MapAdditionalShrine'] } },
+      'poe2',
+    );
+    expect(t).toMatchObject({ error: null, unmatched: [] });
+    expect(t.query).not.toBe('');
   });
 
   it('starts PoE1 map selections over on waystones and ignores what PoE2 lacks', () => {

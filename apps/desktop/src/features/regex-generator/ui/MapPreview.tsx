@@ -8,6 +8,7 @@ const HEADING: Record<MapModSet, { name: string; tier?: string }> = {
   map: { name: 'Your map', tier: 'Tier 1-16' },
   uber: { name: 'Your map', tier: 'Tier 17' },
   waystone: { name: 'Your waystone' },
+  tablet: { name: 'Your tablet' },
 };
 
 function lineText(line: string): string {
