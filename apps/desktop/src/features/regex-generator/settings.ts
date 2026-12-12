@@ -8,7 +8,8 @@ export const TABS = ['maps', 'vendor', 'custom'] as const;
 export type RegexTab = (typeof TABS)[number];
 
 export const mapsStateSchema = z.object({
-  set: z.enum(['map', 'uber']),
+  /** `map` / `uber`: PoE1 maps; `waystone`: PoE2 waystones. */
+  set: z.enum(['map', 'uber', 'waystone']),
   avoid: z.array(z.string()),
   want: z.array(z.string()),
   wantMode: z.enum(['any', 'all']),

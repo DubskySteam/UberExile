@@ -4,12 +4,14 @@ import {
   buildMapSearch,
   buildVendorSearch,
   gemLevels,
+  HAS_LINKED_SOCKETS,
   linkedColours,
   linkedSockets,
   movementSpeed,
   SEARCH_MAX_LENGTH,
   type SearchTerm,
 } from '@uberexile/domain/regex';
+import { mapsStateFor } from './map-sets';
 import type { CustomState, MapsState, Preset, RegexTab, VendorState } from './settings';
 
 export interface QueryResult {
@@ -35,8 +37,10 @@ const COLOURS = /^[rgbw]{2,4}$/i;
 function vendorTerms(s: VendorState, game: GameId): { terms: SearchTerm[]; error: string | null } {
   const terms: SearchTerm[] = [];
   let error: string | null = null;
-  if (s.links >= 3) terms.push(linkedSockets(s.links, game));
-  if (s.colours) {
+  // Socket fields stay in the shared draft but mean nothing where items have no links.
+  const sockets = HAS_LINKED_SOCKETS[game];
+  if (sockets && s.links >= 3) terms.push(linkedSockets(s.links, game));
+  if (sockets && s.colours) {
     if (COLOURS.test(s.colours)) terms.push(linkedColours(s.colours, game));
     else error = 'Colours: 2-4 letters of R, G, B, W (e.g. RGB).';
   }
@@ -61,7 +65,7 @@ export function buildQuery(input: TabState, game: GameId): QueryResult {
 
 function buildUnchecked(input: TabState, game: GameId, max: number): QueryResult {
   if (input.tab === 'maps') {
-    const s = input.state;
+    const s = mapsStateFor(input.state, game);
     const r = buildMapSearch(
       {
         set: s.set,
