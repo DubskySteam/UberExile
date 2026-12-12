@@ -11,6 +11,9 @@ export {
 export {
   buildMapSearch,
   containingMods,
+  MAP_ITEM_TEXT,
+  MAP_MOD_SETS,
+  MAP_MODS,
   type MapMod,
   type MapModSet,
   type MapSearch,
@@ -18,6 +21,7 @@ export {
   mapModFragments,
   mapModOverlaps,
   POE1_MAP_MODS,
+  type Poe1MapModSet,
   shortestUniqueFragment,
 } from './map-mods';
 export { type AtLeastOptions, atLeast } from './numbers';

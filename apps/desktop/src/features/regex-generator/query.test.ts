@@ -32,7 +32,7 @@ describe('buildQuery', () => {
 
   it('turns builder errors into an error instead of throwing', () => {
     const poe2 = buildQuery({ tab: 'maps', state: maps }, 'poe2');
-    expect(poe2).toMatchObject({ query: '', error: expect.stringMatching(/PoE2/) });
+    expect(poe2).toMatchObject({ query: '', error: expect.stringMatching(/poe2/i) });
     const v = buildQuery({ tab: 'vendor', state: { ...vendor, links: 2 } }, 'poe1');
     expect(v).toMatchObject({ query: '', error: null });
     const bad = buildQuery({ tab: 'vendor', state: { ...vendor, links: 3 } }, 'poe2');
