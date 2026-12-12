@@ -1,1 +1,0 @@
-- Fixed the app sometimes closing right after launch, before its window or tray icon appeared.
