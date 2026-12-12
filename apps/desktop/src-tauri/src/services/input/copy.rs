@@ -51,10 +51,10 @@ pub fn wait_for_new_text(
 ) -> Option<String> {
     let start = Instant::now();
     loop {
-        if sequence() != start_seq {
-            if let Some(text) = read_text().filter(|t| !t.trim().is_empty()) {
-                return Some(text);
-            }
+        if sequence() != start_seq
+            && let Some(text) = read_text().filter(|t| !t.trim().is_empty())
+        {
+            return Some(text);
         }
         if start.elapsed() >= timeout {
             return None;
