@@ -27,4 +27,10 @@ describe('trade site per game', () => {
     expect(tradeCategoryFor('poe2', 'Jewels')).toBe('jewel');
     expect(tradeCategoryFor('poe1', 'Jewels')).toBe('jewel.base');
   });
+
+  it('maps the PoE2 1.0 shield classes to the one shield category', () => {
+    for (const itemClass of ['Crest Shields', 'Targes', 'Tower Shields', 'Shields']) {
+      expect(tradeCategoryFor('poe2', itemClass)).toBe('armour.shield');
+    }
+  });
 });

@@ -48,14 +48,18 @@ const POE1_CATEGORY_BY_CLASS: Readonly<Record<string, string>> = {
 
 /**
  * PoE2 classes → the trade2 category ids (ids checked against `/data/filters`, class names against
- * the game's item class list, both on 2026-12-11). An unknown class just leaves the category
- * empty, and the search then narrows by base type instead.
+ * the game's item class list, both again for 1.0 on 2026-12-12). An unknown class just leaves the
+ * category empty, and the search then narrows by base type instead.
  */
 const POE2_CATEGORY_BY_CLASS: Readonly<Record<string, string>> = {
   'Body Armours': 'armour.chest',
   Boots: 'armour.boots',
   Gloves: 'armour.gloves',
   Helmets: 'armour.helmet',
+  // 1.0 splits shields into three classes; the trade site keeps one category for them.
+  'Crest Shields': 'armour.shield',
+  Targes: 'armour.shield',
+  'Tower Shields': 'armour.shield',
   Shields: 'armour.shield',
   Bucklers: 'armour.buckler',
   Foci: 'armour.focus',
