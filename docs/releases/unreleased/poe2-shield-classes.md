@@ -1,1 +1,0 @@
-- Path of Exile 2: price checks on Crest Shields, Targes and Tower Shields search the shield category on the trade site again after the 1.0 patch.

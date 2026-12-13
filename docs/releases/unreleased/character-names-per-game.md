@@ -1,1 +1,0 @@
-- Character names are set per game in Settings → General, so a different Path of Exile 1 character no longer hides your own level-ups and deaths. After updating, a notice explains the change; your old name starts in both games.
