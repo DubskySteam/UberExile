@@ -5,7 +5,7 @@ import { gameSettings, inputSettings, overlaySettings, shellSettings } from './f
 // stored under `features.<id>`. The fields come from the fragments in ./fragments.ts.
 // Changing the shape: keep old data loadable (see ./migrate.ts). Additive fields need no bump.
 
-export const APP_SETTINGS_VERSION = 1;
+export const APP_SETTINGS_VERSION = 2;
 
 export const appSettingsSchema = z.object({
   version: z.literal(APP_SETTINGS_VERSION),

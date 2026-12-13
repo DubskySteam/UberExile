@@ -1,5 +1,6 @@
 // Synced trade list: the main window owns it, the overlay panel mirrors it by name.
 // Main window only: importing this registers the store.
+import type { GameId } from '@uberexile/domain';
 import { isOpenTrade, logEventToTradeInput } from '@uberexile/domain/whisper-trade';
 import type { FeatureContext } from '@/core/feature';
 import { isStaleHighlight } from '@/core/stash-highlight';
@@ -17,7 +18,9 @@ export const tradeStore = createSyncedStore<TradeStoreState, typeof tradeReducer
   tradeReducers,
 );
 
-export interface TradeDeps extends SenderDeps {
+export interface TradeDeps extends Omit<SenderDeps, 'ownName'> {
+  /** The character name setting for `game` ('' = not set), for "Leave" (`/kick <own name>`). */
+  ownName(game: GameId): string;
   /** Calls `listener` with the new feature settings after each change. Returns a disposer. */
   subscribeSettings(listener: (s: TradeSettings) => void): () => void;
   attention: Attention;
@@ -51,7 +54,7 @@ export function activateTrades(
     );
   pushReplies(deps.settings().replies);
   offs.push(deps.subscribeSettings((s) => pushReplies(s.replies)));
-  offs.push(startTradeSender(tradeStore, deps));
+  offs.push(startTradeSender(tradeStore, { ...deps, ownName: () => deps.ownName(ctx.getGame()) }));
   offs.push(recordLedger(tradeStore, ledger));
   // A closed trade drops its stash highlight.
   offs.push(

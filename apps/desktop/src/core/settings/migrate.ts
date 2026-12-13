@@ -1,8 +1,9 @@
+import { CHARACTER_NAMES_NOTICE } from '@/core/notices';
 import { isPlainObject, parseWithDefaults } from './repair';
 import { type AppSettings, appSettingsSchema, DEFAULT_APP_SETTINGS } from './schema';
 
 /**
- * Features that kept their own `characterName` before it became one app setting. When both have
+ * Features that kept their own `characterName` before it became an app setting. When both have
  * a name, the trade manager's wins: it decides which whispers are ours.
  */
 const CHARACTER_NAME_SOURCES = ['trade-manager', 'dashboard'] as const;
@@ -23,11 +24,21 @@ export function legacyCharacterName(features: unknown): string {
 }
 
 /**
- * True when stored app settings predate the shared `characterName` and need writing back once.
+ * True when stored app settings predate per-game character names and need writing back once.
  * False for a fresh install (nothing stored), which has no old name to carry over.
  */
 export function needsCharacterNameMigration(raw: unknown): boolean {
-  return isPlainObject(raw) && !('characterName' in raw);
+  return isPlainObject(raw) && !('characterNames' in raw);
+}
+
+/**
+ * The one name stored before names were per game: the old app key `characterName` (versions 1),
+ * else a feature's own copy (0.6). Trimmed and capped like the setting; '' = none.
+ */
+function singleCharacterName(raw: Record<string, unknown>, features: unknown): string {
+  if (!('characterName' in raw)) return legacyCharacterName(features);
+  const name = raw.characterName;
+  return typeof name === 'string' ? name.trim().slice(0, 40) : '';
 }
 
 export interface MigratedAppSettings {
@@ -40,19 +51,27 @@ export interface MigratedAppSettings {
  * Turns whatever is on disk into valid current settings. Never throws: unknown/corrupt data
  * falls back to defaults field by field. `features` is the stored `features` object, read only to
  * carry the character name over from the feature settings that used to hold it.
- * Add `if (version === N) {...}` steps when bumping the version; a step that changes what the
- * player set returns a notice id.
+ * A step that changes what the player set returns a notice id; add steps when bumping the version.
  */
 export function migrateStoredAppSettings(raw: unknown, features?: unknown): MigratedAppSettings {
   const data = isPlainObject(raw) ? raw : {};
-  const withName = needsCharacterNameMigration(raw)
-    ? { ...data, characterName: legacyCharacterName(features) }
-    : data;
+  const notices: string[] = [];
+  let migrated: Record<string, unknown> = data;
+  // Version 2: one character name per game. The app can't tell which game the old single name
+  // was meant for (the selected game follows the running one), so both get it.
+  // Going back to an older build drops `characterNames` (it doesn't know the key), so names set
+  // per game don't survive a downgrade and later upgrade; there is nothing left to carry over.
+  if (needsCharacterNameMigration(raw)) {
+    const name = singleCharacterName(data, features);
+    const { characterName: _, ...rest } = data;
+    migrated = { ...rest, characterNames: { poe1: name, poe2: name } };
+    if (name !== '') notices.push(CHARACTER_NAMES_NOTICE);
+  }
   const settings = parseWithDefaults(appSettingsSchema, DEFAULT_APP_SETTINGS, {
-    ...withName,
+    ...migrated,
     version: DEFAULT_APP_SETTINGS.version,
   });
-  return { settings, notices: [] };
+  return { settings, notices };
 }
 
 /** `migrateStoredAppSettings` without the notices: for values that never left this session. */

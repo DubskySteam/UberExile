@@ -10,7 +10,7 @@ export {
   sanitizeNotices,
   withNotices,
 } from './queue';
-export { NOTICES, type Notice, type NoticeAction } from './registry';
+export { CHARACTER_NAMES_NOTICE, NOTICES, type Notice, type NoticeAction } from './registry';
 
 export const useNotices = noticeQueue.useNotices;
 export const loadNotices = () => noticeQueue.load();

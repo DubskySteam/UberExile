@@ -8,7 +8,7 @@ import type { TradeDeps } from './store';
 export const appDeps: TradeDeps = {
   settings: () => getFeatureSettings(tradeSettingsOwner),
   subscribeSettings: (listener) => subscribeFeatureSettings(tradeSettingsOwner, listener),
-  ownName: () => useSettings.getState().settings.characterName,
+  ownName: (game) => useSettings.getState().settings.characterNames[game],
   now: Date.now,
   sendChat,
   attention: { play: playSound, flash: () => void flashTaskbar() },

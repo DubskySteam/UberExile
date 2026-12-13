@@ -21,6 +21,14 @@ export interface SessionDeps {
   now(): number;
 }
 
+/** The name setting for the selected game ('' = any character): names are per game. */
+export function ownCharacterName(s: {
+  game: GameId;
+  characterNames: Record<GameId, string>;
+}): string {
+  return s.characterNames[s.game];
+}
+
 export const sessionStore = createSyncedStore(SESSION_STORE, createSession(Date.now()), {
   /** Start a fresh session (e.g. the dashboard's reset button). */
   reset: (_s: SessionState, now: number) => createSession(now),

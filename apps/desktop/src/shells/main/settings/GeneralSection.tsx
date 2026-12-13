@@ -26,7 +26,15 @@ export function GeneralSection() {
       </Card>
 
       <Card title="Character">
-        <CharacterNameField />
+        <div className="grid gap-3">
+          {GAME_IDS.map((g) => (
+            <CharacterNameField key={g} game={g} />
+          ))}
+        </div>
+        <p className="mt-2 text-xs text-muted">
+          Optional. Counts only this character's level-ups and deaths (otherwise the first one that
+          levels up), and “Leave” on trades sends /kick with it.
+        </p>
       </Card>
 
       <Card title="Theme">

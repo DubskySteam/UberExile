@@ -1,5 +1,11 @@
 import { describe, expect, it } from 'vitest';
-import { legacyCharacterName, migrateAppSettings, needsCharacterNameMigration } from './migrate';
+import { CHARACTER_NAMES_NOTICE } from '@/core/notices';
+import {
+  legacyCharacterName,
+  migrateAppSettings,
+  migrateStoredAppSettings,
+  needsCharacterNameMigration,
+} from './migrate';
 import { DEFAULT_APP_SETTINGS } from './schema';
 
 describe('migrateAppSettings', () => {
@@ -60,41 +66,64 @@ describe('migrateAppSettings', () => {
   });
 });
 
-describe('characterName', () => {
-  const v1 = { version: 1, game: 'poe1', clientLogPath: null, overlayHotkey: 'F9' };
+describe('characterNames', () => {
+  const v0 = { version: 1, game: 'poe1', clientLogPath: null, overlayHotkey: 'F9' };
   const feature = (name: unknown) => ({ version: 1, value: { characterName: name, sound: true } });
+  const names = (raw: unknown, features?: unknown) =>
+    migrateAppSettings(raw, features).characterNames;
+  const both = (name: string) => ({ poe1: name, poe2: name });
 
-  it('carries the name over from the trade manager first, then the dashboard', () => {
-    const both = { dashboard: feature('DashName'), 'trade-manager': feature('TradeName') };
-    expect(migrateAppSettings(v1, both).characterName).toBe('TradeName');
+  it('carries a 0.6 feature name over, the trade manager first, then the dashboard', () => {
+    const two = { dashboard: feature('DashName'), 'trade-manager': feature('TradeName') };
+    expect(names(v0, two)).toEqual(both('TradeName'));
     const onlyDashboard = { dashboard: feature('DashName'), 'trade-manager': feature('') };
-    expect(migrateAppSettings(v1, onlyDashboard).characterName).toBe('DashName');
+    expect(names(v0, onlyDashboard)).toEqual(both('DashName'));
   });
 
-  it('keeps a stored app value, even an empty one, over the feature values', () => {
+  it('copies the single app name to both games and asks for a notice', () => {
     const features = { dashboard: feature('DashName') };
-    expect(migrateAppSettings({ ...v1, characterName: 'Mine' }, features).characterName).toBe(
-      'Mine',
-    );
-    expect(migrateAppSettings({ ...v1, characterName: '' }, features).characterName).toBe('');
+    const out = migrateStoredAppSettings({ ...v0, characterName: 'Mine' }, features);
+    expect(out.settings.characterNames).toEqual(both('Mine'));
+    expect(out.settings).not.toHaveProperty('characterName');
+    expect(out.notices).toEqual([CHARACTER_NAMES_NOTICE]);
   });
 
-  it('ignores missing or malformed feature entries', () => {
+  it('shows no notice when no name was set', () => {
+    const features = { dashboard: feature('DashName') };
+    const out = migrateStoredAppSettings({ ...v0, characterName: '' }, features);
+    expect(out.settings.characterNames).toEqual(both(''));
+    expect(out.notices).toEqual([]);
+    expect(migrateStoredAppSettings(undefined).notices).toEqual([]);
+  });
+
+  it('ignores missing or malformed names', () => {
     expect(legacyCharacterName(undefined)).toBe('');
     expect(legacyCharacterName({ dashboard: { value: 'x' } })).toBe('');
     expect(legacyCharacterName({ dashboard: feature(42) })).toBe('');
-    expect(migrateAppSettings(v1).characterName).toBe('');
+    expect(names(v0)).toEqual(both(''));
+    expect(migrateStoredAppSettings({ ...v0, characterName: 42 }).notices).toEqual([]);
+    const bad = { ...v0, characterNames: { poe1: 7 } };
+    expect(names(bad)).toEqual(both(''));
   });
 
   it('trims and caps a carried-over name so it stays valid', () => {
     const long = `  ${'x'.repeat(41)}  `;
     expect(legacyCharacterName({ dashboard: feature(long) })).toBe('x'.repeat(40));
-    expect(migrateAppSettings(v1, { dashboard: feature(long) }).characterName).toBe('x'.repeat(40));
+    expect(names(v0, { dashboard: feature(long) })).toEqual(both('x'.repeat(40)));
+    expect(names({ ...v0, characterName: long })).toEqual(both('x'.repeat(40)));
   });
 
-  it('does not mark a fresh install for writing back', () => {
+  it('keeps per-game names as they are, without a notice', () => {
+    const current = { ...v0, version: 2, characterNames: { poe1: 'One', poe2: 'Two' } };
+    const out = migrateStoredAppSettings(current);
+    expect(out.settings.characterNames).toEqual({ poe1: 'One', poe2: 'Two' });
+    expect(out.notices).toEqual([]);
+  });
+
+  it('marks only stored settings without per-game names for writing back', () => {
     expect(needsCharacterNameMigration(undefined)).toBe(false);
-    expect(needsCharacterNameMigration(v1)).toBe(true);
-    expect(needsCharacterNameMigration({ ...v1, characterName: '' })).toBe(false);
+    expect(needsCharacterNameMigration(v0)).toBe(true);
+    expect(needsCharacterNameMigration({ ...v0, characterName: '' })).toBe(true);
+    expect(needsCharacterNameMigration({ ...v0, characterNames: both('') })).toBe(false);
   });
 });

@@ -1,0 +1,69 @@
+{
+  "app": {
+    "characterName": "MyChar",
+    "clientLogPath": null,
+    "game": "poe2",
+    "gameExePaths": {
+      "poe1": "C:\\Games\\Path of Exile\\PathOfExile.exe",
+      "poe2": "C:\\Games\\Path of Exile 2\\PathOfExile.exe"
+    },
+    "hotkeys": {
+      "hotkeys.cmd.o169yv7r": "F6",
+      "item-inspector.inspect": null,
+      "item-inspector.price-check": "Alt+Shift+D",
+      "item-inspector.price-check-minimal": "Alt+D",
+      "overlays.edit-mode": "F5"
+    },
+    "leagues": {
+      "poe1": "Hardcore Covens",
+      "poe2": "Conquerors of Wraeclast"
+    },
+    "lockAspectRatio": true,
+    "overlayHotkey": "Ctrl+Shift+Space",
+    "overlayWidgets": {
+      "dashboard.zone-timer": {
+        "at": {
+          "2560x1440": {
+            "scale": 1.5,
+            "x": 0.36015625,
+            "y": 0.9534722222222224
+          }
+        },
+        "enabled": true
+      },
+      "item-inspector.popup": {
+        "at": {
+          "2560x1440": {
+            "scale": 1.25,
+            "x": 0.486328125,
+            "y": 0.3972222222222222
+          }
+        }
+      },
+      "overlays.stash-grid": {
+        "at": {
+          "2560x1440": {
+            "scale": 1.46,
+            "x": 0.00859375,
+            "y": 0.12430555555555556
+          }
+        }
+      },
+      "trade-manager.panel": {
+        "at": {
+          "2560x1440": {
+            "scale": 1.2,
+            "x": 0.24296875,
+            "y": 0.39305555555555555
+          }
+        }
+      }
+    },
+    "restoreClipboard": true,
+    "stashQuadTabs": [],
+    "theme": "blossom",
+    "updateCheckOnStart": true,
+    "version": 1
+  },
+  "features": {}
+}

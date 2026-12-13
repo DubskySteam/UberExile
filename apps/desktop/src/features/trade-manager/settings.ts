@@ -5,7 +5,7 @@ import { ID } from './id';
 
 // Persisted under `features.trade-manager`. Edited in SettingsPanel / TemplateSettings.
 // Templates may use {item}, {price} and {player}. The character name for "Leave" is the app
-// setting `characterName`; an older stored `characterName` here is ignored.
+// setting `characterNames`; an older stored `characterName` here is ignored.
 
 const replySchema = z.object({
   id: z.string(),

@@ -1,4 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
+import { CHARACTER_NAMES_NOTICE } from '@/core/notices';
 import { DEFAULT_APP_SETTINGS } from './schema';
 import { type SettleDeps, settleStoredSettings } from './store';
 
@@ -26,10 +27,17 @@ describe('settleStoredSettings', () => {
 
   it('writes a migration back after queueing its notices', async () => {
     const d = deps();
-    const { characterName: _, ...old } = DEFAULT_APP_SETTINGS;
-    const features = { 'trade-manager': { version: 1, value: { characterName: 'Exile' } } };
-    const out = await settleStoredSettings(old, features, d);
-    expect(out.characterName).toBe('Exile');
+    const { characterNames: _, ...rest } = DEFAULT_APP_SETTINGS;
+    const old = { ...rest, version: 1, characterName: 'Exile' };
+    const out = await settleStoredSettings(old, {}, d);
+    expect(out.characterNames).toEqual({ poe1: 'Exile', poe2: 'Exile' });
+    expect(d.calls).toEqual([`queue ${CHARACTER_NAMES_NOTICE}`, 'write']);
+  });
+
+  it('writes back a migration that needs no notice', async () => {
+    const d = deps();
+    const { characterNames: _, ...rest } = DEFAULT_APP_SETTINGS;
+    await settleStoredSettings({ ...rest, version: 1, characterName: '' }, {}, d);
     expect(d.calls).toEqual(['queue ', 'write']);
   });
 });
