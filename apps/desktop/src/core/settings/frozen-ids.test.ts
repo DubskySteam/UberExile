@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { NOTICES_FILE } from '@/core/notices';
 import { SETTINGS_FILE, SETTINGS_KEYS } from '@/core/storage';
 import { THEME_IDS } from '@/core/theme';
 import { APP_SETTINGS_FRAGMENTS } from './fragments';
@@ -32,6 +33,10 @@ describe('frozen settings identifiers', () => {
     ]);
     expect(Object.keys(DEFAULT_APP_SETTINGS.leagues)).toEqual(['poe1', 'poe2']);
     expect(Object.keys(DEFAULT_APP_SETTINGS.gameExePaths)).toEqual(['poe1', 'poe2']);
+  });
+
+  it('keeps the notices file', () => {
+    expect(NOTICES_FILE).toBe('notices.json');
   });
 
   it('keeps the theme ids', () => {

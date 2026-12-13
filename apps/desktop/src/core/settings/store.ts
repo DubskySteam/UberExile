@@ -1,7 +1,12 @@
 import { create } from 'zustand';
+import { queueNotices } from '@/core/notices';
 import { openSettingsDisk, SETTINGS_KEYS, writeSettingsKey } from '@/core/storage';
 import { flushFeatureSettings, loadFeatureSettings } from './feature-store';
-import { migrateAppSettings, needsCharacterNameMigration } from './migrate';
+import {
+  migrateAppSettings,
+  migrateStoredAppSettings,
+  needsCharacterNameMigration,
+} from './migrate';
 import { type AppSettings, DEFAULT_APP_SETTINGS } from './schema';
 
 const KEY = SETTINGS_KEYS.app;
@@ -23,14 +28,36 @@ export const useSettings = create<SettingsState>((set, get) => ({
   },
 }));
 
-/** Loads app + feature settings. Main window only, once at startup. */
+export interface SettleDeps {
+  queueNotices(ids: readonly string[]): Promise<void>;
+  write(settings: AppSettings): Promise<void>;
+}
+
+/**
+ * Migrates the stored app settings. When a step changed stored data, its notices are queued
+ * first and the result is written back after: a crash in between repeats the notice, never loses it.
+ */
+export async function settleStoredSettings(
+  raw: unknown,
+  features: unknown,
+  deps: SettleDeps,
+): Promise<AppSettings> {
+  const { settings, notices } = migrateStoredAppSettings(raw, features);
+  await deps.queueNotices(notices);
+  // Store the carried-over character name now, before a feature drops its own copy.
+  if (needsCharacterNameMigration(raw) || notices.length > 0) await deps.write(settings);
+  return settings;
+}
+
+/** Loads app + feature settings. Main window only, once at startup, after the notices loaded. */
 export async function loadSettings(): Promise<void> {
   const disk = await openSettingsDisk();
   const raw = await disk.get(KEY);
   const features = await disk.get(SETTINGS_KEYS.features);
-  const settings = migrateAppSettings(raw, features);
-  // Store the carried-over character name now, before a feature drops its own copy.
-  if (needsCharacterNameMigration(raw)) await writeSettingsKey(KEY, settings);
+  const settings = await settleStoredSettings(raw, features, {
+    queueNotices,
+    write: (s) => writeSettingsKey(KEY, s),
+  });
   loadFeatureSettings(features);
   useSettings.setState({ settings, loaded: true });
   // Close-to-tray only hides the window, so pending saves still fire; this covers reload/exit.

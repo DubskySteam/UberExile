@@ -30,19 +30,32 @@ export function needsCharacterNameMigration(raw: unknown): boolean {
   return isPlainObject(raw) && !('characterName' in raw);
 }
 
+export interface MigratedAppSettings {
+  settings: AppSettings;
+  /** Notice ids (`core/notices`) a step wants shown once: it changed or dropped stored data. */
+  notices: string[];
+}
+
 /**
  * Turns whatever is on disk into valid current settings. Never throws: unknown/corrupt data
  * falls back to defaults field by field. `features` is the stored `features` object, read only to
  * carry the character name over from the feature settings that used to hold it.
- * Add `if (version === N) {...}` steps when bumping the version.
+ * Add `if (version === N) {...}` steps when bumping the version; a step that changes what the
+ * player set returns a notice id.
  */
-export function migrateAppSettings(raw: unknown, features?: unknown): AppSettings {
+export function migrateStoredAppSettings(raw: unknown, features?: unknown): MigratedAppSettings {
   const data = isPlainObject(raw) ? raw : {};
   const withName = needsCharacterNameMigration(raw)
     ? { ...data, characterName: legacyCharacterName(features) }
     : data;
-  return parseWithDefaults(appSettingsSchema, DEFAULT_APP_SETTINGS, {
+  const settings = parseWithDefaults(appSettingsSchema, DEFAULT_APP_SETTINGS, {
     ...withName,
     version: DEFAULT_APP_SETTINGS.version,
   });
+  return { settings, notices: [] };
+}
+
+/** `migrateStoredAppSettings` without the notices: for values that never left this session. */
+export function migrateAppSettings(raw: unknown, features?: unknown): AppSettings {
+  return migrateStoredAppSettings(raw, features).settings;
 }

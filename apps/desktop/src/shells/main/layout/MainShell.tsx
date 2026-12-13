@@ -6,6 +6,7 @@ import { useSettings } from '@/core/settings';
 import { Badge, EmptyState } from '@/shared/ui';
 import { DevPanel } from '../dev/DevPanel';
 import { OverflowBadge } from '../dev/OverflowBadge';
+import { NoticeCard } from '../notices/NoticeCard';
 import { findFeature } from '../registry';
 import { SettingsPage } from '../settings/SettingsPage';
 import { UpdatePrompt } from '../update/UpdatePrompt';
@@ -69,7 +70,11 @@ export function MainShell() {
           <main className="min-w-0 flex-1 overflow-y-auto p-6">
             <ActivePage />
           </main>
-          <UpdatePrompt />
+          {/* Corner cards: notices about this update, then the next update. Both can be up. */}
+          <div className="pointer-events-none fixed right-5 bottom-5 z-50 flex w-80 flex-col gap-3 *:pointer-events-auto">
+            <NoticeCard />
+            <UpdatePrompt />
+          </div>
         </div>
       </div>
     </QueryClientProvider>

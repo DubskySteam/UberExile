@@ -6,6 +6,7 @@ import { startGameExeMemory, startGameFollow, startLeagueSync } from '@/core/gam
 import { startHotkeys } from '@/core/hotkeys';
 import { startLogBus, startLogPathSync, startLogTailState } from '@/core/log';
 import { startHttpStatusSync, startNetMonitor } from '@/core/net/main';
+import { loadNotices } from '@/core/notices';
 import { startSessionSync } from '@/core/session/main';
 import { loadSettings, useSettings } from '@/core/settings';
 import { startStashHighlightSync } from '@/core/stash-highlight/main';
@@ -22,7 +23,9 @@ import { startWindowLockSync } from './window-lock';
 const S = ['settings'];
 
 export const MAIN_SERVICES: readonly BootService[] = [
-  { id: 'settings', start: loadSettings },
+  // Before settings: a settings migration may queue a notice.
+  { id: 'notices', start: loadNotices },
+  { id: 'settings', after: ['notices'], start: loadSettings },
   { id: 'app-info', start: loadAppInfo },
   // Applies the theme setting and mirrors it to the overlay window.
   { id: 'theme', after: S, start: startThemeSync },
