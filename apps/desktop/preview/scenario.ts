@@ -30,7 +30,7 @@ const REPLAY_MS = 700;
 export const seedSettings = live
   ? {
       clientLogPath: LOG_PATH,
-      characterName: 'Exile',
+      characterNames: { poe1: 'Exile', poe2: 'Exile' },
       game,
       leagues: { [game]: 'Standard' },
       gameExePaths: { [game]: GAME_EXE },

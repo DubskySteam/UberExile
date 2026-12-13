@@ -14,11 +14,16 @@ export {
   overlayWidgetPrefsSchema,
   type SettingsFragment,
 } from './fragments';
-export { legacyCharacterName, migrateAppSettings } from './migrate';
+export {
+  legacyCharacterName,
+  type MigratedAppSettings,
+  migrateAppSettings,
+  migrateStoredAppSettings,
+} from './migrate';
 export {
   APP_SETTINGS_VERSION,
   type AppSettings,
   appSettingsSchema,
   DEFAULT_APP_SETTINGS,
 } from './schema';
-export { loadSettings, useSettings } from './store';
+export { loadSettings, type SettleDeps, settleStoredSettings, useSettings } from './store';

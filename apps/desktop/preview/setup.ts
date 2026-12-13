@@ -2,6 +2,7 @@
 // Fakes the Tauri runtime the app expects; the app's own commands go through ./fake-bindings.
 import { mockIPC, mockWindows } from '@tauri-apps/api/mocks';
 import { BUILTIN_PAGES, useNav } from '@/core/nav';
+import { NOTICES_FILE } from '@/core/notices';
 import { DEFAULT_APP_SETTINGS } from '@/core/settings/schema';
 import { SETTINGS_FILE, SETTINGS_KEYS } from '@/core/storage/settings-file';
 import { handleHttpCall } from './http';
@@ -41,8 +42,13 @@ if (seedSettings) {
 }
 if (showcase) startShowcase();
 
+const params = new URLSearchParams(location.search);
+// `?notice=<id>` queues that after-update notice (core/notices), to look at its card.
+const notice = params.get('notice');
+if (notice) seedStore(NOTICES_FILE, { pending: [notice] });
+
 // `?page=<feature id | settings | dev>` opens that page instead of the start page.
-const page = new URLSearchParams(location.search).get('page');
+const page = params.get('page');
 if (page) useNav.getState().go(page);
 
 // Every page the main window can open, for the Playwright page checks (e2e/). The registry is
@@ -58,4 +64,6 @@ Object.assign(window, {
   },
 });
 
-console.info(`[preview] scenario "${scenarioName}" (?scenario=live|fresh|showcase|poe2&page=<id>)`);
+console.info(
+  `[preview] scenario "${scenarioName}" (?scenario=live|fresh|showcase|poe2&page=<id>&notice=<id>)`,
+);

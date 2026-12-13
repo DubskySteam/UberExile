@@ -28,7 +28,7 @@ export function UpdatePrompt() {
     <aside
       aria-live="polite"
       className={cn(
-        'fixed right-5 bottom-5 z-50 w-80 rounded-lg border border-accent bg-panel p-4 shadow-lg',
+        'rounded-lg border border-accent bg-panel p-4 shadow-lg',
         'motion-reduce:border-2 motion-reduce:bg-panel-2',
         installing ? 'motion-safe:animate-slide-in' : 'motion-safe:animate-slide-in-attention',
       )}

@@ -1,23 +1,50 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { migrateAppSettings, needsCharacterNameMigration } from './migrate';
+import { CHARACTER_NAMES_NOTICE } from '@/core/notices';
+import {
+  migrateAppSettings,
+  migrateStoredAppSettings,
+  needsCharacterNameMigration,
+} from './migrate';
 
-// A real 0.6.0 settings.json, recorded and scrubbed: the trade manager's character name and one
-// custom chat command were replaced. Upgrading installs must load it without losing a value.
-const disk = JSON.parse(
-  readFileSync(new URL('./fixtures/rec-settings-0.6.0.json', import.meta.url), 'utf8'),
-);
+// Real settings.json files, recorded and scrubbed: character names, one custom chat command and
+// the install paths were replaced. Upgrading installs must load them without losing a value.
+const read = (name: string) =>
+  JSON.parse(readFileSync(new URL(`./fixtures/${name}`, import.meta.url), 'utf8'));
 
 describe('a real 0.6.0 settings file', () => {
-  it('loads every app setting unchanged and adds the shared character name', () => {
-    const app = migrateAppSettings(disk.app, disk.features);
-    expect(app).toEqual({ ...disk.app, characterName: 'SellerChar1' });
+  const disk = read('rec-settings-0.6.0.json');
+
+  it('loads every app setting unchanged and gives the trade manager name to both games', () => {
+    const { settings, notices } = migrateStoredAppSettings(disk.app, disk.features);
+    expect(settings).toEqual({
+      ...disk.app,
+      version: 2,
+      characterNames: { poe1: 'SellerChar1', poe2: 'SellerChar1' },
+    });
+    expect(notices).toEqual([CHARACTER_NAMES_NOTICE]);
   });
 
   it('is written back once, after which loading is stable', () => {
     expect(needsCharacterNameMigration(disk.app)).toBe(true);
     const app = migrateAppSettings(disk.app, disk.features);
     expect(needsCharacterNameMigration(app)).toBe(false);
-    expect(migrateAppSettings(app, {})).toEqual(app);
+    expect(migrateStoredAppSettings(app, {})).toEqual({ settings: app, notices: [] });
+  });
+});
+
+describe('a real 0.9.2 settings file (version 1)', () => {
+  const disk = read('rec-settings-0.9.2.json');
+
+  it('loads every other app setting unchanged and copies the one name to both games', () => {
+    const { settings, notices } = migrateStoredAppSettings(disk.app, disk.features);
+    const { characterName: _, ...rest } = disk.app;
+    expect(settings).toEqual({
+      ...rest,
+      version: 2,
+      characterNames: { poe1: 'MyChar', poe2: 'MyChar' },
+    });
+    expect(notices).toEqual([CHARACTER_NAMES_NOTICE]);
+    expect(migrateStoredAppSettings(settings, {})).toEqual({ settings, notices: [] });
   });
 });

@@ -57,15 +57,15 @@ export const gameSettings = fragment(
     leagues: perGame(z.string().min(1).nullable()),
     /** Last exe the tracker saw per game, used by the Start button. null = unknown. */
     gameExePaths: perGame(z.string().min(1).nullable()),
-    /** The player's character, shared by the dashboard and the trade manager. '' = not set. */
-    characterName: z.string().max(40),
+    /** The player's character per game, shared by the session and the trade manager. '' = not set. */
+    characterNames: perGame(z.string().max(40)),
   },
   {
     game: 'poe1',
     clientLogPath: null,
     leagues: nullPerGame(),
     gameExePaths: nullPerGame(),
-    characterName: '',
+    characterNames: { poe1: '', poe2: '' },
   },
 );
 

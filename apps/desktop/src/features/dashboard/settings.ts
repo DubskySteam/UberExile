@@ -4,7 +4,7 @@ import { ID } from './id';
 import { TRACKER_PERIODS } from './tracker';
 
 // Persisted under `features.dashboard`. Fields added later get their default (no version bump
-// needed). The character name is the app setting `characterName`; an older stored
+// needed). The character name is the app setting `characterNames`; an older stored
 // `characterName` here is ignored.
 const schema = z.object({
   /** Leave hideouts / towns out of "Recent zones". */

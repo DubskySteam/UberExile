@@ -1,4 +1,6 @@
+import type { GameId } from '@uberexile/domain';
 import type { LogEvent, ParsedLogEvent } from '@uberexile/domain/log';
+import { parseTradeWhisper } from '@uberexile/domain/whisper-trade';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import type { FeatureContext } from '@/core/feature';
 import { createLedgerStore } from './ledger-store';
@@ -23,10 +25,10 @@ const ledger = () => createLedgerStore({ read: async () => undefined, write: asy
 
 type Handler = (e: ParsedLogEvent) => void;
 
-function fakeContext() {
+function fakeContext(game: GameId = 'poe1') {
   const handlers = new Map<string, Set<Handler>>();
   const ctx: FeatureContext = {
-    getGame: () => 'poe1',
+    getGame: () => game,
     onLogEvent: (type, handler) => {
       const set = handlers.get(type) ?? new Set<Handler>();
       set.add(handler as Handler);
@@ -91,5 +93,31 @@ describe('trade-manager store', () => {
     const id = tradeStore.getState().trades[0]?.id ?? '';
     tradeStore.dispatch('input', { type: 'invited', id, at: 1 });
     expect(tradeStore.getState().trades[0]?.state).toBe('invited');
+  });
+
+  it('"Leave" kicks the character named for the running game', async () => {
+    const { ctx } = fakeContext('poe2');
+    const sent: string[] = [];
+    const deps: TradeDeps = {
+      ...fakeDeps(),
+      ownName: (game) => (game === 'poe2' ? 'Two_Char' : 'One_Char'),
+      sendChat: async (cmd) => {
+        sent.push(cmd);
+      },
+    };
+    const stop = activateTrades(ctx, deps, ledger());
+    tradeStore.dispatch('input', {
+      type: 'whisper',
+      direction: 'outgoing',
+      player: 'Seller_X',
+      text: WHISPER,
+      request: parseTradeWhisper(WHISPER, 'poe2'),
+      at: 1,
+    });
+    const id = tradeStore.getState().trades[0]?.id ?? '';
+    tradeStore.dispatch('request', { tradeId: id, action: 'leave' });
+    await new Promise((r) => setTimeout(r, 0));
+    stop();
+    expect(sent).toEqual(['/kick Two_Char']);
   });
 });

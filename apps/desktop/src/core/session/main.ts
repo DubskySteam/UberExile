@@ -7,4 +7,9 @@ export {
   lastCharacterStore,
 } from './last-character';
 export { startSessionSync } from './start';
-export { type SessionDeps, sessionStore, startSessionTracking } from './tracker';
+export {
+  ownCharacterName,
+  type SessionDeps,
+  sessionStore,
+  startSessionTracking,
+} from './tracker';
