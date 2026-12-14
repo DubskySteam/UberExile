@@ -1,12 +1,14 @@
 import { Gauge } from 'lucide-react';
 import type { FeatureDefinition } from '@/core/feature';
-import { appDeps } from './deps';
+import { appDeps, widgetDeps } from './deps';
 import { ID } from './id';
 import { activateMapRuns } from './map-runs-store';
 import { overlay } from './overlay';
 import { type DashboardSettings, dashboardSettings } from './settings';
 import { DashboardPage } from './ui/Page';
 import { SessionActions } from './ui/SessionActions';
+import { DashboardSettingsPanel } from './ui/SettingsPanel';
+import { activateWidgetSync } from './widget-store';
 
 export const dashboard: FeatureDefinition<DashboardSettings> = {
   id: ID,
@@ -18,7 +20,16 @@ export const dashboard: FeatureDefinition<DashboardSettings> = {
   Page: DashboardPage,
   HeaderActions: SessionActions,
   settings: dashboardSettings,
+  SettingsPanel: DashboardSettingsPanel,
   overlayWidgets: overlay.overlayWidgets,
-  // The session itself is tracked by the app; the dashboard records map runs from it.
-  activate: (ctx) => activateMapRuns(ctx, appDeps),
+  // The session itself is tracked by the app; the dashboard records map runs from it and keeps
+  // the overlay widget's settings and character level in step.
+  activate: (ctx) => {
+    const stopRuns = activateMapRuns(ctx, appDeps);
+    const stopWidget = activateWidgetSync(ctx, widgetDeps);
+    return () => {
+      stopRuns();
+      stopWidget();
+    };
+  },
 };

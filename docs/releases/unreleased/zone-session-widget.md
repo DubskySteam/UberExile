@@ -1,0 +1,1 @@
+- The zone timer overlay widget grows into "Zone and session": next to the zone and its time it can show your level, deaths, level-ups, maps or waystones, maps per hour, average map time and session time. Pick the stats and a horizontal or vertical layout in Settings → Dashboard.

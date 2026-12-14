@@ -56,8 +56,13 @@ export function activateTrades(
       'setReplies',
       replies.map(({ id, label }) => ({ id, label })),
     );
-  pushReplies(deps.settings().replies);
-  offs.push(deps.subscribeSettings((s) => pushReplies(s.replies)));
+  // Settings the overlay panel shows: reply labels and how many cards fit.
+  const pushSettings = (s: TradeSettings) => {
+    pushReplies(s.replies);
+    tradeStore.dispatch('setOverlayTrades', s.overlayTrades);
+  };
+  pushSettings(deps.settings());
+  offs.push(deps.subscribeSettings(pushSettings));
   offs.push(startTradeSender(tradeStore, { ...deps, ownName: () => deps.ownName(ctx.getGame()) }));
   offs.push(recordLedger(tradeStore, ledger));
   // A closed trade drops its stash highlight.

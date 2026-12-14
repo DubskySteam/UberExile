@@ -1,6 +1,9 @@
 // Pages with tabs or states get extra page checks: `?page=<variant id>` opens the page with the
 // feature settings that pick the tab (and runs `start`), and `previewPages()` lists the variant
 // like a page in the scenarios it is for.
+import { useNav } from '@/core/nav';
+import { SESSION_STATS } from '@/features/dashboard/session-widget';
+import { dashboardSettingsOwner } from '@/features/dashboard/settings';
 import { tradeSettingsOwner } from '@/features/trade-manager/settings';
 import { copyShowcaseRare } from './showcase';
 
@@ -28,6 +31,21 @@ export const PAGE_VARIANTS: Record<string, PageVariant> = {
     page: 'item-inspector',
     scenarios: ['showcase'],
     start: () => setTimeout(copyShowcaseRare, 2_000),
+  },
+  // The zone and session widget's options with its live preview, both layouts.
+  'settings-dashboard': {
+    page: 'settings',
+    scenarios: ['showcase', 'poe2'],
+    start: () => useNav.getState().go('settings', 'dashboard'),
+  },
+  'settings-dashboard-vertical': {
+    page: 'settings',
+    scenarios: ['showcase'],
+    settings: {
+      owner: dashboardSettingsOwner,
+      value: { widgetLayout: 'vertical', widgetStats: [...SESSION_STATS] },
+    },
+    start: () => useNav.getState().go('settings', 'dashboard'),
   },
 };
 

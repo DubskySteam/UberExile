@@ -1,6 +1,7 @@
 // The widgets grouped by tool. Each row has its on/off switch; the selected row opens its
 // opacity and position controls.
 import { type ComponentType, useEffect, useRef, useState } from 'react';
+import { BUILTIN_PAGES, useNav } from '@/core/nav';
 import { useSettings } from '@/core/settings';
 import { type KeyedWidget, MIN_WIDGET_OPACITY, type WidgetPrefs } from '@/core/widgets';
 import { Button, cn, Slider, Toggle } from '@/shared/ui';
@@ -154,6 +155,7 @@ function WidgetRow({
               Reset position
             </Button>
           </div>
+          {widget.settingsInFeature && <FeatureSettingsLink widgetKey={widget.key} />}
           {widget.key === STASH_GRID && (
             <p className="text-xs leading-snug text-muted">
               Calibrate it once: open a normal stash tab, start edit mode, then drag and resize the
@@ -163,5 +165,19 @@ function WidgetRow({
         </div>
       )}
     </li>
+  );
+}
+
+/** "More options in Settings": opens the widget's feature section (its id is the key prefix). */
+function FeatureSettingsLink({ widgetKey }: { widgetKey: string }) {
+  const go = useNav((s) => s.go);
+  const featureId = widgetKey.slice(0, widgetKey.indexOf('.'));
+  return (
+    <div className="flex items-center justify-between gap-2">
+      <span className="text-xs text-muted">What it shows and its layout are in Settings.</span>
+      <Button className="px-2 py-0.5 text-xs" onClick={() => go(BUILTIN_PAGES.settings, featureId)}>
+        Open settings
+      </Button>
+    </div>
   );
 }

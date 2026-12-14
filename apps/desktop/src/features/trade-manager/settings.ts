@@ -3,6 +3,7 @@ import { DEFAULT_SOUND, SOUND_IDS } from '@/core/notify';
 import type { FeatureSettingsDefinition } from '@/core/settings';
 import { TRADE_FILTERS } from './format';
 import { ID } from './id';
+import { OVERLAY_TRADES } from './state';
 
 // Persisted under `features.trade-manager`. Edited in SettingsPanel / TemplateSettings.
 // Templates may use {item}, {price} and {player}. The character name for "Leave" is the app
@@ -39,6 +40,8 @@ const schema = z.object({
   pageTab: z.enum(['open', 'history']),
   /** Open tab: all / selling / buying. */
   openFilter: z.enum(TRADE_FILTERS),
+  /** Most trade cards in the overlay panel; the rest wait in the main window. */
+  overlayTrades: z.number().int().min(OVERLAY_TRADES.min).max(OVERLAY_TRADES.max),
 });
 export type TradePageTab = TradeSettings['pageTab'];
 export type TradeSettings = z.infer<typeof schema>;
@@ -52,6 +55,7 @@ export const DEFAULT_TRADE_SETTINGS: TradeSettings = {
   },
   pageTab: 'open',
   openFilter: 'all',
+  overlayTrades: OVERLAY_TRADES.default,
   thanksTemplate: 'Thanks, good luck!',
   replies: [
     { id: 'sold', label: 'Sold', text: 'Sorry, {item} is already sold.' },

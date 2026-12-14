@@ -1,6 +1,7 @@
 import { z } from 'zod';
 import type { FeatureSettingsDefinition } from '@/core/settings';
 import { ID } from './id';
+import { DEFAULT_WIDGET_STATS, orderStats, WIDGET_LAYOUTS } from './session-widget';
 import { TRACKER_PERIODS } from './tracker';
 
 // Persisted under `features.dashboard`. Fields added later get their default (no version bump
@@ -14,6 +15,9 @@ const schema = z.object({
   trackerPeriod: z.enum(TRACKER_PERIODS),
   /** Tab of the activity card. */
   activityTab: z.enum(['runs', 'zones']),
+  /** Zone and session widget: the stats it shows (unknown ids are dropped) and how it grows. */
+  widgetStats: z.array(z.string()).transform(orderStats),
+  widgetLayout: z.enum(WIDGET_LAYOUTS),
 });
 export type DashboardSettings = z.infer<typeof schema>;
 export type ActivityTab = DashboardSettings['activityTab'];
@@ -26,6 +30,8 @@ export const dashboardSettings: FeatureSettingsDefinition<DashboardSettings> = {
     // The numbers row already shows this session, so the tracker starts on the week.
     trackerPeriod: 'week',
     activityTab: 'runs',
+    widgetStats: [...DEFAULT_WIDGET_STATS],
+    widgetLayout: 'horizontal',
   },
   version: 1,
 };

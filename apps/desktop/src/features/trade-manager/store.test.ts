@@ -64,6 +64,24 @@ describe('trade-manager store', () => {
     expect(trade).toMatchObject({ player: 'Bob', state: 'done', createdAt: 42 });
   });
 
+  it('mirrors the overlay trade limit from settings, also when it changes', () => {
+    const { ctx } = fakeContext();
+    let listener: ((s: typeof DEFAULT_TRADE_SETTINGS) => void) | undefined;
+    const deps: TradeDeps = {
+      ...fakeDeps(),
+      settings: () => ({ ...DEFAULT_TRADE_SETTINGS, overlayTrades: 3 }),
+      subscribeSettings: (l) => {
+        listener = l;
+        return () => {};
+      },
+    };
+    const stop = activateTrades(ctx, deps, ledger());
+    expect(tradeStore.getState().overlayTrades).toBe(3);
+    listener?.({ ...DEFAULT_TRADE_SETTINGS, overlayTrades: 8 });
+    expect(tradeStore.getState().overlayTrades).toBe(8);
+    stop();
+  });
+
   it('a new incoming whisper plays the chime once; a duplicate does not', () => {
     const { ctx, emit } = fakeContext();
     const stop = activateTrades(ctx, fakeDeps(), ledger());

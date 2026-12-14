@@ -6,7 +6,7 @@ import {
   reduceSession,
 } from '@uberexile/domain/session';
 import { describe, expect, it } from 'vitest';
-import { formatRate, pickColumn, trackerData } from './tracker';
+import { pickColumn, trackerData } from './tracker';
 
 const MIN = 60_000;
 const HOUR = 60 * MIN;
@@ -89,13 +89,5 @@ describe('pickColumn', () => {
     const d = trackerData(createSession(NOW), history, 'poe1', 'Standard', NOW);
     const partial = { ...d, columns: d.columns.filter((c) => c.id !== 'week') };
     expect(pickColumn(partial, 'week').id).toBe('session');
-  });
-});
-
-describe('formatRate', () => {
-  it('formats rates', () => {
-    expect(formatRate(null)).toBe('–');
-    expect(formatRate(2.345)).toBe('2.3');
-    expect(formatRate(12.6)).toBe('13');
   });
 });

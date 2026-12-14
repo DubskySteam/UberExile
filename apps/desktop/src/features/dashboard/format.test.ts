@@ -1,6 +1,6 @@
 import type { ZoneVisit } from '@uberexile/domain/session';
 import { describe, expect, it } from 'vitest';
-import { visibleZones } from './format';
+import { formatRate, visibleZones } from './format';
 
 describe('visibleZones', () => {
   const visit = (name: string, kind: ZoneVisit['kind']): ZoneVisit => ({
@@ -37,5 +37,13 @@ describe('visibleZones', () => {
 
   it('applies the limit after filtering', () => {
     expect(names(visibleZones(zones, { hideouts: true, towns: true }, 1))).toEqual(['Strand']);
+  });
+});
+
+describe('formatRate', () => {
+  it('formats rates', () => {
+    expect(formatRate(null)).toBe('–');
+    expect(formatRate(2.345)).toBe('2.3');
+    expect(formatRate(12.6)).toBe('13');
   });
 });
