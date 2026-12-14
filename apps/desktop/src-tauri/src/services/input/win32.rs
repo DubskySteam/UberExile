@@ -18,7 +18,7 @@ use windows::Win32::UI::WindowsAndMessaging::{
     ShowWindow,
 };
 
-use super::copy::{Foreground, classify_foreground};
+use super::copy::{CopyKeys, Foreground, classify_foreground, copy_steps};
 use crate::error::{AppError, AppResult};
 use crate::services::game_window::find_game;
 
@@ -68,14 +68,17 @@ fn window_pid(hwnd: HWND) -> u32 {
 /// Focuses the game, then Enter → Ctrl+A → Ctrl+V → Enter. The text must already be in the clipboard.
 pub fn focus_and_paste(target: &Target) -> AppResult<()> {
     focus(target.hwnd)?;
-    release_held_modifiers()?;
+    let held = held_modifiers();
+    send(&modifiers(&held, true))?;
     send(&[key(VK_RETURN, false), key(VK_RETURN, true)])?;
     std::thread::sleep(STEP_GAP);
     send(&chord(VK_A))?;
     std::thread::sleep(STEP_GAP);
     send(&chord(VK_V))?;
     std::thread::sleep(STEP_GAP);
-    send(&[key(VK_RETURN, false), key(VK_RETURN, true)])
+    let mut done = vec![key(VK_RETURN, false), key(VK_RETURN, true)];
+    done.extend(modifiers(&held, false));
+    send(&done)
 }
 
 /// What is in front right now: the game (any window of its process), our overlay, or other.
@@ -93,16 +96,15 @@ pub fn focus_game(target: &Target) -> AppResult<()> {
 
 /// Ctrl+C, or Ctrl+Alt+C for the advanced description. The game must already be focused.
 pub fn press_copy(advanced: bool) -> AppResult<()> {
-    release_held_modifiers()?;
-    let mut inputs = vec![key(VK_CONTROL, false)];
-    if advanced {
-        inputs.push(key(VK_MENU, false));
-    }
-    inputs.extend([key(VK_C, false), key(VK_C, true)]);
-    if advanced {
-        inputs.push(key(VK_MENU, true));
-    }
-    inputs.push(key(VK_CONTROL, true));
+    let keys = CopyKeys {
+        ctrl: VK_CONTROL,
+        alt: VK_MENU,
+        c: VK_C,
+    };
+    let inputs: Vec<INPUT> = copy_steps(&held_modifiers(), keys, advanced)
+        .into_iter()
+        .map(|(vk, up)| key(vk, up))
+        .collect();
     send(&inputs)
 }
 
@@ -136,9 +138,10 @@ fn focus(hwnd: HWND) -> AppResult<()> {
     Ok(())
 }
 
-/// A hotkey's modifiers may still be held; without this, Enter would arrive as e.g. Ctrl+Enter.
-fn release_held_modifiers() -> AppResult<()> {
-    let held: Vec<INPUT> = [
+/// Modifiers that are down right now: a hotkey's modifiers may still be held. Input releases
+/// them first (else Enter would arrive as e.g. Ctrl+Enter) and presses them again at the end.
+fn held_modifiers() -> Vec<VIRTUAL_KEY> {
+    [
         VK_LSHIFT,
         VK_RSHIFT,
         VK_LCONTROL,
@@ -151,9 +154,12 @@ fn release_held_modifiers() -> AppResult<()> {
     .into_iter()
     // SAFETY: GetAsyncKeyState has no preconditions; the high bit means "down".
     .filter(|vk| unsafe { GetAsyncKeyState(i32::from(vk.0)) } < 0)
-    .map(|vk| key(vk, true))
-    .collect();
-    if held.is_empty() { Ok(()) } else { send(&held) }
+    .collect()
+}
+
+/// All of `keys` up (`up`) or down again.
+fn modifiers(keys: &[VIRTUAL_KEY], up: bool) -> Vec<INPUT> {
+    keys.iter().map(|&vk| key(vk, up)).collect()
 }
 
 fn chord(vk: VIRTUAL_KEY) -> [INPUT; 4] {
@@ -185,6 +191,9 @@ fn key(vk: VIRTUAL_KEY, up: bool) -> INPUT {
 }
 
 fn send(inputs: &[INPUT]) -> AppResult<()> {
+    if inputs.is_empty() {
+        return Ok(());
+    }
     // SAFETY: the slice and the struct size describe valid INPUT records.
     let sent = unsafe { SendInput(inputs, std::mem::size_of::<INPUT>() as i32) };
     if sent as usize != inputs.len() {
