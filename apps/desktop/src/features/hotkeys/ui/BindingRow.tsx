@@ -8,7 +8,9 @@ import {
   recordKey,
   type UserBindings,
 } from '@/core/hotkeys';
+import { useSettings } from '@/core/settings';
 import { Badge, Button, cn } from '@/shared/ui';
+import { movementKey } from '../movement';
 
 export interface BindingRowProps {
   action: HotkeyAction;
@@ -33,6 +35,7 @@ export function BindingRow({
   onRecording,
   onSave,
 }: BindingRowProps) {
+  const game = useSettings((s) => s.settings.game);
   const [draft, setDraft] = useState<BindingChange | undefined>(undefined);
   const [hint, setHint] = useState<string | null>(null);
   // A ref, so the keydown listener isn't re-added on every parent render.
@@ -80,6 +83,7 @@ export function BindingRow({
     .flatMap((c) => c.actionIds)
     .filter((id) => id !== action.id)
     .map((id) => titles[id] ?? id);
+  const movement = movementKey((preview ?? current).effective, game);
 
   const save = async () => {
     if (!preview?.canSave) return;
@@ -134,6 +138,12 @@ export function BindingRow({
         <p className="text-xs text-danger">
           Also bound to {conflictWith.join(', ')}.
           {preview ? ' Pick another key to save.' : ' Only one of them works.'}
+        </p>
+      )}
+      {movement && (
+        <p className="text-xs text-accent">
+          Path of Exile 2 still sees the {movement} key: with WASD movement, this hotkey also takes
+          a step. Pick another key to avoid that.
         </p>
       )}
       {preview?.invalid && (

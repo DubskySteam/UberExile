@@ -8,6 +8,10 @@ import type { DynamicHotkeyActions, HotkeyActionDefinition } from '@/core/hotkey
 import type { FeatureSettingsDefinition } from '@/core/settings';
 import type { OverlayWidgetDefinition } from '@/core/widgets';
 
+/** Sidebar groups, in display order. */
+export const FEATURE_GROUPS = ['in-game', 'crafting', 'setup'] as const;
+export type FeatureGroup = (typeof FEATURE_GROUPS)[number];
+
 export interface FeatureDefinition<S = unknown> {
   /** kebab-case, the folder name, declared once in the feature's `id.ts`. Frozen once shipped. */
   id: string;
@@ -19,8 +23,17 @@ export interface FeatureDefinition<S = unknown> {
    */
   games: readonly GameId[];
   status: 'stub' | 'beta' | 'stable';
+  /** Sidebar heading the tool is listed under (display only, not persisted). Default: setup. */
+  group?: FeatureGroup;
+  /**
+   * Main window only: a live count shown next to the sidebar row (e.g. open trades). A React
+   * hook; 0 hides the pill.
+   */
+  useNavCount?: () => number;
   /** Main-window page. */
   Page?: ComponentType;
+  /** Rest of the page header after the title (page tabs, session timer). Main window only. */
+  HeaderActions?: ComponentType;
   /** The widgets from the feature's `overlay.ts` (the overlay window imports only that file). */
   overlayWidgets?: readonly OverlayWidgetDefinition[];
   /** Persisted settings under `features.<id>`; read/update with `useFeatureSettings`. */

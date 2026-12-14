@@ -11,6 +11,7 @@ export const overlays: FeatureDefinition = {
   icon: Layers,
   games: ['poe1', 'poe2'],
   status: 'beta',
+  group: 'setup',
   Page: OverlaysPage,
   overlayWidgets: overlay.overlayWidgets,
   hotkeyActions: [

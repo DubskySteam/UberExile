@@ -7,6 +7,8 @@ import { type Overflow, overflowLabel, overflowOf } from '../src/shells/main/dev
 
 /** Covers the whole `live` log replay, so pages are checked with all their content. */
 const SETTLE_MS = 20_000;
+/** Real time budget per page in the scenario test. */
+const PER_PAGE_MS = 6_000;
 
 async function open(page: Page, scenario: string, id: string) {
   await page.clock.install();
@@ -16,8 +18,8 @@ async function open(page: Page, scenario: string, id: string) {
   await page.evaluate(() => document.fonts.ready);
 }
 
-async function pageIds(page: Page): Promise<string[]> {
-  await page.goto('/');
+async function pageIds(page: Page, scenario: string): Promise<string[]> {
+  await page.goto(`/?scenario=${scenario}`);
   await expect(page.locator('main h1')).toBeVisible();
   return page.evaluate(() =>
     (window as unknown as { previewPages(): Promise<string[]> }).previewPages(),
@@ -44,8 +46,10 @@ const fitLabel = (o: Overflow | null) => (o ? overflowLabel(o) : 'fits');
 
 for (const scenario of SCENARIOS) {
   test(`every page fits 1280×720 (${scenario})`, async ({ page }, info) => {
-    const ids = await pageIds(page);
+    const ids = await pageIds(page, scenario);
     expect(ids.length).toBeGreaterThan(2);
+    // Each page loads, replays the scenario and is measured (~3 s); one test covers them all.
+    test.setTimeout(10_000 + ids.length * PER_PAGE_MS);
     for (const id of ids) {
       await test.step(id, async () => {
         await open(page, scenario, id);

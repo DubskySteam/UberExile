@@ -1,8 +1,10 @@
 // Inspector page: the selected item's header. Class and rarity, the name, the facts a buyer
-// filters by (base, item level, requirement, sockets), and the actions: re-check, links, pin.
+// filters by (base, item level, requirement, sockets), the actions (re-check, links, pin) under
+// them, and the price block on the right.
 import type { ParsedItem } from '@uberexile/domain/item';
 import { tradeSearchUrl } from '@uberexile/domain/market';
 import { RefreshCw } from 'lucide-react';
+import type { ReactNode } from 'react';
 import { Button, cn } from '@/shared/ui';
 import { type InspectedItem, MAX_PINS, pinCount, useInspected } from '../recent-items';
 import { canRecheck } from '../state';
@@ -36,9 +38,10 @@ function facts(item: ParsedItem): string {
 function Actions({ entry }: { entry: InspectedItem }) {
   const full = useInspected((s) => pinCount(s.items) >= MAX_PINS);
   const ninjaUrl = entry.status === 'priced' ? entry.quote?.ninjaUrl : undefined;
-  const tradeUrl = entry.trade?.tradeUrl ?? tradeSearchUrl(entry.game, entry.league, entry.item);
+  // Rares have "Open on trade" next to their search instead.
+  const tradeUrl = entry.trade ? null : tradeSearchUrl(entry.game, entry.league, entry.item);
   return (
-    <div className="flex shrink-0 flex-wrap items-center justify-end gap-2">
+    <div className="mt-2.5 flex flex-wrap items-center gap-2">
       {canRecheck(entry) && (
         // One poe.ninja lookup per click in the current league; no game input.
         <Button
@@ -60,13 +63,13 @@ function Actions({ entry }: { entry: InspectedItem }) {
   );
 }
 
-export function DetailHeader({ entry }: { entry: InspectedItem }) {
+export function DetailHeader({ entry, price }: { entry: InspectedItem; price?: ReactNode }) {
   const { item } = entry;
   const color = item.rarity ? RARITY_TEXT[item.rarity] : 'text-rarity-normal';
   const caption = [item.itemClass ?? entry.title, item.rarity].filter(Boolean).join(' · ');
   const line = facts(item);
   return (
-    <header className="flex shrink-0 items-start justify-between gap-4">
+    <header className="flex shrink-0 items-start justify-between gap-6">
       <div className="min-w-0">
         <p className="flex gap-2 text-[11px] tracking-[0.08em] text-muted uppercase">
           <span>{caption}</span>
@@ -74,12 +77,13 @@ export function DetailHeader({ entry }: { entry: InspectedItem }) {
           {item.flags.mirrored && <span>Mirrored</span>}
           {item.flags.unidentified && <span>Unidentified</span>}
         </p>
-        <h2 className={cn('truncate text-xl font-semibold', color)}>
+        <h2 className={cn('truncate font-semibold text-3xl leading-tight', color)}>
           {item.name ?? item.baseType}
         </h2>
         {line && <p className="truncate text-sm text-muted">{line}</p>}
+        <Actions entry={entry} />
       </div>
-      <Actions entry={entry} />
+      {price}
     </header>
   );
 }

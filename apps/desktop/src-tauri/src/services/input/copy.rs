@@ -39,6 +39,33 @@ pub fn classify_foreground(fg: isize, fg_pid: u32, game_pid: u32, overlay: isize
     }
 }
 
+/// The keys of the copy chord (virtual-key codes on Windows; plain values in tests).
+#[derive(Debug, Clone, Copy)]
+pub struct CopyKeys<K> {
+    pub ctrl: K,
+    pub alt: K,
+    pub c: K,
+}
+
+/// Pure: Ctrl+C (Ctrl+Alt+C when `advanced`) as (key, up) steps. Held modifiers go up first
+/// (a held Shift would spoil Ctrl+C) and come back down last, in the same batch: the user is
+/// still holding them, and with them up the hotkey's own held key (D of Alt+D) would
+/// auto-repeat into the game as a plain key and walk the character for as long as it is held.
+pub fn copy_steps<K: Copy>(held: &[K], keys: CopyKeys<K>, advanced: bool) -> Vec<(K, bool)> {
+    let mut steps: Vec<(K, bool)> = held.iter().map(|&k| (k, true)).collect();
+    steps.push((keys.ctrl, false));
+    if advanced {
+        steps.push((keys.alt, false));
+    }
+    steps.extend([(keys.c, false), (keys.c, true)]);
+    if advanced {
+        steps.push((keys.alt, true));
+    }
+    steps.push((keys.ctrl, true));
+    steps.extend(held.iter().map(|&k| (k, false)));
+    steps
+}
+
 /// Polls until the clipboard sequence number differs from `start_seq` and the text can be read
 /// (the game may still hold the clipboard open right after the change). `None` on timeout or
 /// if the new content has no text (nothing hovered leaves the clipboard unchanged).
@@ -133,6 +160,38 @@ mod tests {
     use super::*;
 
     const TICK: Duration = Duration::from_millis(1);
+    const KEYS: CopyKeys<&str> = CopyKeys {
+        ctrl: "ctrl",
+        alt: "alt",
+        c: "c",
+    };
+
+    #[test]
+    fn copy_without_held_modifiers_is_the_plain_chord() {
+        assert_eq!(
+            copy_steps(&[], KEYS, false),
+            [("ctrl", false), ("c", false), ("c", true), ("ctrl", true)]
+        );
+    }
+
+    #[test]
+    fn held_modifiers_go_up_first_and_come_back_down_last() {
+        // Alt+D held (popup closes on release): Alt is up for the advanced copy and down again
+        // after it, so D's auto-repeat still matches the hotkey instead of walking the character.
+        assert_eq!(
+            copy_steps(&["lalt"], KEYS, true),
+            [
+                ("lalt", true),
+                ("ctrl", false),
+                ("alt", false),
+                ("c", false),
+                ("c", true),
+                ("alt", true),
+                ("ctrl", true),
+                ("lalt", false),
+            ]
+        );
+    }
 
     #[test]
     fn any_window_of_the_game_process_counts_as_the_game() {

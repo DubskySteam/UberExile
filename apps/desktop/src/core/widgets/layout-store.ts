@@ -28,6 +28,7 @@ export function startOverlayLayoutSync(
     overlayLayout.useStore.setState({
       widgets: overlayWidgets,
       gated: gatedFeatures(features, game),
+      game,
     });
   };
   push();

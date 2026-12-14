@@ -1,5 +1,12 @@
 // Pure display helpers shared by the page and the overlay panel.
-import type { Price, Trade, TradeRequest, TradeState } from '@uberexile/domain/whisper-trade';
+import {
+  isOpenTrade,
+  type Price,
+  type Trade,
+  type TradeAction,
+  type TradeRequest,
+  type TradeState,
+} from '@uberexile/domain/whisper-trade';
 
 export const formatPrice = (p: Price): string => `${p.amount} ${p.currency}`;
 
@@ -41,3 +48,27 @@ export const STATE_BADGE: Record<TradeState, { label: string; tone: Tone }> = {
 /** Cards shown in the main list: everything not dismissed, newest first (store order). */
 export const visibleTrades = (trades: readonly Trade[]): Trade[] =>
   trades.filter((t) => t.state !== 'dismissed');
+
+/** Open tab filter: selling = someone whispered you (incoming), buying = you whispered them. */
+export const TRADE_FILTERS = ['all', 'selling', 'buying'] as const;
+export type TradeFilter = (typeof TRADE_FILTERS)[number];
+
+const matchesFilter = (t: Trade, f: TradeFilter): boolean =>
+  f === 'all' || (f === 'selling') === (t.direction === 'incoming');
+
+/** Open trades for the filter, newest first (store order). */
+export const filterOpenTrades = (trades: readonly Trade[], filter: TradeFilter): Trade[] =>
+  trades.filter((t) => isOpenTrade(t) && matchesFilter(t, filter));
+
+/** Open trades per filter, for the filter's labels. */
+export function openTradeCounts(trades: readonly Trade[]): Record<TradeFilter, number> {
+  const open = trades.filter(isOpenTrade);
+  const selling = open.filter((t) => t.direction === 'incoming').length;
+  return { all: open.length, selling, buying: open.length - selling };
+}
+
+/** The button that moves the trade on: invite then trade (selling), hideout then trade (buying). */
+export function nextAction(t: Pick<Trade, 'direction' | 'state'>): TradeAction {
+  if (t.direction === 'incoming') return t.state === 'new' ? 'invite' : 'trade';
+  return t.state === 'new' || t.state === 'invited' ? 'hideout' : 'trade';
+}

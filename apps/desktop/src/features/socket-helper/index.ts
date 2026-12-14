@@ -13,6 +13,7 @@ export const socketHelper: FeatureDefinition<SocketSettings> = {
   // Socket colours exist only in PoE1: on PoE2 the page, hotkey, widget and activate are off.
   games: ['poe1'],
   status: 'beta',
+  group: 'crafting',
   Page: SocketHelperPage,
   settings: socketSettings,
   overlayWidgets: overlay.overlayWidgets,

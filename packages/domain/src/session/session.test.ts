@@ -6,6 +6,7 @@ import { areaKind } from './areas';
 import {
   averageMapMs,
   createSession,
+  currentMapRun,
   MAX_RECENT_ZONES,
   reduceSession,
   type SessionState,
@@ -134,6 +135,41 @@ describe('character lines', () => {
     });
     expect(s.character?.name).toBe('Exile');
     expect([s.levelUps, s.deaths]).toEqual([1, 1]);
+  });
+});
+
+describe('deaths per map run', () => {
+  const died: LogEvent = { type: 'character.died', character: 'Exile' };
+  const lvl: LogEvent = {
+    type: 'character.level-up',
+    character: 'Exile',
+    characterClass: 'Witch',
+    level: 90,
+  };
+
+  it('counts own deaths inside a map towards its run, not deaths in the hideout', () => {
+    const s = run([
+      lvl,
+      gen('MapWorldsStrand', 1),
+      enter('Strand'),
+      died,
+      gen('HideoutFelled', 1, 1),
+      enter('Felled Hideout'),
+      died,
+      gen('MapWorldsStrand', 1),
+      enter('Strand'),
+      died,
+      gen('MapWorldsStrand', 2),
+      enter('Strand'),
+    ]);
+    expect(s.deaths).toBe(3);
+    expect(s.maps.map((m) => m.deaths)).toEqual([2, undefined]);
+    expect(currentMapRun(s)?.seed).toBe(2);
+  });
+
+  it('has no current run outside a map', () => {
+    const s = run([gen('MapWorldsStrand', 1), enter('Strand'), enter('Felled Hideout')]);
+    expect(currentMapRun(s)).toBeNull();
   });
 });
 

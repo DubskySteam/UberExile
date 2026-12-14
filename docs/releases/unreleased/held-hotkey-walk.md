@@ -1,0 +1,1 @@
+- Holding a price-check hotkey on a movement key (for example Alt+D, with the popup set to close on release) no longer walks your character while the popup is open.

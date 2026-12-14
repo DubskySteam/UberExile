@@ -226,6 +226,9 @@ function pins(now: number) {
   ];
 }
 
+/** Copies the synthetic rare ring, as Ctrl+C in game would (priced by the fake market). */
+export const copyShowcaseRare = (): void => fakeClipboard.copy(lf(ring));
+
 /** Seeds the data files; the item copies come at the end of the replayed session. */
 export function startShowcase(): void {
   const now = Date.now();
@@ -233,5 +236,5 @@ export function startShowcase(): void {
   seedStore(MAP_RUNS_FILE, { [MAP_RUNS_KEY]: mapHistory(now) });
   seedStore(PINS_FILE, { [PINS_KEY]: pins(now) });
   setTimeout(() => fakeClipboard.copy(lf(goldrim)), SHOWCASE_MS - 50_000);
-  setTimeout(() => fakeClipboard.copy(lf(ring)), SHOWCASE_MS - 20_000);
+  setTimeout(copyShowcaseRare, SHOWCASE_MS - 20_000);
 }

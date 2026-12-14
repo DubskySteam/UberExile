@@ -2,8 +2,11 @@ import { parseTradeWhisper, type Trade, type TradeRequest } from '@uberexile/dom
 import { describe, expect, it } from 'vitest';
 import {
   currencyTone,
+  filterOpenTrades,
   formatPrice,
   formatStash,
+  nextAction,
+  openTradeCounts,
   requestPrice,
   requestTitle,
   visibleTrades,
@@ -51,5 +54,36 @@ describe('trade-manager format', () => {
     });
     const all = [trade('new'), trade('done'), trade('dismissed'), trade('declined')];
     expect(visibleTrades(all).map((t) => t.state)).toEqual(['new', 'done', 'declined']);
+  });
+
+  it('the open tab filters open trades by selling (incoming) and buying (outgoing)', () => {
+    const t = (id: string, direction: Trade['direction'], state: Trade['state']): Trade => ({
+      id,
+      direction,
+      player: 'Bob',
+      request: ITEM,
+      state,
+      createdAt: 0,
+      updatedAt: 0,
+      lastWhisper: '',
+    });
+    const all = [
+      t('a', 'incoming', 'new'),
+      t('b', 'outgoing', 'invited'),
+      t('c', 'incoming', 'done'),
+      t('d', 'incoming', 'in-area'),
+      t('e', 'outgoing', 'dismissed'),
+    ];
+    expect(filterOpenTrades(all, 'all').map((x) => x.id)).toEqual(['a', 'b', 'd']);
+    expect(filterOpenTrades(all, 'selling').map((x) => x.id)).toEqual(['a', 'd']);
+    expect(filterOpenTrades(all, 'buying').map((x) => x.id)).toEqual(['b']);
+    expect(openTradeCounts(all)).toEqual({ all: 3, selling: 2, buying: 1 });
+  });
+
+  it('the next step: invite then trade when selling, hideout then trade when buying', () => {
+    expect(nextAction({ direction: 'incoming', state: 'new' })).toBe('invite');
+    expect(nextAction({ direction: 'incoming', state: 'in-area' })).toBe('trade');
+    expect(nextAction({ direction: 'outgoing', state: 'invited' })).toBe('hideout');
+    expect(nextAction({ direction: 'outgoing', state: 'trading' })).toBe('trade');
   });
 });

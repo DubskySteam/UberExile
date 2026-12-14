@@ -1,20 +1,30 @@
-// Dashboard ("hero + panels"): hero strip (character, zone, session), a light row
-// of four numbers, then the map tracker and the activity list side by side. Fits the window:
-// the lists scroll inside their cards. Live timers tick once a second while visible.
-import { averageMapMs, type SessionState } from '@uberexile/domain/session';
+// Dashboard "run log": where you are (zone strip), this session's numbers, the runs of a period
+// as a table, and the last 7 days + most run maps beside it. Fits the window: the tables scroll
+// inside their cards. Live timers tick once a second while visible.
+import {
+  averageMapMs,
+  currentMapRun,
+  fastestRun,
+  type SessionState,
+} from '@uberexile/domain/session';
 import { useLeague } from '@/core/game/main';
 import { useLogTail } from '@/core/log';
 import { BUILTIN_PAGES, SETTINGS_SECTIONS, useNav } from '@/core/nav';
 import { sessionStore } from '@/core/session/main';
-import { useSettings } from '@/core/settings';
+import { useFeatureSettings, useSettings } from '@/core/settings';
 import { formatDuration } from '@/shared/lib/time';
 import { useNow } from '@/shared/lib/use-now';
 import { Button, cn, EmptyState, Stat } from '@/shared/ui';
+import { capitalize, MAP_NOUN, type MapNoun } from '../format';
 import { mapRuns } from '../map-runs-store';
+import { runLog } from '../run-log';
+import { dashboardSettingsOwner } from '../settings';
 import { formatRate, pickColumn, type TrackerData, trackerData } from '../tracker';
-import { ActivityCard } from './ActivityCard';
-import { Hero } from './Hero';
-import { MapTracker } from './MapTracker';
+import { RunLogCard } from './RunLogCard';
+import { MostRunCard, WeekCard } from './SideCards';
+import { ZoneStrip } from './ZoneStrip';
+
+const PERIOD_LABEL = { session: 'session', week: '7 days', league: 'league' } as const;
 
 export function DashboardPage() {
   const session = sessionStore.useStore();
@@ -24,6 +34,7 @@ export function DashboardPage() {
   const game = useSettings((s) => s.settings.game);
   const league = useLeague(game);
   const history = mapRuns.useStore((s) => s.value);
+  const [settings] = useFeatureSettings(dashboardSettingsOwner);
 
   if (tail !== 'watching' && session.zone === null) {
     return (
@@ -39,14 +50,21 @@ export function DashboardPage() {
     );
   }
 
+  const noun = MAP_NOUN[game];
   const data = trackerData(session, history, game, league, now);
+  const period = settings.trackerPeriod;
+  const weekFrom = data.perDay[0]?.dayStart ?? now;
+  const log = runLog(session, history, { period, game, league, weekFrom }, now);
   return (
     <div className="@container flex min-h-0 flex-1 flex-col gap-4">
-      <Hero session={session} game={game} now={now} />
-      <Numbers session={session} data={data} now={now} />
-      <div className="grid min-h-0 flex-1 grid-cols-[3fr_2fr] grid-rows-[minmax(0,1fr)] gap-4">
-        <MapTracker data={data} league={league} />
-        <ActivityCard session={session} now={now} />
+      <ZoneStrip session={session} game={game} now={now} />
+      <Numbers session={session} data={data} now={now} noun={noun} />
+      <div className="grid min-h-0 flex-1 grid-cols-[2fr_1fr] grid-rows-[minmax(0,1fr)] gap-4">
+        <RunLogCard log={log} session={session} noun={noun} />
+        <div className="flex min-h-0 min-w-0 flex-col gap-4">
+          <WeekCard days={data.perDay} stats={pickColumn(data, 'week').stats} noun={noun} />
+          <MostRunCard maps={log.mostRun} period={PERIOD_LABEL[period]} />
+        </div>
       </div>
     </div>
   );
@@ -54,33 +72,38 @@ export function DashboardPage() {
 
 const light = 'border-0 bg-transparent px-1 py-0';
 /** Numbers grow with the content area (the page root is the container). */
-const grow = '@5xl:text-4xl';
+const grow = 'text-xl @5xl:text-3xl';
 
 function Numbers({
   session,
   data,
   now,
+  noun,
 }: {
   session: SessionState;
   data: TrackerData;
   now: number;
+  noun: MapNoun;
 }) {
   const avg = averageMapMs(session, now);
+  const fastest = fastestRun(session.maps, currentMapRun(session)?.startedAt ?? null);
+  const Many = capitalize(noun.many);
+  const ms = (v: number | null | undefined) => (v != null ? formatDuration(v) : '–');
   return (
-    <div className="grid shrink-0 grid-cols-4 gap-4 px-1">
+    <div className="grid shrink-0 grid-cols-6 gap-3 px-1" title="This session">
+      <Stat className={light} label={Many} valueClassName={grow} value={session.maps.length} />
       <Stat
         className={light}
-        label="Maps"
-        valueClassName={grow}
-        value={session.maps.length}
-        extra={avg !== null ? `avg ${formatDuration(avg)}` : undefined}
-      />
-      <Stat
-        className={light}
-        label="Maps / hour"
+        label={`${Many} / hour`}
         valueClassName={grow}
         value={formatRate(pickColumn(data, 'session').stats.mapsPerHour)}
-        extra="this session"
+      />
+      <Stat className={light} label="Average" valueClassName={grow} value={ms(avg)} />
+      <Stat
+        className={light}
+        label="Fastest"
+        valueClassName={cn(grow, fastest && 'text-success')}
+        value={ms(fastest?.activeMs)}
       />
       <Stat
         className={light}

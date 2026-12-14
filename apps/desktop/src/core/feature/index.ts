@@ -7,4 +7,10 @@ export {
   startFeatures,
 } from './runtime';
 export { startAppFeatures, useFeatureFailures } from './start';
-export { type FeatureContext, type FeatureDefinition, supportsGame } from './types';
+export {
+  FEATURE_GROUPS,
+  type FeatureContext,
+  type FeatureDefinition,
+  type FeatureGroup,
+  supportsGame,
+} from './types';

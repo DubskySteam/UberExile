@@ -1,0 +1,1 @@
+- In Path of Exile 2, the Hotkeys page warns when a hotkey uses W, A, S or D: the game still sees that key, so with WASD movement the hotkey also takes a step.

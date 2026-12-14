@@ -87,10 +87,8 @@ export function GameProcessButton() {
         onClick={() => void onClick()}
         title={mode === 'kill' ? 'Terminates the game process (unsaved state is lost)' : undefined}
         className={cn(
-          'flex w-full items-center gap-3 rounded-md border px-3 py-2 text-left text-sm transition duration-150 active:scale-[0.98] disabled:cursor-default disabled:active:scale-100',
-          view.tone === 'confirm'
-            ? 'border-danger bg-danger text-bg'
-            : cn('border-border bg-bg hover:bg-panel-2', view.tone),
+          'flex w-full items-center gap-3 rounded-md px-3 py-2 text-left text-sm transition duration-150 active:scale-[0.98] disabled:cursor-default disabled:active:scale-100',
+          view.tone === 'confirm' ? 'bg-danger text-bg' : cn('hover:bg-panel-2', view.tone),
         )}
       >
         {view.icon}

@@ -3,7 +3,6 @@
 import { Pin, PinOff } from 'lucide-react';
 import { formatAge } from '@/shared/lib/time';
 import { cn } from '@/shared/ui';
-import { formatChaos } from '../format';
 import {
   type InspectedItem,
   MAX_PINS,
@@ -12,14 +11,12 @@ import {
   togglePin,
   useInspected,
 } from '../recent-items';
+import { railPrice } from './rail-price';
+import { RARITY_TEXT } from './widgets/ItemCard';
 
 export function ListPrice({ entry }: { entry: InspectedItem }) {
-  if (entry.quote) return <span className="text-chaos">{formatChaos(entry.quote.chaos)} c</span>;
-  const rareMin =
-    entry.status === 'priced' ? entry.trade?.summary.minChaos : (entry.savedMinChaos ?? null);
-  if (rareMin != null) return <span className="text-chaos">from {formatChaos(rareMin)} c</span>;
-  if (entry.status === 'loading') return <span>…</span>;
-  return <span>{entry.status === 'inspected' ? 'no price yet' : '–'}</span>;
+  const { text, priced } = railPrice(entry);
+  return <span className={priced ? 'text-chaos' : 'font-sans text-muted text-xs'}>{text}</span>;
 }
 
 /** "checked 3 h ago" for pins (their price may be days old), the check time otherwise. */
@@ -79,23 +76,28 @@ function Row({
         type="button"
         onClick={() => useInspected.setState({ selectedId: entry.id })}
         aria-current={selected ? 'true' : undefined}
+        title={checkedLabel(entry, now)}
         className={cn(
-          'flex w-full flex-col rounded-md border py-1.5 pr-8 pl-2.5 text-left text-sm',
-          selected ? 'border-accent bg-panel-2' : 'border-border bg-panel hover:border-accent/50',
+          'flex w-full flex-col gap-0.5 rounded-lg border px-2.5 py-2 text-left text-sm transition-colors',
+          selected ? 'border-accent/60 bg-panel-2' : 'border-transparent hover:bg-panel-2/60',
         )}
       >
-        <span className="truncate font-medium">{entry.title}</span>
-        <span className="flex justify-between gap-2 text-xs text-muted">
-          <ListPrice entry={entry} />
-          <span className="truncate">{checkedLabel(entry, now)}</span>
+        <span className="flex w-full items-baseline gap-2">
+          <span className={cn('min-w-0 flex-1 truncate font-semibold', rarityText(entry))}>
+            {entry.title}
+          </span>
+          <span className="shrink-0 font-mono">
+            <ListPrice entry={entry} />
+          </span>
         </span>
+        <span className="truncate pr-6 text-muted text-xs">{baseLine(entry)}</span>
       </button>
       <PinButton
         entry={entry}
         full={full}
         // Pins always show their toggle; other rows on hover / keyboard focus.
         className={cn(
-          'absolute top-1 right-1',
+          'absolute right-1 bottom-1',
           !entry.pinned && 'opacity-0 group-hover:opacity-100 focus-visible:opacity-100',
         )}
       />
@@ -104,8 +106,19 @@ function Row({
 }
 
 function GroupLabel({ children }: { children: string }) {
-  return <li className="px-1 pt-1 text-[11px] text-muted uppercase tracking-wide">{children}</li>;
+  return (
+    <li className="px-2.5 pt-2.5 pb-1 font-semibold text-[11px] text-muted uppercase tracking-widest">
+      {children}
+    </li>
+  );
 }
+
+const rarityText = (entry: InspectedItem) =>
+  entry.item.rarity ? RARITY_TEXT[entry.item.rarity] : 'text-rarity-normal';
+
+/** The base under a named item, else its class. */
+const baseLine = (entry: InspectedItem): string =>
+  entry.subtitle ?? (entry.item.name ? entry.item.baseType : (entry.item.itemClass ?? ''));
 
 export function Rail({
   items,
@@ -121,7 +134,7 @@ export function Rail({
     <Row key={i.id} entry={i} selected={i.id === selectedId} full={full} now={now} />
   );
   return (
-    <ul className="flex min-h-0 flex-col gap-1 overflow-y-auto pr-1" aria-label="Checked items">
+    <ul className="flex min-h-0 flex-col gap-0.5 overflow-y-auto pr-1" aria-label="Checked items">
       {pinned.length > 0 && <GroupLabel>{`Pinned (${pinned.length})`}</GroupLabel>}
       {pinned.map(row)}
       {pinned.length > 0 && recent.length > 0 && <GroupLabel>Recent</GroupLabel>}

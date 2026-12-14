@@ -21,6 +21,7 @@ export const itemInspector: FeatureDefinition<InspectorSettings> = {
   icon: ScanSearch,
   games: ['poe1', 'poe2'],
   status: 'beta',
+  group: 'in-game',
   Page: ItemInspectorPage,
   settings: inspectorSettings,
   SettingsPanel: InspectorSettingsPanel,

@@ -37,6 +37,8 @@ export interface OverlayLayoutState {
   editing: boolean;
   /** Feature ids whose widgets are off because they don't support the current game. */
   gated?: string[];
+  /** The selected game, for widgets that word things per game (the overlay has no settings). */
+  game?: GameId;
 }
 
 export const DEFAULT_WIDGET_POSITION: WidgetPosition = { x: 0.02, y: 0.12 };
