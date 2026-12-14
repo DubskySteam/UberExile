@@ -1,0 +1,1 @@
+- A tidier sidebar: one button switches the game and trade league, tools are grouped into In game, Crafting and Setup, tools the current game does not support (Socket Helper on Path of Exile 2) are hidden, the Trade Manager shows how many trades are open, and the beta badges are gone.

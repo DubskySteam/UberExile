@@ -12,6 +12,7 @@ export const discordPresence: FeatureDefinition<DiscordPresenceSettings> = {
   icon: MessageSquare,
   games: ['poe1', 'poe2'],
   status: 'beta',
+  group: 'setup',
   Page: DiscordPresencePage,
   settings: discordPresenceSettings,
   activate: (ctx) => activateDiscordPresence(ctx, tauriPresenceDeps),

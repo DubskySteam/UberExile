@@ -4,7 +4,7 @@ import { appDeps } from './deps';
 import { ID } from './id';
 import { overlay } from './overlay';
 import { type TradeSettings, tradeSettings } from './settings';
-import { activateTrades } from './store';
+import { activateTrades, useOpenTradeCount } from './store';
 import { TradeManagerPage } from './ui/Page';
 import { TradeSettingsPanel } from './ui/SettingsPanel';
 
@@ -14,6 +14,8 @@ export const tradeManager: FeatureDefinition<TradeSettings> = {
   icon: Handshake,
   games: ['poe1', 'poe2'],
   status: 'beta',
+  group: 'in-game',
+  useNavCount: useOpenTradeCount,
   Page: TradeManagerPage,
   settings: tradeSettings,
   SettingsPanel: TradeSettingsPanel,

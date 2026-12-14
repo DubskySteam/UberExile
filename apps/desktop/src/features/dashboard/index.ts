@@ -13,6 +13,7 @@ export const dashboard: FeatureDefinition<DashboardSettings> = {
   icon: Gauge,
   games: ['poe1', 'poe2'],
   status: 'beta',
+  group: 'in-game',
   Page: DashboardPage,
   settings: dashboardSettings,
   overlayWidgets: overlay.overlayWidgets,

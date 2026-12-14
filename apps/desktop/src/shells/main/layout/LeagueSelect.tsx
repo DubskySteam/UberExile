@@ -5,8 +5,8 @@ import { Button, cn } from '@/shared/ui';
 
 const AUTO = '';
 
-/** Trade league picker for `game`. `compact` = sidebar header variant. */
-export function LeagueSelect({ game, compact }: { game: GameId; compact?: boolean }) {
+/** Trade league picker for `game` (Settings → General; the sidebar has its own menu). */
+export function LeagueSelect({ game }: { game: GameId }) {
   const selected = useSettings((s) => s.settings.leagues[game]);
   const effective = useLeague(game);
   const list = useLeagues((s) => s.lists[game]);
@@ -20,10 +20,7 @@ export function LeagueSelect({ game, compact }: { game: GameId; compact?: boolea
     <select
       aria-label="Trade league"
       title={error ? `League list: ${error}` : undefined}
-      className={cn(
-        'rounded-md border border-border bg-bg outline-none focus:border-accent',
-        compact ? 'w-full px-1.5 py-0.5 text-xs text-muted' : 'px-3 py-1.5 text-sm',
-      )}
+      className="rounded-md border border-border bg-bg px-3 py-1.5 text-sm outline-none focus:border-accent"
       value={selected ?? AUTO}
       onChange={(e) => void setLeague(game, e.target.value || null)}
     >
@@ -35,8 +32,6 @@ export function LeagueSelect({ game, compact }: { game: GameId; compact?: boolea
       ))}
     </select>
   );
-  if (compact) return select;
-
   const fetched = list ? new Date(list.fetchedAt).toLocaleString() : null;
   return (
     <div className="flex flex-col gap-2">

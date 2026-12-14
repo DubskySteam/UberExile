@@ -3,7 +3,7 @@ import { supportsGame, useFeatureFailures } from '@/core/feature';
 import { BUILTIN_PAGES, useNav } from '@/core/nav';
 import { queryClient } from '@/core/net/main';
 import { useSettings } from '@/core/settings';
-import { Badge, EmptyState } from '@/shared/ui';
+import { EmptyState } from '@/shared/ui';
 import { DevPanel } from '../dev/DevPanel';
 import { OverflowBadge } from '../dev/OverflowBadge';
 import { NoticeCard } from '../notices/NoticeCard';
@@ -24,13 +24,12 @@ function FeaturePage({ id }: { id: string }) {
       <header className="flex shrink-0 items-center gap-3">
         <feature.icon className="text-accent" size={22} />
         <h1 className="text-xl font-semibold">{feature.title}</h1>
-        <Badge>{feature.status}</Badge>
-        {feature.games.map((g) => (
-          <Badge key={g} tone="accent">
-            {g}
-          </Badge>
-        ))}
         {import.meta.env.DEV && <OverflowBadge />}
+        {feature.HeaderActions && supportsGame(feature, game) && failure === undefined && (
+          <div className="flex min-w-0 flex-1 items-center gap-3 pl-2">
+            <feature.HeaderActions />
+          </div>
+        )}
       </header>
       {!supportsGame(feature, game) ? (
         <EmptyState title="Not available for the selected game">

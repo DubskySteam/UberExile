@@ -18,6 +18,10 @@ export const tradeStore = createSyncedStore<TradeStoreState, typeof tradeReducer
   tradeReducers,
 );
 
+/** Sidebar pill: trades still open (not done, declined or dismissed). */
+export const useOpenTradeCount = (): number =>
+  tradeStore.useStore((s) => s.trades.filter(isOpenTrade).length);
+
 export interface TradeDeps extends Omit<SenderDeps, 'ownName'> {
   /** The character name setting for `game` ('' = not set), for "Leave" (`/kick <own name>`). */
   ownName(game: GameId): string;

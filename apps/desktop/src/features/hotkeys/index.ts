@@ -11,6 +11,7 @@ export const hotkeys: FeatureDefinition<HotkeysSettings> = {
   icon: Keyboard,
   games: ['poe1', 'poe2'],
   status: 'beta',
+  group: 'setup',
   Page: HotkeysPage,
   settings: hotkeysSettings,
   // One action per custom chat command (ToS: one command per press).

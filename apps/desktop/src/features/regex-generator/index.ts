@@ -10,6 +10,7 @@ export const regexGenerator: FeatureDefinition<RegexSettings> = {
   icon: Regex,
   games: ['poe1', 'poe2'],
   status: 'beta',
+  group: 'crafting',
   Page: RegexGeneratorPage,
   settings: regexSettings,
 };
