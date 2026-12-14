@@ -35,6 +35,56 @@
           "id": "pseudo.pseudo_total_attack_speed",
           "text": "+#% total Attack Speed",
           "type": "pseudo"
+        },
+        {
+          "id": "pseudo.pseudo_total_mana",
+          "text": "+# total maximum Mana",
+          "type": "pseudo"
+        },
+        {
+          "id": "pseudo.pseudo_total_energy_shield",
+          "text": "+# total maximum Energy Shield",
+          "type": "pseudo"
+        },
+        {
+          "id": "pseudo.pseudo_total_strength",
+          "text": "+# total to Strength",
+          "type": "pseudo"
+        },
+        {
+          "id": "pseudo.pseudo_total_dexterity",
+          "text": "+# total to Dexterity",
+          "type": "pseudo"
+        },
+        {
+          "id": "pseudo.pseudo_total_intelligence",
+          "text": "+# total to Intelligence",
+          "type": "pseudo"
+        },
+        {
+          "id": "pseudo.pseudo_total_fire_resistance",
+          "text": "+#% total to Fire Resistance",
+          "type": "pseudo"
+        },
+        {
+          "id": "pseudo.pseudo_total_cold_resistance",
+          "text": "+#% total to Cold Resistance",
+          "type": "pseudo"
+        },
+        {
+          "id": "pseudo.pseudo_total_lightning_resistance",
+          "text": "+#% total to Lightning Resistance",
+          "type": "pseudo"
+        },
+        {
+          "id": "pseudo.pseudo_total_chaos_resistance",
+          "text": "+#% total to Chaos Resistance",
+          "type": "pseudo"
+        },
+        {
+          "id": "pseudo.pseudo_total_cast_speed",
+          "text": "+#% total Cast Speed",
+          "type": "pseudo"
         }
       ]
     },

@@ -1,6 +1,62 @@
 {
   "result": [
     {
+      "id": "pseudo",
+      "label": "Pseudo",
+      "entries": [
+        {
+          "id": "pseudo.pseudo_total_life",
+          "text": "+# total maximum Life",
+          "type": "pseudo"
+        },
+        {
+          "id": "pseudo.pseudo_total_mana",
+          "text": "+# total maximum Mana",
+          "type": "pseudo"
+        },
+        {
+          "id": "pseudo.pseudo_total_energy_shield",
+          "text": "+# total maximum Energy Shield",
+          "type": "pseudo"
+        },
+        {
+          "id": "pseudo.pseudo_total_strength",
+          "text": "+# total to Strength",
+          "type": "pseudo"
+        },
+        {
+          "id": "pseudo.pseudo_total_dexterity",
+          "text": "+# total to Dexterity",
+          "type": "pseudo"
+        },
+        {
+          "id": "pseudo.pseudo_total_intelligence",
+          "text": "+# total to Intelligence",
+          "type": "pseudo"
+        },
+        {
+          "id": "pseudo.pseudo_total_fire_resistance",
+          "text": "+#% total to Fire Resistance",
+          "type": "pseudo"
+        },
+        {
+          "id": "pseudo.pseudo_total_cold_resistance",
+          "text": "+#% total to Cold Resistance",
+          "type": "pseudo"
+        },
+        {
+          "id": "pseudo.pseudo_total_lightning_resistance",
+          "text": "+#% total to Lightning Resistance",
+          "type": "pseudo"
+        },
+        {
+          "id": "pseudo.pseudo_total_chaos_resistance",
+          "text": "+#% total to Chaos Resistance",
+          "type": "pseudo"
+        }
+      ]
+    },
+    {
       "id": "explicit",
       "label": "Explicit",
       "entries": [
@@ -47,6 +103,11 @@
         {
           "id": "explicit.stat_737908626",
           "text": "#% increased Critical Hit Chance for Spells",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_681332047",
+          "text": "#% increased Attack Speed",
           "type": "explicit"
         }
       ]

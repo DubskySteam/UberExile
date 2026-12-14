@@ -1,0 +1,1 @@
+- Item Inspector: when the trade site refuses a search, the error now gives the site's reason instead of only the status code.

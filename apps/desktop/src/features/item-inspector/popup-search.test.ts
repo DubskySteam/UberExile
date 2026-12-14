@@ -25,6 +25,16 @@ vi.mock('@/core/game', () => ({
 const INDEX = buildStatIndex('poe1', {
   result: [
     {
+      id: 'pseudo',
+      entries: [
+        { id: 'pseudo.pseudo_total_life', text: '+# total maximum Life' },
+        {
+          id: 'pseudo.pseudo_total_lightning_resistance',
+          text: '+#% total to Lightning Resistance',
+        },
+      ],
+    },
+    {
       id: 'explicit',
       entries: [
         { id: 'explicit.stat_3299347043', text: '+# to maximum Life' },

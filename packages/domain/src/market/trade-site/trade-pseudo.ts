@@ -1,12 +1,15 @@
 import type { TradeFilterRow } from './trade-search';
+import type { TradeStatIndex } from './trade-stats';
 
 // Pseudo totals: the trade site's own sums (life, resistances, attributes, speed) across an
 // item's mods. Searching the total instead of one explicit line also finds items that reach the
-// same value through an implicit, a crafted mod or attributes. The ids are hard-coded (checked
-// against `/data/stats` on 2026-12-04). What each total sums follows the established trade
-// tools and is not confirmed by GGG: life adds half the strength, mana half the intelligence,
-// dual and "all" mods count fully towards each of their stats, negative rolls subtract, local
-// weapon attack speed is left out, and only the sources below count.
+// same value through an implicit, a crafted mod or attributes. The ids are hard-coded, and a total
+// is only offered when the game's live `/data/stats` lists its id: the trade site answers an id it
+// doesn't know with a 400 ("Unknown stat provided"), and PoE2 has no attack or cast speed total.
+// What each total sums follows the established trade tools and is not confirmed by GGG: life adds
+// half the strength, mana half the intelligence, dual and "all" mods count fully towards each of
+// their stats, negative rolls subtract, local weapon attack speed is left out, and only the
+// sources below count.
 
 /** Numeric stat ids (the part after `stat_`, shared by explicit, implicit, crafted, ...). */
 const LIFE = '3299347043';
@@ -129,17 +132,19 @@ const SUMMED: ReadonlySet<TradeFilterRow['source']> = new Set([
 ]);
 
 /**
- * Adds one pseudo row per total the item has a positive main stat for (summed with the factors
+ * Adds one pseudo row per total that `stats` (the game's trade stat list) has and the item has a positive main stat for (summed with the factors
  * above), enabled with `minOf(sum)`, and unticks the rows it covers. Pseudo rows
  * come first; the other rows keep their order. Pure.
  */
 export function withPseudoRows(
   rows: readonly TradeFilterRow[],
   minOf: (value: number) => number,
+  stats: Pick<TradeStatIndex, 'ids'>,
 ): TradeFilterRow[] {
   const covered = new Set<number>();
   const pseudo: TradeFilterRow[] = [];
   for (const rule of PSEUDO_RULES) {
+    if (!stats.ids.has(rule.id)) continue;
     const factors = new Map(rule.parts);
     const hits = rows.flatMap((r, i) => {
       const stat = statNumber(r.statId);

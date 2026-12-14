@@ -25,6 +25,16 @@ vi.mock('@/core/game', () => ({
 const INDEX = buildStatIndex('poe1', {
   result: [
     {
+      id: 'pseudo',
+      entries: [
+        { id: 'pseudo.pseudo_total_life', text: '+# total maximum Life' },
+        {
+          id: 'pseudo.pseudo_total_lightning_resistance',
+          text: '+#% total to Lightning Resistance',
+        },
+      ],
+    },
+    {
       id: 'explicit',
       entries: [
         { id: 'explicit.stat_3299347043', text: '+# to maximum Life' },
@@ -174,6 +184,17 @@ describe('rare price check', () => {
     const e = await priceItem(RARE, priceDeps(noStats));
     expect(e).toMatchObject({ status: 'error', message: 'Could not reach the trade site.' });
     expect(e.trade).toBeUndefined();
+  });
+
+  it("a refused search shows the site's reason", async () => {
+    const refused = rareDeps();
+    refused.search = vi.fn(async () => {
+      throw new TradeError('http', 'x', 400, 'Unknown stat provided: pseudo.pseudo_total_x');
+    });
+    const r = await priceItem(RARE, priceDeps(refused));
+    expect(r.message).toBe(
+      'The trade site refused the search: Unknown stat provided: pseudo.pseudo_total_x (HTTP 400)',
+    );
   });
 
   it('prices listings in other currencies, also below one chaos', async () => {

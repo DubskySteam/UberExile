@@ -6,7 +6,7 @@ import { TRADE_SITE_SUPPORT } from './games';
 import { TRADE_API_BASE } from './leagues';
 import { TradeError, tradeJson } from './trade-api';
 import { withPseudoRows } from './trade-pseudo';
-import type { TradeStatFilter } from './trade-stats';
+import type { TradeStatFilter, TradeStatIndex } from './trade-stats';
 
 // Official trade search and fetch (both checked on 2026-11-26). Pure apart from the injected
 // (rate-limited) fetch.
@@ -305,13 +305,18 @@ const scaledMin = (rolled: number) => {
 /**
  * Rows for the mapped filters only, with pseudo totals (life, resistances, ...) in front that
  * replace the rows they sum. Negative values (reduced, `-N`) start unticked without a min.
+ * Every row's id is one `stats` (the game's live stat list) has, so the search and its trade link
+ * never name a stat the site would refuse.
  */
-export function defaultTradeRows(filters: readonly TradeStatFilter[]): TradeFilterRow[] {
+export function defaultTradeRows(
+  filters: readonly TradeStatFilter[],
+  stats: Pick<TradeStatIndex, 'ids'>,
+): TradeFilterRow[] {
   const rows = filters.flatMap((f): TradeFilterRow[] => {
-    if (f.statId === null) return [];
+    if (f.statId === null || !stats.ids.has(f.statId)) return [];
     const positive = f.value !== null && f.value > 0;
     const min = positive && f.value !== null ? scaledMin(f.value) : null;
     return [{ ...f, statId: f.statId, enabled: positive && DEFAULT_ENABLED.has(f.source), min }];
   });
-  return withPseudoRows(rows, scaledMin);
+  return withPseudoRows(rows, scaledMin, stats);
 }

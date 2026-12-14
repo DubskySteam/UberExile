@@ -34,6 +34,8 @@ export interface TradeStatIndex {
   game: GameId;
   /** `group|text with every number as #` → stats (rarely more than one). */
   byKey: Map<string, TradeStat[]>;
+  /** Every id the site knows, option and pseudo stats included: a search with any other fails. */
+  ids: ReadonlySet<string>;
   size: number;
 }
 
@@ -93,9 +95,11 @@ export function buildStatIndex(game: GameId, raw: unknown): TradeStatIndex {
   const parsed = StatsSchema.safeParse(raw);
   if (!parsed.success) throw new TradeError('schema', 'unexpected trade stats response');
   const byKey = new Map<string, TradeStat[]>();
+  const ids = new Set<string>();
   let size = 0;
   for (const group of parsed.data.result) {
     for (const entry of group.entries) {
+      ids.add(entry.id);
       // Option stats (Delve rooms, eldritch tiers) are picked from a list, not matched by text.
       if (entry.option !== undefined) continue;
       const text = entry.text.trim();
@@ -108,7 +112,7 @@ export function buildStatIndex(game: GameId, raw: unknown): TradeStatIndex {
       size++;
     }
   }
-  return { game, byKey, size };
+  return { game, byKey, ids, size };
 }
 
 /** GET `/data/stats` (≈2 MB, cache it for hours). Throws `TradeError`. */
