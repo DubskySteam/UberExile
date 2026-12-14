@@ -1,0 +1,1 @@
+- The Dashboard is now a run log: a table of your map runs (waystones in Path of Exile 2) for the session, the last 7 days or the league, with the fastest run and runs with a death marked, plus fastest run, deaths and level-ups at a glance, the last 7 days as bars and your most run maps.

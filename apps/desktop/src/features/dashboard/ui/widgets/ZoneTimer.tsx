@@ -4,12 +4,17 @@ import type { SessionState } from '@uberexile/domain/session';
 import { Skull, Timer } from 'lucide-react';
 import { SESSION_STORE } from '@/core/session';
 import { useSynced } from '@/core/sync';
+import { OVERLAY_LAYOUT_STORE, type OverlayLayoutState } from '@/core/widgets';
 import { formatDuration } from '@/shared/lib/time';
 import { useNow } from '@/shared/lib/use-now';
+import { MAP_NOUN } from '../../format';
+
+const gameOf = (s: OverlayLayoutState) => s.game ?? 'poe1';
 
 export function ZoneTimer() {
   const session = useSynced<SessionState>(SESSION_STORE);
   const now = useNow();
+  const noun = MAP_NOUN[useSynced(OVERLAY_LAYOUT_STORE, gameOf) ?? 'poe1'];
   const zone = session?.zone;
   if (!session || !zone) {
     return (
@@ -27,8 +32,8 @@ export function ZoneTimer() {
         {formatDuration(now - zone.enteredAt)}
       </span>
       {session.maps.length > 0 && (
-        <span className="text-muted" title="Maps this session">
-          maps {session.maps.length}
+        <span className="text-muted" title={`${noun.many} this session`}>
+          {noun.many} {session.maps.length}
         </span>
       )}
       {session.deaths > 0 && (
