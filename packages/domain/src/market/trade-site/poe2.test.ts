@@ -58,7 +58,7 @@ describe('PoE2 rare crossbow', () => {
 
   it('builds a trade2 search with the category and item level in type_filters', () => {
     const options = { ...defaultTradeOptions(crossbow), ilvl: { enabled: true, min: 82 } };
-    const rows = defaultTradeRows(tradeFiltersFor(crossbow, stats));
+    const rows = defaultTradeRows(tradeFiltersFor(crossbow, stats), stats);
     const query = buildTradeQuery(crossbow, rows, tradeQueryOptions(crossbow, options));
     expect(query.query.filters).toEqual({
       type_filters: {
@@ -107,5 +107,30 @@ describe('PoE2 unique helmet', () => {
       type: 'Face Mask',
       filters: { type_filters: { filters: { rarity: { option: 'unique' } } } },
     });
+  });
+});
+
+describe('PoE2 rare quiver', () => {
+  // Synthetic quiver: PoE2's trade site has no attack speed total, and sending one failed the search.
+  const quiver = parseItem(
+    [
+      'Item Class: Quivers',
+      'Rarity: Rare',
+      'Test Flight',
+      'Fire Quiver',
+      '--------',
+      'Item Level: 70',
+      '--------',
+      '+60 to maximum Life',
+      '12% increased Attack Speed',
+    ].join('\n'),
+    'poe2',
+  );
+
+  it('searches attack speed as the stat, not as a pseudo total', () => {
+    if (!quiver) throw new Error('quiver is not an item');
+    const rows = defaultTradeRows(tradeFiltersFor(quiver, stats), stats);
+    const enabled = buildTradeQuery(quiver, rows).query.stats[0]?.filters.map((f) => f.id);
+    expect(enabled).toEqual(['pseudo.pseudo_total_life', 'explicit.stat_681332047']);
   });
 });

@@ -276,15 +276,19 @@ describe('defaultTradeRows', () => {
   });
 
   it('keeps mapped filters, ticks explicit/crafted/fractured and sets min to 80 % rounded down', () => {
-    const rows = defaultTradeRows([
-      f({ value: 64 }),
-      f({ source: 'crafted', value: 6.5 }),
-      f({ source: 'fractured', value: 0.6 }),
-      f({ source: 'implicit', value: 14 }),
-      f({ source: 'enchant', values: [], value: null }),
-      f({ value: -5 }),
-      f({ statId: null, value: null }),
-    ]);
+    const rows = defaultTradeRows(
+      [
+        f({ value: 64 }),
+        f({ source: 'crafted', value: 6.5 }),
+        f({ source: 'fractured', value: 0.6 }),
+        f({ source: 'implicit', value: 14 }),
+        f({ source: 'enchant', values: [], value: null }),
+        f({ value: -5 }),
+        f({ statId: null, value: null }),
+        f({ statId: 'explicit.stat_2' }), // not in the stat list: never searched
+      ],
+      { ids: new Set(['explicit.stat_1']) },
+    );
     expect(rows.map((r) => [r.source, r.enabled, r.min])).toEqual([
       ['explicit', true, 51],
       ['crafted', true, 5.2],

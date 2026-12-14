@@ -12,6 +12,10 @@ import { isTradeSearch, type RareDeps } from './rare-check';
 // syn: PoE2 items typed for this test, stats as in the trimmed real PoE2 response.
 const INDEX = buildStatIndex('poe2', {
   result: [
+    {
+      id: 'pseudo',
+      entries: [{ id: 'pseudo.pseudo_total_life', text: '+# total maximum Life' }],
+    },
     { id: 'explicit', entries: [{ id: 'explicit.stat_3299347043', text: '# to maximum Life' }] },
   ],
 });

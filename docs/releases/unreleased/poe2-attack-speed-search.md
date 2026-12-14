@@ -1,0 +1,1 @@
+- Item Inspector: a Path of Exile 2 rare with increased Attack Speed (quivers, for example) no longer fails its trade search with a 400 error.

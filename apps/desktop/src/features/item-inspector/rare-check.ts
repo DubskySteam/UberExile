@@ -89,8 +89,9 @@ export async function priceRare(
     const options = refine?.options ?? defaultTradeOptions(item);
     if (refine) ({ rows, unmapped } = refine);
     else {
-      const filters = tradeFiltersFor(item, await deps.stats(game));
-      rows = startRows(item, defaultTradeRows(filters));
+      const stats = await deps.stats(game);
+      const filters = tradeFiltersFor(item, stats);
+      rows = startRows(item, defaultTradeRows(filters, stats));
       unmapped = filters.filter((f) => f.statId === null).map((f) => f.text);
     }
     const query = buildTradeQuery(item, rows, tradeQueryOptions(item, options));
