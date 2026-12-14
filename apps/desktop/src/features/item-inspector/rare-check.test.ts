@@ -186,6 +186,17 @@ describe('rare price check', () => {
     expect(e.trade).toBeUndefined();
   });
 
+  it("a refused search shows the site's reason", async () => {
+    const refused = rareDeps();
+    refused.search = vi.fn(async () => {
+      throw new TradeError('http', 'x', 400, 'Unknown stat provided: pseudo.pseudo_total_x');
+    });
+    const r = await priceItem(RARE, priceDeps(refused));
+    expect(r.message).toBe(
+      'The trade site refused the search: Unknown stat provided: pseudo.pseudo_total_x (HTTP 400)',
+    );
+  });
+
   it('prices listings in other currencies, also below one chaos', async () => {
     const rare = rareDeps(2, [listing(1, 'alch'), listing(3, 'chaos')]);
     rare.chaosRates = vi.fn(async () => ({ chaos: 1, divine: 100, alch: 0.08, exalted: 9 }));

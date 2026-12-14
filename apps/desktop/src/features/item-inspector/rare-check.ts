@@ -65,6 +65,12 @@ const ERROR_TEXT: Partial<Record<TradeError['kind'], string>> = {
 };
 
 function errorText(e: unknown): string {
+  if (e instanceof TradeError && e.kind === 'http') {
+    const status = e.status ? ` (HTTP ${e.status})` : '';
+    return e.detail
+      ? `The trade site refused the search: ${e.detail}${status}`
+      : `The trade site answered with an error${status}. Try again later.`;
+  }
   if (e instanceof TradeError) return ERROR_TEXT[e.kind] ?? e.message;
   return errorMessage(e);
 }
