@@ -3,6 +3,7 @@ import type { SoundId } from '@/core/notify';
 import { useFeatureSettings } from '@/core/settings';
 import { Card, Checkbox, Slider } from '@/shared/ui';
 import { tradeSettingsOwner } from '../settings';
+import { OVERLAY_TRADES } from '../state';
 import { SoundPicker } from './SoundPicker';
 import { TemplateSettings } from './TemplateSettings';
 
@@ -90,6 +91,22 @@ export function TradeSettingsPanel() {
             className="w-40"
           />
         </div>
+        <div className="mt-2 flex items-center gap-2">
+          <span className="text-muted">Trades shown in the overlay</span>
+          <Slider
+            min={OVERLAY_TRADES.min}
+            max={OVERLAY_TRADES.max}
+            step={1}
+            value={settings.overlayTrades}
+            aria-label="Trades shown in the overlay"
+            onChange={(e) => update({ overlayTrades: Number(e.target.value) })}
+            className="w-40"
+          />
+          <span className="w-6 text-right font-mono tabular-nums">{settings.overlayTrades}</span>
+        </div>
+        <p className="text-xs text-muted">
+          The rest wait in the main window; the panel says how many.
+        </p>
         <TemplateSettings />
       </div>
     </Card>

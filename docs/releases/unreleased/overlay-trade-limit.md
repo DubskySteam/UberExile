@@ -1,0 +1,1 @@
+- Trade Manager: choose how many trades the overlay panel shows (1 to 10) in Settings → Trade Manager; the rest wait in the main window.

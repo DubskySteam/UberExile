@@ -34,6 +34,17 @@ export interface TradeStoreState extends TradeBook {
   error: { tradeId: string; message: string } | null;
   /** Reply menu labels, mirrored from settings so the overlay can show them. */
   replies: ReplyOption[];
+  /** Most trade cards the overlay panel shows, mirrored from settings. */
+  overlayTrades: number;
+}
+
+/** "Trades shown in the overlay": range and default of the setting. */
+export const OVERLAY_TRADES = { min: 1, max: 10, default: 5 } as const;
+
+/** The cards the overlay panel shows (newest first) and how many more wait in the main window. */
+export function panelCards<T>(open: readonly T[], limit: number): { shown: T[]; more: number } {
+  const n = Math.min(Math.max(Math.round(limit), OVERLAY_TRADES.min), OVERLAY_TRADES.max);
+  return { shown: open.slice(0, n), more: Math.max(open.length - n, 0) };
 }
 
 export const INITIAL_TRADE_STATE: TradeStoreState = {
@@ -43,6 +54,7 @@ export const INITIAL_TRADE_STATE: TradeStoreState = {
   thanked: [],
   error: null,
   replies: [],
+  overlayTrades: OVERLAY_TRADES.default,
 };
 
 export type SendRequest = Omit<PendingSend, 'seq'>;
@@ -85,4 +97,6 @@ export const tradeReducers = {
     return withInput;
   },
   setReplies: (s: TradeStoreState, replies: ReplyOption[]): TradeStoreState => ({ ...s, replies }),
+  setOverlayTrades: (s: TradeStoreState, overlayTrades: number): TradeStoreState =>
+    s.overlayTrades === overlayTrades ? s : { ...s, overlayTrades },
 };
