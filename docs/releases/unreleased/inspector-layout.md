@@ -1,0 +1,1 @@
+- Item Inspector reads price first: the price, its 24 h and 7 d change, or a rare's cheapest match sits next to the item name; uniques get a wider price chart, and a rare's search filters sit next to its listings with their price spread. Checked items in the list show their rarity colour, base and price.
