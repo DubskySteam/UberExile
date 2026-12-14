@@ -6,6 +6,7 @@ import { overlay } from './overlay';
 import { type TradeSettings, tradeSettings } from './settings';
 import { activateTrades, useOpenTradeCount } from './store';
 import { TradeManagerPage } from './ui/Page';
+import { PageTabs } from './ui/PageTabs';
 import { TradeSettingsPanel } from './ui/SettingsPanel';
 
 export const tradeManager: FeatureDefinition<TradeSettings> = {
@@ -17,6 +18,7 @@ export const tradeManager: FeatureDefinition<TradeSettings> = {
   group: 'in-game',
   useNavCount: useOpenTradeCount,
   Page: TradeManagerPage,
+  HeaderActions: PageTabs,
   settings: tradeSettings,
   SettingsPanel: TradeSettingsPanel,
   overlayWidgets: overlay.overlayWidgets,

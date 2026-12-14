@@ -1,6 +1,7 @@
 import { z } from 'zod';
 import { DEFAULT_SOUND, SOUND_IDS } from '@/core/notify';
 import type { FeatureSettingsDefinition } from '@/core/settings';
+import { TRADE_FILTERS } from './format';
 import { ID } from './id';
 
 // Persisted under `features.trade-manager`. Edited in SettingsPanel / TemplateSettings.
@@ -34,7 +35,12 @@ const schema = z.object({
     /** An incoming trade is accepted. */
     tradeDone: eventSound,
   }),
+  /** Page tab; remembered across restarts. */
+  pageTab: z.enum(['open', 'history']),
+  /** Open tab: all / selling / buying. */
+  openFilter: z.enum(TRADE_FILTERS),
 });
+export type TradePageTab = TradeSettings['pageTab'];
 export type TradeSettings = z.infer<typeof schema>;
 
 export const DEFAULT_TRADE_SETTINGS: TradeSettings = {
@@ -44,6 +50,8 @@ export const DEFAULT_TRADE_SETTINGS: TradeSettings = {
     buyerArrived: { enabled: true, sound: 'bell' },
     tradeDone: { enabled: false, sound: 'coins' },
   },
+  pageTab: 'open',
+  openFilter: 'all',
   thanksTemplate: 'Thanks, good luck!',
   replies: [
     { id: 'sold', label: 'Sold', text: 'Sorry, {item} is already sold.' },
