@@ -9,6 +9,12 @@ export {
 } from './actions';
 export { currencyId, currencyName } from './currency';
 export {
+  filterHistory,
+  HISTORY_SIDES,
+  type HistoryQuery,
+  type HistorySide,
+} from './history-filter';
+export {
   appendHistory,
   type HistoryEntry,
   localDay,

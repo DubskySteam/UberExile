@@ -138,6 +138,15 @@ describe('changedMapRuns + upsertRun: portal re-entry is one run', () => {
     expect(runs[0]?.activeMs).toBe(2 * MIN); // two 1-min visits
     expect(mapStats({ runs, spans: [span(0, HOUR)] }, 0, DAY, all).count).toBe(1);
   });
+  it('reports a death inside the running map as a change', () => {
+    const own = { ...opts, ownName: 'Exile' };
+    const inside = [gen, { type: 'area.entered', area: 'Strand' } as LogEvent].reduce(
+      (st, e, i) => reduceSession(st, e, i + 1, own),
+      createSession(0),
+    );
+    const died = reduceSession(inside, { type: 'character.died', character: 'Exile' }, 5, own);
+    expect(changedMapRuns(inside, died).map((m) => m.deaths)).toEqual([1]);
+  });
   it('a reset yields no changes', () => {
     const a = reduceSession(createSession(0), { type: 'area.entered', area: 'Strand' }, 1, opts);
     expect(changedMapRuns(a, createSession(5))).toEqual([]);
@@ -152,6 +161,16 @@ describe('sanitizeMapHistory', () => {
     };
     expect(sanitizeMapHistory(raw)).toEqual({ runs: [run(1)], spans: [span(0, 1)] });
     expect(sanitizeMapHistory(undefined)).toEqual({ runs: [], spans: [] });
+  });
+  it('keeps runs with a death count and drops a malformed one', () => {
+    const raw = {
+      runs: [
+        { ...run(1), deaths: 2 },
+        { ...run(2), deaths: 'x' },
+      ],
+      spans: [],
+    };
+    expect(sanitizeMapHistory(raw).runs).toEqual([{ ...run(1), deaths: 2 }]);
   });
 });
 

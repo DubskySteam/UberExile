@@ -13,6 +13,8 @@ export interface MapHistoryRun {
   /** Key together with `game`: portal re-entries update the same run. */
   startedAt: number;
   activeMs: number;
+  /** Own deaths inside the run; absent in runs stored before deaths were counted. */
+  deaths?: number;
 }
 
 /** Clock time of one play session: first → last log event (maps/hour uses this, not 24 h/day). */
@@ -95,7 +97,8 @@ export function pruneHistory(
 }
 
 /**
- * Map runs that changed between two session snapshots (started, or left with updated time).
+ * Map runs that changed between two session snapshots (started, left with updated time, or a
+ * death inside).
  * A reset (new `startedAt`) yields nothing.
  */
 export function changedMapRuns(prev: SessionState, next: SessionState): MapRun[] {
@@ -103,7 +106,7 @@ export function changedMapRuns(prev: SessionState, next: SessionState): MapRun[]
   const before = new Map(prev.maps.map((m) => [m.startedAt, m]));
   return next.maps.filter((m) => {
     const b = before.get(m.startedAt);
-    return b === undefined || b.activeMs !== m.activeMs;
+    return b === undefined || b.activeMs !== m.activeMs || b.deaths !== m.deaths;
   });
 }
 
@@ -151,7 +154,8 @@ export function sanitizeMapHistory(raw: unknown): MapHistory {
         (r.areaId === null || typeof r.areaId === 'string') &&
         numOrNull(r.areaLevel) &&
         isNum(r.startedAt) &&
-        isNum(r.activeMs),
+        isNum(r.activeMs) &&
+        (r.deaths === undefined || isNum(r.deaths)),
     ),
     spans: (Array.isArray(spans) ? spans : []).filter(
       (s): s is PlaySpan =>
