@@ -54,20 +54,44 @@
 
       <div class="roadmap" data-roadmap>
         <ol class="timeline" data-timeline>
-        <li class="stop" id="poe2" data-status="planned" data-tools="regex trade inspector">
+        <li class="stop" id="v0100" data-status="planned" data-tools="dashboard trade inspector overlays hotkeys">
+          <article class="card">
+            <div class="card-head">
+              <h2><span class="ver">0.10</span> Page rework</h2>
+              <p class="meta"><span class="badge">Planned</span> <span class="when">Next</span></p>
+            </div>
+            <p class="summary">Every page reworked around what you check most, and an overlay widget for your session.</p>
+            <ul class="tools" aria-label="Tools">
+              <li data-tool="dashboard"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#dashboard" /></svg><span>Dashboard</span></li>
+              <li data-tool="trade"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#trade" /></svg><span>Trade Manager</span></li>
+              <li data-tool="inspector"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#inspector" /></svg><span>Item Inspector</span></li>
+              <li data-tool="overlays"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#overlays" /></svg><span>Overlays</span></li>
+              <li data-tool="hotkeys"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#hotkeys" /></svg><span>Hotkeys</span></li>
+            </ul>
+            <ul class="points">
+              <li>A tidier sidebar: tools grouped by when you use them, one menu for the game and trade league</li>
+              <li>The Dashboard becomes a run log, with maps per hour, your fastest run and your most run maps</li>
+              <li>Trade Manager splits open trades from history, with a search and what you earned per day</li>
+              <li>Item Inspector puts the price next to the item, and a rare&#x27;s listings beside its search filters</li>
+              <li>The zone timer widget grows into your session numbers, laid out across or stacked</li>
+              <li>Choose how many trades the overlay panel shows</li>
+              <li>Holding a price-check hotkey no longer walks your character</li>
+            </ul>
+          </article>
+        </li>
+
+        <li class="stop" id="poe2" data-status="planned" data-tools="trade inspector">
           <article class="card">
             <div class="card-head">
               <h2>More Path of Exile 2</h2>
-              <p class="meta"><span class="badge">Planned</span> <span class="when">Next</span></p>
+              <p class="meta"><span class="badge">Planned</span> <span class="when">After that</span></p>
             </div>
             <p class="summary">The tools that don't know the second game yet learn it too.</p>
             <ul class="tools" aria-label="Tools">
-              <li data-tool="regex"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#regex" /></svg><span>Regex Generator</span></li>
               <li data-tool="trade"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#trade" /></svg><span>Trade Manager</span></li>
               <li data-tool="inspector"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#inspector" /></svg><span>Item Inspector</span></li>
             </ul>
             <ul class="points">
-              <li>Waystone and tablet search strings with its mods</li>
               <li>Its trade whispers in the Trade Manager</li>
               <li>Prices in one currency, once poe.ninja has the data</li>
             </ul>
@@ -105,11 +129,30 @@
             </ul>
           </article>
         </li>
-        <li class="stop" id="v092" data-status="shipped" data-tools="hotkeys inspector" data-current>
+        <li class="stop" id="v093" data-status="shipped" data-tools="regex inspector" data-current>
+          <article class="card">
+            <div class="card-head">
+              <h2><span class="ver">0.9.3</span> Waystones and names</h2>
+              <p class="meta"><span class="badge">Shipped, latest</span> <span class="when"><time datetime="2026-12">Dec 2026</time></span></p>
+            </div>
+            <p class="summary">The Regex Generator learns Path of Exile 2, and each game keeps its own character.</p>
+            <ul class="tools" aria-label="Tools">
+              <li data-tool="regex"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#regex" /></svg><span>Regex Generator</span></li>
+              <li data-tool="inspector"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#inspector" /></svg><span>Item Inspector</span></li>
+            </ul>
+            <ul class="points">
+              <li>Waystone and tablet search strings for Path of Exile 2, plus vendor searches for movement speed and skill levels</li>
+              <li>One character name per game, so another character no longer hides your own level-ups and deaths</li>
+              <li>Path of Exile 2 shield price checks search the right trade category again</li>
+            </ul>
+          </article>
+        </li>
+
+        <li class="stop" id="v092" data-status="shipped" data-tools="hotkeys inspector">
           <article class="card">
             <div class="card-head">
               <h2><span class="ver">0.9.2</span> Steady start</h2>
-              <p class="meta"><span class="badge">Shipped, latest</span> <span class="when"><time datetime="2026-12">Dec 2026</time></span></p>
+              <p class="meta"><span class="badge">Shipped</span> <span class="when"><time datetime="2026-12">Dec 2026</time></span></p>
             </div>
             <p class="summary">The app starts every time, and a held hotkey stays out of the game.</p>
             <ul class="tools" aria-label="Tools">
