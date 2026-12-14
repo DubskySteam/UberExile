@@ -30,6 +30,8 @@ export interface OverlayWidgetDefinition {
    * The real size is measured in the overlay; this only has to look about right.
    */
   previewSize?: WidgetSize;
+  /** Its options live in its feature's Settings section; the widget manager links there. */
+  settingsInFeature?: boolean;
 }
 
 /** Fractions (0..1) of the game client area. */
