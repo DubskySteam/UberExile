@@ -2,8 +2,7 @@
 import type { DayCount, MapCount, MapStats } from '@uberexile/domain/session';
 import { formatDuration } from '@/shared/lib/time';
 import { Card, cn } from '@/shared/ui';
-import type { MapNoun } from '../format';
-import { formatRate } from '../tracker';
+import { formatRate, type MapNoun } from '../format';
 
 const weekday = new Intl.DateTimeFormat(undefined, { weekday: 'narrow' });
 const fullDate = new Intl.DateTimeFormat(undefined, {

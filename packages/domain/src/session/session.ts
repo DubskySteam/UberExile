@@ -175,6 +175,14 @@ export function averageMapMs(s: SessionState, now: number): number | null {
   return total / s.maps.length;
 }
 
+const HOUR_MS = 60 * 60 * 1000;
+
+/** Map runs per hour of session clock time (stash and hideout time count), or null before the first run. */
+export function mapsPerHour(s: SessionState, now: number): number | null {
+  const ms = now - s.startedAt;
+  return ms > 0 && s.maps.length > 0 ? s.maps.length / (ms / HOUR_MS) : null;
+}
+
 /** The run the player is inside right now, or null. */
 export function currentMapRun(s: SessionState): MapRun | null {
   return s.zone?.kind === 'map' ? (s.maps[s.maps.length - 1] ?? null) : null;

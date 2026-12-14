@@ -26,6 +26,7 @@ export {
   MAX_MAP_RUNS,
   MAX_RECENT_ZONES,
   type MapRun,
+  mapsPerHour,
   reduceSession,
   type SessionCharacter,
   type SessionOptions,

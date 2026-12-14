@@ -8,6 +8,7 @@ import {
   createSession,
   currentMapRun,
   MAX_RECENT_ZONES,
+  mapsPerHour,
   reduceSession,
   type SessionState,
 } from './session';
@@ -215,5 +216,28 @@ describe('reduceSession with real PoE2 lines', () => {
   it('keeps PoE1 behaviour: a repeated name without generation is a new visit', () => {
     const s = run([enter('Highgate'), enter('Highgate')]);
     expect(s.recentZones).toHaveLength(1);
+  });
+});
+
+describe('mapsPerHour', () => {
+  const withMaps = (n: number): SessionState => ({
+    ...createSession(0),
+    maps: Array.from({ length: n }, (_, i) => ({
+      name: 'Strand',
+      areaId: 'MapWorldsStrand',
+      areaLevel: 83,
+      seed: i,
+      startedAt: i * MIN,
+      activeMs: MIN,
+    })),
+  });
+
+  it('divides the runs by the session clock time', () => {
+    expect(mapsPerHour(withMaps(3), 30 * MIN)).toBe(6);
+  });
+
+  it('is null before the first run or at the session start', () => {
+    expect(mapsPerHour(withMaps(0), 30 * MIN)).toBeNull();
+    expect(mapsPerHour(withMaps(2), 0)).toBeNull();
   });
 });

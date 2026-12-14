@@ -15,6 +15,12 @@ export const MAP_NOUN: Record<GameId, MapNoun> = {
   poe2: { one: 'waystone', many: 'waystones', runs: 'Waystones' },
 };
 
+/** `12.3` / `4` / `–`. */
+export function formatRate(perHour: number | null): string {
+  if (perHour === null) return '–';
+  return perHour >= 10 ? perHour.toFixed(0) : perHour.toFixed(1);
+}
+
 /** "Maps", "Waystones". */
 export const capitalize = (s: string): string => s.charAt(0).toUpperCase() + s.slice(1);
 

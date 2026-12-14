@@ -7,11 +7,11 @@ import {
   type MapStats,
   mapStats,
   mapsPerDay,
+  mapsPerHour,
   type SessionState,
 } from '@uberexile/domain/session';
 
 const DAY_MS = 24 * 60 * 60 * 1000;
-const HOUR_MS = 60 * 60 * 1000;
 
 /** Map tracker period (the card shows one at a time). */
 export const TRACKER_PERIODS = ['session', 'week', 'league'] as const;
@@ -37,12 +37,10 @@ export function trackerData(
   now: number,
 ): TrackerData {
   // Session: maps ÷ session clock time (decided 2026-11-26), live run included in the average.
-  const sessionMs = now - session.startedAt;
-  const count = session.maps.length;
   const sessionStats: MapStats = {
-    count,
+    count: session.maps.length,
     avgMs: averageMapMs(session, now),
-    mapsPerHour: sessionMs > 0 && count > 0 ? count / (sessionMs / HOUR_MS) : null,
+    mapsPerHour: mapsPerHour(session, now),
   };
   // `to` is exclusive; +1 includes a run that started this very millisecond.
   const to = now + 1;
@@ -64,10 +62,4 @@ export function pickColumn(data: TrackerData, period: TrackerPeriod): TrackerCol
   const column = data.columns.find((c) => c.id === period) ?? data.columns[0];
   if (!column) throw new Error('trackerData always has columns');
   return column;
-}
-
-/** `12.3` / `4` / `–`. */
-export function formatRate(perHour: number | null): string {
-  if (perHour === null) return '–';
-  return perHour >= 10 ? perHour.toFixed(0) : perHour.toFixed(1);
 }
