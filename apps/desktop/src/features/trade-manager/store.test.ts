@@ -64,6 +64,22 @@ describe('trade-manager store', () => {
     expect(trade).toMatchObject({ player: 'Bob', state: 'done', createdAt: 42 });
   });
 
+  it('with purchases off, our trade whispers start no trade; selling still works', () => {
+    const { ctx, emit } = fakeContext();
+    const deps = {
+      ...fakeDeps(),
+      settings: () => ({ ...DEFAULT_TRADE_SETTINGS, trackPurchases: false }),
+    };
+    const stop = activateTrades(ctx, deps, ledger());
+    emit({ type: 'whisper.sent', player: 'Seller', guild: null, text: WHISPER });
+    emit({ type: 'whisper.received', player: 'Bob', guild: null, text: WHISPER });
+    emit({ type: 'whisper.sent', player: 'Bob', guild: null, text: 'one moment' });
+    stop();
+    expect(tradeStore.getState().trades.map((t) => [t.player, t.direction, t.lastWhisper])).toEqual(
+      [['Bob', 'incoming', 'one moment']],
+    );
+  });
+
   it('mirrors the overlay limit and filter from settings, also when they change', () => {
     const { ctx } = fakeContext();
     let listener: ((s: typeof DEFAULT_TRADE_SETTINGS) => void) | undefined;

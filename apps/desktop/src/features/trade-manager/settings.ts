@@ -20,6 +20,8 @@ export const MAX_REPLIES = 10;
 const eventSound = z.object({ enabled: z.boolean(), sound: z.enum(SOUND_IDS) });
 
 const schema = z.object({
+  /** Trade whispers we send become purchases (outgoing trades); off = only selling is tracked. */
+  trackPurchases: z.boolean(),
   thanksTemplate: z.string().max(200),
   replies: z.array(replySchema).max(MAX_REPLIES),
   /** New incoming trade. */
@@ -50,6 +52,7 @@ export type TradePageTab = TradeSettings['pageTab'];
 export type TradeSettings = z.infer<typeof schema>;
 
 export const DEFAULT_TRADE_SETTINGS: TradeSettings = {
+  trackPurchases: false,
   notify: { sound: true, volume: 0.6, flash: true },
   sounds: {
     newTrade: DEFAULT_SOUND,

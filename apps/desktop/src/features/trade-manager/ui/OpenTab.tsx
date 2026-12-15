@@ -3,10 +3,11 @@
 import type { Trade } from '@uberexile/domain/whisper-trade';
 import { ArrowDownLeft, ArrowUpRight } from 'lucide-react';
 import { useState } from 'react';
+import { BUILTIN_PAGES, useNav } from '@/core/nav';
 import { useFeatureSettings } from '@/core/settings';
 import { formatAgo } from '@/shared/lib/time';
 import { useNow } from '@/shared/lib/use-now';
-import { Badge, cn, Segmented } from '@/shared/ui';
+import { Badge, Button, cn, Segmented } from '@/shared/ui';
 import {
   currencyTone,
   filterOpenTrades,
@@ -17,6 +18,7 @@ import {
   STATE_BADGE,
   type TradeFilter,
 } from '../format';
+import { ID } from '../id';
 import { tradeSettingsOwner } from '../settings';
 import { tradeStore } from '../store';
 import { TradeDetail } from './TradeDetail';
@@ -32,6 +34,7 @@ export function OpenTab() {
   const filter = settings.openFilter;
   const counts = openTradeCounts(state.trades);
   const shown = filterOpenTrades(state.trades, filter);
+  const purchasesOff = filter === 'buying' && !settings.trackPurchases;
   // The picked trade stays selected when new ones arrive; gone or filtered out = the newest.
   const selected = shown.find((t) => t.id === picked) ?? shown[0] ?? null;
 
@@ -50,9 +53,10 @@ export function OpenTab() {
               { value: 'buying', label: `Buying ${counts.buying}` },
             ]}
           />
+          {purchasesOff && <PurchasesOffNotice />}
           <ul className="flex min-h-0 flex-1 flex-col gap-1 overflow-y-auto">
             {shown.length === 0 ? (
-              <li className="px-1.5 py-2 text-muted text-sm">
+              <li hidden={purchasesOff} className="px-1.5 py-2 text-muted text-sm">
                 {counts.all === 0
                   ? 'No open trades. Whispers appear here as soon as Client.txt shows them.'
                   : 'No open trades in this filter.'}
@@ -82,6 +86,19 @@ export function OpenTab() {
           </section>
         )}
       </div>
+    </div>
+  );
+}
+
+/** Buying filter while purchase tracking is off: say why it stays empty and where to turn it on. */
+function PurchasesOffNotice() {
+  const go = useNav((s) => s.go);
+  return (
+    <div className="mb-1 flex shrink-0 flex-col items-start gap-1.5 rounded-md border border-border bg-panel-2 px-2.5 py-2 text-sm">
+      <p>Purchase tracking is off, so the trade whispers you send don't show up here.</p>
+      <Button variant="primary" onClick={() => go(BUILTIN_PAGES.settings, ID)}>
+        Turn it on in Settings
+      </Button>
     </div>
   );
 }
