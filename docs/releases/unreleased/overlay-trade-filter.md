@@ -1,1 +1,0 @@
-- Trade Manager: the overlay panel can show all trades, only selling (incoming) or only buying (outgoing). Choose that and how many it shows on the Overlays page.
