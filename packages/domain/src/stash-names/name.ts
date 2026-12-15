@@ -1,6 +1,6 @@
-// Putting a stash tab name together, measuring it, and what is known about each glyph per game.
+// Putting a stash tab name together and measuring it.
 import type { GameId } from '../game';
-import { isTightMark, type MarkId } from './marks';
+import { isTightMark } from './marks';
 import { type LetterStyleId, letterStyle } from './styles';
 
 /**
@@ -29,29 +29,3 @@ export const nameLength = (name: string): number => name.length;
 
 /** Longest stash tab name the game accepts, `null` while unknown. */
 export const NAME_MAX_LENGTH: Readonly<Record<GameId, number | null>> = { poe1: null, poe2: null };
-
-/** `tested`: shows in game. `untested`: nobody checked. `broken`: rejected or drawn as boxes. */
-export type GlyphStatus = 'tested' | 'untested' | 'broken';
-
-/**
- * In-game results per game. Anything not listed is untested; ASCII-only styles always work.
- * Fill this in from in-game checks, never from fancy-text websites.
- */
-const STYLE_STATUS: Readonly<Record<GameId, Partial<Record<LetterStyleId, GlyphStatus>>>> = {
-  poe1: {},
-  poe2: {},
-};
-const MARK_STATUS: Readonly<Record<GameId, Partial<Record<MarkId, GlyphStatus>>>> = {
-  poe1: {},
-  poe2: {},
-};
-
-export function styleStatus(game: GameId, id: LetterStyleId): GlyphStatus {
-  if (letterStyle(id).ascii) return 'tested';
-  return STYLE_STATUS[game][id] ?? 'untested';
-}
-
-export function markStatus(game: GameId, id: MarkId): GlyphStatus {
-  if (id === 'none') return 'tested';
-  return MARK_STATUS[game][id] ?? 'untested';
-}

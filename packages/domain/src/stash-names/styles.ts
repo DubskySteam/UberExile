@@ -1,5 +1,5 @@
 // Letter styles for stash tab names: plain ASCII letters swapped for look-alike Unicode letters.
-// Which of these the game font can draw is not known yet; see `name.ts`.
+// Which of these the game font can draw is not known yet; see `status.ts`.
 
 /** Frozen once shipped: stored in the user's settings. */
 export const LETTER_STYLE_IDS = [
