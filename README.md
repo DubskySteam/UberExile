@@ -32,7 +32,7 @@
 ## The tools
 
 <p align="center">
-  <img src=".github/assets/readme/tools.svg" alt="Item Inspector, Trade Manager, Regex Generator, Socket Helper, Dashboard, Hotkeys, Overlays, Discord Presence" width="100%">
+  <img src=".github/assets/readme/tools.svg" alt="Item Inspector, Trade Manager, Regex Generator, Socket Helper, Stash Names, Dashboard, Hotkeys, Overlays, Discord Presence" width="100%">
 </p>
 
 <div align="center">
@@ -71,6 +71,16 @@
   <p>Know what your colours will cost before you spend a single chromatic.</p>
   <img src="apps/site/assets/shots/sockets.webp" alt="Socket Helper comparing chromatic and bench recipe costs" width="100%">
   <p><sub>Odds per Chromatic Orb from the item's requirements<br>Expected cost against every bench recipe<br>The cheapest method, highlighted</sub></p>
+</div>
+
+<br>
+
+<div align="center">
+  <img src=".github/assets/readme/stash.svg" alt="" width="48">
+  <h3>Stash Names</h3>
+  <p>Give every stash tab the same look, with symbols the game can actually show.</p>
+  <img src="apps/site/assets/shots/stash-names.webp" alt="Stash Names giving eight stash tabs one theme, a crown and small caps" width="100%">
+  <p><sub>Marks, small caps, fullwidth, circled and boxed letters, or your own symbol<br>Copy next walks through your tabs, one paste each<br>Path of Exile 1 and 2</sub></p>
 </div>
 
 <br>

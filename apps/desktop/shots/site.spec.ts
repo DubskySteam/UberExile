@@ -28,6 +28,15 @@ const SHOTS: Shot[] = [
   { page: 'trade-manager', file: 'trade' },
   { page: 'regex-generator', file: 'regex' },
   { page: 'socket-helper', file: 'sockets' },
+  {
+    page: 'stash-names',
+    file: 'stash-names',
+    // The glyph test exists only in development builds; players never see it.
+    prepare: (page) =>
+      page.getByRole('button', { name: 'Glyph test' }).evaluate((el) => {
+        el.style.display = 'none';
+      }),
+  },
   { page: 'dashboard', file: 'dashboard' },
   { page: 'discord-presence', file: 'presence' },
   {

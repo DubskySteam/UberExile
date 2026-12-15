@@ -109,7 +109,7 @@
             <div class="tip" role="img" aria-label="UberExile shown as an in-game item tooltip">
               <div class="tip-head"><h2>UberExile</h2><p>Exile's Toolbox</p></div>
               <div class="tip-body">
-                <p class="prop">Tools: <b>8</b></p>
+                <p class="prop">Tools: <b>9</b></p>
                 <hr />
                 <p class="mod">Prices the item under your cursor</p>
                 <p class="mod">Writes your stash and map searches</p>
@@ -124,13 +124,13 @@
           <span class="scroll-cue-ring" aria-hidden="true">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l6 6 6-6" /><path d="M6 12l6 6 6-6" /></svg>
           </span>
-          <span class="scroll-cue-text">Scroll down for all eight tools</span>
+          <span class="scroll-cue-text">Scroll down for all nine tools</span>
         </a>
       </section>
 
       <section class="section" id="tools" aria-labelledby="tools-title">
         <div class="wrap">
-          <h2 id="tools-title">Eight tools, one window</h2>
+          <h2 id="tools-title">Nine tools, one window</h2>
           <p class="section-intro">
             Pick a card to see the tool at work. Each tool has its own page in the app, and most
             can also put a small widget over the game.
@@ -164,9 +164,9 @@
                   <div class="tip-body">
                     <p class="prop">Saves: <b>writing stash regex by hand</b></p>
                     <p class="prop">Paste into: <b>stash, vendor, map device</b></p>
-                    <p class="prop">Game: <b>Path of Exile 1</b></p>
+                    <p class="prop">Game: <b>Path of Exile 1 and 2</b></p>
                     <hr />
-                    <p class="mod">Map regex: tick the mods you want and the ones to avoid</p>
+                    <p class="mod">Map, waystone and tablet regex: tick the mods you want and the ones to avoid</p>
                     <p class="mod">Vendor regex: links, colours, movement speed, gem levels</p>
                     <p class="mod">Live length meter against the search box limit</p>
                     <p class="mod">Saved presets, copied in one click</p>
@@ -189,6 +189,23 @@
                     <p class="mod">Paste the item, or use the overlay quick view</p>
                     <hr />
                     <p class="flavour">Three blue on a strength base. Here is what it costs.</p>
+                  </div>
+                </div>
+              </article>
+              <article class="play" id="p-stn" role="tabpanel" aria-labelledby="t-stn">
+                <figure class="stage"><a href="assets/shots/stash-names.webp" target="_blank" rel="noopener" title="Open full size"><img src="assets/shots/stash-names.webp" alt="Stash Names: eight stash tabs named in one theme, a crown and small caps, with Copy next and the theme panel of marks and letter styles" width="1200" height="750" loading="lazy" decoding="async" /></a></figure>
+                <div class="tip">
+                  <div class="tip-head"><h3>Stash Names</h3><p>Themed Tabs</p></div>
+                  <div class="tip-body">
+                    <p class="prop">Saves: <b>hunting for symbols that show in game</b></p>
+                    <p class="prop">Game: <b>Path of Exile 1 and 2</b></p>
+                    <hr />
+                    <p class="mod">One theme for every tab: marks, letter styles, or your own symbol</p>
+                    <p class="mod">Small caps, fullwidth, circled and boxed letters</p>
+                    <p class="mod">Copy next walks through your tabs, one paste each</p>
+                    <p class="mod">Only symbols checked in game, and a length meter against the limit</p>
+                    <hr />
+                    <p class="flavour">Your dump tab deserves a crown too.</p>
                   </div>
                 </div>
               </article>
@@ -298,31 +315,37 @@
                 <span class="card-sigil"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#sockets" /></svg></span>
                 <span class="card-text">Chromatic Odds</span>
               </button>
-              <button type="button" class="card" role="tab" id="t-trd" aria-controls="p-trd" style="--i: 3">
+              <button type="button" class="card" role="tab" id="t-stn" aria-controls="p-stn" style="--i: 3">
+                <span class="card-name">Stash Names</span>
+                <span class="card-art" aria-hidden="true"><img src="assets/shots/stash-names.webp" alt="" width="1200" height="750" loading="lazy" decoding="async" /></span>
+                <span class="card-sigil"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#stash" /></svg></span>
+                <span class="card-text">Themed Tabs</span>
+              </button>
+              <button type="button" class="card" role="tab" id="t-trd" aria-controls="p-trd" style="--i: 4">
                 <span class="card-name">Trade Manager</span>
                 <span class="card-art" aria-hidden="true"><img src="assets/shots/trade.webp" alt="" width="1200" height="750" loading="lazy" decoding="async" /></span>
                 <span class="card-sigil"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#trade" /></svg></span>
                 <span class="card-text">Whisper Cards</span>
               </button>
-              <button type="button" class="card" role="tab" id="t-dsh" aria-controls="p-dsh" style="--i: 4">
+              <button type="button" class="card" role="tab" id="t-dsh" aria-controls="p-dsh" style="--i: 5">
                 <span class="card-name">Dashboard</span>
                 <span class="card-art" aria-hidden="true"><img src="assets/shots/dashboard.webp" alt="" width="1200" height="750" loading="lazy" decoding="async" /></span>
                 <span class="card-sigil"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#dashboard" /></svg></span>
                 <span class="card-text">Session Tracker</span>
               </button>
-              <button type="button" class="card" role="tab" id="t-hky" aria-controls="p-hky" style="--i: 5">
+              <button type="button" class="card" role="tab" id="t-hky" aria-controls="p-hky" style="--i: 6">
                 <span class="card-name">Hotkeys</span>
                 <span class="card-art" aria-hidden="true"><img src="assets/shots/hotkeys.webp" alt="" width="1200" height="750" loading="lazy" decoding="async" /></span>
                 <span class="card-sigil"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#hotkeys" /></svg></span>
                 <span class="card-text">Key Bindings</span>
               </button>
-              <button type="button" class="card" role="tab" id="t-ovl" aria-controls="p-ovl" style="--i: 6">
+              <button type="button" class="card" role="tab" id="t-ovl" aria-controls="p-ovl" style="--i: 7">
                 <span class="card-name">Overlays</span>
                 <span class="card-art" aria-hidden="true"><img src="assets/shots/overlays.webp" alt="" width="1200" height="750" loading="lazy" decoding="async" /></span>
                 <span class="card-sigil"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#overlays" /></svg></span>
                 <span class="card-text">Widget Layout</span>
               </button>
-              <button type="button" class="card" role="tab" id="t-drp" aria-controls="p-drp" style="--i: 7">
+              <button type="button" class="card" role="tab" id="t-drp" aria-controls="p-drp" style="--i: 8">
                 <span class="card-name">Discord Presence</span>
                 <span class="card-art" aria-hidden="true"><img src="assets/shots/presence.webp" alt="" width="1200" height="750" loading="lazy" decoding="async" /></span>
                 <span class="card-sigil"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#presence" /></svg></span>
