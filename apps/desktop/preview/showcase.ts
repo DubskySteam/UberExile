@@ -9,6 +9,7 @@ import { PINS_FILE, PINS_KEY } from '@/features/item-inspector/pins';
 import { inspectorSettingsOwner } from '@/features/item-inspector/settings';
 import { regexSettingsOwner } from '@/features/regex-generator/settings';
 import { socketSettingsOwner } from '@/features/socket-helper/settings';
+import { stashNamesOwner } from '@/features/stash-names/settings';
 import { LEDGER_FILE, LEDGER_KEY } from '@/features/trade-manager/ledger-store';
 import bodyArmour from '../../../packages/domain/fixtures/poe1/items/syn-rare-body-armour.txt?raw';
 import ring from '../../../packages/domain/fixtures/poe1/items/syn-rare-ring-advanced.txt?raw';
@@ -60,6 +61,9 @@ export const showcaseFeatures = {
       socketCount: 5,
       desired: { red: 1, green: 3, blue: 1 },
     },
+  }),
+  ...stored(stashNamesOwner, {
+    tabs: ['Currency', 'Maps', 'Scarabs', 'Essences', 'Uniques', 'Gems', 'Divination', 'Dump'],
   }),
   ...stored(hotkeysSettingsOwner, {
     commands: [

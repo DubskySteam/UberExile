@@ -175,7 +175,7 @@
 }
 
 .card {
-  --d: calc(var(--i) - 3.5);
+  --d: calc(var(--i) - 4); /* the middle of nine cards */
   --lift: 0rem;
   position: relative;
   flex: none;
