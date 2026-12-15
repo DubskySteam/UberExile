@@ -120,5 +120,5 @@ export const THEMES: readonly Theme[] = [
   { id: 'orb', label: 'Orb', left: 'diamond', style: 'circled', right: 'none' },
   { id: 'line', label: 'Line', left: 'bar', style: 'upper', right: 'none' },
   { id: 'arcane', label: 'Arcane', left: 'sparkle', style: 'small-caps', right: 'sparkle' },
-  { id: 'blade', label: 'Blade', left: 'swords', style: 'upper', right: 'swords' },
+  { id: 'skull', label: 'Skull', left: 'skull', style: 'upper', right: 'skull' },
 ];

@@ -9,8 +9,11 @@ export type GlyphStatus = 'tested' | 'untested' | 'broken';
 // Anything not listed is untested; ASCII-only styles and "no mark" always work.
 const STYLE_STATUS: Readonly<Record<GameId, Partial<Record<LetterStyleId, GlyphStatus>>>> = {
   poe1: {},
-  // Mathematical letters (U+1D400 block) do not show in PoE2 tab names (checked in game, 2026-12).
+  // Checked in game with the glyph test, 2026-12. Mathematical letters (U+1D400 block) don't show.
   poe2: {
+    'small-caps': 'tested',
+    fullwidth: 'tested',
+    circled: 'tested',
     bold: 'broken',
     'bold-script': 'broken',
     blackletter: 'broken',
@@ -20,7 +23,12 @@ const STYLE_STATUS: Readonly<Record<GameId, Partial<Record<LetterStyleId, GlyphS
 };
 const MARK_STATUS: Readonly<Record<GameId, Partial<Record<MarkId, GlyphStatus>>>> = {
   poe1: {},
-  poe2: {},
+  // Checked in game with the glyph test, 2026-12: every mark shows except ⚔ and ⟦ ⟧.
+  poe2: {
+    ...Object.fromEntries(MARKS.map((m) => [m.id, 'tested' as const])),
+    swords: 'broken',
+    'white-square': 'broken',
+  },
 };
 
 export function styleStatus(game: GameId, id: LetterStyleId): GlyphStatus {

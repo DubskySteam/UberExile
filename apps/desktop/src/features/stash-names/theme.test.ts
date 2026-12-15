@@ -67,11 +67,13 @@ describe('glyphWarning', () => {
       'Part of this theme does not show in game.',
     );
     expect(glyphWarning('poe2', { ...base, customLeft: '✿' })).toMatch(/Typed-in/);
-    expect(glyphWarning('poe2', base)).toMatch(/not tested/);
+    expect(glyphWarning('poe1', base)).toMatch(/not tested/);
+    expect(glyphWarning('poe2', { ...base, left: 'swords' })).toMatch(/does not show/);
   });
 
-  it('is quiet for plain ASCII without marks', () => {
+  it('is quiet for glyphs checked in game', () => {
     expect(glyphWarning('poe2', { ...base, left: 'none', style: 'upper' })).toBeNull();
+    expect(glyphWarning('poe2', base)).toBeNull();
   });
 });
 
