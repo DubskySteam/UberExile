@@ -54,7 +54,7 @@
 
       <div class="roadmap" data-roadmap>
         <ol class="timeline" data-timeline>
-        <li class="stop" id="poe2" data-status="planned" data-tools="trade inspector">
+        <li class="stop" id="poe2" data-status="planned" data-tools="inspector">
           <article class="card">
             <div class="card-head">
               <h2>More Path of Exile 2</h2>
@@ -62,11 +62,9 @@
             </div>
             <p class="summary">The tools that don't know the second game yet learn it too.</p>
             <ul class="tools" aria-label="Tools">
-              <li data-tool="trade"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#trade" /></svg><span>Trade Manager</span></li>
               <li data-tool="inspector"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#inspector" /></svg><span>Item Inspector</span></li>
             </ul>
             <ul class="points">
-              <li>Its trade whispers in the Trade Manager</li>
               <li>Prices in one currency, once poe.ninja has the data</li>
             </ul>
           </article>
@@ -84,7 +82,7 @@
             </ul>
             <ul class="points">
               <li>Price checks for items copied from a game client in another language</li>
-              <li>Trade whispers from the trade site in other languages</li>
+              <li>Trade whispers from the trade site in more languages, after English and Japanese</li>
             </ul>
           </article>
         </li>
@@ -104,11 +102,34 @@
           </article>
         </li>
 
-        <li class="stop" id="v0100" data-status="shipped" data-tools="dashboard trade inspector overlays hotkeys" data-current>
+        <li class="stop" id="v0110" data-status="shipped" data-tools="overlays trade inspector" data-current>
+          <article class="card">
+            <div class="card-head">
+              <h2><span class="ver">0.11</span> Fonts and widget settings</h2>
+              <p class="meta"><span class="badge">Shipped, latest</span> <span class="when"><time datetime="2026-12">Dec 2026</time></span></p>
+            </div>
+            <p class="summary">A font for the whole app, every widget setting in one place, and trades that close on their own.</p>
+            <ul class="tools" aria-label="Tools">
+              <li data-tool="overlays"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#overlays" /></svg><span>Overlays</span></li>
+              <li data-tool="trade"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#trade" /></svg><span>Trade Manager</span></li>
+              <li data-tool="inspector"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#inspector" /></svg><span>Item Inspector</span></li>
+            </ul>
+            <ul class="points">
+              <li>Six fonts for the app and the overlay, each previewed before you apply it</li>
+              <li>The Overlays page holds every widget&#x27;s settings, next to where it sits on screen</li>
+              <li>The trade panel overlay shows all trades, only selling or only buying</li>
+              <li>Trade whispers from the Japanese trade site get a card too</li>
+              <li>A purchase closes once the trade goes through, and tracking purchases is now a setting, off by default</li>
+              <li>Price checks no longer leave Alt or Ctrl held, which kept the game&#x27;s item tooltip open</li>
+            </ul>
+          </article>
+        </li>
+
+        <li class="stop" id="v0100" data-status="shipped" data-tools="dashboard trade inspector overlays hotkeys">
           <article class="card">
             <div class="card-head">
               <h2><span class="ver">0.10</span> Page rework</h2>
-              <p class="meta"><span class="badge">Shipped, latest</span> <span class="when"><time datetime="2026-12">Dec 2026</time></span></p>
+              <p class="meta"><span class="badge">Shipped</span> <span class="when"><time datetime="2026-12">Dec 2026</time></span></p>
             </div>
             <p class="summary">Every page reworked around what you check most, and an overlay widget for your session.</p>
             <ul class="tools" aria-label="Tools">
@@ -126,6 +147,7 @@
               <li>The zone timer widget grows into your session numbers, laid out across or stacked</li>
               <li>Choose how many trades the overlay panel shows</li>
               <li>Holding a price-check hotkey no longer walks your character</li>
+              <li>Path of Exile 2 rares with attack speed search the trade site again, and a refused search says why</li>
             </ul>
           </article>
         </li>
