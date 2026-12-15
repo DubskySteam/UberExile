@@ -59,15 +59,12 @@ describe('themes', () => {
 });
 
 describe('glyphWarning', () => {
-  it('names astral styles, then typed-in marks, then untested glyphs', () => {
-    expect(glyphWarning('poe1', { ...base, style: 'bold-script' })).toBe(
-      'Bold script may not render in game.',
-    );
+  it('names untested astral styles, broken parts and typed-in marks', () => {
+    expect(glyphWarning('poe1', { ...base, style: 'boxed' })).toBe('Boxed may not render in game.');
     expect(glyphWarning('poe2', { ...base, style: 'bold-script' })).toBe(
       'Part of this theme does not show in game.',
     );
     expect(glyphWarning('poe2', { ...base, customLeft: '✿' })).toMatch(/Typed-in/);
-    expect(glyphWarning('poe1', base)).toMatch(/not tested/);
     expect(glyphWarning('poe2', { ...base, left: 'swords' })).toMatch(/does not show/);
   });
 

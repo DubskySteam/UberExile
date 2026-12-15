@@ -1,1 +1,1 @@
-- New Stash Names page (Path of Exile 2): give every stash tab the same decorated look, with marks like ♛ or 【 】 and letters like ꜱᴍᴀʟʟ ᴄᴀᴘꜱ or ｆｕｌｌｗｉｄｔｈ, then copy the names one after another and paste each into a tab's rename box. It only offers symbols that show in the game.
+- New Stash Names page: give every stash tab the same decorated look, with marks like ♛ or 【 】 and letters like ꜱᴍᴀʟʟ ᴄᴀᴘꜱ, ｆｕｌｌｗｉｄｔｈ or boxed ones, then copy the names one after another and paste each into a tab's rename box. It only offers symbols that show in the game.

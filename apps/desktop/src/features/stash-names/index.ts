@@ -8,7 +8,7 @@ export const stashNames: FeatureDefinition<StashNamesSettings> = {
   id: ID,
   title: 'Stash Names',
   icon: Tags,
-  games: ['poe2'],
+  games: ['poe1', 'poe2'],
   status: 'beta',
   group: 'crafting',
   Page: StashNamesPage,

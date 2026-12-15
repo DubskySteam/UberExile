@@ -27,5 +27,8 @@ const lastChar = (s: string): string => {
  */
 export const nameLength = (name: string): number => name.length;
 
-/** Longest stash tab name the game accepts, `null` while unknown. */
-export const NAME_MAX_LENGTH: Readonly<Record<GameId, number | null>> = { poe1: null, poe2: null };
+/**
+ * Longest stash tab name the game accepts, `null` while unknown. 31 typed ASCII characters in
+ * game (2026-12); how non-ASCII counts is not known, so `nameLength` stays conservative.
+ */
+export const NAME_MAX_LENGTH: Readonly<Record<GameId, number | null>> = { poe1: 31, poe2: 31 };

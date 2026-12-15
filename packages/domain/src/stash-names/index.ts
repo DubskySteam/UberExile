@@ -5,6 +5,7 @@ export {
   type GlyphTestItem,
   type GlyphTestRow,
   glyphTestRows,
+  packGlyphRows,
 } from './glyph-test';
 export {
   CUSTOM_MARK_MAX,

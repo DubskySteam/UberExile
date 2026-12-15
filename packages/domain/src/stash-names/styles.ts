@@ -13,6 +13,7 @@ export const LETTER_STYLE_IDS = [
   'blackletter',
   'sans-bold',
   'monospace',
+  'boxed',
 ] as const;
 export type LetterStyleId = (typeof LETTER_STYLE_IDS)[number];
 
@@ -64,6 +65,18 @@ function fullwidth(text: string): string {
   return Array.from(text, (ch) => {
     const c = ch.charCodeAt(0);
     return c >= 0x21 && c <= 0x7e ? String.fromCharCode(c + 0xfee0) : ch;
+  }).join('');
+}
+
+/**
+ * Regional indicator letters (U+1F1E6-U+1F1FF), drawn as a letter on a coloured square on
+ * Windows. Both cases map to the same letter. Two in a row can form a flag where the font has
+ * one (Windows has none).
+ */
+function boxed(text: string): string {
+  return Array.from(text.toUpperCase(), (ch) => {
+    const c = ch.charCodeAt(0);
+    return c >= A && c <= Z ? String.fromCodePoint(0x1f1e6 + c - A) : ch;
   }).join('');
 }
 
@@ -120,6 +133,7 @@ export const LETTER_STYLES: readonly LetterStyle[] = [
     ascii: false,
     apply: offsets(0x1d670, 0x1d68a, 0x1d7f6),
   },
+  { id: 'boxed', label: 'Boxed', astral: true, ascii: false, apply: boxed },
 ];
 
 export function letterStyle(id: LetterStyleId): LetterStyle {

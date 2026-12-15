@@ -15,6 +15,7 @@ import {
   mirrorMark,
   NAME_MAX_LENGTH,
   nameLength,
+  packGlyphRows,
   styleStatus,
   THEMES,
   usableMarks,
@@ -41,6 +42,7 @@ describe('letter styles', () => {
     ['blackletter', 'Az', '𝕬𝖟'],
     ['sans-bold', 'Az9', '𝗔𝘇𝟵'],
     ['monospace', 'Az9', '𝙰𝚣𝟿'],
+    ['boxed', 'Maps 2', '🇲🇦🇵🇸 2'],
   ] as const)('%s turns %j into %j', (id, input, out) => {
     expect(letterStyle(id).apply(input)).toBe(out);
   });
@@ -117,8 +119,8 @@ describe('length and status', () => {
     expect(nameLength('★ ᴍᴀᴘꜱ ★')).toBe(8);
   });
 
-  it('knows no limit yet', () => {
-    expect(NAME_MAX_LENGTH).toEqual({ poe1: null, poe2: null });
+  it('knows the limit from in game', () => {
+    expect(NAME_MAX_LENGTH).toEqual({ poe1: 31, poe2: 31 });
   });
 
   it('treats ASCII styles and no mark as working', () => {
@@ -127,40 +129,37 @@ describe('length and status', () => {
       expect(styleStatus(game, 'upper')).toBe('tested');
       expect(markStatus(game, 'none')).toBe('tested');
     }
-    expect(markStatus('poe1', 'star')).toBe('untested');
   });
 
-  it('pins the PoE2 glyph test: everything shows except two marks and the mathematical letters', () => {
-    expect(markStatus('poe2', 'star')).toBe('tested');
-    expect(markStatus('poe2', 'swords')).toBe('broken');
-    expect(markStatus('poe2', 'white-square')).toBe('broken');
-    expect(usableMarks('poe2')).toHaveLength(MARKS.length - 2);
-    for (const id of ['small-caps', 'fullwidth', 'circled'] as const) {
-      expect(styleStatus('poe2', id)).toBe('tested');
-    }
-    expect(glyphTestRows('poe2')).toEqual([]);
-  });
-
-  it('knows the mathematical letters do not show in PoE2', () => {
-    for (const style of LETTER_STYLES.filter((s) => s.astral)) {
-      expect(styleStatus('poe2', style.id), style.id).toBe('broken');
-      expect(styleStatus('poe1', style.id), style.id).toBe('untested');
-    }
-    expect(usableStyles('poe2').map((s) => s.id)).toEqual([
-      'plain',
-      'small-caps',
-      'fullwidth',
-      'circled',
-      'upper',
-    ]);
-    expect(usableStyles('poe1')).toHaveLength(LETTER_STYLES.length);
-  });
+  it.each(['poe1', 'poe2'] as const)(
+    'pins the glyph test in %s: all but two marks and the mathematical letters show',
+    (game) => {
+      expect(markStatus(game, 'star')).toBe('tested');
+      expect(markStatus(game, 'swords')).toBe('broken');
+      expect(markStatus(game, 'white-square')).toBe('broken');
+      expect(usableMarks(game)).toHaveLength(MARKS.length - 2);
+      for (const id of ['small-caps', 'fullwidth', 'circled'] as const) {
+        expect(styleStatus(game, id)).toBe('tested');
+      }
+      for (const id of ['bold', 'bold-script', 'blackletter', 'sans-bold', 'monospace'] as const) {
+        expect(styleStatus(game, id)).toBe('broken');
+      }
+      expect(styleStatus(game, 'boxed')).toBe('untested');
+      expect(usableStyles(game).map((s) => s.id)).toEqual([
+        'plain',
+        'small-caps',
+        'fullwidth',
+        'circled',
+        'upper',
+        'boxed',
+      ]);
+    },
+  );
 
   it('offers only themes that work in the game', () => {
     expect(usableThemes('poe2')).toHaveLength(THEMES.length);
     for (const t of usableThemes('poe2'))
       expect(styleStatus('poe2', t.style), t.id).not.toBe('broken');
-    expect(usableMarks('poe1')).toHaveLength(MARKS.length);
   });
 });
 
@@ -174,20 +173,21 @@ describe('glyph test', () => {
         .map((i) => i.sample)
         .join(''),
     ).toBe('ᴀʙᴄᴅᴇꜰɢʜɪᴊᴋʟᴍɴᴏᴘǫʀꜱᴛᴜᴠᴡxʏᴢ');
+    // Numbers already reported in game must never move.
+    expect(GLYPH_TEST_ITEMS[7]?.mark).toBe('swords');
+    expect(GLYPH_TEST_ITEMS[14]?.mark).toBe('white-square');
   });
 
-  it('packs untested samples into short rows and skips known results', () => {
-    const rows = glyphTestRows('poe1', 20);
+  it('packs samples into rows that fit', () => {
+    const rows = packGlyphRows(GLYPH_TEST_ITEMS, 20);
     expect(rows[0]?.text).toBe('1★ 2☆ 3✦ 4✧ 5◆ 6◇ 7♛');
     for (const row of rows) {
       expect(row.text.length <= 20 || row.items.length === 1, row.text).toBe(true);
     }
-    const tested = rows.flatMap((r) => r.items);
-    expect(tested).toHaveLength(GLYPH_TEST_ITEMS.length);
-    expect(
-      glyphTestRows('poe2')
-        .flatMap((r) => r.items)
-        .some((i) => i.style === 'bold'),
-    ).toBe(false);
+    expect(rows.flatMap((r) => r.items)).toHaveLength(GLYPH_TEST_ITEMS.length);
+  });
+
+  it('leaves only the untested Boxed sample to check', () => {
+    expect(glyphTestRows('poe2').map((r) => r.text)).toEqual(['35🇨🇺🇷🇷🇪🇳🇨🇾']);
   });
 });

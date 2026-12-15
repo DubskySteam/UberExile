@@ -4,7 +4,7 @@ import { Check, Copy, Plus, X } from 'lucide-react';
 import { Button, Card, cn, Input } from '@/shared/ui';
 import { MAX_TAB_TEXT, MAX_TABS } from '../settings';
 
-const COLS = 'grid grid-cols-[1.5rem_minmax(0,8rem)_minmax(0,1fr)_2.5rem_auto] items-center gap-2';
+const COLS = 'grid grid-cols-[1.5rem_minmax(0,8rem)_minmax(0,1fr)_3.5rem_auto] items-center gap-2';
 
 /** At most MAX_TAB_TEXT UTF-16 units (what the settings store), never splitting a character. */
 function clip(text: string): string {
@@ -100,9 +100,15 @@ export function TabList({
                   'font-mono text-xs',
                   over ? 'font-semibold text-danger' : 'text-muted',
                 )}
-                title={max === null ? 'The in-game limit is not known yet' : `Limit ${max}`}
+                title={
+                  max === null
+                    ? 'The in-game limit is not known yet'
+                    : over
+                      ? `Too long: the game takes at most ${max} characters`
+                      : `Characters used / the game's limit of ${max}`
+                }
               >
-                {len}
+                {max === null ? len : `${len} / ${max}`}
               </span>
               <div className="flex items-center gap-1">
                 <Button className="px-2 py-1 text-xs" disabled={!name} onClick={() => onCopy(i)}>

@@ -2,6 +2,7 @@
 // that don't show, and those go into the status tables in `status.ts`.
 import type { GameId } from '../game';
 import { MARKS, type MarkId } from './marks';
+import { NAME_MAX_LENGTH } from './name';
 import { markStatus, styleStatus } from './status';
 import { type LetterStyleId, letterStyle } from './styles';
 
@@ -27,6 +28,8 @@ const STYLE_SAMPLES: readonly (readonly [LetterStyleId, string])[] = [
   ['blackletter', 'Az'],
   ['sans-bold', 'Az'],
   ['monospace', 'Az'],
+  // A whole word: compare it with how the style looks in game.
+  ['boxed', 'CURRENCY'],
 ];
 
 export const GLYPH_TEST_ITEMS: readonly GlyphTestItem[] = [
@@ -53,13 +56,17 @@ export interface GlyphTestRow {
   items: GlyphTestItem[];
 }
 
-/**
- * The samples still untested in `game`, packed into rows of at most `maxLength` UTF-16 units
- * (the tab name limit is unknown, so rows stay short). An item longer than that gets a row alone.
- */
-export function glyphTestRows(game: GameId, maxLength = 20): GlyphTestRow[] {
+/** The samples still untested in `game`, in rows that fit a tab name. */
+export const glyphTestRows = (game: GameId): GlyphTestRow[] =>
+  packGlyphRows(
+    GLYPH_TEST_ITEMS.filter((it) => untested(game, it)),
+    NAME_MAX_LENGTH[game] ?? 20,
+  );
+
+/** Packs items into rows of at most `maxLength` UTF-16 units; a longer item gets a row alone. */
+export function packGlyphRows(items: readonly GlyphTestItem[], maxLength: number): GlyphTestRow[] {
   const rows: GlyphTestRow[] = [];
-  for (const item of GLYPH_TEST_ITEMS.filter((it) => untested(game, it))) {
+  for (const item of items) {
     const part = `${item.n}${item.sample}`;
     const last = rows[rows.length - 1];
     if (last && last.text.length + 1 + part.length <= maxLength) {
