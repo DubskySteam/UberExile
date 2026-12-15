@@ -5,8 +5,10 @@ import {
   EMPTY_TRADE_BOOK,
   logEventToTradeInput,
   MAX_TRADES,
+  PURCHASE_MAX_AGE_MS,
   parseTradeWhisper,
   reduceTrades,
+  THANKS_WINDOW_MS,
   type TradeBook,
   type TradeInput,
 } from './index';
@@ -115,6 +117,49 @@ describe('reduceTrades', () => {
     expect(reduceTrades(book, { type: 'trade-cancelled', at: ++clock })).toBe(book);
   });
 
+  it('trade accepted closes the only waiting purchase', () => {
+    const book = run([
+      whisper('Seller', ITEM, 'outgoing'),
+      whisper('Buyer', OTHER),
+      { type: 'trade-accepted', at: ++clock },
+    ]);
+    expect(book.trades.map((t) => [t.player, t.state])).toEqual([
+      ['Buyer', 'new'],
+      ['Seller', 'done'],
+    ]);
+    expect(book.acceptedAt).toBeUndefined();
+  });
+
+  it('an old waiting purchase is not closed by a later trade', () => {
+    const book = run([whisper('Seller', ITEM, 'outgoing')]);
+    clock += PURCHASE_MAX_AGE_MS + 1;
+    expect(reduceTrades(book, { type: 'trade-accepted', at: ++clock })).toBe(book);
+  });
+
+  it('with several waiting purchases, the thanks whisper names the seller', () => {
+    const accepted = run([
+      whisper('SellerA', ITEM, 'outgoing'),
+      whisper('SellerB', OTHER, 'outgoing'),
+      { type: 'trade-accepted', at: ++clock },
+    ]);
+    expect(states(accepted)).toEqual(['new', 'new']);
+    const book = run([whisper('SellerA', 'Thanks, good luck!', 'outgoing')], accepted);
+    expect(book.trades.map((t) => [t.player, t.state])).toEqual([
+      ['SellerB', 'new'],
+      ['SellerA', 'done'],
+    ]);
+    expect(book.trades[1]?.lastWhisper).toBe('Thanks, good luck!');
+    expect(book.acceptedAt).toBeUndefined();
+  });
+
+  it('a whisper to a seller long after the trade, or without one, closes nothing', () => {
+    const base = run([whisper('SellerA', ITEM, 'outgoing'), whisper('SellerB', OTHER, 'outgoing')]);
+    expect(states(run([whisper('SellerA', 'ty', 'outgoing')], base))).toEqual(['new', 'new']);
+    const accepted = run([{ type: 'trade-accepted', at: ++clock }], base);
+    clock += THANKS_WINDOW_MS + 1;
+    expect(states(run([whisper('SellerA', 'ty', 'outgoing')], accepted))).toEqual(['new', 'new']);
+  });
+
   it('merges duplicate whispers from the same buyer and keeps the state', () => {
     let book = run([whisper('Bob', ITEM)]);
     const { id } = one(book);
@@ -171,6 +216,42 @@ describe('reduceTrades', () => {
     const book = run(inputs);
     expect(book.trades).toHaveLength(MAX_TRADES);
     expect(one(book).player).toBe(`P${MAX_TRADES + 4}`);
+  });
+});
+
+describe('PoE2 purchase from the log', () => {
+  // The order of a real purchase: no invite, join or trade window line reaches the log.
+  const LOG = [
+    '@To Seller_X: Hi, I would like to buy your Storm Bane, Mail Breaker listed for 2 exalted in Conquerors of Wraeclast (stash tab "10"; position: left 12, top 7)',
+    '[SCENE] Set Source [Canal Hideout]',
+    ': Trade accepted.',
+    '@To Seller_X: Thanks, good luck!',
+  ];
+  const replay = (messages: string[]) => {
+    let book = EMPTY_TRADE_BOOK;
+    for (const m of messages) {
+      const event = parseLogEvent(
+        `2026/12/15 17:32:01 1 3ef23181 [INFO Client 1] ${m}`,
+        'poe2',
+      )?.event;
+      const input = event ? logEventToTradeInput(event, ++clock, 'poe2') : null;
+      if (input) book = reduceTrades(book, input);
+    }
+    return book;
+  };
+
+  it('closes the purchase on "Trade accepted."', () => {
+    expect(states(replay(LOG.slice(0, 3)))).toEqual(['done']);
+  });
+
+  it('with another purchase waiting, closes it on the thanks whisper', () => {
+    const other =
+      '@To Seller_Y: Hi, I would like to buy your Body Rune listed for 1 exalted in Conquerors of Wraeclast (stash tab "~b/o 1 exalted"; position: left 1, top 6)';
+    const book = replay([other, ...LOG]);
+    expect(book.trades.map((t) => [t.player, t.state])).toEqual([
+      ['Seller_X', 'done'],
+      ['Seller_Y', 'new'],
+    ]);
   });
 });
 

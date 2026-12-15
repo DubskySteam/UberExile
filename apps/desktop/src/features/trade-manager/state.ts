@@ -78,7 +78,10 @@ export interface SendResult {
 
 function applyInput(s: TradeStoreState, input: TradeInput): TradeStoreState {
   const next = reduceTrades(s, input);
-  return next === s ? s : { ...s, trades: next.trades };
+  if (next === s) return s;
+  // `acceptedAt` may be cleared, so it is not kept from `s`.
+  const { acceptedAt: _, ...rest } = s;
+  return { ...rest, ...next };
 }
 
 export const tradeReducers = {

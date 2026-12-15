@@ -1,3 +1,4 @@
+import { parseTradeWhisper } from '@uberexile/domain/whisper-trade';
 import { describe, expect, it } from 'vitest';
 import { INITIAL_TRADE_STATE, OVERLAY_TRADES, panelCards, tradeReducers } from './state';
 
@@ -24,5 +25,42 @@ describe('setOverlay', () => {
     expect(tradeReducers.setOverlay(next, { trades: 3, filter: 'buying' }).overlayFilter).toBe(
       'buying',
     );
+  });
+});
+
+describe('input', () => {
+  const buy = (player: string, at: number) => {
+    const text = `Hi, I would like to buy your Body Rune listed for 1 exalted in Standard (stash tab "x"; position: left ${at}, top 1)`;
+    return {
+      type: 'whisper' as const,
+      direction: 'outgoing' as const,
+      player,
+      text,
+      request: parseTradeWhisper(text, 'poe2'),
+      at,
+    };
+  };
+
+  it('keeps an unmatched "Trade accepted." until the thanks whisper closes the purchase', () => {
+    const waiting = [buy('SellerA', 1), buy('SellerB', 2)].reduce(
+      tradeReducers.input,
+      INITIAL_TRADE_STATE,
+    );
+    const accepted = tradeReducers.input(waiting, { type: 'trade-accepted', at: 3 });
+    expect(accepted.acceptedAt).toBe(3);
+    const thanked = tradeReducers.input(accepted, {
+      type: 'whisper',
+      direction: 'outgoing',
+      player: 'SellerA',
+      text: 'Thanks, good luck!',
+      request: null,
+      at: 4,
+    });
+    expect(thanked.acceptedAt).toBeUndefined();
+    expect(thanked.trades.map((t) => [t.player, t.state])).toEqual([
+      ['SellerB', 'new'],
+      ['SellerA', 'done'],
+    ]);
+    expect(thanked.replies).toBe(INITIAL_TRADE_STATE.replies);
   });
 });
