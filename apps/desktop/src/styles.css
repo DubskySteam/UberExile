@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "./fonts.css";
 
 /* Design tokens. Use the semantic utilities (bg-panel, text-muted, border-border, text-accent, ...)
    instead of raw colours so every feature looks consistent. */
@@ -95,6 +96,8 @@
     }
   }
   --font-sans: "Segoe UI", system-ui, sans-serif;
+  /* Page and card titles and item names (`font-title`); the font setting swaps it. */
+  --font-title: "Segoe UI", system-ui, sans-serif;
   --font-mono: "Cascadia Mono", Consolas, monospace;
 }
 
@@ -167,6 +170,87 @@
   --color-muted: #ab8e8b;
   --color-accent: #e5606a;
   --color-accent-strong: #f28c93;
+}
+
+/* Fonts: `data-font` on <html> (core/theme), or on any element to preview a font inside it
+   (Settings). Each sets the body font (`--font-sans`) and the title font (`--font-title`, used
+   through `font-title` by page and card titles and item names; the wordmark keeps the body
+   font, since spaced capitals don't read in blackletter). Every block sets its own base weight
+   and `font-size-adjust` (which evens out x-heights), so a preview never inherits them from the
+   font in use. "segoe" repeats the @theme defaults so a preview can scope it. The faces are in
+   fonts.css.
+
+   Title rules reach only their nearest scope: the <html> rule skips titles inside a nested
+   preview (`[data-font] [data-font] *`, in `:where` so both selectors weigh the same), and the
+   preview rule needs a `data-font` below <html>.
+   A plain descendant rule would let the font in use restyle a preview of another. */
+
+[data-font="segoe"] {
+  --font-sans: "Segoe UI", system-ui, sans-serif;
+  --font-title: "Segoe UI", system-ui, sans-serif;
+  font-family: var(--font-sans);
+  font-weight: 400;
+  font-size-adjust: none;
+}
+
+[data-font="atkinson"] {
+  --font-sans: "Atkinson Hyperlegible", "Segoe UI", sans-serif;
+  --font-title: "Atkinson Hyperlegible", "Segoe UI", sans-serif;
+  font-family: var(--font-sans);
+  font-weight: 400;
+  font-size-adjust: none;
+}
+
+[data-font="alegreya"] {
+  --font-sans: "Alegreya Sans", "Segoe UI", sans-serif;
+  --font-title: "Alegreya Sans", "Segoe UI", sans-serif;
+  font-family: var(--font-sans);
+  font-weight: 400;
+  font-size-adjust: 0.5;
+}
+
+[data-font="grenze"] {
+  --font-sans: "Grenze", "Segoe UI", serif;
+  --font-title: "Grenze Gotisch", "Grenze", serif;
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size-adjust: 0.5;
+}
+
+[data-font="barlow"] {
+  --font-sans: "Barlow", "Segoe UI", sans-serif;
+  --font-title: "Barlow Condensed", "Barlow", sans-serif;
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size-adjust: none;
+}
+
+[data-font="eczar"] {
+  --font-sans: "Eczar", "Segoe UI", serif;
+  --font-title: "Eczar", "Segoe UI", serif;
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size-adjust: none;
+}
+
+:root[data-font="grenze"] .font-title:not(:where([data-font] [data-font] *)),
+:root [data-font="grenze"] .font-title {
+  font-weight: 800;
+  text-transform: none;
+  letter-spacing: 0.01em;
+  font-size-adjust: 0.55;
+}
+
+:root[data-font="barlow"] .font-title:not(:where([data-font] [data-font] *)),
+:root [data-font="barlow"] .font-title {
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+:root[data-font="eczar"] .font-title:not(:where([data-font] [data-font] *)),
+:root [data-font="eczar"] .font-title {
+  font-weight: 800;
 }
 
 html:not(.overlay) body {

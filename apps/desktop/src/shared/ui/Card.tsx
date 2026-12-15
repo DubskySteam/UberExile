@@ -24,7 +24,9 @@ export function Card({
     >
       {(title || actions) && (
         <header className={cn('mb-3 flex items-center justify-between gap-2', fill && 'shrink-0')}>
-          <h2 className="text-sm font-semibold tracking-wide text-accent uppercase">{title}</h2>
+          <h2 className="font-title text-sm font-semibold tracking-wide text-accent uppercase">
+            {title}
+          </h2>
           {actions}
         </header>
       )}

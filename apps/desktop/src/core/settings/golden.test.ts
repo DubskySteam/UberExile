@@ -21,6 +21,8 @@ describe('a real 0.6.0 settings file', () => {
       ...disk.app,
       version: 2,
       characterNames: { poe1: 'SellerChar1', poe2: 'SellerChar1' },
+      // Settings added since that release take their defaults.
+      font: 'segoe',
     });
     expect(notices).toEqual([CHARACTER_NAMES_NOTICE]);
   });
@@ -43,6 +45,7 @@ describe('a real 0.9.2 settings file (version 1)', () => {
       ...rest,
       version: 2,
       characterNames: { poe1: 'MyChar', poe2: 'MyChar' },
+      font: 'segoe',
     });
     expect(notices).toEqual([CHARACTER_NAMES_NOTICE]);
     expect(migrateStoredAppSettings(settings, {})).toEqual({ settings, notices: [] });

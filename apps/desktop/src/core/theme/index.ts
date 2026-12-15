@@ -1,5 +1,15 @@
 // Overlay-safe. The settings-driven theme sync is in `core/theme/main.ts` (main window only),
 // so the overlay never loads settings.
+
+export {
+  applyFont,
+  DEFAULT_FONT,
+  FONT_IDS,
+  FONTS,
+  type FontId,
+  type FontMeta,
+  isFontId,
+} from './fonts';
 export {
   applyTheme,
   DEFAULT_THEME,
