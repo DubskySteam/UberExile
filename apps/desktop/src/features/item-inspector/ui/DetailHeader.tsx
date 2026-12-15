@@ -77,7 +77,7 @@ export function DetailHeader({ entry, price }: { entry: InspectedItem; price?: R
           {item.flags.mirrored && <span>Mirrored</span>}
           {item.flags.unidentified && <span>Unidentified</span>}
         </p>
-        <h2 className={cn('truncate font-semibold text-3xl leading-tight', color)}>
+        <h2 className={cn('truncate font-title font-semibold text-3xl leading-tight', color)}>
           {item.name ?? item.baseType}
         </h2>
         {line && <p className="truncate text-sm text-muted">{line}</p>}

@@ -17,6 +17,27 @@ importers:
 
   apps/desktop:
     dependencies:
+      '@fontsource/alegreya-sans':
+        specifier: 5.3.1
+        version: 5.3.1
+      '@fontsource/atkinson-hyperlegible':
+        specifier: 5.3.1
+        version: 5.3.1
+      '@fontsource/barlow':
+        specifier: 5.3.1
+        version: 5.3.1
+      '@fontsource/barlow-condensed':
+        specifier: 5.3.1
+        version: 5.3.1
+      '@fontsource/eczar':
+        specifier: 5.3.1
+        version: 5.3.1
+      '@fontsource/grenze':
+        specifier: 5.3.1
+        version: 5.3.1
+      '@fontsource/grenze-gotisch':
+        specifier: 5.3.1
+        version: 5.3.1
       '@tanstack/react-query':
         specifier: 5.108.7
         version: 5.108.7(@types/react@19.3.3)(react@19.3.1)
@@ -179,6 +200,27 @@ packages:
     engines: {node: '>=14.21.3'}
     cpu: [x64]
     os: [win32]
+
+  '@fontsource/alegreya-sans@5.3.1':
+    resolution: {integrity: sha512-EH/iPckWBdlqaMAmm3nnr8JSa/7uFQ+3SzEpSM9ATPz7tHI06Ik4NPkYS/U3c7SpS3GAU3LBR6i4qADLPnChKg==}
+
+  '@fontsource/atkinson-hyperlegible@5.3.1':
+    resolution: {integrity: sha512-esxZKkqE3WrZbMCaOnuFD4wJQZAfB53M2q9KRgAKrE1lQl6ZOyLwfK7sl6Jw/ZWwRnCOF65SY4NksVCAhRXA9Q==}
+
+  '@fontsource/barlow-condensed@5.3.1':
+    resolution: {integrity: sha512-SEowCWoitdlMlYn4zSME7DcmpLwU5KFOnoyetqwJ7FowreqvUlBVIF1vD4csKU8zEcRMOlcE8yBmf0nuJKXBrg==}
+
+  '@fontsource/barlow@5.3.1':
+    resolution: {integrity: sha512-DCT5hgbBgsoRyDKOyUfEppybRNfS8VNpyUSt6VhHmkqR1ZcFu4Iq+XJmXY+tnBnnRSDuACs0makE/TT04WMoaA==}
+
+  '@fontsource/eczar@5.3.1':
+    resolution: {integrity: sha512-ntzyPNMFQFjLU+oV8C/j8/h60MbzYSgQtsNnKlMPoSYJ87S5Fv2QmPLjZLqYPvg+/siPyG4FCa4XJ2NO+4FGRA==}
+
+  '@fontsource/grenze-gotisch@5.3.1':
+    resolution: {integrity: sha512-Safdi6uymCVD1GUrPfFAnIh92+m71gqu+Et5GjlVqlTKL41E93b5/p3/UDAsY4zuzU+Ts2o+8vO7uHcNk1T+Pg==}
+
+  '@fontsource/grenze@5.3.1':
+    resolution: {integrity: sha512-aNJCs+fzZiSLve0jN+mqbVTNSYVIPbYHLeVJ96y+lQutDOC658vwRxyUG/a/tj7OPWASu23UpTCc7parA9GE+g==}
 
   '@jridgewell/gen-mapping@0.3.13':
     resolution: {integrity: sha512-2kkt/7niJ6MgEPxF0bYdQ6etZaA+fQvDcLKckhy1yIQOzaoKjBBjSj63/aLVjYE3qhRt5dvM+uUyfCg6UKCBbA==}
@@ -1201,6 +1243,20 @@ snapshots:
 
   '@biomejs/cli-win32-x64@2.6.10':
     optional: true
+
+  '@fontsource/alegreya-sans@5.3.1': {}
+
+  '@fontsource/atkinson-hyperlegible@5.3.1': {}
+
+  '@fontsource/barlow-condensed@5.3.1': {}
+
+  '@fontsource/barlow@5.3.1': {}
+
+  '@fontsource/eczar@5.3.1': {}
+
+  '@fontsource/grenze-gotisch@5.3.1': {}
+
+  '@fontsource/grenze@5.3.1': {}
 
   '@jridgewell/gen-mapping@0.3.13':
     dependencies:

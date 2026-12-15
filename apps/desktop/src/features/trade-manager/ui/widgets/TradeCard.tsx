@@ -53,7 +53,7 @@ export function TradeCard({
           <Badge tone={badge.tone}>{badge.label}</Badge>
         </span>
       </header>
-      <p className="mt-1 truncate font-medium" title={requestTitle(request)}>
+      <p className="mt-1 truncate font-title font-medium" title={requestTitle(request)}>
         {requestTitle(request)}
       </p>
       <p className="flex items-baseline justify-between gap-2">

@@ -52,7 +52,7 @@ export function TradeDetail({ trade, state, now }: Props) {
 
       <div className="mt-4 flex gap-5 rounded-lg bg-panel-2/60 p-4">
         <div className="min-w-0 flex-1">
-          <p className="font-semibold text-lg" title={requestTitle(request)}>
+          <p className="font-title font-semibold text-lg" title={requestTitle(request)}>
             {requestTitle(request)}
           </p>
           {price ? (

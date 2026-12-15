@@ -23,7 +23,7 @@ function FeaturePage({ id }: { id: string }) {
     <div className="flex h-full flex-col gap-4">
       <header className="flex shrink-0 items-center gap-3">
         <feature.icon className="text-accent" size={22} />
-        <h1 className="text-xl font-semibold">{feature.title}</h1>
+        <h1 className="font-title text-xl font-semibold">{feature.title}</h1>
         {import.meta.env.DEV && <OverflowBadge />}
         {feature.HeaderActions && supportsGame(feature, game) && failure === undefined && (
           <div className="flex min-w-0 flex-1 items-center gap-3 pl-2">

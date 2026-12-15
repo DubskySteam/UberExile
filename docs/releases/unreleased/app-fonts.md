@@ -1,0 +1,1 @@
+- Settings → General → Font: pick one of six fonts for the whole app, from the plain Windows font to bold blackletter titles. Each previews on a sample before you apply it, and it reaches the overlay too.

@@ -18,5 +18,16 @@ What we use:
 | League list | `fixtures/*/trade/real-leagues.json` | GGG public API response. |
 | Chromatic (socket colour) model | `packages/domain/src/sockets/` | Follows the community model from Siveran's chromatic calculator. The formula is reimplemented and no code was copied. Bench recipe costs are community-maintained estimates. |
 
+## Fonts
+The optional UI fonts (Settings → General → Font) ship inside the app, from the pinned `@fontsource` npm packages. All are under the [SIL Open Font License 1.1](https://openfontlicense.org), which is GPL-compatible. Only the Latin WOFF2 files are bundled (`apps/desktop/src/fonts.css`), unmodified. The font files hold their copyright line but not the licence, so the app ships both for every font in `licenses/fonts.txt` (`apps/desktop/public/licenses/fonts.txt`).
+
+| Font | Copyright holder (from the font's licence) |
+|---|---|
+| Atkinson Hyperlegible | Braille Institute of America, Inc. |
+| Alegreya Sans | The Alegreya Sans Project Authors (Huerta Tipográfica) |
+| Grenze, Grenze Gotisch | The Grenze and Grenze Gotisch Project Authors (Omnibus-Type) |
+| Barlow, Barlow Condensed | The Barlow Project Authors (Jeremy Tribby) |
+| Eczar | The Eczar Project Authors (Rosetta Type) |
+
 ## Software
-npm and cargo dependencies keep their own licences, and all of them are GPL-compatible. Runtime dependencies are MIT, Apache-2.0, ISC or BSD. Two build tools differ, and neither ships in the app: `lightningcss` (MPL-2.0, used by Tailwind) and `graceful-fs` (BlueOak-1.0.0). Checked 2026-11-28; run `pnpm licenses list` and `cargo tree` for the full list.
+npm and cargo dependencies keep their own licences, and all of them are GPL-compatible. Runtime dependencies are MIT, Apache-2.0, ISC or BSD, and the font packages OFL-1.1 (see Fonts). Two build tools differ, and neither ships in the app: `lightningcss` (MPL-2.0, used by Tailwind) and `graceful-fs` (BlueOak-1.0.0). Checked 2026-12-15; run `pnpm licenses list` and `cargo tree` for the full list.

@@ -124,7 +124,7 @@ export function ItemCard({ item, compact = false }: { item: ParsedItem; compact?
         compact ? 'text-xs' : 'text-sm',
       )}
     >
-      <header className={cn('border-b border-border px-2 py-1.5 font-medium', color)}>
+      <header className={cn('border-b border-border px-2 py-1.5 font-title font-medium', color)}>
         {view.name && <p>{view.name}</p>}
         <p>{view.baseType}</p>
       </header>
