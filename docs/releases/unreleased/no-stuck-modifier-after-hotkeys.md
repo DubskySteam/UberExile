@@ -1,1 +1,0 @@
-- Item checks and chat hotkeys no longer occasionally leave Ctrl or Alt held down in the game, which kept an item's tooltip open until you hovered another item.

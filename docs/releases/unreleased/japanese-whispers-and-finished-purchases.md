@@ -1,1 +1,0 @@
-- Trade Manager: trade whispers in Japanese (the trade site writes them in the seller's language) now get a card, and a purchase is marked done once the trade goes through instead of staying open.
