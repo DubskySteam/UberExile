@@ -14,9 +14,9 @@ interface WhisperTemplates {
    * Single item without stash position (rare; seen in MercuryTrade samples). Without the `(stash tab ...)`
    * anchor the league and a note can't be told apart, so the whole rest is the league and note is null.
    */
-  itemNoStash: RegExp;
+  itemNoStash?: RegExp;
   /** Bulk / currency exchange. Groups: wantAmount?, wantItem, offerAmount, offerItem, league (no dots), note. */
-  bulk: RegExp;
+  bulk?: RegExp;
 }
 
 const POE1_EN: WhisperTemplates = {
@@ -31,10 +31,20 @@ const POE1_EN: WhisperTemplates = {
   ),
 };
 
-/** PoE2 reuses the PoE1 English templates until PoE2's own are checked. */
+/**
+ * Japanese, seen in a PoE2 log: league before item, and the stash words translated. Only the priced
+ * item whisper is known; the unpriced and bulk ones are not.
+ */
+const JA: WhisperTemplates = {
+  itemWithStash: new RegExp(
+    `^こんにちは、(?<league>.+?) リーグで ${amount('amount')} (?<currency>\\S+) で売っている、あなたの (?<item>.+?) を購入したいです \\(スタッシュタブ "(?<tab>[^"]*)"; 位置: 左から (?<left>\\d+), 上から (?<top>\\d+)\\)(?<note>.*)$`,
+  ),
+};
+
+/** The trade site writes the whisper in the seller's language; PoE2 uses the PoE1 English text. */
 const TEMPLATES: Record<GameId, readonly WhisperTemplates[]> = {
-  poe1: [POE1_EN],
-  poe2: [POE1_EN],
+  poe1: [POE1_EN, JA],
+  poe2: [POE1_EN, JA],
 };
 
 const noteOf = (rest: string | undefined): string | null => rest?.trim() || null;
@@ -63,7 +73,7 @@ function matchItem(t: WhisperTemplates, text: string, game: GameId): TradeReques
       note: noteOf(g.note),
     };
   }
-  const noStash = t.itemNoStash.exec(text);
+  const noStash = t.itemNoStash?.exec(text);
   if (!noStash) return null;
   const g = noStash.groups ?? {};
   return {
@@ -77,7 +87,7 @@ function matchItem(t: WhisperTemplates, text: string, game: GameId): TradeReques
 }
 
 function matchBulk(t: WhisperTemplates, text: string, game: GameId): TradeRequest | null {
-  const m = t.bulk.exec(text);
+  const m = t.bulk?.exec(text);
   if (!m) return null;
   const g = m.groups ?? {};
   const offer = price(g.offerAmount, g.offerItem, game);
