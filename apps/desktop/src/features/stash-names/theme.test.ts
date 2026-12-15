@@ -60,8 +60,11 @@ describe('themes', () => {
 
 describe('glyphWarning', () => {
   it('names astral styles, then typed-in marks, then untested glyphs', () => {
-    expect(glyphWarning('poe2', { ...base, style: 'bold-script' })).toBe(
+    expect(glyphWarning('poe1', { ...base, style: 'bold-script' })).toBe(
       'Bold script may not render in game.',
+    );
+    expect(glyphWarning('poe2', { ...base, style: 'bold-script' })).toBe(
+      'Part of this theme does not show in game.',
     );
     expect(glyphWarning('poe2', { ...base, customLeft: '✿' })).toMatch(/Typed-in/);
     expect(glyphWarning('poe2', base)).toMatch(/not tested/);

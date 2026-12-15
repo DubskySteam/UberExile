@@ -1,10 +1,11 @@
-import { cleanCustomMark, MARKS, type MarkId } from '@uberexile/domain/stash-names';
+import { cleanCustomMark, type Mark, type MarkId } from '@uberexile/domain/stash-names';
 import type { ReactNode } from 'react';
 import { cn, Input } from '@/shared/ui';
 
 /** One side's marks: a grid of the table marks plus a field for a typed-in one. */
 export function MarkPicker({
   label,
+  marks,
   side,
   value,
   custom,
@@ -14,6 +15,7 @@ export function MarkPicker({
   onCustom,
 }: {
   label: string;
+  marks: readonly Mark[];
   side: 'left' | 'right';
   value: MarkId;
   custom: string;
@@ -39,7 +41,7 @@ export function MarkPicker({
         />
       </div>
       <div className={cn('grid grid-cols-12 gap-1', dimmed && 'opacity-55')}>
-        {MARKS.map((m) => {
+        {marks.map((m) => {
           const on = !custom && m.id === value;
           const glyph = m[side];
           return (

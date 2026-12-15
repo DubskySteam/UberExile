@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react';
 import { useFeatureSettings, useSettings } from '@/core/settings';
 import { stashNamesOwner } from '../settings';
 import { tabNames } from '../theme';
+import { GlyphTest } from './GlyphTest';
 import { StashStrip } from './StashStrip';
 import { TabList } from './TabList';
 import { ThemePanel } from './ThemePanel';
@@ -14,6 +15,8 @@ export function StashNamesPage() {
   // Where "Copy next" is; per visit, not saved.
   const [next, setNext] = useState(0);
   const { copy, copied, error } = useCopy();
+  // The numbered glyph test, for checking new glyphs in game during development.
+  const [testing, setTesting] = useState(false);
 
   const copyAt = (i: number) => {
     const name = names[i];
@@ -28,17 +31,22 @@ export function StashNamesPage() {
     <div className="flex h-full min-h-0 flex-col gap-3">
       <StashStrip names={names} next={next} copied={copied} />
       <div className="grid min-h-0 flex-1 grid-cols-[minmax(0,1fr)_42%] gap-3">
-        <TabList
-          game={game}
-          tabs={s.tabs}
-          names={names}
-          next={Math.min(next, s.tabs.length)}
-          copied={copied}
-          error={error}
-          onCopy={copyAt}
-          onReset={() => setNext(0)}
-          onTabsChange={(tabs) => update({ tabs })}
-        />
+        {testing ? (
+          <GlyphTest game={game} onClose={() => setTesting(false)} />
+        ) : (
+          <TabList
+            game={game}
+            tabs={s.tabs}
+            names={names}
+            next={Math.min(next, s.tabs.length)}
+            copied={copied}
+            error={error}
+            onCopy={copyAt}
+            onReset={() => setNext(0)}
+            onTabsChange={(tabs) => update({ tabs })}
+            onGlyphTest={import.meta.env.DEV ? () => setTesting(true) : undefined}
+          />
+        )}
         <ThemePanel game={game} theme={s} onChange={update} />
       </div>
     </div>

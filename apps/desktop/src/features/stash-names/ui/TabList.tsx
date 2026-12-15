@@ -25,6 +25,7 @@ export function TabList({
   error,
   onCopy,
   onReset,
+  onGlyphTest,
   onTabsChange,
 }: {
   game: GameId;
@@ -36,6 +37,8 @@ export function TabList({
   error: string | null;
   onCopy: (index: number) => void;
   onReset: () => void;
+  /** Opens the numbered glyph test (development builds only). */
+  onGlyphTest?: () => void;
   onTabsChange: (tabs: string[]) => void;
 }) {
   const done = next >= tabs.length;
@@ -48,6 +51,7 @@ export function TabList({
       title="Tabs"
       actions={
         <div className="flex items-center gap-2">
+          {onGlyphTest && <Button onClick={onGlyphTest}>Glyph test</Button>}
           <span className="text-sm text-muted">
             {done ? `All ${tabs.length} copied` : `Next: tab ${next + 1} of ${tabs.length}`}
           </span>
