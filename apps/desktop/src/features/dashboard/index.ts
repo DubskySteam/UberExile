@@ -7,7 +7,7 @@ import { overlay } from './overlay';
 import { type DashboardSettings, dashboardSettings } from './settings';
 import { DashboardPage } from './ui/Page';
 import { SessionActions } from './ui/SessionActions';
-import { DashboardSettingsPanel } from './ui/SettingsPanel';
+import { sessionWidgetSettings } from './ui/WidgetSettings';
 import { activateWidgetSync } from './widget-store';
 
 export const dashboard: FeatureDefinition<DashboardSettings> = {
@@ -20,8 +20,8 @@ export const dashboard: FeatureDefinition<DashboardSettings> = {
   Page: DashboardPage,
   HeaderActions: SessionActions,
   settings: dashboardSettings,
-  SettingsPanel: DashboardSettingsPanel,
   overlayWidgets: overlay.overlayWidgets,
+  widgetSettings: { 'zone-timer': sessionWidgetSettings },
   // The session itself is tracked by the app; the dashboard records map runs from it and keeps
   // the overlay widget's settings and character level in step.
   activate: (ctx) => {

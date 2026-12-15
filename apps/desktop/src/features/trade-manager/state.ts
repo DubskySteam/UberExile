@@ -7,6 +7,7 @@ import {
   type TradeBook,
   type TradeInput,
 } from '@uberexile/domain/whisper-trade';
+import type { TradeFilter } from './format';
 
 /** Synced store name. */
 export const TRADE_STORE = 'trade-manager';
@@ -36,6 +37,14 @@ export interface TradeStoreState extends TradeBook {
   replies: ReplyOption[];
   /** Most trade cards the overlay panel shows, mirrored from settings. */
   overlayTrades: number;
+  /** Which directions the overlay panel shows, mirrored from settings. */
+  overlayFilter: TradeFilter;
+}
+
+/** The overlay panel's settings, pushed together from the main window. */
+export interface OverlayPrefs {
+  trades: number;
+  filter: TradeFilter;
 }
 
 /** "Trades shown in the overlay": range and default of the setting. */
@@ -55,6 +64,7 @@ export const INITIAL_TRADE_STATE: TradeStoreState = {
   error: null,
   replies: [],
   overlayTrades: OVERLAY_TRADES.default,
+  overlayFilter: 'all',
 };
 
 export type SendRequest = Omit<PendingSend, 'seq'>;
@@ -97,6 +107,8 @@ export const tradeReducers = {
     return withInput;
   },
   setReplies: (s: TradeStoreState, replies: ReplyOption[]): TradeStoreState => ({ ...s, replies }),
-  setOverlayTrades: (s: TradeStoreState, overlayTrades: number): TradeStoreState =>
-    s.overlayTrades === overlayTrades ? s : { ...s, overlayTrades },
+  setOverlay: (s: TradeStoreState, { trades, filter }: OverlayPrefs): TradeStoreState =>
+    s.overlayTrades === trades && s.overlayFilter === filter
+      ? s
+      : { ...s, overlayTrades: trades, overlayFilter: filter },
 };

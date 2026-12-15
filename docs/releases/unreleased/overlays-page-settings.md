@@ -1,0 +1,1 @@
+- Overlays: the page now holds every widget setting. Each widget in the list shows a summary of its options, and picking one shows its settings under the map. The zone and session widget's stats and layout move there from Settings → Dashboard, and the trade panel's limit from Settings → Trade Manager.

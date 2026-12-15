@@ -32,4 +32,13 @@ describe('feature registry', () => {
       expect(new Set(widgets).size, `${f.id} overlay widgets`).toBe(widgets.length);
     }
   });
+
+  it('gives widget options only to widgets the feature declares', () => {
+    for (const f of FEATURES) {
+      const widgets = (f.overlayWidgets ?? []).map((w) => w.id);
+      for (const id of Object.keys(f.widgetSettings ?? {})) {
+        expect(widgets, `${f.id} widgetSettings`).toContain(id);
+      }
+    }
+  });
 });

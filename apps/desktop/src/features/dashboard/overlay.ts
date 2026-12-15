@@ -13,7 +13,6 @@ export const overlay: FeatureOverlay = {
       description:
         'The current zone and its time, with session numbers like deaths and maps per hour.',
       Component: SessionWidget,
-      settingsInFeature: true,
       defaultEnabled: false,
       defaultPosition: { x: 0.4, y: 0.01 },
       previewSize: { width: 0.16, height: 0.05 },

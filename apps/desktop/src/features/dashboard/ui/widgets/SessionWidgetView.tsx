@@ -1,5 +1,6 @@
 // The zone and session widget as drawn: the zone line on top, the stats underneath, either as one
-// row (horizontal) or one stat per row (vertical). Overlay-safe; Settings uses it as the preview.
+// row (horizontal) or one stat per row (vertical). Overlay-safe; the Overlays page uses it as the
+// preview.
 import { cn } from '@/shared/ui';
 import type { StatCell, StatTone, WidgetLayout, WidgetView } from '../../session-widget';
 

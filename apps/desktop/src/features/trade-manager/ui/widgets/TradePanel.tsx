@@ -1,6 +1,5 @@
 // Overlay widget: open trades, newest on top. Reads the synced store by name (never imports store.ts);
 // buttons dispatch requests back to the main window, which sends the command.
-import { isOpenTrade } from '@uberexile/domain/whisper-trade';
 import { ChevronDown, ChevronRight, Handshake } from 'lucide-react';
 import { useState } from 'react';
 import {
@@ -10,6 +9,7 @@ import {
 } from '@/core/stash-highlight';
 import { dispatch, useSynced } from '@/core/sync';
 import { useNow } from '@/shared/lib/use-now';
+import { filterOpenTrades } from '../../format';
 import { OVERLAY_TRADES, panelCards, TRADE_STORE, type TradeStoreState } from '../../state';
 import { TradeActions } from './TradeActions';
 import { TradeCard } from './TradeCard';
@@ -22,7 +22,7 @@ export function TradePanel() {
   );
   const [collapsed, setCollapsed] = useState(false);
   const now = useNow(30_000);
-  const open = (state?.trades ?? []).filter(isOpenTrade);
+  const open = filterOpenTrades(state?.trades ?? [], state?.overlayFilter ?? 'all');
   if (!state || open.length === 0) return null;
   const { shown, more } = panelCards(open, state.overlayTrades ?? OVERLAY_TRADES.default);
   const Chevron = collapsed ? ChevronRight : ChevronDown;

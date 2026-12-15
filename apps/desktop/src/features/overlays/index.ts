@@ -4,6 +4,7 @@ import { ID } from './id';
 import { overlay } from './overlay';
 import { activateEditModeEscape, toggleEditMode } from './store';
 import { OverlaysPage } from './ui/Page';
+import { stashGridSettings } from './ui/StashGridSettings';
 
 export const overlays: FeatureDefinition = {
   id: ID,
@@ -14,6 +15,7 @@ export const overlays: FeatureDefinition = {
   group: 'setup',
   Page: OverlaysPage,
   overlayWidgets: overlay.overlayWidgets,
+  widgetSettings: { 'stash-grid': stashGridSettings },
   hotkeyActions: [
     {
       id: 'edit-mode',

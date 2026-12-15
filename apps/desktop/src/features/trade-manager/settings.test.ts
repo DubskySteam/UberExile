@@ -50,4 +50,11 @@ describe('trade settings', () => {
     expect(s.notify).toEqual({ sound: true, volume: 0.4, flash: false });
     expect(s.sounds).toEqual(DEFAULT_TRADE_SETTINGS.sounds);
   });
+
+  it('settings saved before the overlay filter show every trade', () => {
+    const { overlayFilter: _, ...value } = { ...DEFAULT_TRADE_SETTINGS, overlayTrades: 3 };
+    const s = resolveFeatureSettings(tradeSettings, { version: 1, value });
+    expect(s.overlayFilter).toBe('all');
+    expect(s.overlayTrades).toBe(3);
+  });
 });
