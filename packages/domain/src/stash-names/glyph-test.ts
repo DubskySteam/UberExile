@@ -32,6 +32,17 @@ const STYLE_SAMPLES: readonly (readonly [LetterStyleId, string])[] = [
   ['boxed', 'CURRENCY'],
 ];
 
+/**
+ * Boxed letters next to each other can pair up into flags (CU = Cuba), which Windows draws
+ * differently. These put a separator between the letters to find the look players know.
+ */
+const BOXED_SEPARATORS: readonly (readonly [string, string])[] = [
+  ['zero-width space', '\u200b'],
+  ['zero-width non-joiner', '\u200c'],
+  ['word joiner', '\u2060'],
+  ['space', ' '],
+];
+
 export const GLYPH_TEST_ITEMS: readonly GlyphTestItem[] = [
   ...MARKS.filter((m) => m.id !== 'none').map((m) => ({
     label: `Mark ${m.id}`,
@@ -42,6 +53,11 @@ export const GLYPH_TEST_ITEMS: readonly GlyphTestItem[] = [
     label: `${letterStyle(style).label} ${text}`,
     sample: letterStyle(style).apply(text),
     style,
+  })),
+  ...BOXED_SEPARATORS.map(([name, sep]) => ({
+    label: `Boxed CURRENCY, ${name} between letters`,
+    sample: Array.from(letterStyle('boxed').apply('CURRENCY')).join(sep),
+    style: 'boxed' as const,
   })),
 ].map((item, i) => ({ n: i + 1, ...item }));
 

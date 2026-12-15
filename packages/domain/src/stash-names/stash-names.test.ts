@@ -187,7 +187,12 @@ describe('glyph test', () => {
     expect(rows.flatMap((r) => r.items)).toHaveLength(GLYPH_TEST_ITEMS.length);
   });
 
-  it('leaves only the untested Boxed sample to check', () => {
-    expect(glyphTestRows('poe2').map((r) => r.text)).toEqual(['35🇨🇺🇷🇷🇪🇳🇨🇾']);
+  it('leaves only the untested Boxed samples to check, one per row', () => {
+    const rows = glyphTestRows('poe2');
+    expect(rows.map((r) => r.items.map((i) => i.n))).toEqual([[35], [36], [37], [38], [39]]);
+    expect(rows[0]?.text).toBe('35🇨🇺🇷🇷🇪🇳🇨🇾');
+    expect(rows[1]?.text).toBe('36🇨\u200b🇺\u200b🇷\u200b🇷\u200b🇪\u200b🇳\u200b🇨\u200b🇾');
+    expect(rows[4]?.text).toBe('39🇨 🇺 🇷 🇷 🇪 🇳 🇨 🇾');
+    for (const row of rows) expect(row.text.length).toBeLessThanOrEqual(31);
   });
 });
