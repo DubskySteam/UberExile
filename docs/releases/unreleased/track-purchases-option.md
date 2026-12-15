@@ -1,0 +1,1 @@
+- Trade Manager: the trade whispers you send no longer get a card unless you turn on "Track my purchases" in Settings → Trade Manager; the Buying filter says so while it's off.
