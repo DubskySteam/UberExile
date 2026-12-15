@@ -29,6 +29,8 @@ export interface Trade {
 export interface TradeBook {
   /** Newest first. */
   trades: Trade[];
+  /** A "Trade accepted." that closed no trade yet; a thanks whisper soon after names the seller. */
+  acceptedAt?: number;
 }
 
 export type TradeInput =
@@ -51,6 +53,18 @@ export type TradeInput =
 export const EMPTY_TRADE_BOOK: TradeBook = { trades: [] };
 /** Oldest trades beyond this are dropped. */
 export const MAX_TRADES = 100;
+/** How long after an unmatched "Trade accepted." a whisper to a seller still closes the purchase. */
+export const THANKS_WINDOW_MS = 60_000;
+/** An older purchase is left alone by "Trade accepted.": likely abandoned, and the trade is another. */
+export const PURCHASE_MAX_AGE_MS = 15 * 60_000;
+
+/**
+ * A purchase never gets past new/invited from the log: the seller's invite and trade window aren't
+ * logged, and joining their hideout logs no "has joined the area".
+ */
+const WAITING: readonly TradeState[] = ['new', 'invited'];
+const isWaitingPurchase = (t: Trade): boolean =>
+  t.direction === 'outgoing' && WAITING.includes(t.state);
 
 const CLOSED: ReadonlySet<TradeState> = new Set(['done', 'declined', 'dismissed']);
 export const isOpenTrade = (t: Trade): boolean => !CLOSED.has(t.state);
@@ -74,7 +88,7 @@ function transition(
     changed = true;
     return { ...t, state: to, updatedAt: at };
   });
-  return changed ? { trades } : book;
+  return changed ? { ...book, trades } : book;
 }
 
 /** Move only the newest trade in one of `from` (the trade window does not name the player). */
@@ -97,12 +111,16 @@ function onWhisper(book: TradeBook, input: Extract<TradeInput, { type: 'whisper'
     const target = book.trades.find((t) => isOpenTrade(t) && pick(t));
     if (!target) return null;
     return {
+      ...book,
       trades: book.trades.map((t) =>
         t === target ? { ...t, lastWhisper: text, updatedAt: at } : t,
       ),
     };
   };
-  if (!request) return touch((t) => t.player === player) ?? book;
+  if (!request) {
+    const thanks = direction === 'outgoing' ? closeThanked(book, player, text, at) : null;
+    return thanks ?? touch((t) => t.player === player) ?? book;
+  }
   // Duplicate trade whisper: merge into the open trade instead of adding a card.
   const merged = touch(
     (t) => t.player === player && t.direction === direction && sameRequest(t.request, request),
@@ -122,7 +140,39 @@ function onWhisper(book: TradeBook, input: Extract<TradeInput, { type: 'whisper'
     updatedAt: at,
     lastWhisper: text,
   };
-  return { trades: [trade, ...book.trades].slice(0, MAX_TRADES) };
+  return { ...book, trades: [trade, ...book.trades].slice(0, MAX_TRADES) };
+}
+
+/** Our whisper to a seller right after an unmatched "Trade accepted." closes that purchase. */
+function closeThanked(book: TradeBook, player: string, text: string, at: number): TradeBook | null {
+  if (book.acceptedAt === undefined || !(at - book.acceptedAt <= THANKS_WINDOW_MS)) return null;
+  const target = book.trades.find((t) => t.player === player && isWaitingPurchase(t));
+  if (!target) return null;
+  return withoutAccepted({
+    ...book,
+    trades: book.trades.map((t) =>
+      t === target ? { ...t, state: 'done', lastWhisper: text, updatedAt: at } : t,
+    ),
+  });
+}
+
+function onAccepted(book: TradeBook, at: number): TradeBook {
+  const closed = transitionNewest(book, at, 'done', ['trading', 'in-area']);
+  if (closed !== book) return withoutAccepted(closed);
+  // Only one purchase waiting: it must be this one.
+  const waiting = book.trades.filter(
+    (t) => isWaitingPurchase(t) && at - t.updatedAt <= PURCHASE_MAX_AGE_MS,
+  );
+  const [only] = waiting;
+  if (!only) return book;
+  if (waiting.length === 1) {
+    return withoutAccepted(transition(book, at, 'done', WAITING, (t) => t.id === only.id));
+  }
+  return { ...book, acceptedAt: at };
+}
+
+function withoutAccepted({ acceptedAt: _, ...book }: TradeBook): TradeBook {
+  return book;
 }
 
 export function reduceTrades(book: TradeBook, input: TradeInput): TradeBook {
@@ -141,9 +191,10 @@ export function reduceTrades(book: TradeBook, input: TradeInput): TradeBook {
         ['in-area', 'trading'],
         (t) => t.player === input.player,
       );
-    // Heuristic: the trade window line names no player, so it applies to the newest trading / in-area trade.
+    // Heuristic: the trade window line names no player, so it applies to the newest trading / in-area
+    // trade, else to the only waiting purchase, else to the seller we whisper next.
     case 'trade-accepted':
-      return transitionNewest(book, at, 'done', ['trading', 'in-area']);
+      return onAccepted(book, at);
     case 'trade-cancelled':
       return transitionNewest(book, at, 'in-area', ['trading']);
     case 'invited':
