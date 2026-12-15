@@ -1,5 +1,5 @@
 import type { GameId } from '@uberexile/domain';
-import { glyphTestRows } from '@uberexile/domain/stash-names';
+import { glyphTestRows } from '@uberexile/domain/stash-names/glyph-test';
 import { Check } from 'lucide-react';
 import { useMemo } from 'react';
 import { Button, Card } from '@/shared/ui';

@@ -1,12 +1,17 @@
-import { useMemo, useState } from 'react';
+import { lazy, Suspense, useMemo, useState } from 'react';
 import { useFeatureSettings, useSettings } from '@/core/settings';
+import { Button } from '@/shared/ui';
 import { stashNamesOwner } from '../settings';
 import { tabNames } from '../theme';
-import { GlyphTest } from './GlyphTest';
 import { StashStrip } from './StashStrip';
 import { TabList } from './TabList';
 import { ThemePanel } from './ThemePanel';
 import { useCopy } from './useCopy';
+
+// Development builds only: release builds drop this import, and the glyph test with it.
+const GlyphTest = import.meta.env.DEV
+  ? lazy(() => import('./GlyphTest').then((m) => ({ default: m.GlyphTest })))
+  : null;
 
 export function StashNamesPage() {
   const game = useSettings((s) => s.settings.game);
@@ -31,8 +36,10 @@ export function StashNamesPage() {
     <div className="flex h-full min-h-0 flex-col gap-3">
       <StashStrip names={names} next={next} copied={copied} />
       <div className="grid min-h-0 flex-1 grid-cols-[minmax(0,1fr)_42%] gap-3">
-        {testing ? (
-          <GlyphTest game={game} onClose={() => setTesting(false)} />
+        {testing && GlyphTest ? (
+          <Suspense fallback={null}>
+            <GlyphTest game={game} onClose={() => setTesting(false)} />
+          </Suspense>
         ) : (
           <TabList
             game={game}
@@ -44,7 +51,7 @@ export function StashNamesPage() {
             onCopy={copyAt}
             onReset={() => setNext(0)}
             onTabsChange={(tabs) => update({ tabs })}
-            onGlyphTest={import.meta.env.DEV ? () => setTesting(true) : undefined}
+            extraActions={GlyphTest && <Button onClick={() => setTesting(true)}>Glyph test</Button>}
           />
         )}
         <ThemePanel game={game} theme={s} onChange={update} />

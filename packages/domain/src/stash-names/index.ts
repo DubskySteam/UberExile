@@ -1,13 +1,6 @@
 // Decorated stash tab names: letter styles, marks and themes.
 
 export {
-  GLYPH_TEST_ITEMS,
-  type GlyphTestItem,
-  type GlyphTestRow,
-  glyphTestRows,
-  packGlyphRows,
-} from './glyph-test';
-export {
   CUSTOM_MARK_MAX,
   cleanCustomMark,
   isTightMark,

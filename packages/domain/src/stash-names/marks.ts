@@ -117,7 +117,7 @@ export interface Theme {
 export const THEMES: readonly Theme[] = [
   { id: 'royal', label: 'Royal', left: 'crown', style: 'small-caps', right: 'none' },
   { id: 'crest', label: 'Crest', left: 'lenticular', style: 'fullwidth', right: 'lenticular' },
-  { id: 'orb', label: 'Orb', left: 'diamond', style: 'circled', right: 'none' },
+  { id: 'boxed', label: 'Boxed', left: 'none', style: 'boxed', right: 'none' },
   { id: 'line', label: 'Line', left: 'bar', style: 'upper', right: 'none' },
   { id: 'arcane', label: 'Arcane', left: 'sparkle', style: 'small-caps', right: 'sparkle' },
   { id: 'skull', label: 'Skull', left: 'skull', style: 'upper', right: 'skull' },

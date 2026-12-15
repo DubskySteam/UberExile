@@ -18,6 +18,7 @@
     "./presence": "./src/presence/index.ts",
     "./regex": "./src/regex/index.ts",
     "./stash-names": "./src/stash-names/index.ts",
+    "./stash-names/glyph-test": "./src/stash-names/glyph-test.ts",
     "./sockets": "./src/sockets/index.ts"
   },
   "scripts": {

@@ -3,8 +3,6 @@ import {
   CUSTOM_MARK_MAX,
   cleanCustomMark,
   composeName,
-  GLYPH_TEST_ITEMS,
-  glyphTestRows,
   LETTER_STYLE_IDS,
   LETTER_STYLES,
   letterStyle,
@@ -15,13 +13,13 @@ import {
   mirrorMark,
   NAME_MAX_LENGTH,
   nameLength,
-  packGlyphRows,
   styleStatus,
   THEMES,
   usableMarks,
   usableStyles,
   usableThemes,
 } from '.';
+import { GLYPH_TEST_ITEMS, glyphTestRows, packGlyphRows } from './glyph-test';
 
 const ALPHABET = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz';
 

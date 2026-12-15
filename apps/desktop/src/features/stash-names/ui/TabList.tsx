@@ -1,6 +1,7 @@
 import type { GameId } from '@uberexile/domain';
 import { NAME_MAX_LENGTH, nameLength } from '@uberexile/domain/stash-names';
 import { Check, Copy, Plus, X } from 'lucide-react';
+import type { ReactNode } from 'react';
 import { Button, Card, cn, Input } from '@/shared/ui';
 import { MAX_TAB_TEXT, MAX_TABS } from '../settings';
 
@@ -25,7 +26,7 @@ export function TabList({
   error,
   onCopy,
   onReset,
-  onGlyphTest,
+  extraActions,
   onTabsChange,
 }: {
   game: GameId;
@@ -37,8 +38,8 @@ export function TabList({
   error: string | null;
   onCopy: (index: number) => void;
   onReset: () => void;
-  /** Opens the numbered glyph test (development builds only). */
-  onGlyphTest?: () => void;
+  /** Buttons before the progress text (the glyph test in development builds). */
+  extraActions?: ReactNode;
   onTabsChange: (tabs: string[]) => void;
 }) {
   const done = next >= tabs.length;
@@ -51,7 +52,7 @@ export function TabList({
       title="Tabs"
       actions={
         <div className="flex items-center gap-2">
-          {onGlyphTest && <Button onClick={onGlyphTest}>Glyph test</Button>}
+          {extraActions}
           <span className="text-sm text-muted">
             {done ? `All ${tabs.length} copied` : `Next: tab ${next + 1} of ${tabs.length}`}
           </span>

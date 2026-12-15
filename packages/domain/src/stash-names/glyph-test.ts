@@ -1,5 +1,6 @@
 // Numbered glyph samples to paste into a stash tab name in game. The player reports the numbers
-// that don't show, and those go into the status tables in `status.ts`.
+// that don't show, and those go into the status tables in `status.ts`. A development tool: its
+// own entry point, so release builds of the app never load it.
 import type { GameId } from '../game';
 import { MARKS, type MarkId } from './marks';
 import { NAME_MAX_LENGTH } from './name';
