@@ -8,6 +8,7 @@ import { itemInspector } from '@/features/item-inspector';
 import { overlays } from '@/features/overlays';
 import { regexGenerator } from '@/features/regex-generator';
 import { socketHelper } from '@/features/socket-helper';
+import { stashNames } from '@/features/stash-names';
 import { tradeManager } from '@/features/trade-manager';
 
 export const FEATURES: readonly FeatureDefinition[] = [
@@ -16,6 +17,7 @@ export const FEATURES: readonly FeatureDefinition[] = [
   itemInspector,
   regexGenerator,
   socketHelper,
+  stashNames,
   hotkeys,
   overlays,
   discordPresence,
