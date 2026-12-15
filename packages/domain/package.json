@@ -17,6 +17,7 @@
     "./session": "./src/session/index.ts",
     "./presence": "./src/presence/index.ts",
     "./regex": "./src/regex/index.ts",
+    "./stash-names": "./src/stash-names/index.ts",
     "./sockets": "./src/sockets/index.ts"
   },
   "scripts": {
