@@ -1,5 +1,5 @@
 // A miniature of the game window with a box for every overlay widget at its saved position.
-// Boxes are buttons: clicking one selects the widget in the list next to it, dragging one (or
+// Boxes are buttons: clicking one picks the widget and shows its settings, dragging one (or
 // the arrow keys) moves the widget. The live spot stays local until the pointer is released.
 import {
   type ComponentType,
@@ -61,11 +61,11 @@ const REGION = {
   backgroundSize: '8.333% 8.333%',
 };
 
-/** What the box styles mean, under the map. */
-export function MapKey() {
+/** What the box styles mean, next to the map. */
+export function MapKey({ className }: { className?: string }) {
   const swatch = 'inline-block h-2.5 w-4 rounded-[2px] border align-middle';
   return (
-    <ul className="flex flex-wrap gap-x-4 gap-y-1 text-xs text-muted">
+    <ul className={cn('flex flex-wrap gap-x-4 gap-y-1 text-xs text-muted', className)}>
       <li>
         <span className={cn(swatch, 'border-muted/50 bg-panel-2')} /> Shown
       </li>

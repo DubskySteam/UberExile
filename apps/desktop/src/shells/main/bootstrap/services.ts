@@ -67,6 +67,11 @@ export const MAIN_SERVICES: readonly BootService[] = [
         widgets: keyWidgets(FEATURES),
         groups: Object.fromEntries(FEATURES.map((f) => [f.id, f.title])),
         icons: Object.fromEntries(FEATURES.map((f) => [f.id, f.icon])),
+        settings: Object.fromEntries(
+          FEATURES.flatMap((f) =>
+            Object.entries(f.widgetSettings ?? {}).map(([id, s]) => [`${f.id}.${id}`, s]),
+          ),
+        ),
       }),
   },
   // Last: features subscribe to everything they use here. A game switch restarts them. The

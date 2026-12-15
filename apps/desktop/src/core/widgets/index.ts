@@ -39,5 +39,6 @@ export type {
   OverlayWidgetDefinition,
   WidgetPosition,
   WidgetProps,
+  WidgetSettings,
   WidgetSize,
 } from './types';

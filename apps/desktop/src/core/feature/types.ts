@@ -6,7 +6,7 @@ import type { LucideIcon } from 'lucide-react';
 import type { ComponentType } from 'react';
 import type { DynamicHotkeyActions, HotkeyActionDefinition } from '@/core/hotkeys';
 import type { FeatureSettingsDefinition } from '@/core/settings';
-import type { OverlayWidgetDefinition } from '@/core/widgets';
+import type { OverlayWidgetDefinition, WidgetSettings } from '@/core/widgets';
 
 /** Sidebar groups, in display order. */
 export const FEATURE_GROUPS = ['in-game', 'crafting', 'setup'] as const;
@@ -36,6 +36,8 @@ export interface FeatureDefinition<S = unknown> {
   HeaderActions?: ComponentType;
   /** The widgets from the feature's `overlay.ts` (the overlay window imports only that file). */
   overlayWidgets?: readonly OverlayWidgetDefinition[];
+  /** Widget id → its options on the Overlays page. Main window only. */
+  widgetSettings?: Readonly<Record<string, WidgetSettings>>;
   /** Persisted settings under `features.<id>`; read/update with `useFeatureSettings`. */
   settings?: FeatureSettingsDefinition<S>;
   /** Section on the Settings page: one or more `Card`s, laid out in the page's card grid. */

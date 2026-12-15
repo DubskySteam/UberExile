@@ -1,5 +1,5 @@
 // The zone and session widget: which stats it can show, their fixed order and their text.
-// Overlay-safe and pure: the overlay widget and the Settings preview both render `widgetView`.
+// Overlay-safe and pure: the overlay widget and the Overlays page preview both render `widgetView`.
 import type { GameId } from '@uberexile/domain';
 import { averageMapMs, mapsPerHour, type SessionState } from '@uberexile/domain/session';
 import { formatDuration } from '@/shared/lib/time';
@@ -35,7 +35,7 @@ export function orderStats(ids: readonly string[]): SessionStat[] {
   return SESSION_STATS.filter((id) => ids.includes(id));
 }
 
-/** The checkbox label in Settings. */
+/** The checkbox label on the Overlays page. */
 export function statLabel(stat: SessionStat, game: GameId): string {
   const noun = MAP_NOUN[game];
   const Many = capitalize(noun.many);

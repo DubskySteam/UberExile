@@ -5,7 +5,8 @@ import { TRADE_FILTERS } from './format';
 import { ID } from './id';
 import { OVERLAY_TRADES } from './state';
 
-// Persisted under `features.trade-manager`. Edited in SettingsPanel / TemplateSettings.
+// Persisted under `features.trade-manager`. Edited in SettingsPanel / TemplateSettings; the
+// overlay panel options on the Overlays page (WidgetSettings).
 // Templates may use {item}, {price} and {player}. The character name for "Leave" is the app
 // setting `characterNames`; an older stored `characterName` here is ignored.
 

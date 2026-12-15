@@ -1,10 +1,9 @@
-// Trade Manager section on the Settings page: notification sounds, overlay panel, templates.
+// Trade Manager section on the Settings page: notification sounds and message templates. The
+// overlay panel's options are on the Overlays page (WidgetSettings).
 import type { SoundId } from '@/core/notify';
 import { useFeatureSettings } from '@/core/settings';
-import { Card, Checkbox, Segmented, Slider } from '@/shared/ui';
-import type { TradeFilter } from '../format';
+import { Card, Checkbox, Slider } from '@/shared/ui';
 import { tradeSettingsOwner } from '../settings';
-import { OVERLAY_TRADES } from '../state';
 import { SoundPicker } from './SoundPicker';
 import { TemplateSettings } from './TemplateSettings';
 
@@ -92,37 +91,6 @@ export function TradeSettingsPanel() {
             className="w-40"
           />
         </div>
-        <p className="mt-2 text-xs text-muted">In the overlay panel:</p>
-        <div className="flex items-center gap-2">
-          <span className="w-16 text-muted">Show</span>
-          <Segmented<TradeFilter>
-            aria-label="Trades shown in the overlay"
-            value={settings.overlayFilter}
-            onChange={(overlayFilter) => update({ overlayFilter })}
-            options={[
-              { value: 'all', label: 'All trades' },
-              { value: 'selling', label: 'Selling (incoming)', title: 'Whispers from buyers' },
-              { value: 'buying', label: 'Buying (outgoing)', title: 'Whispers you sent' },
-            ]}
-          />
-        </div>
-        <div className="flex items-center gap-2">
-          <span className="w-16 text-muted">At most</span>
-          <Slider
-            min={OVERLAY_TRADES.min}
-            max={OVERLAY_TRADES.max}
-            step={1}
-            value={settings.overlayTrades}
-            aria-label="Most trades in the overlay"
-            onChange={(e) => update({ overlayTrades: Number(e.target.value) })}
-            className="w-40"
-          />
-          <span className="font-mono tabular-nums">{settings.overlayTrades}</span>
-          <span className="text-muted">{settings.overlayTrades === 1 ? 'trade' : 'trades'}</span>
-        </div>
-        <p className="text-xs text-muted">
-          The rest wait in the main window; the panel says how many.
-        </p>
         <TemplateSettings />
       </div>
     </Card>
