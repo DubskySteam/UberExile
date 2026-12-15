@@ -42,7 +42,8 @@ describe('letter styles', () => {
     ['blackletter', 'Az', '𝕬𝖟'],
     ['sans-bold', 'Az9', '𝗔𝘇𝟵'],
     ['monospace', 'Az9', '𝙰𝚣𝟿'],
-    ['boxed', 'Maps 2', '🇲🇦🇵🇸 2'],
+    ['boxed', 'Maps 2', '🅼🅰🅿🆂 2'],
+    ['boxed', 'p', '🅿'],
   ] as const)('%s turns %j into %j', (id, input, out) => {
     expect(letterStyle(id).apply(input)).toBe(out);
   });
@@ -144,7 +145,7 @@ describe('length and status', () => {
       for (const id of ['bold', 'bold-script', 'blackletter', 'sans-bold', 'monospace'] as const) {
         expect(styleStatus(game, id)).toBe('broken');
       }
-      expect(styleStatus(game, 'boxed')).toBe('untested');
+      expect(styleStatus(game, 'boxed')).toBe('tested');
       expect(usableStyles(game).map((s) => s.id)).toEqual([
         'plain',
         'small-caps',
@@ -187,12 +188,8 @@ describe('glyph test', () => {
     expect(rows.flatMap((r) => r.items)).toHaveLength(GLYPH_TEST_ITEMS.length);
   });
 
-  it('leaves only the untested Boxed samples to check, one per row', () => {
-    const rows = glyphTestRows('poe2');
-    expect(rows.map((r) => r.items.map((i) => i.n))).toEqual([[35], [36], [37], [38], [39]]);
-    expect(rows[0]?.text).toBe('35🇨🇺🇷🇷🇪🇳🇨🇾');
-    expect(rows[1]?.text).toBe('36🇨\u200b🇺\u200b🇷\u200b🇷\u200b🇪\u200b🇳\u200b🇨\u200b🇾');
-    expect(rows[4]?.text).toBe('39🇨 🇺 🇷 🇷 🇪 🇳 🇨 🇾');
-    for (const row of rows) expect(row.text.length).toBeLessThanOrEqual(31);
+  it('has nothing left to check in either game', () => {
+    expect(glyphTestRows('poe1')).toEqual([]);
+    expect(glyphTestRows('poe2')).toEqual([]);
   });
 });

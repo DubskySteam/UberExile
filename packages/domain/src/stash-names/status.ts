@@ -13,6 +13,8 @@ const STYLES_CHECKED: Partial<Record<LetterStyleId, GlyphStatus>> = {
   'small-caps': 'tested',
   fullwidth: 'tested',
   circled: 'tested',
+  // Players' favourite; seen in game on a stash tab.
+  boxed: 'tested',
   // Mathematical letters (U+1D400 block) don't show.
   bold: 'broken',
   'bold-script': 'broken',

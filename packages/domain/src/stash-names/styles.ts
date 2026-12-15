@@ -69,14 +69,13 @@ function fullwidth(text: string): string {
 }
 
 /**
- * Regional indicator letters (U+1F1E6-U+1F1FF), drawn as a letter on a coloured square on
- * Windows. Both cases map to the same letter. Two in a row can form a flag where the font has
- * one (Windows has none).
+ * Negative squared capitals 🅰-🆉 (U+1F170-U+1F189): a white letter on a filled square, blue in
+ * game. Upper case only, so both cases map to the same letter.
  */
 function boxed(text: string): string {
   return Array.from(text.toUpperCase(), (ch) => {
     const c = ch.charCodeAt(0);
-    return c >= A && c <= Z ? String.fromCodePoint(0x1f1e6 + c - A) : ch;
+    return c >= A && c <= Z ? String.fromCodePoint(0x1f170 + c - A) : ch;
   }).join('');
 }
 

@@ -59,8 +59,8 @@ describe('themes', () => {
 });
 
 describe('glyphWarning', () => {
-  it('names untested astral styles, broken parts and typed-in marks', () => {
-    expect(glyphWarning('poe1', { ...base, style: 'boxed' })).toBe('Boxed may not render in game.');
+  it('names broken parts and typed-in marks', () => {
+    expect(glyphWarning('poe1', { ...base, style: 'boxed' })).toBeNull();
     expect(glyphWarning('poe2', { ...base, style: 'bold-script' })).toBe(
       'Part of this theme does not show in game.',
     );
