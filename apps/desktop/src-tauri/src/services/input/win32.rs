@@ -10,15 +10,17 @@ use windows::Win32::System::Threading::{
 };
 use windows::Win32::UI::Input::KeyboardAndMouse::{
     GetAsyncKeyState, INPUT, INPUT_0, INPUT_KEYBOARD, KEYBD_EVENT_FLAGS, KEYBDINPUT,
-    KEYEVENTF_KEYUP, SendInput, VIRTUAL_KEY, VK_A, VK_C, VK_CONTROL, VK_LCONTROL, VK_LMENU,
-    VK_LSHIFT, VK_LWIN, VK_MENU, VK_RCONTROL, VK_RETURN, VK_RMENU, VK_RSHIFT, VK_RWIN, VK_V,
+    KEYEVENTF_EXTENDEDKEY, KEYEVENTF_KEYUP, MAPVK_VK_TO_VSC_EX, MapVirtualKeyW, SendInput,
+    VIRTUAL_KEY, VK_A, VK_C, VK_CONTROL, VK_LCONTROL, VK_LMENU, VK_LSHIFT, VK_LWIN, VK_MENU,
+    VK_RCONTROL, VK_RETURN, VK_RMENU, VK_RSHIFT, VK_RWIN, VK_V,
 };
 use windows::Win32::UI::WindowsAndMessaging::{
     GetForegroundWindow, GetWindowThreadProcessId, IsIconic, SW_RESTORE, SetForegroundWindow,
     ShowWindow,
 };
 
-use super::copy::{CopyKeys, Foreground, classify_foreground, copy_steps};
+use super::HeldAfter;
+use super::copy::{CopyKeys, Foreground, RELEASE_GAP, classify_foreground, copy_steps};
 use crate::error::{AppError, AppResult};
 use crate::services::game_window::find_game;
 
@@ -66,7 +68,8 @@ fn window_pid(hwnd: HWND) -> u32 {
 }
 
 /// Focuses the game, then Enter → Ctrl+A → Ctrl+V → Enter. The text must already be in the clipboard.
-pub fn focus_and_paste(target: &Target) -> AppResult<()> {
+/// Held modifiers go up first and come back down only for `HeldAfter::PressAgain`.
+pub fn focus_and_paste(target: &Target, after: HeldAfter) -> AppResult<()> {
     focus(target.hwnd)?;
     let held = held_modifiers();
     send(&modifiers(&held, true))?;
@@ -77,7 +80,9 @@ pub fn focus_and_paste(target: &Target) -> AppResult<()> {
     send(&chord(VK_V))?;
     std::thread::sleep(STEP_GAP);
     let mut done = vec![key(VK_RETURN, false), key(VK_RETURN, true)];
-    done.extend(modifiers(&held, false));
+    if after == HeldAfter::PressAgain {
+        done.extend(modifiers(&held, false));
+    }
     send(&done)
 }
 
@@ -95,17 +100,24 @@ pub fn focus_game(target: &Target) -> AppResult<()> {
 }
 
 /// Ctrl+C, or Ctrl+Alt+C for the advanced description. The game must already be focused.
-pub fn press_copy(advanced: bool) -> AppResult<()> {
+pub fn press_copy(advanced: bool, after: HeldAfter) -> AppResult<()> {
     let keys = CopyKeys {
         ctrl: VK_CONTROL,
         alt: VK_MENU,
         c: VK_C,
     };
-    let inputs: Vec<INPUT> = copy_steps(&held_modifiers(), keys, advanced)
-        .into_iter()
-        .map(|(vk, up)| key(vk, up))
-        .collect();
-    send(&inputs)
+    let batches = copy_steps(&held_modifiers(), keys, advanced, after);
+    let inputs = |steps: Vec<(VIRTUAL_KEY, bool)>| -> Vec<INPUT> {
+        steps.into_iter().map(|(vk, up)| key(vk, up)).collect()
+    };
+    let pressed = send(&inputs(batches.press));
+    std::thread::sleep(RELEASE_GAP);
+    // Released even if pressing failed part-way: never leave a modifier down.
+    let released = send(&inputs(batches.release));
+    if let Err(e) = &released {
+        log::warn!("copy item: releasing the copy keys failed: {e}");
+    }
+    pressed.and(released)
 }
 
 pub fn clipboard_sequence() -> u32 {
@@ -139,7 +151,7 @@ fn focus(hwnd: HWND) -> AppResult<()> {
 }
 
 /// Modifiers that are down right now: a hotkey's modifiers may still be held. Input releases
-/// them first (else Enter would arrive as e.g. Ctrl+Enter) and presses them again at the end.
+/// them first (else Enter would arrive as e.g. Ctrl+Enter); see `HeldAfter` for the end.
 fn held_modifiers() -> Vec<VIRTUAL_KEY> {
     [
         VK_LSHIFT,
@@ -171,23 +183,38 @@ fn chord(vk: VIRTUAL_KEY) -> [INPUT; 4] {
     ]
 }
 
+/// One key event that looks like the keyboard's: with the key's scan code (and the extended flag
+/// for right Ctrl/Alt and Win), for games that track keys by scan code.
 fn key(vk: VIRTUAL_KEY, up: bool) -> INPUT {
+    // SAFETY: MapVirtualKeyW has no preconditions; an unmapped key yields 0, as before.
+    let (scan, extended) =
+        split_scan(unsafe { MapVirtualKeyW(u32::from(vk.0), MAPVK_VK_TO_VSC_EX) });
+    let mut flags = if extended {
+        KEYEVENTF_EXTENDEDKEY
+    } else {
+        KEYBD_EVENT_FLAGS(0)
+    };
+    if up {
+        flags |= KEYEVENTF_KEYUP;
+    }
     INPUT {
         r#type: INPUT_KEYBOARD,
         Anonymous: INPUT_0 {
             ki: KEYBDINPUT {
                 wVk: vk,
-                wScan: 0,
-                dwFlags: if up {
-                    KEYEVENTF_KEYUP
-                } else {
-                    KEYBD_EVENT_FLAGS(0)
-                },
+                wScan: scan,
+                dwFlags: flags,
                 time: 0,
                 dwExtraInfo: 0,
             },
         },
     }
+}
+
+/// Pure: a `MAPVK_VK_TO_VSC_EX` result as (scan code, extended). `0xE0xx` marks an extended key
+/// (right Ctrl/Alt, Win): without the flag its release would go to the left key's code.
+fn split_scan(scan_ex: u32) -> (u16, bool) {
+    ((scan_ex & 0xFF) as u16, scan_ex & 0xFF00 == 0xE000)
 }
 
 fn send(inputs: &[INPUT]) -> AppResult<()> {
@@ -250,4 +277,17 @@ fn is_elevated(token: &Token) -> bool {
         )
     };
     res.is_ok() && elevation.TokenIsElevated != 0
+}
+
+#[cfg(test)]
+mod tests {
+    use super::split_scan;
+
+    #[test]
+    fn extended_keys_keep_their_flag() {
+        assert_eq!(split_scan(0x38), (0x38, false)); // left Alt
+        assert_eq!(split_scan(0xE038), (0x38, true)); // right Alt
+        assert_eq!(split_scan(0xE01D), (0x1D, true)); // right Ctrl
+        assert_eq!(split_scan(0), (0, false)); // unmapped
+    }
 }

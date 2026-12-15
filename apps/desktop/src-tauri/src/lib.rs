@@ -57,6 +57,9 @@ pub fn run() {
             app.state::<services::discord_rpc::DiscordRpc>()
                 .start(handle.clone())?;
             services::tray::init(handle)?;
+            // Dev builds only, and only with UBEREXILE_KEYTRACE=1.
+            #[cfg(all(windows, debug_assertions))]
+            services::keytrace::start_if_enabled();
             Ok(())
         })
         .on_window_event(|window, event| {

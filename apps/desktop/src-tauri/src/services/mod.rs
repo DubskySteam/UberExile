@@ -7,6 +7,8 @@ pub mod game_window;
 pub mod held_keys;
 pub mod hotkeys;
 pub mod input;
+#[cfg(all(windows, debug_assertions))]
+pub mod keytrace;
 pub mod log_path;
 pub mod log_tail;
 pub mod main_window;
