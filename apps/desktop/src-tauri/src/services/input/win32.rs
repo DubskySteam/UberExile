@@ -18,6 +18,7 @@ use windows::Win32::UI::WindowsAndMessaging::{
     ShowWindow,
 };
 
+use super::HeldAfter;
 use super::copy::{CopyKeys, Foreground, classify_foreground, copy_steps};
 use crate::error::{AppError, AppResult};
 use crate::services::game_window::find_game;
@@ -66,7 +67,8 @@ fn window_pid(hwnd: HWND) -> u32 {
 }
 
 /// Focuses the game, then Enter → Ctrl+A → Ctrl+V → Enter. The text must already be in the clipboard.
-pub fn focus_and_paste(target: &Target) -> AppResult<()> {
+/// Held modifiers go up first and come back down only for `HeldAfter::PressAgain`.
+pub fn focus_and_paste(target: &Target, after: HeldAfter) -> AppResult<()> {
     focus(target.hwnd)?;
     let held = held_modifiers();
     send(&modifiers(&held, true))?;
@@ -77,7 +79,9 @@ pub fn focus_and_paste(target: &Target) -> AppResult<()> {
     send(&chord(VK_V))?;
     std::thread::sleep(STEP_GAP);
     let mut done = vec![key(VK_RETURN, false), key(VK_RETURN, true)];
-    done.extend(modifiers(&held, false));
+    if after == HeldAfter::PressAgain {
+        done.extend(modifiers(&held, false));
+    }
     send(&done)
 }
 
@@ -95,13 +99,13 @@ pub fn focus_game(target: &Target) -> AppResult<()> {
 }
 
 /// Ctrl+C, or Ctrl+Alt+C for the advanced description. The game must already be focused.
-pub fn press_copy(advanced: bool) -> AppResult<()> {
+pub fn press_copy(advanced: bool, after: HeldAfter) -> AppResult<()> {
     let keys = CopyKeys {
         ctrl: VK_CONTROL,
         alt: VK_MENU,
         c: VK_C,
     };
-    let inputs: Vec<INPUT> = copy_steps(&held_modifiers(), keys, advanced)
+    let inputs: Vec<INPUT> = copy_steps(&held_modifiers(), keys, advanced, after)
         .into_iter()
         .map(|(vk, up)| key(vk, up))
         .collect();
@@ -139,7 +143,7 @@ fn focus(hwnd: HWND) -> AppResult<()> {
 }
 
 /// Modifiers that are down right now: a hotkey's modifiers may still be held. Input releases
-/// them first (else Enter would arrive as e.g. Ctrl+Enter) and presses them again at the end.
+/// them first (else Enter would arrive as e.g. Ctrl+Enter); see `HeldAfter` for the end.
 fn held_modifiers() -> Vec<VIRTUAL_KEY> {
     [
         VK_LSHIFT,

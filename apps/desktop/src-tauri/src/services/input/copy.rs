@@ -6,7 +6,7 @@ use std::time::{Duration, Instant};
 
 use tauri::AppHandle;
 
-use super::BusyGuard;
+use super::{BusyGuard, HeldAfter};
 use crate::error::{AppError, AppResult};
 
 /// How long the game gets to put the item text into the clipboard.
@@ -48,10 +48,14 @@ pub struct CopyKeys<K> {
 }
 
 /// Pure: Ctrl+C (Ctrl+Alt+C when `advanced`) as (key, up) steps. Held modifiers go up first
-/// (a held Shift would spoil Ctrl+C) and come back down last, in the same batch: the user is
-/// still holding them, and with them up the hotkey's own held key (D of Alt+D) would
-/// auto-repeat into the game as a plain key and walk the character for as long as it is held.
-pub fn copy_steps<K: Copy>(held: &[K], keys: CopyKeys<K>, advanced: bool) -> Vec<(K, bool)> {
+/// (a held Shift would spoil Ctrl+C); they come back down last, in the same batch, only for
+/// `HeldAfter::PressAgain` (see there).
+pub fn copy_steps<K: Copy>(
+    held: &[K],
+    keys: CopyKeys<K>,
+    advanced: bool,
+    after: HeldAfter,
+) -> Vec<(K, bool)> {
     let mut steps: Vec<(K, bool)> = held.iter().map(|&k| (k, true)).collect();
     steps.push((keys.ctrl, false));
     if advanced {
@@ -62,7 +66,9 @@ pub fn copy_steps<K: Copy>(held: &[K], keys: CopyKeys<K>, advanced: bool) -> Vec
         steps.push((keys.alt, true));
     }
     steps.push((keys.ctrl, true));
-    steps.extend(held.iter().map(|&k| (k, false)));
+    if after == HeldAfter::PressAgain {
+        steps.extend(held.iter().map(|&k| (k, false)));
+    }
     steps
 }
 
@@ -115,9 +121,9 @@ pub fn copy_item(
         }
         let clipboard = app.clipboard();
         let saved = clipboard.read_text().ok();
-        super::wait_for_hotkey_release(app);
+        let after = super::wait_for_hotkey_release(app);
         let start_seq = win32::clipboard_sequence();
-        win32::press_copy(advanced)?;
+        win32::press_copy(advanced, after)?;
         let text = wait_for_new_text(
             start_seq,
             COPY_TIMEOUT,
@@ -169,17 +175,49 @@ mod tests {
     #[test]
     fn copy_without_held_modifiers_is_the_plain_chord() {
         assert_eq!(
-            copy_steps(&[], KEYS, false),
+            copy_steps(&[], KEYS, false, HeldAfter::Release),
             [("ctrl", false), ("c", false), ("c", true), ("ctrl", true)]
         );
     }
 
     #[test]
-    fn held_modifiers_go_up_first_and_come_back_down_last() {
+    fn held_modifiers_stay_up_once_the_hotkey_key_is_up() {
+        // Alt+F tapped, Alt still down when read: pressing it again could come after the
+        // user's own release and leave Alt held in the game (the tooltip stays pinned).
+        assert_eq!(
+            copy_steps(&["lalt"], KEYS, true, HeldAfter::Release),
+            [
+                ("lalt", true),
+                ("ctrl", false),
+                ("alt", false),
+                ("c", false),
+                ("c", true),
+                ("alt", true),
+                ("ctrl", true),
+            ]
+        );
+    }
+
+    #[test]
+    fn a_held_ctrl_is_lifted_for_the_plain_copy_and_stays_up() {
+        assert_eq!(
+            copy_steps(&["lctrl"], KEYS, false, HeldAfter::Release),
+            [
+                ("lctrl", true),
+                ("ctrl", false),
+                ("c", false),
+                ("c", true),
+                ("ctrl", true),
+            ]
+        );
+    }
+
+    #[test]
+    fn held_modifiers_come_back_down_while_the_hotkey_key_is_held() {
         // Alt+D held (popup closes on release): Alt is up for the advanced copy and down again
         // after it, so D's auto-repeat still matches the hotkey instead of walking the character.
         assert_eq!(
-            copy_steps(&["lalt"], KEYS, true),
+            copy_steps(&["lalt"], KEYS, true, HeldAfter::PressAgain),
             [
                 ("lalt", true),
                 ("ctrl", false),
