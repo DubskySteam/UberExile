@@ -48,6 +48,9 @@ export function activateTrades(
   const offs = TRADE_LOG_EVENTS.map((type) =>
     ctx.onLogEvent(type, ({ event }) => {
       const input = logEventToTradeInput(event, deps.now(), ctx.getGame());
+      // Purchases off: our trade whispers start no trade; other whispers still update open ones.
+      const purchase = input?.type === 'whisper' && input.direction === 'outgoing' && input.request;
+      if (purchase && !deps.settings().trackPurchases) return;
       if (input) tradeStore.dispatch('input', input);
     }),
   );
