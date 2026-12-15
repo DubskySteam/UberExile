@@ -56,10 +56,10 @@ export function activateTrades(
       'setReplies',
       replies.map(({ id, label }) => ({ id, label })),
     );
-  // Settings the overlay panel shows: reply labels and how many cards fit.
+  // Settings the overlay panel shows: reply labels, how many cards fit and which directions.
   const pushSettings = (s: TradeSettings) => {
     pushReplies(s.replies);
-    tradeStore.dispatch('setOverlayTrades', s.overlayTrades);
+    tradeStore.dispatch('setOverlay', { trades: s.overlayTrades, filter: s.overlayFilter });
   };
   pushSettings(deps.settings());
   offs.push(deps.subscribeSettings(pushSettings));

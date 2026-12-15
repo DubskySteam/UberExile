@@ -64,7 +64,7 @@ describe('trade-manager store', () => {
     expect(trade).toMatchObject({ player: 'Bob', state: 'done', createdAt: 42 });
   });
 
-  it('mirrors the overlay trade limit from settings, also when it changes', () => {
+  it('mirrors the overlay limit and filter from settings, also when they change', () => {
     const { ctx } = fakeContext();
     let listener: ((s: typeof DEFAULT_TRADE_SETTINGS) => void) | undefined;
     const deps: TradeDeps = {
@@ -77,8 +77,10 @@ describe('trade-manager store', () => {
     };
     const stop = activateTrades(ctx, deps, ledger());
     expect(tradeStore.getState().overlayTrades).toBe(3);
-    listener?.({ ...DEFAULT_TRADE_SETTINGS, overlayTrades: 8 });
+    expect(tradeStore.getState().overlayFilter).toBe('all');
+    listener?.({ ...DEFAULT_TRADE_SETTINGS, overlayTrades: 8, overlayFilter: 'buying' });
     expect(tradeStore.getState().overlayTrades).toBe(8);
+    expect(tradeStore.getState().overlayFilter).toBe('buying');
     stop();
   });
 

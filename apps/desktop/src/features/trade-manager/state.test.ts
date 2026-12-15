@@ -15,10 +15,14 @@ describe('panelCards', () => {
   });
 });
 
-describe('setOverlayTrades', () => {
-  it('stores the limit and leaves the state alone when it did not change', () => {
-    const next = tradeReducers.setOverlayTrades(INITIAL_TRADE_STATE, 3);
+describe('setOverlay', () => {
+  it('stores the limit and filter and leaves the state alone when they did not change', () => {
+    const next = tradeReducers.setOverlay(INITIAL_TRADE_STATE, { trades: 3, filter: 'selling' });
     expect(next.overlayTrades).toBe(3);
-    expect(tradeReducers.setOverlayTrades(next, 3)).toBe(next);
+    expect(next.overlayFilter).toBe('selling');
+    expect(tradeReducers.setOverlay(next, { trades: 3, filter: 'selling' })).toBe(next);
+    expect(tradeReducers.setOverlay(next, { trades: 3, filter: 'buying' }).overlayFilter).toBe(
+      'buying',
+    );
   });
 });

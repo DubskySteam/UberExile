@@ -42,6 +42,8 @@ const schema = z.object({
   openFilter: z.enum(TRADE_FILTERS),
   /** Most trade cards in the overlay panel; the rest wait in the main window. */
   overlayTrades: z.number().int().min(OVERLAY_TRADES.min).max(OVERLAY_TRADES.max),
+  /** Overlay panel: all trades, only selling (incoming) or only buying (outgoing). */
+  overlayFilter: z.enum(TRADE_FILTERS),
 });
 export type TradePageTab = TradeSettings['pageTab'];
 export type TradeSettings = z.infer<typeof schema>;
@@ -56,6 +58,7 @@ export const DEFAULT_TRADE_SETTINGS: TradeSettings = {
   pageTab: 'open',
   openFilter: 'all',
   overlayTrades: OVERLAY_TRADES.default,
+  overlayFilter: 'all',
   thanksTemplate: 'Thanks, good luck!',
   replies: [
     { id: 'sold', label: 'Sold', text: 'Sorry, {item} is already sold.' },
