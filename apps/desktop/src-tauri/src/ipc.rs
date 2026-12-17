@@ -11,6 +11,8 @@ pub fn builder() -> Builder<tauri::Wry> {
         .commands(collect_commands![
             commands::app::app_info,
             commands::diagnostics::diagnostics_log,
+            commands::diagnostics::diagnostics_snapshot,
+            commands::diagnostics::diagnostics_open_log_folder,
             commands::discord::discord_set_activity,
             commands::discord::discord_clear,
             commands::game::game_window_state,

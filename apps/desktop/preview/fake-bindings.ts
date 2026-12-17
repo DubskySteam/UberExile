@@ -40,6 +40,13 @@ export const commands: typeof Real.commands = {
   }),
   // The browser console already shows what the app would log.
   diagnosticsLog: async () => {},
+  diagnosticsSnapshot: async () => ({
+    os: 'Windows 11 24H2 (build 26200.7462)',
+    recentErrors: [
+      '[2026-12-17][15:51:26][webview::main][ERROR] unhandled rejection: Error: example error from the preview',
+    ],
+  }),
+  diagnosticsOpenLogFolder: async () => note('open the log folder'),
   discordSetActivity: async () => {
     emitEvent('discordRpcStatus', { state: 'connected', message: null });
     return null;

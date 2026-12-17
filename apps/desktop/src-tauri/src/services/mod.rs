@@ -2,6 +2,7 @@
 
 pub mod aspect_lock;
 pub mod diagnostics;
+pub mod diagnostics_info;
 pub mod discord_rpc;
 pub mod game_process;
 pub mod game_window;

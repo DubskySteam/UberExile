@@ -15,6 +15,9 @@ export const commands = {
 	 *  messages are cut.
 	 */
 	diagnosticsLog: (level: WebviewLogLevel, message: string, options?: InvokeOptions) => __TAURI_INVOKE<void>("diagnostics_log", { level, message }, options),
+	diagnosticsSnapshot: (options?: InvokeOptions) => __TAURI_INVOKE<DiagnosticsSnapshot>("diagnostics_snapshot", undefined, options),
+	/**  Opens the folder with the app log in Explorer. */
+	diagnosticsOpenLogFolder: (options?: InvokeOptions) => __TAURI_INVOKE<null>("diagnostics_open_log_folder", undefined, options),
 	/**
 	 *  Shows `activity` as the Discord Rich Presence of application `client_id`.
 	 *  Only queues it: the worker connects, keeps the latest request and rate-limits.
@@ -135,6 +138,17 @@ export type ClientRect = {
 	y: number,
 	width: number,
 	height: number,
+};
+
+/**
+ *  What a bug report needs from this machine. Errors are read from the app log, so their user
+ *  paths are already removed; the webview still scrubs game text before using them.
+ */
+export type DiagnosticsSnapshot = {
+	/**  e.g. "Windows 11 24H2 (build 26200.7462)". */
+	os: string,
+	/**  The last error entries in the app log, oldest first. */
+	recentErrors: string[],
 };
 
 /**  Presence built in TS (`@uberexile/domain/presence`, `PresenceActivity`). `None` = line hidden. */
