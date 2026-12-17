@@ -74,6 +74,18 @@ describe('readProject', () => {
     const dsn = 'https://abc123@o1.ingest.de.sentry.io/456';
     assert.equal(readProject(repo({ ...VALID, sentryDsn: dsn })).sentryDsn, dsn);
   });
+
+  it('treats the Sentry project as optional, as org/project', () => {
+    assert.equal(readProject(repo()).sentryProject, '');
+    assert.equal(
+      readProject(repo({ ...VALID, sentryProject: 'org/app' })).sentryProject,
+      'org/app',
+    );
+    assert.throws(
+      () => readProject(repo({ ...VALID, sentryProject: 'app' })),
+      /must be "org\/project"/,
+    );
+  });
 });
 
 describe('generated files', () => {

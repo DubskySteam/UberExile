@@ -13,6 +13,8 @@ import {
   notesProblems,
   prepareProblem,
   releaseTargets,
+  SYMBOL_FILES,
+  symbolUpload,
 } from './release.mjs';
 
 const PROJECT = { repo: 'owner/app', legacyReleasesRepo: 'owner/app-releases' };
@@ -117,4 +119,18 @@ test('the bridge target carries only latest.json and its URL points at this repo
     installerUrl(PROJECT, 'v0.7.0', installer),
     'https://github.com/owner/app/releases/download/v0.7.0/UberExile_0.7.0_x64-setup.exe',
   );
+});
+
+test('symbolUpload skips without a Sentry project or token and never forwards the token', () => {
+  assert.match(symbolUpload(PROJECT, { SENTRY_AUTH_TOKEN: 't' }).skip, /sentryProject/);
+  const project = { ...PROJECT, sentryProject: 'org/app' };
+  assert.match(symbolUpload(project, {}).skip, /SENTRY_AUTH_TOKEN/);
+  const up = symbolUpload(project, { SENTRY_AUTH_TOKEN: 'secret' });
+  assert.deepEqual(up.args.slice(-2), SYMBOL_FILES);
+  assert.deepEqual(up.env, {
+    SENTRY_ORG: 'org',
+    SENTRY_PROJECT: 'app',
+    SENTRY_FORCE_ENV_TOKEN: '1',
+  });
+  assert.ok(!JSON.stringify(up).includes('secret'));
 });

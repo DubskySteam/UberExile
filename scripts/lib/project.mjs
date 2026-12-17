@@ -26,6 +26,10 @@ export function readProject(root) {
   const sentryDsn = p.sentryDsn ?? '';
   if (sentryDsn !== '' && !/^https:\/\/[\w]+@[\w.-]+\/\d+$/.test(sentryDsn))
     throw new Error('package.json#uberexile.sentryDsn must be a Sentry DSN (https://key@host/id)');
+  // Optional too: where `pnpm release` uploads the Rust symbols for readable crash reports.
+  const sentryProject = p.sentryProject ?? '';
+  if (sentryProject !== '' && !SLUG.test(sentryProject))
+    throw new Error('package.json#uberexile.sentryProject must be "org/project"');
   const repoUrl = `https://github.com/${p.repo}`;
   return {
     repo: p.repo,
@@ -33,6 +37,7 @@ export function readProject(root) {
     discord: p.discord,
     legacyReleasesRepo: p.legacyReleasesRepo,
     sentryDsn,
+    sentryProject,
     repoUrl,
     issuesUrl: `${repoUrl}/issues`,
     releasesUrl: `${repoUrl}/releases`,

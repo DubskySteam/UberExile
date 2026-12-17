@@ -73,6 +73,8 @@ tempfile = "3.27.0"
 
 [profile.release]
 codegen-units = 1
+# Line numbers in the PDB (uploaded for crash reports, never shipped); the exe stays the same.
+debug = "line-tables-only"
 lto = true
 opt-level = "s"
 panic = "abort"

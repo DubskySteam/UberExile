@@ -103,3 +103,22 @@ export function releaseTargets(project, { bridge, installer }) {
   if (bridge) out.push({ repo: project.legacyReleasesRepo, assets: ['latest.json'], bridge: true });
   return out;
 }
+
+/** The Rust debug files of a release build, relative to src-tauri: the exe and its PDB. */
+export const SYMBOL_FILES = ['target/release/uberexile.exe', 'target/release/uberexile.pdb'];
+
+/**
+ * How `pnpm release` uploads the Rust symbols, so crash reports show function names and lines:
+ * `{ skip }` with the reason when it can't, else the `sentry` arguments and the environment to add.
+ * The token stays in the environment and is never printed; the stored `sentry` login is ignored
+ * (`SENTRY_FORCE_ENV_TOKEN`), so the upload never runs with a personal token by accident.
+ */
+export function symbolUpload(project, env) {
+  if (!project.sentryProject) return { skip: 'no package.json#uberexile.sentryProject' };
+  if (!env.SENTRY_AUTH_TOKEN) return { skip: 'SENTRY_AUTH_TOKEN is not set' };
+  const [org, name] = project.sentryProject.split('/');
+  return {
+    args: ['debug-files', 'upload', '--type', 'pe', '--type', 'pdb', ...SYMBOL_FILES],
+    env: { SENTRY_ORG: org, SENTRY_PROJECT: name, SENTRY_FORCE_ENV_TOKEN: '1' },
+  };
+}
