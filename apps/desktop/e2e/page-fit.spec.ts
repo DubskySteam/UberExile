@@ -10,17 +10,25 @@ const SETTLE_MS = 20_000;
 /** Real time budget per page in the scenario test. */
 const PER_PAGE_MS = 6_000;
 
+/** A first start (`fresh`) opens the quick start over the pages; skip it (it has its own test). */
+async function skipQuickStart(page: Page) {
+  await expect(page.locator('main h1, #quick-start-title')).toBeVisible();
+  const skip = page.getByRole('button', { name: 'Skip setup' });
+  if (await skip.isVisible()) await skip.click();
+  await expect(page.locator('main h1')).toBeVisible();
+}
+
 async function open(page: Page, scenario: string, id: string) {
   await page.clock.install();
   await page.goto(`/?scenario=${scenario}&page=${id}`);
-  await expect(page.locator('main h1')).toBeVisible();
+  await skipQuickStart(page);
   await page.clock.runFor(SETTLE_MS);
   await page.evaluate(() => document.fonts.ready);
 }
 
 async function pageIds(page: Page, scenario: string): Promise<string[]> {
   await page.goto(`/?scenario=${scenario}`);
-  await expect(page.locator('main h1')).toBeVisible();
+  await skipQuickStart(page);
   return page.evaluate(() =>
     (window as unknown as { previewPages(): Promise<string[]> }).previewPages(),
   );
