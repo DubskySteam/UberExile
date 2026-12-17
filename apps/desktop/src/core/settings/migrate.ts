@@ -67,6 +67,11 @@ export function migrateStoredAppSettings(raw: unknown, features?: unknown): Migr
     migrated = { ...rest, characterNames: { poe1: name, poe2: name } };
     if (name !== '') notices.push(CHARACTER_NAMES_NOTICE);
   }
+  // The quick start is for new installs: settings stored by a version without it mean the
+  // player has used the app already.
+  if (isPlainObject(raw) && !('quickStart' in raw)) {
+    migrated = { ...migrated, quickStart: { done: true } };
+  }
   const settings = parseWithDefaults(appSettingsSchema, DEFAULT_APP_SETTINGS, {
     ...migrated,
     version: DEFAULT_APP_SETTINGS.version,

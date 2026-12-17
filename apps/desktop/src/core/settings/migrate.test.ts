@@ -21,6 +21,8 @@ describe('migrateAppSettings', () => {
       game: 'poe2',
       overlayHotkey: 'F9',
       clientLogPath: null,
+      // Stored settings without the key come from an older version: no quick start.
+      quickStart: { done: true },
     });
   });
 

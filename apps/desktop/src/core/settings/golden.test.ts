@@ -24,6 +24,7 @@ describe('a real 0.6.0 settings file', () => {
       // Settings added since that release take their defaults; crash reports stay off.
       font: 'segoe',
       diagnostics: { crashReports: false },
+      quickStart: { done: true },
     });
     expect(notices).toEqual([CHARACTER_NAMES_NOTICE]);
   });
@@ -48,6 +49,7 @@ describe('a real 0.9.2 settings file (version 1)', () => {
       characterNames: { poe1: 'MyChar', poe2: 'MyChar' },
       font: 'segoe',
       diagnostics: { crashReports: false },
+      quickStart: { done: true },
     });
     expect(notices).toEqual([CHARACTER_NAMES_NOTICE]);
     expect(migrateStoredAppSettings(settings, {})).toEqual({ settings, notices: [] });
@@ -73,5 +75,23 @@ describe('crash reports setting', () => {
       diagnostics: { crashReports: true },
     };
     expect(migrateStoredAppSettings(on, {}).settings.diagnostics).toEqual({ crashReports: true });
+  });
+});
+
+describe('quick start', () => {
+  it('runs on a new install and is skipped for anyone updating', () => {
+    expect(migrateAppSettings(undefined).quickStart).toEqual({ done: false });
+    for (const name of ['rec-settings-0.6.0.json', 'rec-settings-0.9.2.json']) {
+      const disk = read(name);
+      expect(migrateAppSettings(disk.app, disk.features).quickStart).toEqual({ done: true });
+    }
+  });
+
+  it('keeps an unfinished quick start unfinished once the new version stored it', () => {
+    const fresh = migrateAppSettings(undefined);
+    expect(migrateAppSettings({ ...fresh, theme: 'abyss' }).quickStart).toEqual({ done: false });
+    expect(migrateAppSettings({ ...fresh, quickStart: { done: true } }).quickStart).toEqual({
+      done: true,
+    });
   });
 });
