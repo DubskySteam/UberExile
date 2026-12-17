@@ -1,15 +1,16 @@
 import type { GameId } from '@uberexile/domain';
 import { describe, expect, it } from 'vitest';
-import { type SessionDeps, sessionStore, startSessionTracking } from './tracker';
+import { ownCharacterName, type SessionDeps, sessionStore, startSessionTracking } from './tracker';
 
-function fakeDeps(ownName = 'Me') {
+function fakeDeps(ownName: string | Record<GameId, string> = 'Me') {
   let game: GameId = 'poe1';
   let now = 1000;
   const gameListeners = new Set<() => void>();
   const log = new Map<string, Set<(e: unknown) => void>>();
   const deps: SessionDeps = {
     getGame: () => game,
-    ownName: () => ownName,
+    ownName: () =>
+      typeof ownName === 'string' ? ownName : ownCharacterName({ game, characterNames: ownName }),
     onGameChange(listener) {
       gameListeners.add(listener);
       return () => gameListeners.delete(listener);
@@ -36,6 +37,10 @@ function fakeDeps(ownName = 'Me') {
       for (const h of log.get('character.died') ?? [])
         h({ event: { type: 'character.died', character } });
     },
+    levelUp(character: string) {
+      for (const h of log.get('character.level-up') ?? [])
+        h({ event: { type: 'character.level-up', character, characterClass: 'Witch', level: 50 } });
+    },
     listeners: () => [...log.values()].reduce((n, s) => n + s.size, gameListeners.size),
   };
 }
@@ -46,6 +51,19 @@ describe('session tracker', () => {
     sessionStore.useStore.setState({ ...sessionStore.getState(), deaths: 7 });
     const stop = startSessionTracking(f.deps);
     expect(sessionStore.getState()).toMatchObject({ startedAt: 1000, deaths: 0 });
+    stop();
+  });
+
+  it("uses the selected game's own name: a PoE2 name never hides PoE1 characters", () => {
+    const f = fakeDeps({ poe1: '', poe2: 'Two' });
+    const stop = startSessionTracking(f.deps);
+    f.levelUp('Necro');
+    expect(sessionStore.getState().character?.name).toBe('Necro');
+    f.setGame('poe2');
+    f.levelUp('Necro');
+    expect(sessionStore.getState().character).toBeNull();
+    f.levelUp('Two');
+    expect(sessionStore.getState().character?.name).toBe('Two');
     stop();
   });
 

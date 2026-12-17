@@ -3,6 +3,7 @@
 import type { ComponentType } from 'react';
 import { create } from 'zustand';
 import type { KeyedWidget } from './layout';
+import type { WidgetSettings } from './types';
 
 export interface OverlayWidgetCatalog {
   widgets: KeyedWidget[];
@@ -10,10 +11,13 @@ export interface OverlayWidgetCatalog {
   groups: Record<string, string>;
   /** Feature id → its sidebar icon. */
   icons: Record<string, ComponentType<{ className?: string }>>;
+  /** Widget key → its own options, for widgets that have any. */
+  settings: Record<string, WidgetSettings>;
 }
 
 export const useOverlayWidgetCatalog = create<OverlayWidgetCatalog>(() => ({
   widgets: [],
   groups: {},
   icons: {},
+  settings: {},
 }));

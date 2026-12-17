@@ -1,0 +1,34 @@
+[
+  {
+    "kind": "item",
+    "item": "Storm Bane, Mail Breaker",
+    "price": { "amount": 2, "currency": "exalted" },
+    "league": "Conquerors of Wraeclast",
+    "stash": { "tab": "10", "left": 12, "top": 7 },
+    "note": null
+  },
+  {
+    "kind": "item",
+    "item": "Body Rune",
+    "price": { "amount": 1, "currency": "regal" },
+    "league": "Conquerors of Wraeclast",
+    "stash": { "tab": "~price 1 regal", "left": 4, "top": 5 },
+    "note": null
+  },
+  {
+    "kind": "item",
+    "item": "Body Rune",
+    "price": { "amount": 1, "currency": "exalted" },
+    "league": "Conquerors of Wraeclast",
+    "stash": { "tab": "~price 1 exalted", "left": 3, "top": 4 },
+    "note": null
+  },
+  {
+    "kind": "item",
+    "item": "Body Rune",
+    "price": { "amount": 1, "currency": "exalted" },
+    "league": "Conquerors of Wraeclast",
+    "stash": { "tab": "~b/o 1 exalted", "left": 1, "top": 6 },
+    "note": null
+  }
+]

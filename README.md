@@ -32,7 +32,7 @@
 ## The tools
 
 <p align="center">
-  <img src=".github/assets/readme/tools.svg" alt="Item Inspector, Trade Manager, Regex Generator, Socket Helper, Dashboard, Hotkeys, Overlays, Discord Presence" width="100%">
+  <img src=".github/assets/readme/tools.svg" alt="Item Inspector, Trade Manager, Regex Generator, Socket Helper, Stash Names, Dashboard, Hotkeys, Overlays, Discord Presence" width="100%">
 </p>
 
 <div align="center">
@@ -76,6 +76,16 @@
 <br>
 
 <div align="center">
+  <img src=".github/assets/readme/stash.svg" alt="" width="48">
+  <h3>Stash Names</h3>
+  <p>Give every stash tab the same look, with symbols the game can actually show.</p>
+  <img src="apps/site/assets/shots/stash-names.webp" alt="Stash Names giving eight stash tabs one theme, a crown and small caps" width="100%">
+  <p><sub>Marks, small caps, fullwidth, circled and boxed letters, or your own symbol<br>Copy next walks through your tabs, one paste each<br>Path of Exile 1 and 2</sub></p>
+</div>
+
+<br>
+
+<div align="center">
   <img src=".github/assets/readme/dashboard.svg" alt="" width="48">
   <h3>Dashboard</h3>
   <p>Your session at a glance, straight from the game log. No account needed.</p>
@@ -90,7 +100,7 @@
   <h3>Discord Presence</h3>
   <p>Show friends where you are, and only what you choose to share.</p>
   <img src="apps/site/assets/shots/presence.webp" alt="Discord Presence settings with a live preview of the profile card" width="100%">
-  <p><sub>Zone and area level, class and level, league (SSF too)<br>Zone or session timer<br>Live preview before anything goes out</sub></p>
+  <p><sub>Zone, class, level and league (SSF too), on the line you pick<br>A button to your build on pobb.in or poe.ninja<br>Live preview before anything goes out</sub></p>
 </div>
 
 <br>

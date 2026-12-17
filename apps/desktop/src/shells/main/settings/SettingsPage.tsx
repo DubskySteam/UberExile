@@ -37,7 +37,7 @@ export function SettingsPage() {
 
   return (
     <div className="flex h-full min-h-0 flex-col gap-4">
-      <h1 className="shrink-0 text-xl font-semibold">Settings</h1>
+      <h1 className="shrink-0 font-title text-xl font-semibold">Settings</h1>
       <div className="flex min-h-0 flex-1 gap-6">
         <nav aria-label="Settings categories" className="flex w-52 shrink-0 flex-col gap-1">
           {CATEGORIES.map((c) => (

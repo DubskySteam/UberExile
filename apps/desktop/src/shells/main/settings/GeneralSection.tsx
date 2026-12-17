@@ -1,10 +1,11 @@
-// Settings → General: game, character, theme, window shape, trade league.
+// Settings → General: game, character, theme, font, window shape, trade league.
 import { GAME_IDS, GAME_LABEL, type GameId } from '@uberexile/domain';
 import { useSettings } from '@/core/settings';
 import { Button, Card } from '@/shared/ui';
 import { LeagueSelect } from '../layout/LeagueSelect';
 import { ThemePicker } from '../layout/ThemePicker';
 import { CharacterNameField } from './CharacterNameField';
+import { FontPicker } from './FontPicker';
 
 export function GeneralSection() {
   const { settings, update } = useSettings();
@@ -26,11 +27,23 @@ export function GeneralSection() {
       </Card>
 
       <Card title="Character">
-        <CharacterNameField />
+        <div className="grid gap-3">
+          {GAME_IDS.map((g) => (
+            <CharacterNameField key={g} game={g} />
+          ))}
+        </div>
+        <p className="mt-2 text-xs text-muted">
+          Optional. Counts only this character's level-ups and deaths (otherwise the first one that
+          levels up), and “Leave” on trades sends /kick with it.
+        </p>
       </Card>
 
       <Card title="Theme">
         <ThemePicker value={settings.theme} onChange={(theme) => void update({ theme })} />
+      </Card>
+
+      <Card title="Font" className="col-span-full">
+        <FontPicker value={settings.font} onChange={(font) => void update({ font })} />
       </Card>
 
       <Card title="Window">

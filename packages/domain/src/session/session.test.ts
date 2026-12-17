@@ -6,7 +6,9 @@ import { areaKind } from './areas';
 import {
   averageMapMs,
   createSession,
+  currentMapRun,
   MAX_RECENT_ZONES,
+  mapsPerHour,
   reduceSession,
   type SessionState,
 } from './session';
@@ -137,6 +139,41 @@ describe('character lines', () => {
   });
 });
 
+describe('deaths per map run', () => {
+  const died: LogEvent = { type: 'character.died', character: 'Exile' };
+  const lvl: LogEvent = {
+    type: 'character.level-up',
+    character: 'Exile',
+    characterClass: 'Witch',
+    level: 90,
+  };
+
+  it('counts own deaths inside a map towards its run, not deaths in the hideout', () => {
+    const s = run([
+      lvl,
+      gen('MapWorldsStrand', 1),
+      enter('Strand'),
+      died,
+      gen('HideoutFelled', 1, 1),
+      enter('Felled Hideout'),
+      died,
+      gen('MapWorldsStrand', 1),
+      enter('Strand'),
+      died,
+      gen('MapWorldsStrand', 2),
+      enter('Strand'),
+    ]);
+    expect(s.deaths).toBe(3);
+    expect(s.maps.map((m) => m.deaths)).toEqual([2, undefined]);
+    expect(currentMapRun(s)?.seed).toBe(2);
+  });
+
+  it('has no current run outside a map', () => {
+    const s = run([gen('MapWorldsStrand', 1), enter('Strand'), enter('Felled Hideout')]);
+    expect(currentMapRun(s)).toBeNull();
+  });
+});
+
 describe('areaKind', () => {
   it('classifies by id, then by name', () => {
     expect(areaKind('poe1', 'Strand', 'MapWorldsStrand')).toBe('map');
@@ -179,5 +216,28 @@ describe('reduceSession with real PoE2 lines', () => {
   it('keeps PoE1 behaviour: a repeated name without generation is a new visit', () => {
     const s = run([enter('Highgate'), enter('Highgate')]);
     expect(s.recentZones).toHaveLength(1);
+  });
+});
+
+describe('mapsPerHour', () => {
+  const withMaps = (n: number): SessionState => ({
+    ...createSession(0),
+    maps: Array.from({ length: n }, (_, i) => ({
+      name: 'Strand',
+      areaId: 'MapWorldsStrand',
+      areaLevel: 83,
+      seed: i,
+      startedAt: i * MIN,
+      activeMs: MIN,
+    })),
+  });
+
+  it('divides the runs by the session clock time', () => {
+    expect(mapsPerHour(withMaps(3), 30 * MIN)).toBe(6);
+  });
+
+  it('is null before the first run or at the session start', () => {
+    expect(mapsPerHour(withMaps(0), 30 * MIN)).toBeNull();
+    expect(mapsPerHour(withMaps(2), 0)).toBeNull();
   });
 });

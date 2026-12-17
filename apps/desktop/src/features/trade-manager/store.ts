@@ -1,5 +1,6 @@
 // Synced trade list: the main window owns it, the overlay panel mirrors it by name.
 // Main window only: importing this registers the store.
+import type { GameId } from '@uberexile/domain';
 import { isOpenTrade, logEventToTradeInput } from '@uberexile/domain/whisper-trade';
 import type { FeatureContext } from '@/core/feature';
 import { isStaleHighlight } from '@/core/stash-highlight';
@@ -17,7 +18,13 @@ export const tradeStore = createSyncedStore<TradeStoreState, typeof tradeReducer
   tradeReducers,
 );
 
-export interface TradeDeps extends SenderDeps {
+/** Sidebar pill: trades still open (not done, declined or dismissed). */
+export const useOpenTradeCount = (): number =>
+  tradeStore.useStore((s) => s.trades.filter(isOpenTrade).length);
+
+export interface TradeDeps extends Omit<SenderDeps, 'ownName'> {
+  /** The character name setting for `game` ('' = not set), for "Leave" (`/kick <own name>`). */
+  ownName(game: GameId): string;
   /** Calls `listener` with the new feature settings after each change. Returns a disposer. */
   subscribeSettings(listener: (s: TradeSettings) => void): () => void;
   attention: Attention;
@@ -41,6 +48,9 @@ export function activateTrades(
   const offs = TRADE_LOG_EVENTS.map((type) =>
     ctx.onLogEvent(type, ({ event }) => {
       const input = logEventToTradeInput(event, deps.now(), ctx.getGame());
+      // Purchases off: our trade whispers start no trade; other whispers still update open ones.
+      const purchase = input?.type === 'whisper' && input.direction === 'outgoing' && input.request;
+      if (purchase && !deps.settings().trackPurchases) return;
       if (input) tradeStore.dispatch('input', input);
     }),
   );
@@ -49,9 +59,14 @@ export function activateTrades(
       'setReplies',
       replies.map(({ id, label }) => ({ id, label })),
     );
-  pushReplies(deps.settings().replies);
-  offs.push(deps.subscribeSettings((s) => pushReplies(s.replies)));
-  offs.push(startTradeSender(tradeStore, deps));
+  // Settings the overlay panel shows: reply labels, how many cards fit and which directions.
+  const pushSettings = (s: TradeSettings) => {
+    pushReplies(s.replies);
+    tradeStore.dispatch('setOverlay', { trades: s.overlayTrades, filter: s.overlayFilter });
+  };
+  pushSettings(deps.settings());
+  offs.push(deps.subscribeSettings(pushSettings));
+  offs.push(startTradeSender(tradeStore, { ...deps, ownName: () => deps.ownName(ctx.getGame()) }));
   offs.push(recordLedger(tradeStore, ledger));
   // A closed trade drops its stash highlight.
   offs.push(

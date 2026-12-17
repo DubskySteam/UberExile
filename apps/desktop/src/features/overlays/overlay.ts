@@ -10,6 +10,7 @@ export const overlay: FeatureOverlay = {
       id: 'stash-grid',
       title: 'Stash cell highlight',
       description: 'Lights up the stash cell of a trade when you click its stash line.',
+      summary: 'When you click a stash line',
       Component: StashGrid,
       defaultEnabled: true,
       defaultPosition: { x: 0.01, y: 0.17 },

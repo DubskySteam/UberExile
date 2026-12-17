@@ -49,7 +49,7 @@ const RATES = { chaos: 1, divine: 180, alch: 0.08, alt: 0.03 };
 const trade = (prices: [number, string?][], total: number): PopupTrade => {
   const listings = prices.map(([a, c], i) => listing(i, a, c));
   return {
-    rows: defaultTradeRows(filters),
+    rows: defaultTradeRows(filters, { ids: new Set(filters.map((f) => f.statId ?? '')) }),
     unmapped: [],
     options: {
       category: 'accessory.ring',

@@ -1,40 +1,45 @@
 import { describe, expect, it } from 'vitest';
-import type { AreaKind, SessionState, ZoneVisit } from '../session';
+import type { SessionState, ZoneVisit } from '../session';
 import { createSession } from '../session';
+import { DEFAULT_PRESENCE_FIELDS, type PresenceFields } from './fields';
 import {
+  buildIdlePresence,
   buildPresence,
-  DEFAULT_PRESENCE_FIELDS,
   fitPresenceText,
-  formatLeague,
   PRESENCE_TEXT_MAX,
-  type PresenceFields,
+  type PresenceApp,
 } from './presence';
 
 // Synthetic sessions (no real log data needed: input is reducer state).
-const zone = (name: string, kind: AreaKind, areaLevel: number | null = 83): ZoneVisit => ({
-  name,
+const strand: ZoneVisit = {
+  name: 'Strand',
   areaId: null,
-  areaLevel,
-  kind,
+  areaLevel: 83,
+  kind: 'map',
   enteredAt: 5_000,
   leftAt: null,
-});
+};
 
 function session(over: Partial<SessionState> = {}): SessionState {
   return {
     ...createSession(1_000),
     character: { name: 'Exile', characterClass: 'Witch', level: 92 },
-    zone: zone('Strand', 'map'),
+    zone: strand,
     deaths: 2,
     ...over,
   };
 }
 
+const SITE = { label: 'Visit website', url: 'https://example.com' };
+const APP: PresenceApp = { hoverText: 'UberExile', button: SITE };
+const BUILD = { label: 'My build', url: 'https://pobb.in/abc' };
+
 const build = (
   s: SessionState,
   f: Partial<PresenceFields> = {},
   league: string | null = 'Standard',
-) => buildPresence({ session: s, league }, { ...DEFAULT_PRESENCE_FIELDS, ...f }, 'poe1');
+  app: PresenceApp = APP,
+) => buildPresence({ session: s, league }, { ...DEFAULT_PRESENCE_FIELDS, ...f }, 'poe1', app);
 
 describe('buildPresence', () => {
   it('defaults: zone + level, class + level · league, zone timer, no name', () => {
@@ -42,55 +47,36 @@ describe('buildPresence', () => {
       details: 'Strand (Lvl 83)',
       state: 'Witch Lv 92 · Standard',
       startMs: 5_000,
-      largeImageKey: 'logo',
+      largeImageKey: 'poe_logo',
       largeText: 'Path of Exile',
+      smallImageKey: 'logo',
+      smallText: 'UberExile',
+      buttons: [SITE],
     });
   });
 
-  it.each<[string, Partial<PresenceFields>, string | null, string | null]>([
-    ['zone off → game name', { zone: false }, 'Path of Exile', 'Witch Lv 92 · Standard'],
-    ['area level off', { areaLevel: false }, 'Strand', 'Witch Lv 92 · Standard'],
-    ['character off', { character: false }, 'Strand (Lvl 83)', 'Standard'],
-    ['name on', { characterName: true }, 'Strand (Lvl 83)', 'Exile (Witch Lv 92) · Standard'],
-    ['name only', { characterName: true, character: false }, 'Strand (Lvl 83)', 'Exile · Standard'],
-    ['league off', { league: false }, 'Strand (Lvl 83)', 'Witch Lv 92'],
-    ['deaths on', { deaths: true }, 'Strand (Lvl 83)', 'Witch Lv 92 · Standard · 2 deaths'],
-    ['everything off', { zone: false, character: false, league: false }, 'Path of Exile', null],
-  ])('%s', (_name, fields, details, state) => {
-    const p = build(session(), fields);
-    expect(p.details).toBe(details);
-    expect(p.state).toBe(state);
+  it('parts go on the line the player put them on', () => {
+    const p = build(session(), { details: ['class', 'level'], state: ['zone', 'deaths'] });
+    expect(p.details).toBe('Witch Lv 92');
+    expect(p.state).toBe('Strand · 2 deaths');
   });
 
-  it('towns and hideouts show no area level', () => {
-    expect(build(session({ zone: zone("Lioneye's Watch", 'town', 1) })).details).toBe(
-      "Lioneye's Watch",
-    );
-    expect(build(session({ zone: zone('Celestial Hideout', 'hideout', 1) })).details).toBe(
-      'Celestial Hideout',
-    );
-    expect(build(session({ zone: zone('The Coast', 'other', 2) })).details).toBe(
-      'The Coast (Lvl 2)',
-    );
-    expect(build(session({ zone: zone('The Coast', 'other', null) })).details).toBe('The Coast');
-  });
-
-  it('no zone or character yet', () => {
-    const p = build(session({ zone: null, character: null }));
+  it('an empty first line shows the game; an empty second line none', () => {
+    const p = build(session(), { details: [], state: [] });
     expect(p.details).toBe('Path of Exile');
-    expect(p.state).toBe('Standard');
-    expect(p.startMs).toBeNull();
+    expect(p.state).toBeNull();
+    expect(build(session({ zone: null })).details).toBe('Path of Exile');
   });
 
-  it('partial character data', () => {
-    const c = { name: 'Exile', characterClass: null, level: 3 };
-    expect(build(session({ character: c })).state).toBe('Lv 3 · Standard');
-  });
-
-  it('singular death, missing league', () => {
-    expect(build(session({ deaths: 1 }), { deaths: true }, null).state).toBe(
-      'Witch Lv 92 · 1 death',
+  it('a part on both lines shows on the first only', () => {
+    expect(build(session(), { details: ['league'], state: ['league', 'deaths'] }).state).toBe(
+      '2 deaths',
     );
+  });
+
+  it('truncates a very long line', () => {
+    const p = build(session({ zone: { ...strand, name: 'Z'.repeat(300) } }));
+    expect(p.details).toHaveLength(PRESENCE_TEXT_MAX);
   });
 
   it.each<[PresenceFields['timer'], number | null]>([
@@ -101,14 +87,71 @@ describe('buildPresence', () => {
     expect(build(session(), { timer }).startMs).toBe(startMs);
   });
 
-  it('PoE2 label', () => {
+  it('the app mark large puts the game logo in the corner', () => {
+    expect(build(session(), { largeImage: 'app' })).toMatchObject({
+      largeImageKey: 'logo',
+      largeText: 'UberExile',
+      smallImageKey: 'poe_logo',
+      smallText: 'Path of Exile',
+    });
+  });
+
+  it('no corner picture', () => {
+    const p = build(session(), { cornerImage: false });
+    expect(p.smallImageKey).toBeNull();
+    expect(p.smallText).toBeNull();
+  });
+
+  it('drops app hover text Discord would reject', () => {
+    const app = { ...APP, hoverText: ' ' };
+    expect(build(session(), {}, null, app).smallText).toBeNull();
+    expect(build(session(), { largeImage: 'app' }, null, app).largeText).toBe('Path of Exile');
+  });
+
+  it('buttons: website first, then the own button, each only when valid', () => {
+    const ownButton = { enabled: true, site: 'pobb', label: '', url: BUILD.url } as const;
+    expect(build(session(), { ownButton }).buttons).toEqual([SITE, BUILD]);
+    expect(build(session(), { ownButton, websiteButton: false }).buttons).toEqual([BUILD]);
+    expect(build(session(), { websiteButton: false }).buttons).toEqual([]);
+    const long = { ...APP, button: { ...SITE, label: 'x'.repeat(33) } };
+    expect(build(session(), {}, null, long).buttons).toEqual([]);
+    expect(build(session(), {}, null, { ...APP, button: null }).buttons).toEqual([]);
+  });
+
+  it('PoE2 label and art', () => {
     const p = buildPresence(
       { session: session({ zone: null }), league: null },
       DEFAULT_PRESENCE_FIELDS,
       'poe2',
+      APP,
     );
     expect(p.details).toBe('Path of Exile 2');
     expect(p.largeText).toBe('Path of Exile 2');
+    expect(p.largeImageKey).toBe('poe2_logo');
+  });
+});
+
+describe('buildIdlePresence', () => {
+  it('not in game: app mark large, game name, no timer or corner image', () => {
+    expect(buildIdlePresence(DEFAULT_PRESENCE_FIELDS, 'poe2', APP)).toEqual({
+      details: 'Not in game',
+      state: 'Path of Exile 2',
+      startMs: null,
+      largeImageKey: 'logo',
+      largeText: 'UberExile',
+      smallImageKey: null,
+      smallText: null,
+      buttons: [SITE],
+    });
+  });
+
+  it('keeps the buttons the player set', () => {
+    const fields: PresenceFields = {
+      ...DEFAULT_PRESENCE_FIELDS,
+      websiteButton: false,
+      ownButton: { enabled: true, site: 'pobb', label: '', url: BUILD.url },
+    };
+    expect(buildIdlePresence(fields, 'poe1', APP).buttons).toEqual([BUILD]);
   });
 });
 
@@ -127,40 +170,5 @@ describe('fitPresenceText', () => {
     expect(Array.from(fitted)).toHaveLength(PRESENCE_TEXT_MAX);
     expect(fitted.startsWith('😀')).toBe(true);
     expect(fitted.at(-2)).toBe('😀'.at(-1));
-  });
-
-  it('truncates a very long zone name in details', () => {
-    const p = build(session({ zone: zone('Z'.repeat(300), 'other') }));
-    expect(p.details).toHaveLength(PRESENCE_TEXT_MAX);
-  });
-});
-
-describe('formatLeague', () => {
-  it.each<[string, boolean, string, string, string]>([
-    // league id, ssf, full, short, mode
-    ['Covens', false, 'Covens', 'Covens', 'SC'],
-    ['Hardcore Covens', false, 'Hardcore Covens', 'Covens HC', 'HC'],
-    ['Covens', true, 'SSF Covens', 'Covens SSF', 'SSF'],
-    ['Hardcore Covens', true, 'SSF Hardcore Covens', 'Covens HC SSF', 'HC SSF'],
-    ['HC Ruthless Covens', false, 'HC Ruthless Covens', 'Ruthless Covens HC', 'Ruthless HC'],
-    ['Ruthless Covens', false, 'Ruthless Covens', 'Ruthless Covens', 'Ruthless'],
-    ['Standard', false, 'Standard', 'Standard', 'SC'],
-    ['Hardcore', false, 'Hardcore', 'Standard HC', 'HC'],
-    ['Hardcore Ruthless', false, 'Hardcore Ruthless', 'Ruthless HC', 'Ruthless HC'],
-    ['HC Forbidden Rites', true, 'SSF HC Forbidden Rites', 'Forbidden Rites HC SSF', 'HC SSF'],
-  ])('%s (ssf %s)', (league, ssf, full, short, mode) => {
-    expect(formatLeague(league, 'full', ssf)).toBe(full);
-    expect(formatLeague(league, 'short', ssf)).toBe(short);
-    expect(formatLeague(league, 'mode', ssf)).toBe(mode);
-  });
-
-  it('is used in the state line', () => {
-    const s = session();
-    expect(build(s, { leagueStyle: 'mode', ssf: true }, 'Hardcore Covens').state).toBe(
-      'Witch Lv 92 · HC SSF',
-    );
-    expect(build(s, { leagueStyle: 'short' }, 'Hardcore Covens').state).toBe(
-      'Witch Lv 92 · Covens HC',
-    );
   });
 });

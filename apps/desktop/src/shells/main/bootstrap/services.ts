@@ -6,6 +6,7 @@ import { startGameExeMemory, startGameFollow, startLeagueSync } from '@/core/gam
 import { startHotkeys } from '@/core/hotkeys';
 import { startLogBus, startLogPathSync, startLogTailState } from '@/core/log';
 import { startHttpStatusSync, startNetMonitor } from '@/core/net/main';
+import { loadNotices } from '@/core/notices';
 import { startSessionSync } from '@/core/session/main';
 import { loadSettings, useSettings } from '@/core/settings';
 import { startStashHighlightSync } from '@/core/stash-highlight/main';
@@ -22,7 +23,9 @@ import { startWindowLockSync } from './window-lock';
 const S = ['settings'];
 
 export const MAIN_SERVICES: readonly BootService[] = [
-  { id: 'settings', start: loadSettings },
+  // Before settings: a settings migration may queue a notice.
+  { id: 'notices', start: loadNotices },
+  { id: 'settings', after: ['notices'], start: loadSettings },
   { id: 'app-info', start: loadAppInfo },
   // Applies the theme setting and mirrors it to the overlay window.
   { id: 'theme', after: S, start: startThemeSync },
@@ -64,6 +67,11 @@ export const MAIN_SERVICES: readonly BootService[] = [
         widgets: keyWidgets(FEATURES),
         groups: Object.fromEntries(FEATURES.map((f) => [f.id, f.title])),
         icons: Object.fromEntries(FEATURES.map((f) => [f.id, f.icon])),
+        settings: Object.fromEntries(
+          FEATURES.flatMap((f) =>
+            Object.entries(f.widgetSettings ?? {}).map(([id, s]) => [`${f.id}.${id}`, s]),
+          ),
+        ),
       }),
   },
   // Last: features subscribe to everything they use here. A game switch restarts them. The

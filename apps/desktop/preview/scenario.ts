@@ -2,11 +2,15 @@
 //   live   (default) PoE1 running and focused; the log replays synthetic zone and trade lines
 //   fresh  first start: nothing configured, no game
 //   showcase  live plus every tool in use (showcase.ts), for the screenshots
+//   poe2   live, with Path of Exile 2 running (the app follows it)
 // All data is synthetic (the same fixtures `pnpm sim:log` and the domain tests use).
 
+import type { GameId } from '@uberexile/domain';
 import ring from '../../../packages/domain/fixtures/poe1/items/syn-rare-ring-advanced.txt?raw';
 import trade from '../../../packages/domain/fixtures/poe1/logs/scenarios/trade.txt?raw';
 import zones from '../../../packages/domain/fixtures/poe1/logs/scenarios/zones.txt?raw';
+import crossbow from '../../../packages/domain/fixtures/poe2/items/syn-rare-crossbow-advanced.txt?raw';
+import zones2 from '../../../packages/domain/fixtures/poe2/logs/scenarios/zones.txt?raw';
 import type { GameWindow, LogTailState } from '../src/core/ipc/bindings';
 import { emitEvent } from './bus';
 import { SCENARIOS, type ScenarioName } from './scenarios';
@@ -15,8 +19,10 @@ import { type LogStep, showcaseLog } from './showcase';
 const asked = new URLSearchParams(location.search).get('scenario');
 export const scenarioName: ScenarioName = SCENARIOS.find((s) => s === asked) ?? 'live';
 const live = scenarioName !== 'fresh';
+const game: GameId = scenarioName === 'poe2' ? 'poe2' : 'poe1';
 
-const GAME_DIR = 'C:\\Games\\Path of Exile';
+const GAME_DIR = game === 'poe2' ? 'C:\\Games\\Path of Exile 2' : 'C:\\Games\\Path of Exile';
+const GAME_EXE = `${GAME_DIR}\\${game === 'poe2' ? 'PathOfExileSteam.exe' : 'PathOfExile.exe'}`;
 const LOG_PATH = `${GAME_DIR}\\logs\\Client.txt`;
 const REPLAY_MS = 700;
 
@@ -24,9 +30,10 @@ const REPLAY_MS = 700;
 export const seedSettings = live
   ? {
       clientLogPath: LOG_PATH,
-      characterName: 'Exile',
-      leagues: { poe1: 'Standard' },
-      gameExePaths: { poe1: `${GAME_DIR}\\PathOfExile.exe` },
+      characterNames: { poe1: 'Exile', poe2: 'Exile' },
+      game,
+      leagues: { [game]: 'Standard' },
+      gameExePaths: { [game]: GAME_EXE },
     }
   : null;
 
@@ -61,21 +68,26 @@ export const scenario = {
   gameWindow: (live
     ? {
         state: 'focused',
-        game: 'poe1',
+        game,
         clientRect: { x: 0, y: 0, width: 1920, height: 1080 },
-        exePath: `${GAME_DIR}\\PathOfExile.exe`,
+        exePath: GAME_EXE,
       }
     : { state: 'notRunning', game: null, clientRect: null, exePath: null }) satisfies GameWindow,
-  exePath: `${GAME_DIR}\\PathOfExile.exe`,
+  exePath: GAME_EXE,
   logPath: live ? LOG_PATH : null,
   logTail: { state: 'stopped', path: null, error: null } as LogTailState,
-  copiedItem: live ? ring.replace(/\r\n/g, '\n') : null,
+  copiedItem: live ? (game === 'poe2' ? crossbow : ring).replace(/\r\n/g, '\n') : null,
 
   startLog(path: string) {
     this.stopLog();
     setLogTail({ state: 'watching', path, error: null });
     if (!live) return;
-    const queue = scenarioName === 'showcase' ? showcaseLog() : [...steps(zones), ...steps(trade)];
+    const queue =
+      scenarioName === 'showcase'
+        ? showcaseLog()
+        : game === 'poe2'
+          ? steps(zones2)
+          : [...steps(zones), ...steps(trade)];
     let i = 0;
     const next = () => {
       const step = queue[i];

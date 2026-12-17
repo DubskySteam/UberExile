@@ -1,6 +1,6 @@
 import { GAME_IDS, type GameId } from '@uberexile/domain';
 import { z } from 'zod';
-import { DEFAULT_THEME, THEME_IDS } from '@/core/theme';
+import { DEFAULT_FONT, DEFAULT_THEME, FONT_IDS, THEME_IDS } from '@/core/theme';
 
 // The flat `app` object in settings.json, split by concern. Each fragment owns its keys and their
 // defaults; schema.ts merges them, so the shape on disk stays one flat object. Keys are frozen:
@@ -57,15 +57,15 @@ export const gameSettings = fragment(
     leagues: perGame(z.string().min(1).nullable()),
     /** Last exe the tracker saw per game, used by the Start button. null = unknown. */
     gameExePaths: perGame(z.string().min(1).nullable()),
-    /** The player's character, shared by the dashboard and the trade manager. '' = not set. */
-    characterName: z.string().max(40),
+    /** The player's character per game, shared by the session and the trade manager. '' = not set. */
+    characterNames: perGame(z.string().max(40)),
   },
   {
     game: 'poe1',
     clientLogPath: null,
     leagues: nullPerGame(),
     gameExePaths: nullPerGame(),
-    characterName: '',
+    characterNames: { poe1: '', poe2: '' },
   },
 );
 
@@ -98,12 +98,14 @@ export const shellSettings = fragment(
   {
     /** UI colour theme, main window and overlay. */
     theme: z.enum(THEME_IDS),
+    /** UI font (body and titles), main window and overlay. */
+    font: z.enum(FONT_IDS),
     /** Look for a new UberExile release once at start. Installing always needs a click. */
     updateCheckOnStart: z.boolean(),
     /** Main window resizes from the corners only and keeps 16:9. */
     lockAspectRatio: z.boolean(),
   },
-  { theme: DEFAULT_THEME, updateCheckOnStart: true, lockAspectRatio: true },
+  { theme: DEFAULT_THEME, font: DEFAULT_FONT, updateCheckOnStart: true, lockAspectRatio: true },
 );
 
 export const APP_SETTINGS_FRAGMENTS = [gameSettings, overlaySettings, inputSettings, shellSettings];

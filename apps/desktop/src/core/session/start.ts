@@ -2,14 +2,14 @@
 import { onLogEvent } from '@/core/log';
 import { useSettings } from '@/core/settings';
 import { startLastCharacterMemory } from './last-character';
-import { sessionStore, startSessionTracking } from './tracker';
+import { ownCharacterName, sessionStore, startSessionTracking } from './tracker';
 
 /** Boot service: tracks the play session for the current game. Returns a disposer. */
 export function startSessionSync(): () => void {
   const settings = () => useSettings.getState().settings;
   const stopTracking = startSessionTracking({
     getGame: () => settings().game,
-    ownName: () => settings().characterName,
+    ownName: () => ownCharacterName(settings()),
     onGameChange: (listener) =>
       useSettings.subscribe((s, prev) => {
         if (s.settings.game !== prev.settings.game) listener();

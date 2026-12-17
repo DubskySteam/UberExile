@@ -12,6 +12,8 @@ const SETTLE_MS = SHOWCASE_MS + 15_000;
 /** The site's stage figures and cards are 1200×750 (16:10). */
 const OUT = { width: 1200, height: 750 };
 const WEBP_QUALITY = 0.85;
+/** Fast-forwarding the replay re-renders the dashboard once per second of it, which takes a while. */
+const SHOT_TIMEOUT_MS = 120_000;
 
 interface Shot {
   page: string;
@@ -26,6 +28,15 @@ const SHOTS: Shot[] = [
   { page: 'trade-manager', file: 'trade' },
   { page: 'regex-generator', file: 'regex' },
   { page: 'socket-helper', file: 'sockets' },
+  {
+    page: 'stash-names',
+    file: 'stash-names',
+    // The glyph test exists only in development builds; players never see it.
+    prepare: (page) =>
+      page.getByRole('button', { name: 'Glyph test' }).evaluate((el) => {
+        el.style.display = 'none';
+      }),
+  },
   { page: 'dashboard', file: 'dashboard' },
   { page: 'discord-presence', file: 'presence' },
   {
@@ -79,6 +90,7 @@ async function toWebp(page: Page, png: Buffer): Promise<Buffer> {
 
 for (const shot of SHOTS) {
   test(`${shot.file}.webp`, async ({ page }) => {
+    test.setTimeout(SHOT_TIMEOUT_MS);
     await open(page, shot);
     const png = await page.screenshot();
     const file = fileURLToPath(new URL(`${shot.file}.webp`, OUT_DIR));

@@ -47,7 +47,7 @@ export function ItemInspectorPage() {
   return (
     <div className="flex min-h-0 flex-1 flex-col gap-3">
       {notice && <p className="shrink-0 text-sm text-muted">Last check: {notice}</p>}
-      <div className="grid min-h-0 flex-1 grid-cols-[minmax(14rem,18%)_minmax(0,1fr)] grid-rows-[minmax(0,1fr)] gap-4">
+      <div className="grid min-h-0 flex-1 grid-cols-[minmax(14rem,21%)_minmax(0,1fr)] grid-rows-[minmax(0,1fr)] gap-4">
         <Rail items={items} selectedId={selected?.id ?? null} />
         {selected && <Detail entry={selected} />}
       </div>

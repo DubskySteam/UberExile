@@ -1,0 +1,1 @@
+- Fixed the app still sometimes closing right after launch, before its window appeared.

@@ -1,4 +1,5 @@
-// Trade Manager section on the Settings page: notification sounds and message templates.
+// Trade Manager section on the Settings page: notification sounds and message templates. The
+// overlay panel's options are on the Overlays page (WidgetSettings).
 import type { SoundId } from '@/core/notify';
 import { useFeatureSettings } from '@/core/settings';
 import { Card, Checkbox, Slider } from '@/shared/ui';
@@ -46,7 +47,12 @@ export function TradeSettingsPanel() {
   return (
     <Card title="Trade Manager">
       <div className="flex flex-col gap-2 text-sm">
-        <p className="text-xs text-muted">When a new incoming trade whisper arrives:</p>
+        <Checkbox
+          label="Track my purchases (trade whispers I send)"
+          checked={settings.trackPurchases}
+          onChange={(e) => update({ trackPurchases: e.target.checked })}
+        />
+        <p className="mt-2 text-xs text-muted">When a new incoming trade whisper arrives:</p>
         <SoundRow
           label="Play a sound"
           enabled={notify.sound}

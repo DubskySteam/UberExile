@@ -28,6 +28,8 @@ export interface MapRun {
   startedAt: number;
   /** Time spent inside, excluding the current visit if inside right now. */
   activeMs: number;
+  /** Own deaths inside this run; absent = none (or recorded before deaths were counted). */
+  deaths?: number;
 }
 
 export interface SessionState {
@@ -105,11 +107,19 @@ export function reduceSession(
       if (!isOwn(s, event.character, opts)) return s;
       const known = s.character ?? opts.ownName?.trim();
       // Without any known name we can't tell whose death it is.
-      return known ? { ...s, deaths: s.deaths + 1 } : s;
+      if (!known) return s;
+      return { ...s, deaths: s.deaths + 1, maps: countMapDeath(s) };
     }
     default:
       return s;
   }
+}
+
+/** A death inside a map counts towards its run (the newest one). */
+function countMapDeath(s: SessionState): MapRun[] {
+  const last = s.maps[s.maps.length - 1];
+  if (s.zone?.kind !== 'map' || last === undefined) return s.maps;
+  return [...s.maps.slice(0, -1), { ...last, deaths: (last.deaths ?? 0) + 1 }];
 }
 
 function enterArea(s: SessionState, name: string, now: number, game: GameId): SessionState {
@@ -163,4 +173,17 @@ export function averageMapMs(s: SessionState, now: number): number | null {
   const inside = s.zone?.kind === 'map' ? now - s.zone.enteredAt : 0;
   const total = s.maps.reduce((sum, m) => sum + m.activeMs, 0) + inside;
   return total / s.maps.length;
+}
+
+const HOUR_MS = 60 * 60 * 1000;
+
+/** Map runs per hour of session clock time (stash and hideout time count), or null before the first run. */
+export function mapsPerHour(s: SessionState, now: number): number | null {
+  const ms = now - s.startedAt;
+  return ms > 0 && s.maps.length > 0 ? s.maps.length / (ms / HOUR_MS) : null;
+}
+
+/** The run the player is inside right now, or null. */
+export function currentMapRun(s: SessionState): MapRun | null {
+  return s.zone?.kind === 'map' ? (s.maps[s.maps.length - 1] ?? null) : null;
 }

@@ -7,6 +7,7 @@ import {
   type TradeBook,
   type TradeInput,
 } from '@uberexile/domain/whisper-trade';
+import type { TradeFilter } from './format';
 
 /** Synced store name. */
 export const TRADE_STORE = 'trade-manager';
@@ -34,6 +35,25 @@ export interface TradeStoreState extends TradeBook {
   error: { tradeId: string; message: string } | null;
   /** Reply menu labels, mirrored from settings so the overlay can show them. */
   replies: ReplyOption[];
+  /** Most trade cards the overlay panel shows, mirrored from settings. */
+  overlayTrades: number;
+  /** Which directions the overlay panel shows, mirrored from settings. */
+  overlayFilter: TradeFilter;
+}
+
+/** The overlay panel's settings, pushed together from the main window. */
+export interface OverlayPrefs {
+  trades: number;
+  filter: TradeFilter;
+}
+
+/** "Trades shown in the overlay": range and default of the setting. */
+export const OVERLAY_TRADES = { min: 1, max: 10, default: 5 } as const;
+
+/** The cards the overlay panel shows (newest first) and how many more wait in the main window. */
+export function panelCards<T>(open: readonly T[], limit: number): { shown: T[]; more: number } {
+  const n = Math.min(Math.max(Math.round(limit), OVERLAY_TRADES.min), OVERLAY_TRADES.max);
+  return { shown: open.slice(0, n), more: Math.max(open.length - n, 0) };
 }
 
 export const INITIAL_TRADE_STATE: TradeStoreState = {
@@ -43,6 +63,8 @@ export const INITIAL_TRADE_STATE: TradeStoreState = {
   thanked: [],
   error: null,
   replies: [],
+  overlayTrades: OVERLAY_TRADES.default,
+  overlayFilter: 'all',
 };
 
 export type SendRequest = Omit<PendingSend, 'seq'>;
@@ -56,7 +78,10 @@ export interface SendResult {
 
 function applyInput(s: TradeStoreState, input: TradeInput): TradeStoreState {
   const next = reduceTrades(s, input);
-  return next === s ? s : { ...s, trades: next.trades };
+  if (next === s) return s;
+  // `acceptedAt` may be cleared, so it is not kept from `s`.
+  const { acceptedAt: _, ...rest } = s;
+  return { ...rest, ...next };
 }
 
 export const tradeReducers = {
@@ -85,4 +110,8 @@ export const tradeReducers = {
     return withInput;
   },
   setReplies: (s: TradeStoreState, replies: ReplyOption[]): TradeStoreState => ({ ...s, replies }),
+  setOverlay: (s: TradeStoreState, { trades, filter }: OverlayPrefs): TradeStoreState =>
+    s.overlayTrades === trades && s.overlayFilter === filter
+      ? s
+      : { ...s, overlayTrades: trades, overlayFilter: filter },
 };

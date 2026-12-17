@@ -1,6 +1,6 @@
 {
   "name": "@uberexile/desktop",
-  "version": "0.9.0",
+  "version": "0.13.0",
   "private": true,
   "license": "GPL-3.0-or-later",
   "type": "module",
@@ -15,6 +15,13 @@
     "shots": "playwright test -c playwright.shots.config.ts"
   },
   "dependencies": {
+    "@fontsource/alegreya-sans": "5.3.1",
+    "@fontsource/atkinson-hyperlegible": "5.3.1",
+    "@fontsource/barlow": "5.3.1",
+    "@fontsource/barlow-condensed": "5.3.1",
+    "@fontsource/eczar": "5.3.1",
+    "@fontsource/grenze": "5.3.1",
+    "@fontsource/grenze-gotisch": "5.3.1",
     "@tanstack/react-query": "5.108.7",
     "@tauri-apps/api": "2.13.0",
     "@tauri-apps/plugin-clipboard-manager": "2.5.0",

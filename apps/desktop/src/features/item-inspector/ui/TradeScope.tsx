@@ -53,8 +53,8 @@ export function TradeScope({
   const { ilvl, reqLevel } = options;
   const baseOk = baseTypeKnown(item);
   return (
-    <div className="mb-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm">
-      <span className="text-xs text-muted">
+    <div className="mb-1 flex flex-wrap items-center gap-x-4 gap-y-1.5 rounded-md border border-border/70 px-2.5 py-2 text-sm">
+      <span className="w-full text-xs text-muted">
         {options.category ? `Any ${item.itemClass ?? 'item'}` : 'Class unknown'} · {item.rarity}
       </span>
       <Toggle

@@ -1,7 +1,9 @@
-import { POE1_MAP_MODS } from '@uberexile/domain/regex';
+import type { GameId } from '@uberexile/domain';
+import { MAP_MODS } from '@uberexile/domain/regex';
 import { useMemo } from 'react';
 import { useFeatureSettings, useSettings } from '@/core/settings';
 import { cn } from '@/shared/ui';
+import { mapsStateFor } from '../map-sets';
 import {
   addPreset,
   buildQuery,
@@ -20,8 +22,8 @@ import { PresetsCard } from './PresetsCard';
 import { ResultBox } from './ResultBox';
 import { VendorTab } from './VendorTab';
 
-function currentTab(s: RegexSettings): TabState {
-  if (s.tab === 'maps') return { tab: 'maps', state: s.maps };
+function currentTab(s: RegexSettings, game: GameId): TabState {
+  if (s.tab === 'maps') return { tab: 'maps', state: mapsStateFor(s.maps, game) };
   if (s.tab === 'vendor') return { tab: 'vendor', state: s.vendor };
   return { tab: 'custom', state: s.custom };
 }
@@ -29,10 +31,10 @@ function currentTab(s: RegexSettings): TabState {
 export function RegexGeneratorPage() {
   const game = useSettings((s) => s.settings.game);
   const [s, update] = useFeatureSettings(regexSettingsOwner);
-  const active = useMemo(() => currentTab(s), [s]);
+  const active = useMemo(() => currentTab(s, game), [s, game]);
   const result = useMemo(() => buildQuery(active, game), [active, game]);
   const unmatched = useMemo(() => {
-    const mods = active.tab === 'maps' ? POE1_MAP_MODS[active.state.set] : [];
+    const mods = active.tab === 'maps' ? MAP_MODS[active.state.set] : [];
     const label = (id: string) => {
       const m = mods.find((x) => x.id === id);
       return m ? modLabel(m.lines) : id;
@@ -71,11 +73,15 @@ export function RegexGeneratorPage() {
           className="flex min-h-0 flex-col rounded-lg border border-border bg-panel p-3 motion-safe:animate-fade-in"
         >
           {active.tab === 'maps' && (
-            <MapsTab state={active.state} onChange={(maps) => update({ maps })} />
+            <MapsTab game={game} state={active.state} onChange={(maps) => update({ maps })} />
           )}
           {active.tab === 'vendor' && (
             <div className="min-h-0 flex-1 overflow-y-auto">
-              <VendorTab state={active.state} onChange={(vendor) => update({ vendor })} />
+              <VendorTab
+                game={game}
+                state={active.state}
+                onChange={(vendor) => update({ vendor })}
+              />
             </div>
           )}
           {active.tab === 'custom' && (
@@ -89,7 +95,7 @@ export function RegexGeneratorPage() {
             <div className="max-h-[55%] shrink-0 overflow-y-auto">
               <MapPreview
                 state={active.state}
-                mods={POE1_MAP_MODS[active.state.set]}
+                mods={MAP_MODS[active.state.set]}
                 alsoMatches={result.alsoMatches}
                 onRemove={(id) => update({ maps: removeMod(active.state, id) })}
               />

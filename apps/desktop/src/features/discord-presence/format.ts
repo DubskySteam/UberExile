@@ -1,20 +1,47 @@
 // Pure helpers for Discord presence: what to send, and how the status reads.
 import { GAME_LABEL, type GameId } from '@uberexile/domain';
 import {
+  buildIdlePresence,
   buildPresence,
+  PRESENCE_IDLE_TEXT,
   type PresenceActivity,
+  type PresenceApp,
   type PresenceInput,
 } from '@uberexile/domain/presence';
 import type { DiscordRpcStatus } from '@/core/ipc';
-import { DEFAULT_CLIENT_ID, type DiscordPresenceSettings } from './settings';
+import { PROJECT } from '@/core/project';
+import { type DiscordPresenceSettings, PRESENCE_APPS } from './settings';
+
+/** Hover text on the app's mark and the website button. */
+export const PRESENCE_APP: PresenceApp = {
+  hoverText: 'UberExile',
+  button: { label: 'Visit website', url: PROJECT.site },
+};
 
 export function effectiveClientId(s: DiscordPresenceSettings): string {
-  return s.clientId || DEFAULT_CLIENT_ID;
+  return s.clientId || PRESENCE_APPS[s.application].clientId;
+}
+
+/** The name Discord shows for the application in use. */
+export function appDisplayName(s: DiscordPresenceSettings): string {
+  return s.clientId ? 'Your application' : PRESENCE_APPS[s.application].name;
 }
 
 export interface PresenceTarget {
   clientId: string;
   activity: PresenceActivity;
+}
+
+/** The game's presence while it runs, "Not in game" while it is closed (for the page preview too). */
+export function presenceActivity(
+  s: DiscordPresenceSettings,
+  gameRunning: boolean,
+  input: PresenceInput,
+  game: GameId,
+): PresenceActivity {
+  return gameRunning || !s.showWithoutGame
+    ? buildPresence(input, s.show, game, PRESENCE_APP)
+    : buildIdlePresence(s.show, game, PRESENCE_APP);
 }
 
 /** The presence to show right now, or null to clear it. */
@@ -25,8 +52,8 @@ export function presenceTarget(
   game: GameId,
 ): PresenceTarget | null {
   const clientId = effectiveClientId(s);
-  if (!s.enabled || !gameRunning || !clientId) return null;
-  return { clientId, activity: buildPresence(input, s.show, game) };
+  if (!s.enabled || !clientId || (!gameRunning && !s.showWithoutGame)) return null;
+  return { clientId, activity: presenceActivity(s, gameRunning, input, game) };
 }
 
 export interface StatusView {
@@ -44,13 +71,17 @@ export function statusView(
 ): StatusView {
   if (!s.enabled) return { label: 'Off', tone: 'neutral', detail: null };
   if (sendError) return { label: 'Error', tone: 'danger', detail: sendError };
-  if (!gameRunning) {
+  if (!gameRunning && !s.showWithoutGame) {
     const detail = `Your presence shows while ${GAME_LABEL[game]} is running.`;
     return { label: 'Waiting for the game', tone: 'neutral', detail };
   }
   switch (rpc.state) {
-    case 'connected':
-      return { label: 'Connected', tone: 'success', detail: null };
+    case 'connected': {
+      const detail = gameRunning
+        ? null
+        : `Showing "${PRESENCE_IDLE_TEXT}" until ${GAME_LABEL[game]} starts.`;
+      return { label: 'Connected', tone: 'success', detail };
+    }
     case 'discordNotRunning':
       return {
         label: 'Discord not running',

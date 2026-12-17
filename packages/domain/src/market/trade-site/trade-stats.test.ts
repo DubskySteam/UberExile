@@ -46,7 +46,7 @@ const pick = (filters: TradeStatFilter[], text: string) => {
 describe('buildStatIndex', () => {
   it('indexes text stats and skips option stats', () => {
     // 42 entries in the fixture, one of them an option stat.
-    expect(index.size).toBe(41);
+    expect(index.size).toBe(51);
     expect(index.byKey.get('pseudo|Searing Exarch Implicit Modifier (#)')).toBeUndefined();
   });
 
@@ -218,7 +218,7 @@ describe('fetchTradeStats', () => {
     const fetch = fakeFetch(STATS);
     const got = await fetchTradeStats(fetch, 'poe1');
     expect(fetch.urls).toEqual(['https://www.pathofexile.com/api/trade/data/stats']);
-    expect(got.size).toBe(41);
+    expect(got.size).toBe(51);
   });
 
   it.each([

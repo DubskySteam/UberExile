@@ -36,7 +36,7 @@ const GLOVES = item([
   '15% increased Attack Speed',
 ]);
 
-const rowsFor = (it: ParsedItem) => defaultTradeRows(tradeFiltersFor(it, index));
+const rowsFor = (it: ParsedItem) => defaultTradeRows(tradeFiltersFor(it, index), index);
 
 describe('pseudo totals in the default rare search', () => {
   it('searches total life (life + half the strength) and total attack speed instead', () => {
@@ -55,6 +55,15 @@ describe('pseudo totals in the default rare search', () => {
     expect(by('explicit.stat_3299347043')?.enabled).toBe(false);
     expect(by('explicit.stat_681332047')?.enabled).toBe(false);
     expect(by('explicit.stat_538848803')?.enabled).toBe(false);
+  });
+
+  it('offers only totals the stat list has', () => {
+    // The site refuses a search with an unknown id, so a missing total keeps its stat row ticked.
+    const ids = new Set([...index.ids].filter((id) => id !== 'pseudo.pseudo_total_attack_speed'));
+    const rows = defaultTradeRows(tradeFiltersFor(GLOVES, index), { ids });
+    expect(rows.some((r) => r.statId === 'pseudo.pseudo_total_attack_speed')).toBe(false);
+    expect(rows.find((r) => r.statId === 'explicit.stat_681332047')?.enabled).toBe(true);
+    expect(rows.find((r) => r.statId === 'pseudo.pseudo_total_life')?.enabled).toBe(true);
   });
 
   it('keeps stats without a total as they are', () => {

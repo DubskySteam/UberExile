@@ -97,6 +97,39 @@ impl GameInput {
     }
 }
 
+/// Waits (bounded) until the key of the hotkey that started this input is up. Sending input
+/// releases the hotkey's modifiers; a key still held would then auto-repeat into the game as a
+/// plain key. Input started by a click finds nothing held and goes on at once.
+/// Returns whether that key is still held, i.e. whether the modifiers must go down again.
+#[cfg(windows)]
+fn wait_for_hotkey_release(app: &AppHandle) -> HeldAfter {
+    use crate::services::held_keys::{POLL_INTERVAL, RELEASE_TIMEOUT, wait_until_released};
+
+    let released = wait_until_released(RELEASE_TIMEOUT, POLL_INTERVAL, || {
+        crate::services::hotkeys::key_held(app)
+    });
+    if released {
+        return HeldAfter::Release;
+    }
+    log::info!("input: hotkey key still held after {RELEASE_TIMEOUT:?}, sending anyway");
+    HeldAfter::PressAgain
+}
+
+/// What happens to the modifiers a hotkey left held once input lifted them for its keys.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum HeldAfter {
+    /// Stay up. Pressing them again could outlast the user's own release (it may land between
+    /// reading the key state and sending) and leave the game with Ctrl or Alt held for good,
+    /// which pins the item tooltip. Once the hotkey key is up nothing needs them down. A user
+    /// still holding Ctrl then has to press it again for the game to see it; its later release
+    /// is a no-op.
+    Release,
+    /// Go down again: the hotkey key is still held (or its release was never reported), and
+    /// without them its auto-repeat would reach the game as a plain key (D of Alt+D walks the
+    /// character). The race above remains here, but only after a hold of over 500 ms.
+    PressAgain,
+}
+
 #[cfg(windows)]
 fn clip_err(e: tauri_plugin_clipboard_manager::Error) -> AppError {
     AppError::Io(format!("clipboard: {e}"))
@@ -120,7 +153,8 @@ pub fn send_chat(
         // command text, which then stays in the clipboard; clearing would not bring it back.
         let saved = clipboard.read_text().ok();
         clipboard.write_text(text).map_err(clip_err)?;
-        let result = win32::focus_and_paste(&target);
+        let after = wait_for_hotkey_release(app);
+        let result = win32::focus_and_paste(&target, after);
         std::thread::sleep(RESTORE_DELAY);
         match saved {
             Some(old) => {

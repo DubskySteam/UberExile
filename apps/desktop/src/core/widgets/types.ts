@@ -30,6 +30,21 @@ export interface OverlayWidgetDefinition {
    * The real size is measured in the overlay; this only has to look about right.
    */
   previewSize?: WidgetSize;
+  /** One short line under its name on the Overlays page, for widgets without `Summary`. */
+  summary?: string;
+}
+
+/**
+ * Main window only: a widget's own options on the Overlays page, next to its opacity and
+ * position. Declared on the feature's main-window definition (`widgetSettings`).
+ */
+export interface WidgetSettings {
+  /** "What it shows": the widget's options, read and saved through the feature's settings. */
+  Options: ComponentType;
+  /** A live look at the widget, under "On screen". */
+  Preview?: ComponentType;
+  /** One short line under its name in the widget list, e.g. "All trades · at most 5". */
+  Summary?: ComponentType;
 }
 
 /** Fractions (0..1) of the game client area. */

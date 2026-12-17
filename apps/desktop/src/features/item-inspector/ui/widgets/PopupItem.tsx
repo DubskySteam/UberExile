@@ -30,7 +30,10 @@ function NameLine({ item }: { item: ParsedItem }) {
     .join(' · ');
   return (
     <div className="flex items-baseline justify-between gap-2 px-0.5">
-      <p className={cn('min-w-0 truncate font-semibold', color)} title={item.name ?? item.baseType}>
+      <p
+        className={cn('min-w-0 truncate font-title font-semibold', color)}
+        title={item.name ?? item.baseType}
+      >
         {item.name ?? item.baseType}
       </p>
       {facts && <p className="shrink-0 text-[11px] text-muted">{facts}</p>}

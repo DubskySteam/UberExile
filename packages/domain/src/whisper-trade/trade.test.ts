@@ -4,15 +4,17 @@ import { listFixturePairs, readExpected, readFixture } from '../test-utils/fixtu
 import { currencyId, currencyName, parseTradeWhisper, type TradeRequest } from './index';
 
 // Fixture harness: whispers/<name>.txt has one whisper text per line; expected = one entry per line.
-describe.each(listFixturePairs('poe1', 'whispers'))('poe1 whisper fixture %s', (name) => {
-  it('parses every whisper as expected', () => {
-    const lines = readFixture('poe1', 'whispers', `${name}.txt`)
-      .split('\n')
-      .filter((l) => l.trim().length > 0);
-    const expected = readExpected<(TradeRequest | null)[]>('poe1', 'whispers', name);
-    expect(lines.map((l) => parseTradeWhisper(l, 'poe1'))).toEqual(expected);
+for (const game of ['poe1', 'poe2'] as const) {
+  describe.each(listFixturePairs(game, 'whispers'))(`${game} whisper fixture %s`, (name) => {
+    it('parses every whisper as expected', () => {
+      const lines = readFixture(game, 'whispers', `${name}.txt`)
+        .split('\n')
+        .filter((l) => l.trim().length > 0);
+      const expected = readExpected<(TradeRequest | null)[]>(game, 'whispers', name);
+      expect(lines.map((l) => parseTradeWhisper(l, game))).toEqual(expected);
+    });
   });
-});
+}
 
 describe('parseTradeWhisper', () => {
   it('parses a guild-tagged sender from the log fixture', () => {
@@ -44,7 +46,7 @@ describe('parseTradeWhisper', () => {
     expect(parseTradeWhisper(text, 'poe1')).toMatchObject({ league: 'Standard ty', note: null });
   });
 
-  it('poe2 uses the poe1 templates for now', () => {
+  it('poe2 shares the poe1 bulk template (no PoE2 bulk whisper seen yet)', () => {
     const text = "Hi, I'd like to buy your 10 Exalted Orb for my 1 Divine Orb in Standard.";
     expect(parseTradeWhisper(text, 'poe2')).toMatchObject({
       kind: 'bulk',

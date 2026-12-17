@@ -1,73 +1,46 @@
-// Inspector detail, price first: the item's header, a band of price tiles, then the body.
-// Rares with a search: filters next to listings. Priced uniques and currency: item card next
-// to the price chart. Not priced yet: item card next to what to do about it. Laid out by the
-// card's own width (container query); each column scrolls on its own.
+// Inspector detail, price first: the item's header with its price block, then the body.
+// Rares with a search: filters next to listings. Priced uniques and currency: the price chart
+// wide, the item card beside it. Not priced yet: item card next to what to do about it. Laid out
+// by the card's own width (container query); each column scrolls on its own.
 import { AlertTriangle, Coins, Loader2 } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { NINJA_LANES, TRADE_LANES } from '@/core/net';
-import { formatAge } from '@/shared/lib/time';
-import { Button, Card } from '@/shared/ui';
-import { cheapestLabel, formatChaos, formatDivine } from '../format';
+import { Button, Card, cn } from '@/shared/ui';
+import { formatChaos } from '../format';
 import { useNinjaHistory } from '../queries';
 import { isTradeSearch } from '../rare-check';
 import { dashboardSeries, HISTORY_DAYS, type InspectedItem } from '../recent-items';
 import { canPrice, type PopupTrade } from '../state';
 import { priceInspected } from '../store';
 import { DetailHeader } from './DetailHeader';
-import { ChangeValue, PriceBand, type Tile } from './PriceBand';
+import { ago, QuotePrice, TradePrice } from './PriceBlock';
 import { PriceChart } from './PriceChart';
 import { RarePanel } from './RarePanel';
 import { useHotkeyLabels } from './use-hotkey-labels';
 import { WaitingNote } from './WaitingNote';
 import { ItemCard } from './widgets/ItemCard';
 
-/** "just now", "25 min ago", "3 h ago". */
-function ago(at: number): string {
-  const age = formatAge(new Date(at).toISOString(), Date.now());
-  return age === '0 min' ? 'just now' : `${age} ago`;
-}
-
-const checkedTile = (entry: InspectedItem): Tile => ({
-  label: 'Checked',
-  value: <span className="font-sans text-base">{ago(entry.pricedAt ?? entry.at)}</span>,
-  sub: entry.league,
-});
-
-/** Two columns from the card's width up, stacked below it. */
-function Columns({ left, right }: { left: ReactNode; right: ReactNode }) {
+/** Two columns from the card's width up, stacked below it; `wide` = the left one is wider. */
+function Columns({ left, right, wide }: { left: ReactNode; right: ReactNode; wide?: boolean }) {
   return (
-    <div className="grid min-h-0 flex-1 gap-4 @2xl:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] @2xl:grid-rows-[minmax(0,1fr)]">
-      <div className="min-w-0 @2xl:min-h-0 @2xl:overflow-y-auto">{left}</div>
+    <div
+      className={cn(
+        'grid min-h-0 flex-1 gap-5 @2xl:grid-rows-[minmax(0,1fr)]',
+        wide
+          ? '@2xl:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]'
+          : '@2xl:grid-cols-[minmax(0,5fr)_minmax(0,6fr)]',
+      )}
+    >
+      <div className="flex min-w-0 flex-col gap-3 @2xl:min-h-0 @2xl:overflow-y-auto">{left}</div>
       <div className="flex min-w-0 flex-col gap-3 @2xl:min-h-0 @2xl:overflow-y-auto">{right}</div>
     </div>
   );
 }
 
 function RareView({ entry }: { entry: InspectedItem & { trade: PopupTrade } }) {
-  const { trade } = entry;
-  const { minChaos, medianChaos } = trade.summary;
-  const tiles: Tile[] = [
-    {
-      label: 'Cheapest',
-      main: true,
-      value: cheapestLabel(trade),
-      sub:
-        minChaos !== null && trade.divineChaos && minChaos / trade.divineChaos >= 0.01 ? (
-          <span className="font-mono text-divine">
-            {formatDivine(minChaos / trade.divineChaos)} div
-          </span>
-        ) : undefined,
-    },
-    {
-      label: `Median of first ${trade.listings.length}`,
-      value: medianChaos === null ? '–' : `${formatChaos(medianChaos)} c`,
-    },
-    { label: 'Matches', value: trade.total.toLocaleString('en-US') },
-    checkedTile(entry),
-  ];
   return (
     <>
-      <PriceBand tiles={tiles} stale={entry.status === 'loading'} />
+      <DetailHeader entry={entry} price={<TradePrice entry={entry} trade={entry.trade} />} />
       {/* Keyed by entry, so edited filters reset when another check is selected. */}
       <RarePanel key={entry.id} entry={entry} />
     </>
@@ -83,29 +56,19 @@ function QuoteView({
   // One cached history request per shown entry; the 7-day trend stays the fallback.
   const history = useNinjaHistory(entry.game, entry.league, quote.history);
   const series = dashboardSeries(quote, history.data, new Date().toISOString().slice(0, 10));
-  const tiles: Tile[] = [
-    {
-      label: quote.quantity > 1 ? 'Price each' : 'Price',
-      main: true,
-      value: `${formatChaos(quote.chaos)} c`,
-      sub:
-        quote.divine !== null ? (
-          <span className="font-mono text-divine">{formatDivine(quote.divine)} div</span>
-        ) : quote.quantity > 1 ? (
-          `×${quote.quantity} = ${formatChaos(quote.chaos * quote.quantity)} c`
-        ) : undefined,
-    },
-    { label: '24h', value: <ChangeValue value={series.change24h} /> },
-    { label: '7d', value: <ChangeValue value={series.change7d} /> },
-    {
-      label: 'Listings',
-      value: quote.listings === null ? '–' : Math.round(quote.listings).toLocaleString('en-US'),
-    },
-    checkedTile(entry),
-  ];
   return (
     <>
-      <PriceBand tiles={tiles} stale={entry.status === 'loading'} />
+      <DetailHeader
+        entry={entry}
+        price={
+          <QuotePrice
+            entry={entry}
+            quote={quote}
+            change24h={series.change24h}
+            change7d={series.change7d}
+          />
+        }
+      />
       {/* A priced entry only has a message when a re-check found nothing. */}
       {entry.message && (
         <p
@@ -127,8 +90,8 @@ function QuoteView({
         </p>
       )}
       <Columns
-        left={<ItemCard item={entry.item} />}
-        right={
+        wide
+        left={
           <PriceChart
             quote={{ ...quote, points: series.points }}
             label={
@@ -136,6 +99,7 @@ function QuoteView({
             }
           />
         }
+        right={<ItemCard item={entry.item} />}
       />
     </>
   );
@@ -202,13 +166,16 @@ export function Detail({ entry }: { entry: InspectedItem }) {
   let body: ReactNode;
   if (trade) body = <RareView entry={{ ...entry, trade }} />;
   else if (quote && entry.status !== 'inspected') body = <QuoteView entry={{ ...entry, quote }} />;
-  else body = <Columns left={<ItemCard item={entry.item} />} right={<Prompt entry={entry} />} />;
-  return (
-    <Card fill className="flex-1">
-      <div className="@container flex h-full flex-col gap-4">
+  else
+    body = (
+      <>
         <DetailHeader entry={entry} />
-        {body}
-      </div>
+        <Columns left={<ItemCard item={entry.item} />} right={<Prompt entry={entry} />} />
+      </>
+    );
+  return (
+    <Card fill className="flex-1 p-5">
+      <div className="@container flex h-full flex-col gap-5">{body}</div>
     </Card>
   );
 }

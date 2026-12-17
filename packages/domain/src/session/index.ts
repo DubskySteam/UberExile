@@ -18,12 +18,15 @@ export {
   touchSpan,
   upsertRun,
 } from './map-runs';
+export { fastestRun, type MapCount, mostRunMaps } from './run-stats';
 export {
   averageMapMs,
   createSession,
+  currentMapRun,
   MAX_MAP_RUNS,
   MAX_RECENT_ZONES,
   type MapRun,
+  mapsPerHour,
   reduceSession,
   type SessionCharacter,
   type SessionOptions,

@@ -3,9 +3,10 @@ import { supportsGame, useFeatureFailures } from '@/core/feature';
 import { BUILTIN_PAGES, useNav } from '@/core/nav';
 import { queryClient } from '@/core/net/main';
 import { useSettings } from '@/core/settings';
-import { Badge, EmptyState } from '@/shared/ui';
+import { EmptyState } from '@/shared/ui';
 import { DevPanel } from '../dev/DevPanel';
 import { OverflowBadge } from '../dev/OverflowBadge';
+import { NoticeCard } from '../notices/NoticeCard';
 import { findFeature } from '../registry';
 import { SettingsPage } from '../settings/SettingsPage';
 import { UpdatePrompt } from '../update/UpdatePrompt';
@@ -22,14 +23,13 @@ function FeaturePage({ id }: { id: string }) {
     <div className="flex h-full flex-col gap-4">
       <header className="flex shrink-0 items-center gap-3">
         <feature.icon className="text-accent" size={22} />
-        <h1 className="text-xl font-semibold">{feature.title}</h1>
-        <Badge>{feature.status}</Badge>
-        {feature.games.map((g) => (
-          <Badge key={g} tone="accent">
-            {g}
-          </Badge>
-        ))}
+        <h1 className="font-title text-xl font-semibold">{feature.title}</h1>
         {import.meta.env.DEV && <OverflowBadge />}
+        {feature.HeaderActions && supportsGame(feature, game) && failure === undefined && (
+          <div className="flex min-w-0 flex-1 items-center gap-3 pl-2">
+            <feature.HeaderActions />
+          </div>
+        )}
       </header>
       {!supportsGame(feature, game) ? (
         <EmptyState title="Not available for the selected game">
@@ -69,7 +69,11 @@ export function MainShell() {
           <main className="min-w-0 flex-1 overflow-y-auto p-6">
             <ActivePage />
           </main>
-          <UpdatePrompt />
+          {/* Corner cards: notices about this update, then the next update. Both can be up. */}
+          <div className="pointer-events-none fixed right-5 bottom-5 z-50 flex w-80 flex-col gap-3 *:pointer-events-auto">
+            <NoticeCard />
+            <UpdatePrompt />
+          </div>
         </div>
       </div>
     </QueryClientProvider>

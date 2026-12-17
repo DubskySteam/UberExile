@@ -12,7 +12,7 @@ type TradeSyncedStore = SyncedStore<TradeStoreState, typeof tradeReducers>;
 
 export interface SenderDeps {
   settings(): TradeSettings;
-  /** The app's character name setting ('' = not set), for "Leave" (`/kick <own name>`). */
+  /** The character name for the running game ('' = not set), for "Leave" (`/kick <own name>`). */
   ownName(): string;
   now(): number;
   sendChat(cmd: ChatCommand): Promise<void>;

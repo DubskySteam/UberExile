@@ -15,6 +15,16 @@ use tauri::{Manager, WindowEvent};
 
 pub fn run() {
     let specta = ipc::builder();
+    let invoke_handler = specta.invoke_handler();
+    // Typed events are mounted from a plugin, not in `setup`: plugins are initialised before the
+    // windows from the config are created, so a page's first command (the log tail, say) can't
+    // emit an event before the registry exists. Emitting without it panics, which aborts the app.
+    let events = tauri::plugin::Builder::<tauri::Wry>::new("uberexile-events")
+        .setup(move |app, _api| {
+            specta.mount_events(app);
+            Ok(())
+        })
+        .build();
 
     tauri::Builder::default()
         // Must be registered first so a second launch only focuses the running instance.
@@ -32,6 +42,7 @@ pub fn run() {
         .plugin(tauri_plugin_http::init())
         .plugin(tauri_plugin_opener::init())
         .plugin(tauri_plugin_updater::Builder::new().build())
+        .plugin(events)
         // Managed on the builder, not in `setup`: the windows from the config are created
         // before `setup` runs, so their first commands can arrive while it is still running.
         .manage(services::overlay::OverlayHost::default())
@@ -41,9 +52,8 @@ pub fn run() {
         .manage(services::input::GameInput::default())
         .manage(services::hotkeys::HotkeyHost::default())
         .manage(services::discord_rpc::DiscordRpc::default())
-        .invoke_handler(specta.invoke_handler())
-        .setup(move |app| {
-            specta.mount_events(app);
+        .invoke_handler(invoke_handler)
+        .setup(|app| {
             // Created hidden: size it for the cursor's monitor at 16:9, then show it.
             services::main_window::init(app.handle());
             // 16:9 corner-only resize while the setting is on (TS sends the setting).
@@ -57,6 +67,9 @@ pub fn run() {
             app.state::<services::discord_rpc::DiscordRpc>()
                 .start(handle.clone())?;
             services::tray::init(handle)?;
+            // Dev builds only, and only with UBEREXILE_KEYTRACE=1.
+            #[cfg(all(windows, debug_assertions))]
+            services::keytrace::start_if_enabled();
             Ok(())
         })
         .on_window_event(|window, event| {

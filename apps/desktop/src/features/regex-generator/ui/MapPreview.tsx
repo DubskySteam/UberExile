@@ -1,7 +1,15 @@
-import type { MapMod } from '@uberexile/domain/regex';
+import type { MapMod, MapModSet } from '@uberexile/domain/regex';
 import { X } from 'lucide-react';
 import { cn } from '@/shared/ui';
 import type { MapsState } from '../settings';
+
+/** Tooltip heading per set: the item, and the tier line where the game has several sets. */
+const HEADING: Record<MapModSet, { name: string; tier?: string }> = {
+  map: { name: 'Your map', tier: 'Tier 1-16' },
+  uber: { name: 'Your map', tier: 'Tier 17' },
+  waystone: { name: 'Your waystone' },
+  tablet: { name: 'Your tablet' },
+};
 
 function lineText(line: string): string {
   return line.replace(/#/g, 'X');
@@ -28,6 +36,7 @@ export function MapPreview({
   const want = pick(state.want);
   const avoid = pick(state.avoid);
   const also = pick(alsoMatches);
+  const heading = HEADING[state.set];
   const empty = want.length === 0 && avoid.length === 0 && !state.minQuantity;
 
   const section = (list: MapMod[], tone: 'want' | 'avoid') =>
@@ -51,8 +60,8 @@ export function MapPreview({
   return (
     <div className="rounded border border-accent/40 bg-bg text-sm shadow-lg">
       <div className="border-b border-accent/40 bg-panel-2 px-3 py-2 text-center">
-        <p className="font-semibold text-accent">Your map</p>
-        <p className="text-xs text-muted">{state.set === 'uber' ? 'Tier 17' : 'Tier 1-16'}</p>
+        <p className="font-semibold text-accent">{heading.name}</p>
+        {heading.tier && <p className="text-xs text-muted">{heading.tier}</p>}
       </div>
       <div className="flex flex-col gap-1 px-3 py-2">
         {state.minQuantity > 0 && (

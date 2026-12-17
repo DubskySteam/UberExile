@@ -4,11 +4,13 @@
 import type { MapHistory } from '@uberexile/domain/session';
 import { type HistoryEntry, parseTradeWhisper } from '@uberexile/domain/whisper-trade';
 import { MAP_RUNS_FILE, MAP_RUNS_KEY } from '@/features/dashboard/map-runs-store';
+import { discordPresenceOwner } from '@/features/discord-presence/settings';
 import { hotkeysSettingsOwner } from '@/features/hotkeys/settings';
 import { PINS_FILE, PINS_KEY } from '@/features/item-inspector/pins';
 import { inspectorSettingsOwner } from '@/features/item-inspector/settings';
 import { regexSettingsOwner } from '@/features/regex-generator/settings';
 import { socketSettingsOwner } from '@/features/socket-helper/settings';
+import { stashNamesOwner } from '@/features/stash-names/settings';
 import { LEDGER_FILE, LEDGER_KEY } from '@/features/trade-manager/ledger-store';
 import bodyArmour from '../../../packages/domain/fixtures/poe1/items/syn-rare-body-armour.txt?raw';
 import ring from '../../../packages/domain/fixtures/poe1/items/syn-rare-ring-advanced.txt?raw';
@@ -59,6 +61,16 @@ export const showcaseFeatures = {
       requirements: { str: 0, dex: 155, int: 62 },
       socketCount: 5,
       desired: { red: 1, green: 3, blue: 1 },
+    },
+  }),
+  ...stored(stashNamesOwner, {
+    tabs: ['Currency', 'Maps', 'Scarabs', 'Essences', 'Uniques', 'Gems', 'Divination', 'Dump'],
+  }),
+  // The own build button on, with a made-up link.
+  ...stored(discordPresenceOwner, {
+    show: {
+      ...discordPresenceOwner.settings.defaults.show,
+      ownButton: { enabled: true, site: 'pobb', label: '', url: 'https://pobb.in/showcase' },
     },
   }),
   ...stored(hotkeysSettingsOwner, {
@@ -226,6 +238,9 @@ function pins(now: number) {
   ];
 }
 
+/** Copies the synthetic rare ring, as Ctrl+C in game would (priced by the fake market). */
+export const copyShowcaseRare = (): void => fakeClipboard.copy(lf(ring));
+
 /** Seeds the data files; the item copies come at the end of the replayed session. */
 export function startShowcase(): void {
   const now = Date.now();
@@ -233,5 +248,5 @@ export function startShowcase(): void {
   seedStore(MAP_RUNS_FILE, { [MAP_RUNS_KEY]: mapHistory(now) });
   seedStore(PINS_FILE, { [PINS_KEY]: pins(now) });
   setTimeout(() => fakeClipboard.copy(lf(goldrim)), SHOWCASE_MS - 50_000);
-  setTimeout(() => fakeClipboard.copy(lf(ring)), SHOWCASE_MS - 20_000);
+  setTimeout(copyShowcaseRare, SHOWCASE_MS - 20_000);
 }

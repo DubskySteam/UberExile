@@ -12,11 +12,14 @@ import { modTag, tierFor } from '../popup-mods';
 import type { InspectedItem } from '../recent-items';
 import type { PopupTrade } from '../state';
 import { searchRare } from '../store';
+import { LinkButton } from './LinkButton';
 import { TradeScope } from './TradeScope';
 import { WaitingNote } from './WaitingNote';
 import { ListingStrip } from './widgets/ListingStrip';
 
-const CAPTION = 'text-[10px] tracking-[0.08em] text-muted uppercase';
+const CAPTION = 'font-semibold text-[11px] tracking-widest text-muted uppercase';
+
+const PRICE_TONE: Record<string, string> = { chaos: 'text-chaos', divine: 'text-divine' };
 
 const MOD_TEXT: Record<string, string> = {
   crafted: 'text-mod-crafted',
@@ -99,7 +102,7 @@ function Listings({ trade }: { trade: PopupTrade }) {
   return (
     <div className="flex min-h-0 flex-col gap-3">
       <div>
-        <p className={cn(CAPTION, 'mb-1')}>First {trade.listings.length} listings</p>
+        <p className={cn(CAPTION, 'mb-2')}>First {trade.listings.length} listings</p>
         <ListingStrip
           listings={trade.listings}
           medianChaos={trade.summary.medianChaos}
@@ -108,11 +111,11 @@ function Listings({ trade }: { trade: PopupTrade }) {
       </div>
       {/* table-fixed so long seller names truncate instead of widening the column. */}
       <table className="w-full table-fixed text-sm">
-        <thead className="text-left text-xs text-muted">
+        <thead className="text-left text-[11px] text-muted uppercase tracking-wide">
           <tr>
-            <th className="w-[45%] font-normal">Price</th>
-            <th className="font-normal">Seller</th>
-            <th className="w-16 text-right font-normal">Listed</th>
+            <th className="w-[45%] pb-1.5 font-semibold">Price</th>
+            <th className="pb-1.5 font-semibold">Seller</th>
+            <th className="w-16 pb-1.5 text-right font-semibold">Listed</th>
           </tr>
         </thead>
         <tbody>
@@ -123,10 +126,13 @@ function Listings({ trade }: { trade: PopupTrade }) {
               chaos !== null && l.price?.currency !== 'chaos' ? ` ≈ ${formatChaos(chaos)} c` : '';
             const seller = l.character ?? l.account;
             return (
-              <tr key={l.id} className="border-t border-border">
-                <td className="truncate py-1 font-mono" title={`${price}${approx}`}>
+              <tr key={l.id} className="border-border/60 border-t">
+                <td
+                  className={cn('truncate py-1.5 font-mono', PRICE_TONE[l.price?.currency ?? ''])}
+                  title={`${price}${approx}`}
+                >
                   {price}
-                  {approx && <span className="text-xs text-muted">{approx}</span>}
+                  {approx && <span className="font-sans text-xs text-muted">{approx}</span>}
                 </td>
                 <td className="truncate" title={seller ?? undefined}>
                   {seller}
@@ -149,7 +155,7 @@ export function RarePanel({ entry }: { entry: InspectedItem & { trade: PopupTrad
   const loading = entry.status === 'loading';
   const count = rows.filter((r) => r.enabled).length;
   return (
-    <div className="grid min-h-0 flex-1 gap-4 @2xl:grid-cols-[minmax(0,6fr)_minmax(0,5fr)] @2xl:grid-rows-[minmax(0,1fr)]">
+    <div className="grid min-h-0 flex-1 gap-6 @2xl:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] @2xl:grid-rows-[minmax(0,1fr)]">
       <section aria-label="Item and search filters" className="flex min-h-0 flex-col gap-2">
         <div className="flex items-baseline justify-between gap-2">
           <p className={CAPTION}>Item &amp; search filters</p>
@@ -165,7 +171,18 @@ export function RarePanel({ entry }: { entry: InspectedItem & { trade: PopupTrad
           <ModRows entry={entry} rows={rows} onChange={setRows} />
         </div>
         {loading && <WaitingNote labels={TRADE_LANES} />}
-        <div className="flex shrink-0 items-center gap-3 border-t border-border pt-3">
+        <div className="flex shrink-0 items-center gap-2 border-t border-border pt-3">
+          <p className="min-w-0 flex-1 text-xs text-muted">
+            {count} of {rows.length} mods · one search per click
+          </p>
+          {trade.tradeUrl && (
+            <LinkButton
+              compact
+              url={trade.tradeUrl}
+              label="Open on trade"
+              title="The last search on trade"
+            />
+          )}
           <Button
             variant="primary"
             disabled={loading}
@@ -175,9 +192,6 @@ export function RarePanel({ entry }: { entry: InspectedItem & { trade: PopupTrad
             {loading ? <Loader2 className="size-4 animate-spin" /> : <Search className="size-4" />}
             Search again
           </Button>
-          <p className="text-xs text-muted">
-            {count} of {rows.length} mods · one search per click
-          </p>
         </div>
       </section>
       <section aria-label="Listings" className="min-h-0 overflow-y-auto">

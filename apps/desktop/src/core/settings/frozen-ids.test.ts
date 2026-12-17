@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
+import { NOTICES, NOTICES_FILE } from '@/core/notices';
 import { SETTINGS_FILE, SETTINGS_KEYS } from '@/core/storage';
-import { THEME_IDS } from '@/core/theme';
+import { FONT_IDS, THEME_IDS } from '@/core/theme';
 import { APP_SETTINGS_FRAGMENTS } from './fragments';
 import { APP_SETTINGS_VERSION, DEFAULT_APP_SETTINGS } from './schema';
 
@@ -10,13 +11,14 @@ describe('frozen settings identifiers', () => {
   it('keeps the settings file, its top-level keys and the app settings version', () => {
     expect(SETTINGS_FILE).toBe('settings.json');
     expect(SETTINGS_KEYS).toEqual({ app: 'app', features: 'features', leagueCache: 'leagueCache' });
-    expect(APP_SETTINGS_VERSION).toBe(1);
+    expect(APP_SETTINGS_VERSION).toBe(2);
   });
 
   it('keeps every app settings key', () => {
     expect(Object.keys(DEFAULT_APP_SETTINGS).sort()).toEqual([
-      'characterName',
+      'characterNames',
       'clientLogPath',
+      'font',
       'game',
       'gameExePaths',
       'hotkeys',
@@ -32,10 +34,20 @@ describe('frozen settings identifiers', () => {
     ]);
     expect(Object.keys(DEFAULT_APP_SETTINGS.leagues)).toEqual(['poe1', 'poe2']);
     expect(Object.keys(DEFAULT_APP_SETTINGS.gameExePaths)).toEqual(['poe1', 'poe2']);
+    expect(Object.keys(DEFAULT_APP_SETTINGS.characterNames)).toEqual(['poe1', 'poe2']);
+  });
+
+  it('keeps the notices file and notice ids', () => {
+    expect(NOTICES_FILE).toBe('notices.json');
+    expect(Object.keys(NOTICES)).toEqual(['character-names-per-game']);
   });
 
   it('keeps the theme ids', () => {
     expect(THEME_IDS).toEqual(['ember', 'abyss', 'void', 'blossom', 'verdant', 'crimson']);
+  });
+
+  it('keeps the font ids', () => {
+    expect(FONT_IDS).toEqual(['segoe', 'atkinson', 'alegreya', 'grenze', 'barlow', 'eczar']);
   });
 
   it('gives every app settings key to exactly one fragment', () => {
