@@ -5,6 +5,7 @@ import {
   migrateAppSettings,
   migrateStoredAppSettings,
   needsCharacterNameMigration,
+  OLDER_INSTALL_HOTKEYS,
 } from './migrate';
 import { DEFAULT_APP_SETTINGS } from './schema';
 
@@ -21,8 +22,9 @@ describe('migrateAppSettings', () => {
       game: 'poe2',
       overlayHotkey: 'F9',
       clientLogPath: null,
-      // Stored settings without the key come from an older version: no quick start.
+      // Stored settings without the key come from an older version: no quick start, old keys.
       quickStart: { done: true },
+      hotkeys: OLDER_INSTALL_HOTKEYS,
     });
   });
 
@@ -50,9 +52,12 @@ describe('migrateAppSettings', () => {
 
   it('defaults hotkeys and keeps null (= unbound) overrides', () => {
     const v1 = { version: 1, game: 'poe1', clientLogPath: null, overlayHotkey: 'F9' };
-    expect(migrateAppSettings(v1).hotkeys).toEqual({});
+    expect(migrateAppSettings(v1).hotkeys).toEqual(OLDER_INSTALL_HOTKEYS);
     const ok = { 'trade-manager.invite': 'F2', 'app.toggle-overlay': null };
-    expect(migrateAppSettings({ ...v1, hotkeys: ok }).hotkeys).toEqual(ok);
+    expect(migrateAppSettings({ ...v1, hotkeys: ok }).hotkeys).toEqual({
+      ...OLDER_INSTALL_HOTKEYS,
+      ...ok,
+    });
     expect(migrateAppSettings({ ...v1, hotkeys: { a: 3 } }).hotkeys).toEqual({});
   });
 
@@ -127,5 +132,21 @@ describe('characterNames', () => {
     expect(needsCharacterNameMigration(v0)).toBe(true);
     expect(needsCharacterNameMigration({ ...v0, characterName: '' })).toBe(true);
     expect(needsCharacterNameMigration({ ...v0, characterNames: both('') })).toBe(false);
+  });
+});
+
+describe('hotkeys changed for new installs only', () => {
+  it('keeps an updating player on the old price check keys unless they set their own', () => {
+    const older = { game: 'poe1', hotkeys: { 'item-inspector.price-check': 'F3' } };
+    expect(migrateAppSettings(older).hotkeys).toEqual({
+      'item-inspector.price-check': 'F3',
+      'item-inspector.price-check-minimal': null,
+    });
+  });
+
+  it('gives a new install the new defaults (no overrides)', () => {
+    expect(migrateAppSettings(undefined).hotkeys).toEqual({});
+    const fresh = migrateAppSettings(undefined);
+    expect(migrateAppSettings(fresh).hotkeys).toEqual({});
   });
 });

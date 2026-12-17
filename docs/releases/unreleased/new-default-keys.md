@@ -1,0 +1,1 @@
+- New installs check prices with Alt+Shift+F (Alt+F for the small popup) and start with /hideout on F6 and /exit on F7. Updating from an older version keeps your keys as they are; change them on the Hotkeys page.

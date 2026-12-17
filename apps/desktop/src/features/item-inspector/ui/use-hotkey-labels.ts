@@ -1,4 +1,4 @@
-// Main window: the Item Inspector's hotkeys as the user sees them ("Ctrl+Shift+D"), for hints.
+// Main window: the Item Inspector's hotkeys as the user sees them ("Alt+Shift+F"), for hints.
 import { formatAccelerator } from '@/core/hotkeys';
 import { useSettings } from '@/core/settings';
 import { boundKey, INSPECT_HOTKEY, PRICE_HOTKEY } from '../hotkeys';

@@ -5,6 +5,7 @@ import {
   migrateAppSettings,
   migrateStoredAppSettings,
   needsCharacterNameMigration,
+  OLDER_INSTALL_HOTKEYS,
 } from './migrate';
 
 // Real settings.json files, recorded and scrubbed: character names, one custom chat command and
@@ -21,6 +22,8 @@ describe('a real 0.6.0 settings file', () => {
       ...disk.app,
       version: 2,
       characterNames: { poe1: 'SellerChar1', poe2: 'SellerChar1' },
+      // The price check keys of that release, under the bindings the player set.
+      hotkeys: { ...OLDER_INSTALL_HOTKEYS, ...disk.app.hotkeys },
       // Settings added since that release take their defaults; crash reports stay off.
       font: 'segoe',
       diagnostics: { crashReports: false },
@@ -47,6 +50,7 @@ describe('a real 0.9.2 settings file (version 1)', () => {
       ...rest,
       version: 2,
       characterNames: { poe1: 'MyChar', poe2: 'MyChar' },
+      // Both price check keys were set by the player, so the old defaults add nothing.
       font: 'segoe',
       diagnostics: { crashReports: false },
       quickStart: { done: true },

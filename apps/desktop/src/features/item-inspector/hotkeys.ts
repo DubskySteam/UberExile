@@ -11,12 +11,17 @@ export const INSPECT_HOTKEY: InspectorHotkey = {
   id: 'inspect',
   defaultBinding: 'CommandOrControl+D',
 };
+// Installs updated from a version before these defaults keep Ctrl+Shift+D and an unbound minimal
+// check (core/settings `OLDER_INSTALL_HOTKEYS`).
 export const PRICE_HOTKEY: InspectorHotkey = {
   id: 'price-check',
-  defaultBinding: 'CommandOrControl+Shift+D',
+  defaultBinding: 'Alt+Shift+F',
 };
-/** Price check in the minimal popup, whatever the popup style setting says. Unbound by default. */
-export const PRICE_MINIMAL_HOTKEY: InspectorHotkey = { id: 'price-check-minimal' };
+/** Price check in the minimal popup, whatever the popup style setting says. */
+export const PRICE_MINIMAL_HOTKEY: InspectorHotkey = {
+  id: 'price-check-minimal',
+  defaultBinding: 'Alt+F',
+};
 
 /** The binding in effect: the user's override (null = unbound), else the default. */
 export function boundKey(

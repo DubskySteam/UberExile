@@ -81,7 +81,7 @@ export interface PopupContent {
 export interface PopupView {
   /** The header moves the popup (setting `dragPopup`). */
   drag: boolean;
-  /** The price hotkey as shown to the user ("Ctrl+Shift+D"); null when unbound. */
+  /** The price hotkey as shown to the user ("Alt+Shift+F"); null when unbound. */
   priceKey: string | null;
   /** Setting `popupStyle`. */
   style: PopupStyle;

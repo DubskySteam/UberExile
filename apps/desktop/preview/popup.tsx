@@ -73,7 +73,7 @@ if (name) {
       ...INITIAL_INSPECTOR_STATE,
       view: {
         drag: true,
-        priceKey: 'Ctrl+Shift+D',
+        priceKey: 'Alt+Shift+F',
         style: new URLSearchParams(location.search).get('style') === 'minimal' ? 'minimal' : 'full',
       },
       popup: stateFor(name),

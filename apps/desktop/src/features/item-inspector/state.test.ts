@@ -14,7 +14,7 @@ describe('popup view', () => {
       INITIAL_INSPECTOR_STATE,
       popupView({ dragPopup: false, popupStyle: 'full' }, {}),
     );
-    expect(off.view).toEqual({ drag: false, priceKey: 'Ctrl+Shift+D', style: 'full' });
+    expect(off.view).toEqual({ drag: false, priceKey: 'Alt+Shift+F', style: 'full' });
     expect(
       inspectorReducers.setView(off, popupView({ dragPopup: false, popupStyle: 'full' }, {})),
     ).toBe(off);
@@ -24,8 +24,10 @@ describe('popup view', () => {
     expect(popupView({ dragPopup: true, popupStyle: 'full' }, rebound).priceKey).toBe(
       'Alt+Shift+D',
     );
-    // The minimal price action has no default key.
-    expect(boundKey({}, PRICE_MINIMAL_HOTKEY)).toBeNull();
+    expect(boundKey({}, PRICE_MINIMAL_HOTKEY)).toBe('Alt+F');
+    expect(
+      boundKey({ 'item-inspector.price-check-minimal': null }, PRICE_MINIMAL_HOTKEY),
+    ).toBeNull();
     expect(boundKey({ 'item-inspector.price-check-minimal': 'Alt+M' }, PRICE_MINIMAL_HOTKEY)).toBe(
       'Alt+M',
     );

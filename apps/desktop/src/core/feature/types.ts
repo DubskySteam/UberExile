@@ -51,6 +51,12 @@ export interface FeatureDefinition<S = unknown> {
    * and return a disposer; a game switch disposes and activates again.
    */
   activate?(ctx: FeatureContext): () => void;
+  /**
+   * Starter content for a new install (main window, after settings load, before hotkeys
+   * register). Runs on every start until the first-run quick start is finished, so it must only
+   * add what is missing.
+   */
+  onNewInstall?(): void;
 }
 
 export interface FeatureContext {

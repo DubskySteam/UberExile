@@ -48,6 +48,15 @@ export interface MigratedAppSettings {
 }
 
 /**
+ * Hotkey defaults that changed for new installs only: settings from an older version keep the keys
+ * the player is used to. Keyed by hotkey action id (frozen); null = unbound.
+ */
+export const OLDER_INSTALL_HOTKEYS: Readonly<Record<string, string | null>> = {
+  'item-inspector.price-check': 'CommandOrControl+Shift+D',
+  'item-inspector.price-check-minimal': null,
+};
+
+/**
  * Turns whatever is on disk into valid current settings. Never throws: unknown/corrupt data
  * falls back to defaults field by field. `features` is the stored `features` object, read only to
  * carry the character name over from the feature settings that used to hold it.
@@ -67,10 +76,15 @@ export function migrateStoredAppSettings(raw: unknown, features?: unknown): Migr
     migrated = { ...rest, characterNames: { poe1: name, poe2: name } };
     if (name !== '') notices.push(CHARACTER_NAMES_NOTICE);
   }
-  // The quick start is for new installs: settings stored by a version without it mean the
-  // player has used the app already.
+  // Settings stored by a version without the quick start mean the player has used the app
+  // already: no quick start, and the hotkeys they know (their own bindings still win).
   if (isPlainObject(raw) && !('quickStart' in raw)) {
-    migrated = { ...migrated, quickStart: { done: true } };
+    const hotkeys = isPlainObject(migrated.hotkeys) ? migrated.hotkeys : {};
+    migrated = {
+      ...migrated,
+      quickStart: { done: true },
+      hotkeys: { ...OLDER_INSTALL_HOTKEYS, ...hotkeys },
+    };
   }
   const settings = parseWithDefaults(appSettingsSchema, DEFAULT_APP_SETTINGS, {
     ...migrated,
