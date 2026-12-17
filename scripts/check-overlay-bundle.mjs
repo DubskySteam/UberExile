@@ -1,11 +1,12 @@
 #!/usr/bin/env node
 // Overlay size budget. The overlay webview must not load main-window code; legacy's
 // overlay pulled a 996 KB shared chunk. The boundary check guards imports; this guards the build.
-// Run after `pnpm -F @uberexile/desktop build:web` (reads dist/.vite/manifest.json).
+// Run after `pnpm -F @uberexile/desktop build:web` (reads dist/.vite/manifest.json). It also fails
+// when a source map would ship with the app.
 import { existsSync, readFileSync, statSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { entryBytes } from './lib/bundle.mjs';
+import { entryBytes, sourceMapLeaks } from './lib/bundle.mjs';
 
 /**
  * Raw JS bytes the overlay entry may load. Raise only with a reason. With React + react-dom
@@ -36,5 +37,10 @@ console.log(
 );
 if (overlay > OVERLAY_BUDGET) {
   console.error('overlay-bundle: over budget; an overlay import probably reaches main-window code');
+  process.exit(1);
+}
+const leaks = sourceMapLeaks(dist);
+if (leaks.length) {
+  console.error(`overlay-bundle: source maps would ship with the app:\n  ${leaks.join('\n  ')}`);
   process.exit(1);
 }
