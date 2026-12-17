@@ -139,6 +139,18 @@ export type DiscordActivity = {
 	startMs: number | null,
 	largeImageKey: string,
 	largeText: string,
+	/**  Art asset Discord draws as a circle on the large image's bottom-right corner; `None` = none. */
+	smallImageKey: string | null,
+	/**  Hover text of the small image; `None` = none. */
+	smallText: string | null,
+	/**  Link buttons under the presence (at most 2). */
+	buttons: DiscordButton[],
+};
+
+/**  A link button under the presence; Discord opens `url` for whoever clicks it. */
+export type DiscordButton = {
+	label: string,
+	url: string,
 };
 
 export type DiscordRpcState = 

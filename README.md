@@ -100,7 +100,7 @@
   <h3>Discord Presence</h3>
   <p>Show friends where you are, and only what you choose to share.</p>
   <img src="apps/site/assets/shots/presence.webp" alt="Discord Presence settings with a live preview of the profile card" width="100%">
-  <p><sub>Zone and area level, class and level, league (SSF too)<br>Zone or session timer<br>Live preview before anything goes out</sub></p>
+  <p><sub>Zone, class, level and league (SSF too), on the line you pick<br>A button to your build on pobb.in or poe.ninja<br>Live preview before anything goes out</sub></p>
 </div>
 
 <br>

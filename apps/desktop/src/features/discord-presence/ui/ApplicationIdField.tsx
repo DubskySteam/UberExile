@@ -20,11 +20,12 @@ export function ApplicationIdField({
   };
   return (
     <Field
-      label="Discord application ID (empty = UberExile)"
+      label="Own Discord application ID (empty = the name picked above)"
       hint={
         <>
-          Your own application (Discord Developer Portal) shows its own name and art. Upload an art
-          asset named <code>logo</code> for the large image.
+          Your own application (Discord Developer Portal) shows its own name and art. Upload art
+          assets named <code>poe_logo</code> and <code>poe2_logo</code> (large image, per game) and{' '}
+          <code>logo</code> (small corner image).
         </>
       }
       error={valid ? undefined : 'Not saved: an application ID is 17-20 digits.'}
