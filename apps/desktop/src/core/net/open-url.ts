@@ -1,13 +1,18 @@
-// Open a web page in the user's default browser. Only https pages on known PoE sites;
-// the Tauri capability enforces the same list on the Rust side.
+// Open a web page in the user's default browser. Only https pages on known PoE sites and the
+// app's own GitHub repository (bug reports); the Tauri capability enforces the same list on the
+// Rust side.
 import { openUrl } from '@tauri-apps/plugin-opener';
+import { PROJECT } from '@/core/project';
 
 const ALLOWED_HOSTS = new Set(['poe.ninja', 'www.pathofexile.com']);
+const REPO_PATH = `/${PROJECT.repo}/`;
 
 export function isAllowedExternalUrl(url: string): boolean {
   try {
     const u = new URL(url);
-    return u.protocol === 'https:' && ALLOWED_HOSTS.has(u.hostname) && !u.username && !u.port;
+    if (u.protocol !== 'https:' || u.username || u.port) return false;
+    if (ALLOWED_HOSTS.has(u.hostname)) return true;
+    return u.hostname === 'github.com' && u.pathname.startsWith(REPO_PATH);
   } catch {
     return false;
   }

@@ -38,3 +38,9 @@ body:
       label: Log lines or item text (names removed)
       description: Client.txt lines or the item text copied with Ctrl+Alt+C, if relevant.
       render: text
+  - type: textarea
+    id: diagnostics
+    attributes:
+      label: Diagnostics
+      description: '"Report a bug" in the app (Settings → Help) fills this in: version, Windows, game and recent errors, with names removed.'
+      render: text
