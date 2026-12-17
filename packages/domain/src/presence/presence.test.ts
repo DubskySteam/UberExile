@@ -2,11 +2,13 @@ import { describe, expect, it } from 'vitest';
 import type { AreaKind, SessionState, ZoneVisit } from '../session';
 import { createSession } from '../session';
 import {
+  buildIdlePresence,
   buildPresence,
   DEFAULT_PRESENCE_FIELDS,
   fitPresenceText,
   formatLeague,
   PRESENCE_TEXT_MAX,
+  type PresenceApp,
   type PresenceFields,
 } from './presence';
 
@@ -30,11 +32,14 @@ function session(over: Partial<SessionState> = {}): SessionState {
   };
 }
 
+const SITE = { label: 'Visit website', url: 'https://example.com' };
+const APP: PresenceApp = { hoverText: 'github.com/example/app', button: SITE };
+
 const build = (
   s: SessionState,
   f: Partial<PresenceFields> = {},
   league: string | null = 'Standard',
-) => buildPresence({ session: s, league }, { ...DEFAULT_PRESENCE_FIELDS, ...f }, 'poe1');
+) => buildPresence({ session: s, league }, { ...DEFAULT_PRESENCE_FIELDS, ...f }, 'poe1', APP);
 
 describe('buildPresence', () => {
   it('defaults: zone + level, class + level · league, zone timer, no name', () => {
@@ -42,9 +47,33 @@ describe('buildPresence', () => {
       details: 'Strand (Lvl 83)',
       state: 'Witch Lv 92 · Standard',
       startMs: 5_000,
-      largeImageKey: 'logo',
+      largeImageKey: 'poe_logo',
       largeText: 'Path of Exile',
+      smallImageKey: 'logo',
+      smallText: 'github.com/example/app',
+      buttons: [SITE],
     });
+  });
+
+  it('drops app hover text Discord would reject', () => {
+    const p = buildPresence({ session: session(), league: null }, DEFAULT_PRESENCE_FIELDS, 'poe1', {
+      ...APP,
+      hoverText: ' ',
+    });
+    expect(p.smallText).toBeNull();
+  });
+
+  it('website button: off by toggle, no button, or a label Discord would reject', () => {
+    expect(build(session(), { websiteButton: false }).buttons).toEqual([]);
+    const buttonsWith = (button: PresenceApp['button']) =>
+      buildPresence({ session: session(), league: null }, DEFAULT_PRESENCE_FIELDS, 'poe1', {
+        ...APP,
+        button,
+      }).buttons;
+    expect(buttonsWith(null)).toEqual([]);
+    expect(buttonsWith({ ...SITE, label: ' ' })).toEqual([]);
+    expect(buttonsWith({ ...SITE, label: 'x'.repeat(33) })).toEqual([]);
+    expect(buttonsWith({ ...SITE, label: 'x'.repeat(32) })).toHaveLength(1);
   });
 
   it.each<[string, Partial<PresenceFields>, string | null, string | null]>([
@@ -101,14 +130,36 @@ describe('buildPresence', () => {
     expect(build(session(), { timer }).startMs).toBe(startMs);
   });
 
-  it('PoE2 label', () => {
+  it('PoE2 label and art', () => {
     const p = buildPresence(
       { session: session({ zone: null }), league: null },
       DEFAULT_PRESENCE_FIELDS,
       'poe2',
+      APP,
     );
     expect(p.details).toBe('Path of Exile 2');
     expect(p.largeText).toBe('Path of Exile 2');
+    expect(p.largeImageKey).toBe('poe2_logo');
+  });
+});
+
+describe('buildIdlePresence', () => {
+  it('not in game: app mark large, game name, no timer or corner image', () => {
+    expect(buildIdlePresence(DEFAULT_PRESENCE_FIELDS, 'poe2', APP)).toEqual({
+      details: 'Not in game',
+      state: 'Path of Exile 2',
+      startMs: null,
+      largeImageKey: 'logo',
+      largeText: 'github.com/example/app',
+      smallImageKey: null,
+      smallText: null,
+      buttons: [SITE],
+    });
+  });
+
+  it('keeps the website toggle', () => {
+    const fields = { ...DEFAULT_PRESENCE_FIELDS, websiteButton: false };
+    expect(buildIdlePresence(fields, 'poe1', APP).buttons).toEqual([]);
   });
 });
 

@@ -1,7 +1,14 @@
 import { createSession } from '@uberexile/domain/session';
 import { describe, expect, it } from 'vitest';
-import { effectiveClientId, formatElapsed, presenceTarget, statusView } from './format';
-import { DEFAULT_CLIENT_ID, discordPresenceSettings } from './settings';
+import {
+  appDisplayName,
+  effectiveClientId,
+  formatElapsed,
+  PRESENCE_APP,
+  presenceTarget,
+  statusView,
+} from './format';
+import { DEFAULT_CLIENT_ID, discordPresenceSettings, PRESENCE_APPS } from './settings';
 
 const defaults = discordPresenceSettings.defaults;
 const input = { session: createSession(0), league: 'Standard' };
@@ -13,10 +20,31 @@ describe('presenceTarget', () => {
     expect(presenceTarget(defaults, false, input, 'poe1')).toBeNull();
   });
 
+  it('game closed + showWithoutGame: "Not in game", with the website button', () => {
+    const s = { ...defaults, showWithoutGame: true };
+    const activity = presenceTarget(s, false, input, 'poe1')?.activity;
+    expect(activity?.details).toBe('Not in game');
+    expect(activity?.largeImageKey).toBe('logo');
+    expect(activity?.buttons).toEqual([PRESENCE_APP.button]);
+    expect(presenceTarget(s, true, input, 'poe1')?.activity.largeImageKey).toBe('poe_logo');
+    expect(presenceTarget({ ...s, enabled: false }, false, input, 'poe1')).toBeNull();
+  });
+
   it('default id unless overridden', () => {
     expect(presenceTarget(defaults, true, input, 'poe1')?.clientId).toBe(DEFAULT_CLIENT_ID);
     const own = { ...defaults, clientId: '123456789012345678' };
     expect(effectiveClientId(own)).toBe('123456789012345678');
+    expect(appDisplayName(own)).toBe('Your application');
+  });
+
+  it('the picked application sets the id and the name; an own id wins', () => {
+    const cute = { ...defaults, application: 'cuteexile' as const };
+    expect(effectiveClientId(cute)).toBe(PRESENCE_APPS.cuteexile.clientId);
+    expect(appDisplayName(cute)).toBe('CuteExile');
+    expect(appDisplayName(defaults)).toBe('UberExile');
+    expect(effectiveClientId({ ...cute, clientId: '123456789012345678' })).toBe(
+      '123456789012345678',
+    );
   });
 });
 
@@ -31,6 +59,14 @@ describe('statusView', () => {
     [defaults, true, off, 'invalid input', 'Error'],
   ] as const)('%#', (s, running, rpc, err, label) => {
     expect(statusView(s, running, rpc, err, 'poe1').label).toBe(label);
+  });
+
+  it('game closed + showWithoutGame: connects instead of waiting', () => {
+    const s = { ...defaults, showWithoutGame: true };
+    const view = statusView(s, false, { state: 'connected', message: null }, null, 'poe1');
+    expect(view.label).toBe('Connected');
+    expect(view.detail).toBe('Showing "Not in game" until Path of Exile starts.');
+    expect(statusView(s, false, off, null, 'poe1').label).toBe('Connecting');
   });
 
   it('error detail comes from Discord', () => {

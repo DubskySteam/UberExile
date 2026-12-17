@@ -29,7 +29,25 @@ pub struct DiscordActivity {
     pub start_ms: Option<f64>,
     pub large_image_key: String,
     pub large_text: String,
+    /// Art asset Discord draws as a circle on the large image's bottom-right corner; `None` = none.
+    pub small_image_key: Option<String>,
+    /// Hover text of the small image; `None` = none.
+    pub small_text: Option<String>,
+    /// Link buttons under the presence (at most 2).
+    pub buttons: Vec<DiscordButton>,
 }
+
+/// A link button under the presence; Discord opens `url` for whoever clicks it.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, Type)]
+pub struct DiscordButton {
+    pub label: String,
+    pub url: String,
+}
+
+/// Discord's limits for buttons (from the community client libraries).
+const BUTTONS_MAX: usize = 2;
+const BUTTON_LABEL_MAX: usize = 32;
+const BUTTON_URL_MAX: usize = 512;
 
 /// Discord application ids are snowflakes: 17-20 decimal digits.
 pub fn is_valid_client_id(id: &str) -> bool {
@@ -42,12 +60,29 @@ pub fn validate_activity(a: &DiscordActivity) -> Result<(), String> {
         ("state", a.state.as_deref()),
         ("largeImageKey", Some(a.large_image_key.as_str())),
         ("largeText", Some(a.large_text.as_str())),
+        ("smallImageKey", a.small_image_key.as_deref()),
+        ("smallText", a.small_text.as_deref()),
     ];
     for (name, text) in texts {
         if let Some(t) = text
             && !(2..=TEXT_MAX).contains(&t.chars().count())
         {
             return Err(format!("{name} must be 2-{TEXT_MAX} characters"));
+        }
+    }
+    if a.buttons.len() > BUTTONS_MAX {
+        return Err(format!("at most {BUTTONS_MAX} buttons"));
+    }
+    for b in &a.buttons {
+        if !(1..=BUTTON_LABEL_MAX).contains(&b.label.trim().chars().count()) {
+            return Err(format!(
+                "button label must be 1-{BUTTON_LABEL_MAX} characters"
+            ));
+        }
+        if !b.url.starts_with("https://") || b.url.len() > BUTTON_URL_MAX {
+            return Err(format!(
+                "button url must be https and at most {BUTTON_URL_MAX} bytes"
+            ));
         }
     }
     Ok(())
@@ -120,10 +155,23 @@ fn activity_json(a: &DiscordActivity) -> Value {
             json!({ "start": (ms / 1000.0).floor() as i64 }),
         );
     }
-    obj.insert(
-        "assets".into(),
-        json!({ "large_image": a.large_image_key, "large_text": a.large_text }),
-    );
+    let mut assets = json!({ "large_image": a.large_image_key, "large_text": a.large_text });
+    if let Some(k) = &a.small_image_key {
+        assets["small_image"] = k.as_str().into();
+    }
+    if let Some(t) = &a.small_text {
+        assets["small_text"] = t.as_str().into();
+    }
+    obj.insert("assets".into(), assets);
+    if !a.buttons.is_empty() {
+        obj.insert(
+            "buttons".into(),
+            a.buttons
+                .iter()
+                .map(|b| json!({ "label": b.label, "url": b.url }))
+                .collect(),
+        );
+    }
     Value::Object(obj)
 }
 
@@ -149,95 +197,5 @@ pub fn close_message(payload: &Value) -> String {
 }
 
 #[cfg(test)]
-mod tests {
-    use super::*;
-
-    pub fn activity() -> DiscordActivity {
-        DiscordActivity {
-            details: Some("Strand (Lvl 83)".into()),
-            state: None,
-            start_ms: Some(1_700_000_000_999.0),
-            large_image_key: "logo".into(),
-            large_text: "Path of Exile".into(),
-        }
-    }
-
-    #[test]
-    fn frame_round_trip() {
-        let payload = json!({ "a": 1 });
-        let bytes = encode_frame(OP_FRAME, &payload);
-        assert_eq!(&bytes[..4], &1u32.to_le_bytes());
-        assert_eq!(&bytes[4..8], &7u32.to_le_bytes());
-        let (op, value) = read_frame(&mut bytes.as_slice()).unwrap();
-        assert_eq!((op, value), (OP_FRAME, payload));
-    }
-
-    #[test]
-    fn rejects_oversized_and_truncated_frames() {
-        let mut huge = Vec::from(1u32.to_le_bytes());
-        huge.extend_from_slice(&(MAX_FRAME_LEN + 1).to_le_bytes());
-        assert!(read_frame(&mut huge.as_slice()).is_err());
-        let short = encode_frame(OP_FRAME, &json!({ "a": 1 }));
-        assert!(read_frame(&mut &short[..10]).is_err());
-    }
-
-    #[test]
-    fn handshake_and_activity_payloads() {
-        assert_eq!(
-            handshake_payload("1087901895970005114"),
-            json!({ "v": 1, "client_id": "1087901895970005114" })
-        );
-        let set = set_activity_payload(42, Some(&activity()), 7);
-        assert_eq!(
-            set,
-            json!({
-                "cmd": "SET_ACTIVITY",
-                "args": { "pid": 42, "activity": {
-                    "details": "Strand (Lvl 83)",
-                    "timestamps": { "start": 1_700_000_000 },
-                    "assets": { "large_image": "logo", "large_text": "Path of Exile" },
-                } },
-                "nonce": "7",
-            })
-        );
-        let clear = set_activity_payload(42, None, 8);
-        assert_eq!(clear["args"]["activity"], Value::Null);
-    }
-
-    #[test]
-    fn bad_timestamps_are_left_out() {
-        let a = DiscordActivity {
-            start_ms: Some(f64::NAN),
-            ..activity()
-        };
-        assert!(activity_json(&a).get("timestamps").is_none());
-    }
-
-    #[test]
-    fn validates_ids_and_texts() {
-        assert!(is_valid_client_id("1087901895970005114"));
-        assert!(!is_valid_client_id("123"));
-        assert!(!is_valid_client_id("10879018959700051x4"));
-        assert!(validate_activity(&activity()).is_ok());
-        let long = DiscordActivity {
-            state: Some("x".repeat(129)),
-            ..activity()
-        };
-        assert!(validate_activity(&long).is_err());
-        let short = DiscordActivity {
-            details: Some("x".into()),
-            ..activity()
-        };
-        assert!(validate_activity(&short).is_err());
-    }
-
-    #[test]
-    fn reads_replies() {
-        assert!(is_ready(&json!({ "cmd": "DISPATCH", "evt": "READY" })));
-        assert_eq!(reply_error(&json!({ "evt": null })), None);
-        let err = json!({ "evt": "ERROR", "data": { "code": 4000, "message": "bad" } });
-        assert_eq!(reply_error(&err).as_deref(), Some("bad"));
-        let close = json!({ "code": 4000, "message": "Invalid Client ID" });
-        assert_eq!(close_message(&close), "Invalid Client ID");
-    }
-}
+#[path = "protocol_tests.rs"]
+mod tests;

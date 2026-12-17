@@ -8,7 +8,14 @@ import {
 import { Fragment } from 'react';
 import { Checkbox, Segmented } from '@/shared/ui';
 
-type FlagKey = 'zone' | 'areaLevel' | 'character' | 'characterName' | 'league' | 'deaths';
+type FlagKey =
+  | 'zone'
+  | 'areaLevel'
+  | 'character'
+  | 'characterName'
+  | 'league'
+  | 'deaths'
+  | 'websiteButton';
 
 const FLAGS: readonly { key: FlagKey; label: string; hint?: string }[] = [
   { key: 'zone', label: 'Zone' },
@@ -17,6 +24,11 @@ const FLAGS: readonly { key: FlagKey; label: string; hint?: string }[] = [
   { key: 'characterName', label: 'Character name', hint: 'anyone who sees your profile sees it' },
   { key: 'league', label: 'League' },
   { key: 'deaths', label: 'Deaths this session' },
+  {
+    key: 'websiteButton',
+    label: '"Visit website" button',
+    hint: 'opens the UberExile website',
+  },
 ];
 
 const TIMERS: readonly { value: PresenceTimer; label: string; title: string }[] = [

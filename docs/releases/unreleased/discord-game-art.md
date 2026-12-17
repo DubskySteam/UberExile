@@ -1,0 +1,3 @@
+- Discord presence now shows the game's logo as its main image, with a small UberExile mark in the corner.
+- Discord presence can stay on while the game is closed, showing "Not in game" (off by default), and adds a "Visit website" button others can click (on by default, can be turned off).
+- Discord presence can show you as playing UberExile or CuteExile.

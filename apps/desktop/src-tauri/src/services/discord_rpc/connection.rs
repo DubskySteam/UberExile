@@ -147,8 +147,11 @@ mod tests {
             details: Some("Strand".into()),
             state: None,
             start_ms: None,
-            large_image_key: "logo".into(),
+            large_image_key: "poe_logo".into(),
             large_text: "Path of Exile".into(),
+            small_image_key: Some("logo".into()),
+            small_text: None,
+            buttons: vec![],
         }
     }
 
