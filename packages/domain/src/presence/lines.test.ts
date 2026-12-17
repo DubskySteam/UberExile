@@ -1,0 +1,108 @@
+import { describe, expect, it } from 'vitest';
+import type { AreaKind, SessionState, ZoneVisit } from '../session';
+import { createSession } from '../session';
+import type { PresencePart } from './fields';
+import { formatLeague, orderParts, presenceLine } from './lines';
+
+// Synthetic sessions (no real log data needed: input is reducer state).
+const zone = (name: string, kind: AreaKind, areaLevel: number | null = 83): ZoneVisit => ({
+  name,
+  areaId: null,
+  areaLevel,
+  kind,
+  enteredAt: 5_000,
+  leftAt: null,
+});
+
+function session(over: Partial<SessionState> = {}): SessionState {
+  return {
+    ...createSession(1_000),
+    character: { name: 'Exile', characterClass: 'Witch', level: 92 },
+    zone: zone('Strand', 'map'),
+    deaths: 2,
+    ...over,
+  };
+}
+
+const FULL = { leagueStyle: 'full', ssf: false } as const;
+const line = (parts: PresencePart[], s = session(), league: string | null = 'Standard') =>
+  presenceLine(parts, { session: s, league }, FULL);
+
+describe('presenceLine', () => {
+  it.each<[string, PresencePart[], string]>([
+    ['zone + area level', ['zone', 'areaLevel'], 'Strand (Lvl 83)'],
+    ['zone alone', ['zone'], 'Strand'],
+    ['area level alone', ['areaLevel'], 'Area level 83'],
+    ['class + level', ['class', 'level'], 'Witch Lv 92'],
+    ['level alone', ['level'], 'Lv 92'],
+    ['name + class + level', ['characterName', 'class', 'level'], 'Exile (Witch Lv 92)'],
+    ['name alone', ['characterName'], 'Exile'],
+    ['league', ['league'], 'Standard'],
+    ['deaths', ['deaths'], '2 deaths'],
+    [
+      'everything, any order',
+      ['deaths', 'league', 'level', 'zone', 'class', 'areaLevel', 'characterName'],
+      'Strand (Lvl 83) · Exile (Witch Lv 92) · Standard · 2 deaths',
+    ],
+    ['nothing', [], ''],
+  ])('%s', (_name, parts, text) => {
+    expect(line(parts)).toBe(text);
+  });
+
+  it('towns and hideouts show no area level', () => {
+    const parts: PresencePart[] = ['zone', 'areaLevel'];
+    expect(line(parts, session({ zone: zone("Lioneye's Watch", 'town', 1) }))).toBe(
+      "Lioneye's Watch",
+    );
+    expect(line(parts, session({ zone: zone('Celestial Hideout', 'hideout', 1) }))).toBe(
+      'Celestial Hideout',
+    );
+    expect(line(parts, session({ zone: zone('The Coast', 'other', 2) }))).toBe('The Coast (Lvl 2)');
+    expect(line(parts, session({ zone: zone('The Coast', 'other', null) }))).toBe('The Coast');
+    expect(line(['areaLevel'], session({ zone: zone('Hideout', 'hideout', 1) }))).toBe('');
+  });
+
+  it('missing data drops its part', () => {
+    const all: PresencePart[] = ['zone', 'class', 'level', 'league'];
+    expect(line(all, session({ zone: null, character: null }), null)).toBe('');
+    const c = { name: 'Exile', characterClass: null, level: 3 };
+    expect(line(['class', 'level', 'league'], session({ character: c }))).toBe('Lv 3 · Standard');
+  });
+
+  it('singular death', () => {
+    expect(line(['deaths'], session({ deaths: 1 }))).toBe('1 death');
+  });
+
+  it('league style and SSF', () => {
+    const input = { session: session(), league: 'Hardcore Covens' };
+    expect(presenceLine(['league'], input, { leagueStyle: 'mode', ssf: true })).toBe('HC SSF');
+    expect(presenceLine(['league'], input, { leagueStyle: 'short', ssf: false })).toBe('Covens HC');
+  });
+});
+
+describe('orderParts', () => {
+  it('display order, each once, unknown dropped', () => {
+    const parts = ['league', 'zone', 'league', 'nope'] as PresencePart[];
+    expect(orderParts(parts)).toEqual(['zone', 'league']);
+  });
+});
+
+describe('formatLeague', () => {
+  it.each<[string, boolean, string, string, string]>([
+    // league id, ssf, full, short, mode
+    ['Covens', false, 'Covens', 'Covens', 'SC'],
+    ['Hardcore Covens', false, 'Hardcore Covens', 'Covens HC', 'HC'],
+    ['Covens', true, 'SSF Covens', 'Covens SSF', 'SSF'],
+    ['Hardcore Covens', true, 'SSF Hardcore Covens', 'Covens HC SSF', 'HC SSF'],
+    ['HC Ruthless Covens', false, 'HC Ruthless Covens', 'Ruthless Covens HC', 'Ruthless HC'],
+    ['Ruthless Covens', false, 'Ruthless Covens', 'Ruthless Covens', 'Ruthless'],
+    ['Standard', false, 'Standard', 'Standard', 'SC'],
+    ['Hardcore', false, 'Hardcore', 'Standard HC', 'HC'],
+    ['Hardcore Ruthless', false, 'Hardcore Ruthless', 'Ruthless HC', 'Ruthless HC'],
+    ['HC Forbidden Rites', true, 'SSF HC Forbidden Rites', 'Forbidden Rites HC SSF', 'HC SSF'],
+  ])('%s (ssf %s)', (league, ssf, full, short, mode) => {
+    expect(formatLeague(league, 'full', ssf)).toBe(full);
+    expect(formatLeague(league, 'short', ssf)).toBe(short);
+    expect(formatLeague(league, 'mode', ssf)).toBe(mode);
+  });
+});

@@ -25,7 +25,9 @@ export function PresencePreview({
   appName: string;
 }) {
   const now = useTick(activity.startMs !== null);
-  const LargeIcon = activity.largeImageKey === PRESENCE_APP_IMAGE ? Hexagon : Gamepad2;
+  const icon = (key: string) => (key === PRESENCE_APP_IMAGE ? Hexagon : Gamepad2);
+  const LargeIcon = icon(activity.largeImageKey);
+  const SmallIcon = activity.smallImageKey ? icon(activity.smallImageKey) : null;
   return (
     <div className="rounded-md border border-border bg-bg p-3">
       <p className="mb-2 text-[11px] font-semibold tracking-wide text-muted uppercase">
@@ -39,12 +41,12 @@ export function PresencePreview({
           >
             <LargeIcon className="size-8" aria-hidden />
           </div>
-          {activity.smallImageKey && (
+          {SmallIcon && (
             <div
               className="absolute -right-1 -bottom-1 flex size-6 items-center justify-center rounded-full border-2 border-bg bg-panel text-accent"
               title={activity.smallText ?? undefined}
             >
-              <Hexagon className="size-3.5" aria-hidden />
+              <SmallIcon className="size-3.5" aria-hidden />
             </div>
           )}
         </div>
@@ -62,7 +64,7 @@ export function PresencePreview({
       {activity.buttons.map((b) => (
         // Not a link: the preview only shows how the button looks in Discord.
         <p
-          key={b.label}
+          key={`${b.label}:${b.url}`}
           title={b.url}
           className="mt-2 rounded bg-panel-2 px-3 py-1.5 text-center text-sm font-medium text-text"
         >

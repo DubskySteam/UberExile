@@ -1,3 +1,5 @@
-- Discord presence now shows the game's logo as its main image, with a small UberExile mark in the corner.
-- Discord presence can stay on while the game is closed, showing "Not in game" (off by default), and adds a "Visit website" button others can click (on by default, can be turned off).
+- Discord presence now shows the game's logo as its main image, with a small UberExile mark in the corner. You can swap the two or leave the corner empty.
+- You now pick which details go on each of the two lines of your Discord presence. Your current choices carry over.
+- Discord presence can show a button of your own, like a link to your build on pobb.in or your character on poe.ninja, next to a "Visit website" button (on by default, can be turned off).
+- Discord presence can stay on while the game is closed, showing "Not in game" (off by default).
 - Discord presence can show you as playing UberExile or CuteExile.

@@ -121,7 +121,7 @@ describe('discord presence store', () => {
     world.league = 'Settlers';
     changed();
     expect(sent[1]?.activity.state).toBe('Settlers');
-    world.settings = { ...world.settings, show: { ...world.settings.show, league: false } };
+    world.settings = { ...world.settings, show: { ...world.settings.show, state: [] } };
     changed();
     expect(sent[2]?.activity.state).toBeNull();
     off();
