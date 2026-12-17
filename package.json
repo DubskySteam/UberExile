@@ -18,7 +18,8 @@
     "repo": "DubskySteam/uberexile",
     "site": "https://uberexile.dubsky.dev",
     "discord": "https://discord.gg/sPABykE3js",
-    "legacyReleasesRepo": "DubskySteam/uberexile-releases"
+    "legacyReleasesRepo": "DubskySteam/uberexile-releases",
+    "sentryDsn": "https://26ceb05d357eee100d474a955eeaeccb@o4512617190719488.ingest.de.sentry.io/4512617229385808"
   },
   "scripts": {
     "dev": "pnpm -F @uberexile/desktop tauri dev",

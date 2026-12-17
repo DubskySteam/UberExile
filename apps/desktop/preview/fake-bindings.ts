@@ -47,6 +47,10 @@ export const commands: typeof Real.commands = {
     ],
   }),
   diagnosticsOpenLogFolder: async () => note('open the log folder'),
+  diagnosticsSetCrashReports: async (enabled) => {
+    note(`crash reports ${enabled ? 'on' : 'off'}`);
+    return enabled;
+  },
   discordSetActivity: async () => {
     emitEvent('discordRpcStatus', { state: 'connected', message: null });
     return null;

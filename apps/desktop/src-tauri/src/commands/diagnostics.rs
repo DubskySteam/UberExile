@@ -5,7 +5,7 @@ use tauri_plugin_opener::OpenerExt;
 
 use crate::error::{AppError, AppResult};
 use crate::services::diagnostics::{self, WebviewLogLevel};
-use crate::services::diagnostics_info;
+use crate::services::{crash_reports, diagnostics_info};
 
 /// How many recent errors a bug report carries at most.
 const REPORT_ERRORS: usize = 10;
@@ -49,4 +49,18 @@ pub fn diagnostics_open_log_folder(app: AppHandle) -> AppResult<()> {
     app.opener()
         .open_path(dir.to_string_lossy(), None::<&str>)
         .map_err(|e| AppError::Io(e.to_string()))
+}
+
+/// Turns crash reports on or off right away (Settings → Help). Returns whether they are on: a
+/// build without a crash-report address keeps them off.
+#[tauri::command]
+#[specta::specta]
+pub async fn diagnostics_set_crash_reports(app: AppHandle, enabled: bool) -> AppResult<bool> {
+    let release = diagnostics::release_name(&app);
+    // Turning off waits up to a second for reports still being sent: not on the main thread.
+    tauri::async_runtime::spawn_blocking(move || {
+        crash_reports::set_enabled(enabled, crate::project::SENTRY_DSN, &release)
+    })
+    .await
+    .map_err(|e| AppError::Busy(e.to_string()))
 }

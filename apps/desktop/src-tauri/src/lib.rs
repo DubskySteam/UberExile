@@ -5,6 +5,7 @@ mod error;
 mod events;
 mod game_profiles;
 mod ipc;
+mod project;
 mod services;
 mod types;
 

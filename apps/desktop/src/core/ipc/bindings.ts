@@ -19,6 +19,11 @@ export const commands = {
 	/**  Opens the folder with the app log in Explorer. */
 	diagnosticsOpenLogFolder: (options?: InvokeOptions) => __TAURI_INVOKE<null>("diagnostics_open_log_folder", undefined, options),
 	/**
+	 *  Turns crash reports on or off right away (Settings → Help). Returns whether they are on: a
+	 *  build without a crash-report address keeps them off.
+	 */
+	diagnosticsSetCrashReports: (enabled: boolean, options?: InvokeOptions) => __TAURI_INVOKE<boolean>("diagnostics_set_crash_reports", { enabled }, options),
+	/**
 	 *  Shows `activity` as the Discord Rich Presence of application `client_id`.
 	 *  Only queues it: the worker connects, keeps the latest request and rate-limits.
 	 *  Progress arrives as `DiscordRpcStatus` events.
@@ -270,8 +275,11 @@ export type OverlayVisibility = {
 	visible: boolean,
 };
 
-/**  Severity of a webview message. */
-export type WebviewLogLevel = "warn" | "error";
+/**
+ *  Severity of a webview message. `Crash`: an uncaught error, or a page, widget or window that
+ *  broke; logged as an error with the target `webview::<window>::crash`.
+ */
+export type WebviewLogLevel = "warn" | "error" | "crash";
 
 /* Tauri Specta runtime */
 type EventEmit<T> = [T] extends [null] ? () => Promise<void> : (payload: T) => Promise<void>;

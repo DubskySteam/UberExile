@@ -1,13 +1,16 @@
 //! The app log: where it goes, how big it gets, and how panics and webview errors reach it.
+//! Every record also passes the crash-report logger, which sends nothing unless reports are on.
 //! Personal data: Rust removes the Windows user name from paths in every file line. Game text
 //! (character names in log lines) is scrubbed in TS before it is sent here.
 
 use std::borrow::Cow;
 
 use log::LevelFilter;
-use tauri::Runtime;
 use tauri::plugin::TauriPlugin;
+use tauri::{AppHandle, Manager, Runtime};
 use tauri_plugin_log::{Builder, RotationStrategy, Target, TargetKind};
+
+use crate::services::crash_reports::{self, ReportingLogger};
 
 /// One log file holds about this many bytes before it rotates; three old files are kept.
 const MAX_FILE_BYTES: u128 = 1_000_000;
@@ -16,8 +19,42 @@ const KEEP_FILES: usize = 3;
 pub const MAX_WEBVIEW_MESSAGE: usize = 4_000;
 
 /// The log plugin: `UberExile.log` in the app's log folder (Info and up, capped and rotated, user
-/// paths removed), plus the console in dev builds.
+/// paths removed), plus the console in dev builds. Its logger is wrapped by the crash-report
+/// logger, and crash reports start right away if the player turned them on, so a crash early in
+/// the start is reported too.
 pub fn log_plugin<R: Runtime>() -> TauriPlugin<R> {
+    tauri::plugin::Builder::new("uberexile-log")
+        .setup(|app, _api| {
+            let (plugin, level, logger) = log_builder().split(app)?;
+            app.plugin(plugin)?;
+            log::set_boxed_logger(Box::new(ReportingLogger::new(logger)))?;
+            log::set_max_level(level);
+            start_crash_reports(app);
+            Ok(())
+        })
+        .build()
+}
+
+/// The release name crash reports carry: `uberexile@<version>`.
+pub fn release_name<R: Runtime>(app: &AppHandle<R>) -> String {
+    format!("uberexile@{}", app.package_info().version)
+}
+
+/// Turns crash reports on at start when settings.json has them on (the webview syncs the switch
+/// later, but would miss a crash during the start).
+fn start_crash_reports<R: Runtime>(app: &AppHandle<R>) {
+    let Ok(dir) = app.path().app_data_dir() else {
+        return;
+    };
+    let settings = std::fs::read_to_string(dir.join("settings.json")).unwrap_or_default();
+    if crash_reports::enabled_in_settings(&settings)
+        && crash_reports::set_enabled(true, crate::project::SENTRY_DSN, &release_name(app))
+    {
+        log::info!("crash reports: on");
+    }
+}
+
+fn log_builder() -> Builder {
     let file = Target::new(TargetKind::LogDir { file_name: None }).format(|out, message, _| {
         // `message` is the line as the builder formatted it (timestamp, target, level, text).
         out.finish(format_args!("{}", scrub_user_path(&message.to_string())))
@@ -49,7 +86,7 @@ pub fn log_plugin<R: Runtime>() -> TauriPlugin<R> {
     ] {
         builder = builder.level_for(noisy, LevelFilter::Warn);
     }
-    builder.build()
+    builder
 }
 
 /// Logs every panic (thread, location, message) before the default hook runs. Release builds
@@ -79,21 +116,25 @@ fn panic_line(info: &std::panic::PanicHookInfo<'_>) -> String {
     format!("thread '{thread}' panicked at {location}: {message}")
 }
 
-/// Severity of a webview message.
+/// Severity of a webview message. `Crash`: an uncaught error, or a page, widget or window that
+/// broke; logged as an error with the target `webview::<window>::crash`.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, serde::Serialize, serde::Deserialize, specta::Type)]
 #[serde(rename_all = "camelCase")]
 pub enum WebviewLogLevel {
     Warn,
     Error,
+    Crash,
 }
 
 /// Writes one webview error or warning, tagged with its window, as `webview::<window>`.
 pub fn log_webview(window: &str, level: WebviewLogLevel, message: &str) {
     let message = cap(message, MAX_WEBVIEW_MESSAGE);
-    let target = format!("webview::{window}");
     match level {
-        WebviewLogLevel::Warn => log::warn!(target: &target, "{message}"),
-        WebviewLogLevel::Error => log::error!(target: &target, "{message}"),
+        WebviewLogLevel::Warn => log::warn!(target: &format!("webview::{window}"), "{message}"),
+        WebviewLogLevel::Error => log::error!(target: &format!("webview::{window}"), "{message}"),
+        WebviewLogLevel::Crash => {
+            log::error!(target: &format!("webview::{window}::crash"), "{message}");
+        }
     }
 }
 
