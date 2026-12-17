@@ -40,6 +40,8 @@ if (seedSettings) {
     [SETTINGS_KEYS.app]: {
       ...DEFAULT_APP_SETTINGS,
       ...seedSettings,
+      // A seeded scenario is a player who uses the app already; only `fresh` sees the quick start.
+      quickStart: { done: true },
       leagues: { ...DEFAULT_APP_SETTINGS.leagues, ...seedSettings.leagues },
       gameExePaths: { ...DEFAULT_APP_SETTINGS.gameExePaths, ...seedSettings.gameExePaths },
       ...(showcase ? { hotkeys: showcaseHotkeys } : {}),

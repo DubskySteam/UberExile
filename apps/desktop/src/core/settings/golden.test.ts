@@ -5,6 +5,7 @@ import {
   migrateAppSettings,
   migrateStoredAppSettings,
   needsCharacterNameMigration,
+  OLDER_INSTALL_HOTKEYS,
 } from './migrate';
 
 // Real settings.json files, recorded and scrubbed: character names, one custom chat command and
@@ -21,9 +22,12 @@ describe('a real 0.6.0 settings file', () => {
       ...disk.app,
       version: 2,
       characterNames: { poe1: 'SellerChar1', poe2: 'SellerChar1' },
+      // The price check keys of that release, under the bindings the player set.
+      hotkeys: { ...OLDER_INSTALL_HOTKEYS, ...disk.app.hotkeys },
       // Settings added since that release take their defaults; crash reports stay off.
       font: 'segoe',
       diagnostics: { crashReports: false },
+      quickStart: { done: true },
     });
     expect(notices).toEqual([CHARACTER_NAMES_NOTICE]);
   });
@@ -46,8 +50,10 @@ describe('a real 0.9.2 settings file (version 1)', () => {
       ...rest,
       version: 2,
       characterNames: { poe1: 'MyChar', poe2: 'MyChar' },
+      // Both price check keys were set by the player, so the old defaults add nothing.
       font: 'segoe',
       diagnostics: { crashReports: false },
+      quickStart: { done: true },
     });
     expect(notices).toEqual([CHARACTER_NAMES_NOTICE]);
     expect(migrateStoredAppSettings(settings, {})).toEqual({ settings, notices: [] });
@@ -73,5 +79,23 @@ describe('crash reports setting', () => {
       diagnostics: { crashReports: true },
     };
     expect(migrateStoredAppSettings(on, {}).settings.diagnostics).toEqual({ crashReports: true });
+  });
+});
+
+describe('quick start', () => {
+  it('runs on a new install and is skipped for anyone updating', () => {
+    expect(migrateAppSettings(undefined).quickStart).toEqual({ done: false });
+    for (const name of ['rec-settings-0.6.0.json', 'rec-settings-0.9.2.json']) {
+      const disk = read(name);
+      expect(migrateAppSettings(disk.app, disk.features).quickStart).toEqual({ done: true });
+    }
+  });
+
+  it('keeps an unfinished quick start unfinished once the new version stored it', () => {
+    const fresh = migrateAppSettings(undefined);
+    expect(migrateAppSettings({ ...fresh, theme: 'abyss' }).quickStart).toEqual({ done: false });
+    expect(migrateAppSettings({ ...fresh, quickStart: { done: true } }).quickStart).toEqual({
+      done: true,
+    });
   });
 });

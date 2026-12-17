@@ -106,6 +106,8 @@ export const shellSettings = fragment(
     lockAspectRatio: z.boolean(),
     /** Opt-in: send crash reports (scrubbed) to the developer. Off until the player turns it on. */
     diagnostics: z.object({ crashReports: z.boolean() }),
+    /** The first-run quick start ran (or was skipped). Installs updated from older versions skip it. */
+    quickStart: z.object({ done: z.boolean() }),
   },
   {
     theme: DEFAULT_THEME,
@@ -113,6 +115,7 @@ export const shellSettings = fragment(
     updateCheckOnStart: true,
     lockAspectRatio: true,
     diagnostics: { crashReports: false },
+    quickStart: { done: false },
   },
 );
 

@@ -145,6 +145,7 @@ Every pull request is held to these rules, and anything that breaks them is trea
 1. Download the installer from the [website](https://uberexile.dubsky.dev) and run it.
 2. The installer isn't code-signed yet, so Windows may show *"Windows protected your PC"*. Click **More info**, then **Run anyway**. Only download UberExile from the website or this repository's releases.
 3. For overlays, set the game to **Windowed** or **Windowed Fullscreen**.
+4. The first time it opens, a short quick start asks for your game, Client.txt, theme, font, Discord Presence and crash reports. Everything is in Settings later.
 
 UberExile updates itself and keeps your settings.
 

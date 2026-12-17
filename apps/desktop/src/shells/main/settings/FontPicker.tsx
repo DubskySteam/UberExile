@@ -1,5 +1,6 @@
 // Settings → General → Font. Picking a font only previews it: the sample on the right is scoped
 // to it through `data-font`, and the whole app switches when the user presses "Use this font".
+// With `live` (the quick start) a pick applies right away and there is no button.
 import { useEffect, useState } from 'react';
 import { FONTS, type FontId } from '@/core/theme';
 import { Button, cn } from '@/shared/ui';
@@ -7,9 +8,11 @@ import { Button, cn } from '@/shared/ui';
 export function FontPicker({
   value,
   onChange,
+  live = false,
 }: {
   value: FontId;
   onChange: (font: FontId) => void;
+  live?: boolean;
 }) {
   const [picked, setPicked] = useState<FontId>(value);
   // Follow a font applied elsewhere (another settings view, a reset).
@@ -21,7 +24,10 @@ export function FontPicker({
       <div className="grid gap-4 @3xl:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)]">
         <fieldset
           aria-label="Font"
-          className="m-0 grid min-w-0 grid-cols-2 gap-2 border-0 p-0 @xl:grid-cols-3"
+          className={cn(
+            'm-0 grid min-w-0 grid-cols-2 gap-2 border-0 p-0 @xl:grid-cols-3',
+            live && 'content-start',
+          )}
         >
           {FONTS.map((f) => (
             <button
@@ -30,7 +36,10 @@ export function FontPicker({
               data-font={f.id}
               aria-pressed={f.id === picked}
               title={f.description}
-              onClick={() => setPicked(f.id)}
+              onClick={() => {
+                setPicked(f.id);
+                if (live) onChange(f.id);
+              }}
               className={cn(
                 'flex min-w-0 flex-col gap-0.5 rounded-lg border bg-bg px-3 py-2 text-left transition duration-150 active:scale-[0.98]',
                 f.id === picked
@@ -40,7 +49,9 @@ export function FontPicker({
             >
               <span className="flex items-baseline justify-between gap-2">
                 <span className="truncate font-title text-base text-text">{f.label}</span>
-                {f.id === value && <span className="shrink-0 text-[11px] text-accent">In use</span>}
+                {f.id === value && !live && (
+                  <span className="shrink-0 text-[11px] text-accent">In use</span>
+                )}
               </span>
               <span className="truncate text-xs text-muted">{f.description}</span>
             </button>
@@ -48,7 +59,7 @@ export function FontPicker({
         </fieldset>
         <div className="flex min-w-0 flex-col gap-3">
           <FontSample font={picked} />
-          <div className="flex items-center justify-between gap-3">
+          <div className={cn('flex items-center justify-between gap-3', live && 'hidden')}>
             <span aria-live="polite" className="text-xs text-muted">
               {inUse ? `${label} is in use.` : 'Only this preview changes until you apply it.'}
             </span>

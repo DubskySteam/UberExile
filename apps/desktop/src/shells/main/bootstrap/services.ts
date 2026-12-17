@@ -59,7 +59,23 @@ export const MAIN_SERVICES: readonly BootService[] = [
   },
   { id: 'leagues', after: S, start: () => startLeagueSync() },
 
-  { id: 'hotkeys', after: S, start: () => startHotkeys(FEATURES) },
+  // A new install: features add their starter content before the hotkeys register.
+  {
+    id: 'new-install',
+    after: S,
+    start: () => {
+      if (useSettings.getState().settings.quickStart.done) return;
+      for (const f of FEATURES) {
+        // One feature's starter content failing must not keep the hotkeys from starting.
+        try {
+          f.onNewInstall?.();
+        } catch (e) {
+          console.error(`new install: ${f.id} failed`, e);
+        }
+      }
+    },
+  },
+  { id: 'hotkeys', after: [...S, 'new-install'], start: () => startHotkeys(FEATURES) },
   // One check on start (if enabled), then every 6 h; skipped in dev builds.
   { id: 'update-check', after: S, start: () => startUpdateCheck() },
   {
