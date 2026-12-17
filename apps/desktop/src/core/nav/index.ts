@@ -16,6 +16,7 @@ export const SETTINGS_SECTIONS = {
   gameLog: 'game-log',
   network: 'network',
   updates: 'updates',
+  help: 'help',
 } as const;
 
 interface NavState {

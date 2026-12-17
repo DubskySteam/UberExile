@@ -12,7 +12,7 @@ const features = [
 ];
 
 describe('settingsCategories', () => {
-  it('lists built-ins, then features with a panel in registry order, Updates last', () => {
+  it('lists built-ins, then features with a panel in registry order, Updates and Help last', () => {
     expect(settingsCategories(features).map((c) => c.id)).toEqual([
       'general',
       'game-log',
@@ -20,6 +20,7 @@ describe('settingsCategories', () => {
       'dashboard',
       'trade-manager',
       'updates',
+      'help',
     ]);
   });
 
@@ -39,6 +40,7 @@ describe('settingsCategories', () => {
       'game-log',
       'network',
       'updates',
+      'help',
     ]);
   });
 });

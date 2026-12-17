@@ -1,15 +1,17 @@
 import type { ReactNode } from 'react';
 import { Button, EmptyState, ErrorBoundary } from '@/shared/ui';
+import { ReportBugButton } from '../help/ReportBugButton';
 
 function PageErrorCard({ error, onReload }: { error: Error; onReload: () => void }) {
   return (
     <EmptyState title="This page hit an error">
       <p>The rest of the app still works. Reloading the page usually helps.</p>
       <p className="mt-2 font-mono text-xs break-all">{error.message}</p>
-      <div className="mt-4 flex justify-center">
+      <div className="mt-4 flex flex-wrap items-center justify-center gap-2">
         <Button variant="primary" onClick={onReload}>
           Reload page
         </Button>
+        <ReportBugButton />
       </div>
     </EmptyState>
   );

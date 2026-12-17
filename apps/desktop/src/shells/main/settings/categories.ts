@@ -1,5 +1,12 @@
 // Settings categories: built-in groups + one per feature with a SettingsPanel.
-import { Download, type LucideIcon, Network, ScrollText, SlidersHorizontal } from 'lucide-react';
+import {
+  Download,
+  LifeBuoy,
+  type LucideIcon,
+  Network,
+  ScrollText,
+  SlidersHorizontal,
+} from 'lucide-react';
 import type { ComponentType } from 'react';
 import type { FeatureDefinition } from '@/core/feature';
 import { SETTINGS_SECTIONS } from '@/core/nav';
@@ -19,7 +26,7 @@ const builtin = (id: BuiltinSection, label: string, icon: LucideIcon): SettingsC
   icon,
 });
 
-/** General, Game & log, Network, then features in registry order, Updates last. */
+/** General, Game & log, Network, then features in registry order, Updates and Help last. */
 export function settingsCategories(features: readonly FeatureLike[]): SettingsCategory[] {
   const featureCategories: SettingsCategory[] = features.flatMap(
     ({ id, title, icon, SettingsPanel }) =>
@@ -33,6 +40,7 @@ export function settingsCategories(features: readonly FeatureLike[]): SettingsCa
     builtin(SETTINGS_SECTIONS.network, 'Network', Network),
     ...featureCategories,
     builtin(SETTINGS_SECTIONS.updates, 'Updates', Download),
+    builtin(SETTINGS_SECTIONS.help, 'Help', LifeBuoy),
   ];
 }
 

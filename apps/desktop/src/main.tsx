@@ -6,6 +6,7 @@ import { Button, EmptyState, ErrorBoundary } from '@/shared/ui';
 import { dismissBootSplash, setBootProgress } from './shells/main/bootstrap/boot-splash';
 import { runServices } from './shells/main/bootstrap/registry';
 import { MAIN_SERVICES } from './shells/main/bootstrap/services';
+import { ReportBugButton } from './shells/main/help/ReportBugButton';
 import { MainShell } from './shells/main/layout/MainShell';
 import './styles.css';
 
@@ -40,10 +41,11 @@ function WindowError({ error }: { error: Error }) {
       <EmptyState title="UberExile hit an error">
         <p>Reloading the window starts the app over. Your settings are kept.</p>
         <p className="mt-2 font-mono text-xs break-all">{error.message}</p>
-        <div className="mt-4 flex justify-center">
+        <div className="mt-4 flex flex-wrap items-center justify-center gap-2">
           <Button variant="primary" onClick={() => window.location.reload()}>
             Reload window
           </Button>
+          <ReportBugButton />
         </div>
       </EmptyState>
     </div>
