@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import { reportCrash } from '@/core/diagnostics';
 import { Button, EmptyState, ErrorBoundary } from '@/shared/ui';
 import { ReportBugButton } from '../help/ReportBugButton';
 
@@ -33,7 +34,7 @@ export function PageBoundary({
   return (
     <ErrorBoundary
       resetKey={page}
-      onError={(_error, stack) => console.error(`page "${page}" crashed${stack}`)}
+      onError={(error, stack) => reportCrash(`page "${page}"`, error, stack)}
       fallback={(error, reset) =>
         title === undefined ? (
           <PageErrorCard error={error} onReload={reset} />

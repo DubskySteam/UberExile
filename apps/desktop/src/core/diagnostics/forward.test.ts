@@ -10,7 +10,7 @@ function setup(names: string[] = []) {
   const fakeConsole = { error: vi.fn(), warn: vi.fn() };
   const printed = { error: fakeConsole.error, warn: fakeConsole.warn };
   let clock = 0;
-  const dispose = forwardErrors({
+  const forwarder = forwardErrors({
     send,
     target,
     console: fakeConsole,
@@ -23,7 +23,8 @@ function setup(names: string[] = []) {
     printed,
     target,
     console: fakeConsole as unknown as Console,
-    dispose,
+    dispose: () => forwarder.stop(),
+    crash: (message: string) => forwarder.crash(message),
     tick: (ms: number) => {
       clock += ms;
     },
@@ -40,7 +41,7 @@ group('forwardErrors', () => {
     t.target.dispatchEvent(rejection(new Error('MyChar: read C:\\Users\\Alice\\x.json failed')));
     expect(t.sent).toHaveLength(1);
     const [level, message] = t.sent[0] ?? [];
-    expect(level).toBe('error');
+    expect(level).toBe('crash');
     expect(message).toMatch(
       /^unhandled rejection: Error: <player>: read C:\\Users\\<user>\\x\.json/,
     );
@@ -56,7 +57,7 @@ group('forwardErrors', () => {
       colno: 7,
     });
     t.target.dispatchEvent(event);
-    expect(t.sent).toEqual([['error', 'uncaught: boom (app.js:3:7)']]);
+    expect(t.sent).toEqual([['crash', 'uncaught: boom (app.js:3:7)']]);
   });
 
   it('forwards console.error and console.warn and still prints them', () => {
@@ -85,6 +86,13 @@ group('forwardErrors', () => {
     t.tick(60_000);
     t.console.error('later');
     expect(t.sent.at(-1)).toEqual(['error', 'later']);
+  });
+
+  it('prints and sends a crash from an error boundary, scrubbed, without sending it twice', () => {
+    const t = setup(['MyChar']);
+    t.crash('page "x" crashed: MyChar broke');
+    expect(t.printed.error).toHaveBeenCalledWith('page "x" crashed: MyChar broke');
+    expect(t.sent).toEqual([['crash', 'page "x" crashed: <player> broke']]);
   });
 
   it('survives a failing send and puts everything back on dispose', () => {

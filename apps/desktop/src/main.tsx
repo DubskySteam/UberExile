@@ -1,6 +1,6 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
-import { startErrorForwarding } from '@/core/diagnostics';
+import { reportCrash, startErrorForwarding } from '@/core/diagnostics';
 import { useSettings } from '@/core/settings';
 import { Button, EmptyState, ErrorBoundary } from '@/shared/ui';
 import { dismissBootSplash, setBootProgress } from './shells/main/bootstrap/boot-splash';
@@ -25,7 +25,10 @@ runServices(MAIN_SERVICES, (done, total) => setBootProgress(done / total))
   .finally(() => {
     root.render(
       <StrictMode>
-        <ErrorBoundary fallback={(error) => <WindowError error={error} />}>
+        <ErrorBoundary
+          fallback={(error) => <WindowError error={error} />}
+          onError={(error, stack) => reportCrash('main window', error, stack)}
+        >
           <MainShell />
         </ErrorBoundary>
       </StrictMode>,

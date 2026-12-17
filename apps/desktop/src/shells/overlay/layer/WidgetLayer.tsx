@@ -4,6 +4,7 @@
 // a widget can still be moved by its own handle (startDrag); the window captures the mouse while
 // the pointer is down.
 import { useEffect, useMemo, useState } from 'react';
+import { reportCrash } from '@/core/diagnostics';
 import { dispatch, useSynced } from '@/core/sync';
 import {
   type KeyedWidget,
@@ -105,7 +106,7 @@ export function WidgetLayer({ widgets }: { widgets: readonly KeyedWidget[] }) {
                 {/* A widget that breaks hides itself; the others keep running. */}
                 <ErrorBoundary
                   fallback={() => null}
-                  onError={(_e, stack) => console.error(`overlay widget "${key}" crashed${stack}`)}
+                  onError={(e, stack) => reportCrash(`overlay widget "${key}"`, e, stack)}
                 >
                   <Component startDrag={drag.start(key, at)} />
                 </ErrorBoundary>

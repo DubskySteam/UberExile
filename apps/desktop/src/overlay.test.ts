@@ -9,6 +9,7 @@ vi.mock('./shells/overlay/OverlayRoot', () => ({ OverlayRoot: () => null }));
 vi.mock('./styles.css', () => ({}));
 vi.mock('@/core/diagnostics', () => ({
   startErrorForwarding: () => calls.push('errors'),
+  reportCrash: () => {},
 }));
 vi.mock('@/core/sync', () => ({
   createTauriTransport: (target: string) => ({ target }),

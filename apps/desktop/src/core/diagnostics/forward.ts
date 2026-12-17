@@ -1,6 +1,7 @@
 import { scrubPersonal } from '@uberexile/domain/diagnostics';
 
-export type ForwardLevel = 'warn' | 'error';
+/** `crash`: an uncaught error or a broken page, widget or window (what crash reports carry). */
+export type ForwardLevel = 'warn' | 'error' | 'crash';
 
 export interface ForwardDeps {
   /** Writes one line to the app log (the Rust side adds the window name). */
@@ -19,11 +20,18 @@ export const MAX_PER_MINUTE = 60;
 /** Longest line sent; longer ones (a big object, a long component stack) are cut first. */
 export const MAX_LENGTH = 4_000;
 
+export interface ErrorForwarder {
+  /** Logs a crash caught elsewhere (an error boundary): printed, then sent as `crash`. */
+  crash(message: string): void;
+  /** Puts the console and listeners back. */
+  stop(): void;
+}
+
 /**
- * Sends uncaught errors, unhandled promise rejections and `console.error` / `console.warn` to the
- * app log, with personal data removed. Returns a disposer that puts everything back.
+ * Sends uncaught errors and unhandled promise rejections (as crashes) and `console.error` /
+ * `console.warn` to the app log, with personal data removed.
  */
-export function forwardErrors(deps: ForwardDeps): () => void {
+export function forwardErrors(deps: ForwardDeps): ErrorForwarder {
   const now = deps.now ?? Date.now;
   let windowStart = now();
   let sentInWindow = 0;
@@ -54,10 +62,10 @@ export function forwardErrors(deps: ForwardDeps): () => void {
   const onError = (event: Event) => {
     const e = event as ErrorEvent;
     const where = e.filename ? ` (${e.filename}:${e.lineno}:${e.colno})` : '';
-    forward('error', `uncaught: ${describe(e.error ?? e.message)}${where}`);
+    forward('crash', `uncaught: ${describe(e.error ?? e.message)}${where}`);
   };
   const onRejection = (event: Event) => {
-    forward('error', `unhandled rejection: ${describe((event as PromiseRejectionEvent).reason)}`);
+    forward('crash', `unhandled rejection: ${describe((event as PromiseRejectionEvent).reason)}`);
   };
   deps.target.addEventListener('error', onError);
   deps.target.addEventListener('unhandledrejection', onRejection);
@@ -72,11 +80,17 @@ export function forwardErrors(deps: ForwardDeps): () => void {
     forward('warn', args.map(describe).join(' '));
   };
 
-  return () => {
-    deps.target.removeEventListener('error', onError);
-    deps.target.removeEventListener('unhandledrejection', onRejection);
-    deps.console.error = error;
-    deps.console.warn = warn;
+  return {
+    crash(message) {
+      error.call(deps.console, message);
+      forward('crash', message);
+    },
+    stop() {
+      deps.target.removeEventListener('error', onError);
+      deps.target.removeEventListener('unhandledrejection', onRejection);
+      deps.console.error = error;
+      deps.console.warn = warn;
+    },
   };
 }
 
