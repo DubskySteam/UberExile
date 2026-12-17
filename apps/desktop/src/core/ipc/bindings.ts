@@ -10,6 +10,12 @@ import * as __TAURI_EVENT from "@tauri-apps/api/event";
 export const commands = {
 	appInfo: (options?: InvokeOptions) => __TAURI_INVOKE<AppInfo>("app_info", undefined, options),
 	/**
+	 *  Writes a webview error or warning to the app log, tagged with the calling window. The text
+	 *  must already be scrubbed of game text (character names); Rust removes user paths. Long
+	 *  messages are cut.
+	 */
+	diagnosticsLog: (level: WebviewLogLevel, message: string, options?: InvokeOptions) => __TAURI_INVOKE<void>("diagnostics_log", { level, message }, options),
+	/**
 	 *  Shows `activity` as the Discord Rich Presence of application `client_id`.
 	 *  Only queues it: the worker connects, keeps the latest request and rate-limits.
 	 *  Progress arrives as `DiscordRpcStatus` events.
@@ -249,6 +255,9 @@ export type OverlayClickOutside = {
 export type OverlayVisibility = {
 	visible: boolean,
 };
+
+/**  Severity of a webview message. */
+export type WebviewLogLevel = "warn" | "error";
 
 /* Tauri Specta runtime */
 type EventEmit<T> = [T] extends [null] ? () => Promise<void> : (payload: T) => Promise<void>;

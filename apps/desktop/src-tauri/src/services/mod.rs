@@ -1,6 +1,7 @@
 //! OS services. Each owns one concern and is unit-testable without a running app where possible.
 
 pub mod aspect_lock;
+pub mod diagnostics;
 pub mod discord_rpc;
 pub mod game_process;
 pub mod game_window;

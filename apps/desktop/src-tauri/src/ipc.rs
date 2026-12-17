@@ -10,6 +10,7 @@ pub fn builder() -> Builder<tauri::Wry> {
         .disable_serde_phases()
         .commands(collect_commands![
             commands::app::app_info,
+            commands::diagnostics::diagnostics_log,
             commands::discord::discord_set_activity,
             commands::discord::discord_clear,
             commands::game::game_window_state,
