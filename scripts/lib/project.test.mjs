@@ -7,6 +7,7 @@ import {
   missingHeadTags,
   readProject,
   renderRobots,
+  renderRust,
   renderSiteJs,
   renderSitemap,
   renderTs,
@@ -62,6 +63,28 @@ describe('readProject', () => {
     );
     assert.throws(() => readProject(repo({ ...VALID, repo: 'no-slash' })), /owner\/name/);
     assert.throws(() => readProject(repo({ ...VALID, site: 'http://x' })), /must be https/);
+    assert.throws(
+      () => readProject(repo({ ...VALID, sentryDsn: 'https://sentry.io/123' })),
+      /must be a Sentry DSN/,
+    );
+  });
+
+  it('treats the Sentry DSN as optional', () => {
+    assert.equal(readProject(repo()).sentryDsn, '');
+    const dsn = 'https://abc123@o1.ingest.de.sentry.io/456';
+    assert.equal(readProject(repo({ ...VALID, sentryDsn: dsn })).sentryDsn, dsn);
+  });
+
+  it('treats the Sentry project as optional, as org/project', () => {
+    assert.equal(readProject(repo()).sentryProject, '');
+    assert.equal(
+      readProject(repo({ ...VALID, sentryProject: 'org/app' })).sentryProject,
+      'org/app',
+    );
+    assert.throws(
+      () => readProject(repo({ ...VALID, sentryProject: 'app' })),
+      /must be "org\/project"/,
+    );
   });
 });
 
@@ -79,6 +102,14 @@ describe('generated files', () => {
     const next = withUpdaterEndpoint(conf, 'https://new/latest.json');
     assert.deepEqual(updaterEndpoints(next), ['https://new/latest.json']);
     assert.ok(next.startsWith('{\n  "a": [1, 2],'));
+  });
+
+  it('renders the Sentry DSN as a Rust constant, empty without one', () => {
+    const dsn = 'https://abc123@o1.ingest.de.sentry.io/456';
+    const rs = renderRust(readProject(repo({ ...VALID, sentryDsn: dsn })));
+    assert.match(rs, /^\/\/ GENERATED/);
+    assert.ok(rs.endsWith(`pub const SENTRY_DSN: &str = "${dsn}";\n`));
+    assert.ok(renderRust(readProject(repo())).endsWith('pub const SENTRY_DSN: &str = "";\n'));
   });
 
   it('renders the site constants as a browser global', () => {
@@ -188,12 +219,12 @@ describe('generated files', () => {
 
   it('includes the site targets only when the site exists', () => {
     const root = repo();
-    assert.equal(targets(root).length, 2);
+    assert.equal(targets(root).length, 3);
     mkdirSync(join(root, 'apps/site/assets'), { recursive: true });
     writeFileSync(join(root, 'apps/site/index.html'), '');
     assert.deepEqual(
       targets(root)
-        .slice(2)
+        .slice(3)
         .map((t) => t.path),
       [
         'apps/site/assets/project.js',

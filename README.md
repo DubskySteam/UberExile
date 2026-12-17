@@ -193,7 +193,7 @@ scripts/            repo tooling: boundary checks, code generation, versioning
 
 Bug reports and ideas are always welcome, and so are pull requests for fixes. New tools and features can be requested per Issue or Discord.
 
-- **Found a bug or misread item?** Open an [issue](https://github.com/DubskySteam/uberexile/issues). After a patch, the copied item text (<kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>C</kbd>) or a few lines of `Client.txt` help the most. Please remove character and account names first.
+- **Found a bug or misread item?** In the app, Settings → Help → **Report a bug** opens an [issue](https://github.com/DubskySteam/uberexile/issues) with the version, Windows version and recent errors filled in. After a patch, the copied item text (<kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>C</kbd>) or a few lines of `Client.txt` help the most. Please remove character and account names first.
 - **Want to fix something?** [CONTRIBUTING.md](CONTRIBUTING.md) says what to do, and has the setup + the ground rules.
 - **Anything else?** Feel free to reach out on [Discord](https://discord.gg/sPABykE3js).
 
@@ -225,7 +225,7 @@ UberExile builds on years of work by the Path of Exile community. Most of the fe
 - [**Awakened PoE Trade**](https://github.com/SnosMe/awakened-poe-trade) by SnosMe and [**MercuryTrade**](https://github.com/Exslims/MercuryTrade) by Exslims. The rare price check adds up stats the same way Awakened PoE Trade does, and I looked at MercuryTrade's whisper templates to get the trade whisper format right. I've used both of these applications for years and they influenced me a lot when thinking about how to make the process of trade league faster, easier and more enjoyable.
 - [**Grinding Gear Games**](https://www.pathofexile.com/), for the game itself and the official trade site and its API
 
-A more in-depth version of what each project contributed is on the [credits page](https://uberexile.dubsky.dev/credits.html) of the website. Licences and data terms are in [docs/legal/third-party.md](docs/legal/third-party.md).
+A more in-depth version of what each project contributed is on the [credits page](https://uberexile.dubsky.dev/credits.html) of the website. Licences and data terms are in [docs/legal/third-party.md](docs/legal/third-party.md), and what leaves your PC is in [docs/legal/privacy.md](docs/legal/privacy.md).
 
 ## License
 

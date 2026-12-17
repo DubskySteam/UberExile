@@ -32,6 +32,9 @@
         },
         {
           "url": "https://www.pathofexile.com/*"
+        },
+        {
+          "url": "https://github.com/DubskySteam/uberexile/*"
         }
       ]
     },

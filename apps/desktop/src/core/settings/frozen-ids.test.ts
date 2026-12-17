@@ -18,6 +18,7 @@ describe('frozen settings identifiers', () => {
     expect(Object.keys(DEFAULT_APP_SETTINGS).sort()).toEqual([
       'characterNames',
       'clientLogPath',
+      'diagnostics',
       'font',
       'game',
       'gameExePaths',
@@ -35,6 +36,7 @@ describe('frozen settings identifiers', () => {
     expect(Object.keys(DEFAULT_APP_SETTINGS.leagues)).toEqual(['poe1', 'poe2']);
     expect(Object.keys(DEFAULT_APP_SETTINGS.gameExePaths)).toEqual(['poe1', 'poe2']);
     expect(Object.keys(DEFAULT_APP_SETTINGS.characterNames)).toEqual(['poe1', 'poe2']);
+    expect(Object.keys(DEFAULT_APP_SETTINGS.diagnostics)).toEqual(['crashReports']);
   });
 
   it('keeps the notices file and notice ids', () => {

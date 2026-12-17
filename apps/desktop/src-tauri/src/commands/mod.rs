@@ -3,6 +3,7 @@
 //! and is registered in `ipc.rs`.
 
 pub mod app;
+pub mod diagnostics;
 pub mod discord;
 pub mod game;
 pub mod hotkeys;

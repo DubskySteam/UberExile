@@ -10,6 +10,7 @@ import { updateBadge, useUpdater } from '../update/updater';
 import { activeCategory, type BuiltinSection, settingsCategories } from './categories';
 import { GameLogSection } from './GameLogSection';
 import { GeneralSection } from './GeneralSection';
+import { HelpSection } from './HelpSection';
 import { NetworkSection } from './NetworkSection';
 
 const CATEGORIES = settingsCategories(FEATURES);
@@ -27,6 +28,7 @@ const BUILTIN: Record<BuiltinSection, () => ReactNode> = {
   [SETTINGS_SECTIONS.gameLog]: () => <GameLogSection />,
   [SETTINGS_SECTIONS.network]: () => <NetworkSection />,
   [SETTINGS_SECTIONS.updates]: () => <UpdatesSection />,
+  [SETTINGS_SECTIONS.help]: () => <HelpSection />,
 };
 
 export function SettingsPage() {

@@ -4,6 +4,7 @@
 // a widget can still be moved by its own handle (startDrag); the window captures the mouse while
 // the pointer is down.
 import { useEffect, useMemo, useState } from 'react';
+import { reportCrash } from '@/core/diagnostics';
 import { dispatch, useSynced } from '@/core/sync';
 import {
   type KeyedWidget,
@@ -17,6 +18,7 @@ import {
   toFractions,
   type WidgetPrefs,
 } from '@/core/widgets';
+import { ErrorBoundary } from '@/shared/ui';
 import { type EditDraft, EditFrame } from '../edit/EditFrame';
 import { EditToolbar } from '../edit/EditToolbar';
 import { useFreeDrag } from './use-free-drag';
@@ -101,7 +103,13 @@ export function WidgetLayer({ widgets }: { widgets: readonly KeyedWidget[] }) {
             >
               {/* zoom (not transform) so the measured frame size and hit-region follow it. */}
               <div style={scale === 1 ? undefined : { zoom: scale }}>
-                <Component startDrag={drag.start(key, at)} />
+                {/* A widget that breaks hides itself; the others keep running. */}
+                <ErrorBoundary
+                  fallback={() => null}
+                  onError={(e, stack) => reportCrash(`overlay widget "${key}"`, e, stack)}
+                >
+                  <Component startDrag={drag.start(key, at)} />
+                </ErrorBoundary>
               </div>
               {editing && (
                 <EditFrame

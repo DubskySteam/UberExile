@@ -19,7 +19,8 @@
     "./regex": "./src/regex/index.ts",
     "./stash-names": "./src/stash-names/index.ts",
     "./stash-names/glyph-test": "./src/stash-names/glyph-test.ts",
-    "./sockets": "./src/sockets/index.ts"
+    "./sockets": "./src/sockets/index.ts",
+    "./diagnostics": "./src/diagnostics/index.ts"
   },
   "scripts": {
     "typecheck": "tsc -p tsconfig.json",

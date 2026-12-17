@@ -5,6 +5,7 @@ mod error;
 mod events;
 mod game_profiles;
 mod ipc;
+mod project;
 mod services;
 mod types;
 
@@ -14,6 +15,9 @@ mod identity;
 use tauri::{Manager, WindowEvent};
 
 pub fn run() {
+    // First thing. A panic lands in the log once the log plugin is set up inside `run`; one before
+    // that (while the builder is assembled) only reaches the default hook.
+    services::diagnostics::install_panic_hook();
     let specta = ipc::builder();
     let invoke_handler = specta.invoke_handler();
     // Typed events are mounted from a plugin, not in `setup`: plugins are initialised before the
@@ -31,7 +35,7 @@ pub fn run() {
         .plugin(tauri_plugin_single_instance::init(|app, _argv, _cwd| {
             services::tray::show_main(app);
         }))
-        .plugin(tauri_plugin_log::Builder::new().build())
+        .plugin(services::diagnostics::log_plugin())
         .plugin(
             tauri_plugin_global_shortcut::Builder::new()
                 .with_handler(services::hotkeys::on_shortcut)

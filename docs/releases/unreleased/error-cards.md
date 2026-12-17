@@ -1,0 +1,1 @@
+- When a page breaks, it now shows a short error card with a "Reload page" button instead of blanking the window, and a broken overlay widget hides itself while the others keep running.

@@ -14,6 +14,8 @@ Files live at `<game>/<kind>/<name>`:
 
 A `<name>.txt` with a matching `<name>.expected.json` is picked up by the tests automatically, so a new case needs no test code.
 
+`diagnostics/` is not per game: text with personal data and its scrubbed form, one `input<TAB>expected` case per line, shared by the domain and Rust tests.
+
 `logs/scenarios/*.txt` are input for `pnpm sim:log`: log messages without the timestamp prefix, `#` lines are comments.
 
 ## Prefixes

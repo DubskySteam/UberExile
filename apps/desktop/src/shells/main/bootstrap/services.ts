@@ -17,6 +17,7 @@ import { startOverlayLayoutSync } from '@/core/widgets/main';
 import { FEATURES } from '../registry';
 import { startUpdateCheck } from '../update/updater';
 import { loadAppInfo } from './app-info';
+import { startCrashReportSync } from './crash-reports';
 import type { BootService } from './registry';
 import { startWindowLockSync } from './window-lock';
 
@@ -30,6 +31,7 @@ export const MAIN_SERVICES: readonly BootService[] = [
   // Applies the theme setting and mirrors it to the overlay window.
   { id: 'theme', after: S, start: startThemeSync },
   { id: 'window-lock', after: S, start: () => startWindowLockSync() },
+  { id: 'crash-reports', after: S, start: () => startCrashReportSync() },
 
   // Synced stores the overlay mirrors; the host starts once they hold their first state.
   { id: 'overlay-layout', after: S, start: () => startOverlayLayoutSync(FEATURES) },

@@ -104,8 +104,16 @@ export const shellSettings = fragment(
     updateCheckOnStart: z.boolean(),
     /** Main window resizes from the corners only and keeps 16:9. */
     lockAspectRatio: z.boolean(),
+    /** Opt-in: send crash reports (scrubbed) to the developer. Off until the player turns it on. */
+    diagnostics: z.object({ crashReports: z.boolean() }),
   },
-  { theme: DEFAULT_THEME, font: DEFAULT_FONT, updateCheckOnStart: true, lockAspectRatio: true },
+  {
+    theme: DEFAULT_THEME,
+    font: DEFAULT_FONT,
+    updateCheckOnStart: true,
+    lockAspectRatio: true,
+    diagnostics: { crashReports: false },
+  },
 );
 
 export const APP_SETTINGS_FRAGMENTS = [gameSettings, overlaySettings, inputSettings, shellSettings];

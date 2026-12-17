@@ -1,6 +1,9 @@
 import assert from 'node:assert/strict';
+import { mkdirSync, mkdtempSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import { describe, it } from 'node:test';
-import { entryBytes, entryFiles } from './bundle.mjs';
+import { entryBytes, entryFiles, sourceMapLeaks } from './bundle.mjs';
 
 const manifest = {
   'overlay.html': { file: 'assets/overlay.js', imports: ['_react.js'], isEntry: true },
@@ -29,5 +32,30 @@ describe('entryFiles', () => {
 
   it('fails on an unknown entry', () => {
     assert.throws(() => entryFiles(manifest, 'nope.html'), /no entry/);
+  });
+});
+
+describe('sourceMapLeaks', () => {
+  const dist = () => {
+    const dir = mkdtempSync(join(tmpdir(), 'uberexile-dist-'));
+    mkdirSync(join(dir, 'assets'));
+    writeFileSync(join(dir, 'index.html'), '<script src="assets/main.js"></script>');
+    writeFileSync(join(dir, 'assets/main.js'), 'console.log(1);\n');
+    writeFileSync(join(dir, 'assets/main.css'), 'a{}\n');
+    return dir;
+  };
+
+  it('passes a build without source maps', () => {
+    assert.deepEqual(sourceMapLeaks(dist()), []);
+  });
+
+  it('finds a planted .map file and a sourceMappingURL comment', () => {
+    const dir = dist();
+    writeFileSync(join(dir, 'assets/main.js.map'), '{}');
+    writeFileSync(join(dir, 'assets/main.css'), 'a{}\n/*#sourceMappingURL=main.css.map */\n');
+    assert.deepEqual(sourceMapLeaks(dir), [
+      join('assets', 'main.css (sourceMappingURL)'),
+      join('assets', 'main.js.map'),
+    ]);
   });
 });

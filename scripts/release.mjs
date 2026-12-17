@@ -18,12 +18,16 @@
 // Notes show on the GitHub release and, as plain text, in Settings → Updates: keep "- " bullets.
 // Signing key: $TAURI_SIGNING_PRIVATE_KEY (content or path), else ~/.tauri/uberexile-updater.key.
 // Password: $TAURI_SIGNING_PRIVATE_KEY_PASSWORD, else asked (hidden) and checked before the build.
+// Crash report symbols: with $SENTRY_AUTH_TOKEN (an organization token, never a personal one) the
+// exe and PDB are uploaded to package.json#uberexile.sentryProject with the `sentry` CLI before
+// the GitHub release is created; without it the upload is skipped. The PDB never ships.
 import { execFileSync, spawnSync } from 'node:child_process';
 import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { homedir, tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
+import { sourceMapLeaks } from './lib/bundle.mjs';
 import { readProject } from './lib/project.mjs';
 import { askHidden } from './lib/prompt.mjs';
 import {
@@ -35,6 +39,8 @@ import {
   notesProblems,
   prepareProblem,
   releaseTargets,
+  SYMBOL_FILES,
+  symbolUpload,
 } from './lib/release.mjs';
 import { nextVersion, syncedVersion, updaterManifest, writeVersion } from './lib/versions.mjs';
 
@@ -190,9 +196,36 @@ async function release() {
   });
   log(`latest.json → ${manifest.platforms['windows-x86_64'].url}`);
 
+  const symbols = symbolUpload(project, process.env);
+  if (symbols.skip) log(`crash report symbols: not uploaded (${symbols.skip}).`);
+  else log(`crash report symbols: ${SYMBOL_FILES.join(', ')} → ${project.sentryProject}`);
+
   if (dry) {
     console.log(JSON.stringify(manifest, null, 2));
     return log('dry run: nothing built or uploaded.');
+  }
+
+  const dist = join(root, 'apps/desktop/dist');
+  if (!existsSync(dist)) fail('no apps/desktop/dist. Run without --skip-build.');
+  const leaks = sourceMapLeaks(dist);
+  if (leaks.length) fail(`source maps would ship with the app: ${leaks.join(', ')}`);
+  if (!symbols.skip) {
+    const missing = SYMBOL_FILES.filter((f) => !existsSync(join(tauri, f)));
+    if (missing.length) fail(`${missing.join(', ')} missing. Run without --skip-build.`);
+    // Through the shell, so an npm install of the CLI (a .cmd shim) works too. The arguments
+    // are fixed; the token only travels in the environment.
+    const up = spawnSync('sentry', symbols.args, {
+      cwd: tauri,
+      stdio: 'inherit',
+      shell: true,
+      env: { ...process.env, ...symbols.env },
+    });
+    if (up.error || up.status !== 0) {
+      const why = up.error ? up.error.message : `sentry exited with ${up.status}; output above`;
+      fail(
+        `uploading the crash report symbols failed (${why}). Is the sentry CLI on PATH? Fix it, then run again with --skip-build.`,
+      );
+    }
   }
 
   const manifestPath = join(nsis, 'latest.json');

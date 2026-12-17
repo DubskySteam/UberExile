@@ -10,6 +10,20 @@ import * as __TAURI_EVENT from "@tauri-apps/api/event";
 export const commands = {
 	appInfo: (options?: InvokeOptions) => __TAURI_INVOKE<AppInfo>("app_info", undefined, options),
 	/**
+	 *  Writes a webview error or warning to the app log, tagged with the calling window. The text
+	 *  must already be scrubbed of game text (character names); Rust removes user paths. Long
+	 *  messages are cut.
+	 */
+	diagnosticsLog: (level: WebviewLogLevel, message: string, options?: InvokeOptions) => __TAURI_INVOKE<void>("diagnostics_log", { level, message }, options),
+	diagnosticsSnapshot: (options?: InvokeOptions) => __TAURI_INVOKE<DiagnosticsSnapshot>("diagnostics_snapshot", undefined, options),
+	/**  Opens the folder with the app log in Explorer. */
+	diagnosticsOpenLogFolder: (options?: InvokeOptions) => __TAURI_INVOKE<null>("diagnostics_open_log_folder", undefined, options),
+	/**
+	 *  Turns crash reports on or off right away (Settings → Help). Returns whether they are on: a
+	 *  build without a crash-report address keeps them off.
+	 */
+	diagnosticsSetCrashReports: (enabled: boolean, options?: InvokeOptions) => __TAURI_INVOKE<boolean>("diagnostics_set_crash_reports", { enabled }, options),
+	/**
 	 *  Shows `activity` as the Discord Rich Presence of application `client_id`.
 	 *  Only queues it: the worker connects, keeps the latest request and rate-limits.
 	 *  Progress arrives as `DiscordRpcStatus` events.
@@ -131,6 +145,17 @@ export type ClientRect = {
 	height: number,
 };
 
+/**
+ *  What a bug report needs from this machine. Errors are read from the app log, so their user
+ *  paths are already removed; the webview still scrubs game text before using them.
+ */
+export type DiagnosticsSnapshot = {
+	/**  e.g. "Windows 11 24H2 (build 26200.7462)". */
+	os: string,
+	/**  The last error entries in the app log, oldest first. */
+	recentErrors: string[],
+};
+
 /**  Presence built in TS (`@uberexile/domain/presence`, `PresenceActivity`). `None` = line hidden. */
 export type DiscordActivity = {
 	details: string | null,
@@ -249,6 +274,12 @@ export type OverlayClickOutside = {
 export type OverlayVisibility = {
 	visible: boolean,
 };
+
+/**
+ *  Severity of a webview message. `Crash`: an uncaught error, or a page, widget or window that
+ *  broke; logged as an error with the target `webview::<window>::crash`.
+ */
+export type WebviewLogLevel = "warn" | "error" | "crash";
 
 /* Tauri Specta runtime */
 type EventEmit<T> = [T] extends [null] ? () => Promise<void> : (payload: T) => Promise<void>;
