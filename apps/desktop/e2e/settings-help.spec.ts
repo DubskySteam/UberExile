@@ -2,7 +2,9 @@
 import { join } from 'node:path';
 import { expect, test } from '@playwright/test';
 
-test('Settings → Help fits and copies the diagnostics', async ({ page }, info) => {
+test('Settings → Help fits, copies the diagnostics and switches crash reports', async ({
+  page,
+}, info) => {
   await page.goto('/?scenario=live&page=settings');
   const main = page.locator('main');
   await expect(main.locator('h1')).toHaveText('Settings');
@@ -21,6 +23,11 @@ test('Settings → Help fits and copies the diagnostics', async ({ page }, info)
     return doc.scrollHeight <= doc.clientHeight && doc.scrollWidth <= doc.clientWidth;
   });
   expect(fits, 'Settings → Help fits 1280×720').toBe(true);
+
+  const reports = main.getByRole('checkbox', { name: /Send anonymous crash reports/ });
+  await expect(reports).not.toBeChecked();
+  await reports.check();
+  await expect(reports).toBeChecked();
 
   await main.getByRole('button', { name: 'Copy diagnostics' }).click();
   await expect(main.getByRole('button', { name: 'Copied' })).toBeVisible();
