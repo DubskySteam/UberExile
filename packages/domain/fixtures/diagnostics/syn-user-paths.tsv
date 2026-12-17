@@ -1,0 +1,10 @@
+# Synthetic. One case per line: input<TAB>expected. Shared by the domain scrubber tests and the Rust log formatter tests.
+failed to read C:\Users\Alice\AppData\Local\app.uberexile.desktop\settings.json	failed to read C:\Users\<user>\AppData\Local\app.uberexile.desktop\settings.json
+open c:\users\bob.smith\Documents\My Games\Path of Exile\Client.txt	open c:\users\<user>\Documents\My Games\Path of Exile\Client.txt
+path C:/Users/Alice/AppData/Roaming/x.json	path C:/Users/<user>/AppData/Roaming/x.json
+json "C:\\Users\\Alice\\Desktop\\a.txt"	json "C:\\Users\\<user>\\Desktop\\a.txt"
+two D:\Users\Carol\a and C:\Users\Dave\b	two D:\Users\<user>\a and C:\Users\<user>\b
+no user here: C:\Program Files (x86)\Grinding Gear Games\Path of Exile\Client.txt	no user here: C:\Program Files (x86)\Grinding Gear Games\Path of Exile\Client.txt
+space in name C:\Users\John Smith\Desktop\x	space in name C:\Users\<user>\Desktop\x
+ends at the user folder C:\Users\Alice	ends at the user folder C:\Users\<user>
+list C:\Users\Alice, C:\Users\Bob; done	list C:\Users\<user>, C:\Users\<user>; done
