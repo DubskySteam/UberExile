@@ -21,8 +21,9 @@ describe('a real 0.6.0 settings file', () => {
       ...disk.app,
       version: 2,
       characterNames: { poe1: 'SellerChar1', poe2: 'SellerChar1' },
-      // Settings added since that release take their defaults.
+      // Settings added since that release take their defaults; crash reports stay off.
       font: 'segoe',
+      diagnostics: { crashReports: false },
     });
     expect(notices).toEqual([CHARACTER_NAMES_NOTICE]);
   });
@@ -46,8 +47,31 @@ describe('a real 0.9.2 settings file (version 1)', () => {
       version: 2,
       characterNames: { poe1: 'MyChar', poe2: 'MyChar' },
       font: 'segoe',
+      diagnostics: { crashReports: false },
     });
     expect(notices).toEqual([CHARACTER_NAMES_NOTICE]);
     expect(migrateStoredAppSettings(settings, {})).toEqual({ settings, notices: [] });
+  });
+});
+
+describe('crash reports setting', () => {
+  const disk = read('rec-settings-0.9.2.json');
+
+  it('is off for everyone updating, and a corrupt value falls back to off', () => {
+    expect(migrateAppSettings(disk.app, disk.features).diagnostics).toEqual({
+      crashReports: false,
+    });
+    const corrupt = { ...disk.app, diagnostics: { crashReports: 'yes' } };
+    expect(migrateAppSettings(corrupt, disk.features).diagnostics).toEqual({
+      crashReports: false,
+    });
+  });
+
+  it('keeps it on once the player turned it on', () => {
+    const on = {
+      ...migrateAppSettings(disk.app, disk.features),
+      diagnostics: { crashReports: true },
+    };
+    expect(migrateStoredAppSettings(on, {}).settings.diagnostics).toEqual({ crashReports: true });
   });
 });
