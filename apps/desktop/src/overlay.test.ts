@@ -7,6 +7,9 @@ vi.mock('react-dom/client', () => ({
 }));
 vi.mock('./shells/overlay/OverlayRoot', () => ({ OverlayRoot: () => null }));
 vi.mock('./styles.css', () => ({}));
+vi.mock('@/core/diagnostics', () => ({
+  startErrorForwarding: () => calls.push('errors'),
+}));
 vi.mock('@/core/sync', () => ({
   createTauriTransport: (target: string) => ({ target }),
   startSyncMirror: (t: { target: string }) => calls.push(`mirror:${t.target}`),
@@ -15,9 +18,9 @@ vi.mock('@/core/sync', () => ({
 afterEach(() => vi.unstubAllGlobals());
 
 describe('overlay entry', () => {
-  it('mirrors the main window stores before rendering', async () => {
+  it('forwards errors, then mirrors the main window stores, then renders', async () => {
     vi.stubGlobal('document', { getElementById: () => ({}) });
     await import('./overlay');
-    expect(calls).toEqual(['mirror:main', 'render']);
+    expect(calls).toEqual(['errors', 'mirror:main', 'render']);
   });
 });

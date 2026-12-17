@@ -9,6 +9,7 @@ const EXTS = ['.ts', '.tsx', '/index.ts', '/index.tsx'];
 
 /** Core groups the overlay window may load. Everything else in core/ is main-window only. */
 export const OVERLAY_SAFE_CORE = [
+  'diagnostics',
   'ipc',
   'net',
   'project',
