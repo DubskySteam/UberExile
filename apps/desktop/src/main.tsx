@@ -2,6 +2,7 @@ import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { startErrorForwarding } from '@/core/diagnostics';
 import { useSettings } from '@/core/settings';
+import { Button, EmptyState, ErrorBoundary } from '@/shared/ui';
 import { dismissBootSplash, setBootProgress } from './shells/main/bootstrap/boot-splash';
 import { runServices } from './shells/main/bootstrap/registry';
 import { MAIN_SERVICES } from './shells/main/bootstrap/services';
@@ -23,9 +24,28 @@ runServices(MAIN_SERVICES, (done, total) => setBootProgress(done / total))
   .finally(() => {
     root.render(
       <StrictMode>
-        <MainShell />
+        <ErrorBoundary fallback={(error) => <WindowError error={error} />}>
+          <MainShell />
+        </ErrorBoundary>
       </StrictMode>,
     );
     // Also after a failed boot, so the app (and its error states) always shows.
     dismissBootSplash();
   });
+
+/** Last resort when the shell itself breaks: the error is logged, and a reload starts over. */
+function WindowError({ error }: { error: Error }) {
+  return (
+    <div className="flex h-screen flex-col p-6">
+      <EmptyState title="UberExile hit an error">
+        <p>Reloading the window starts the app over. Your settings are kept.</p>
+        <p className="mt-2 font-mono text-xs break-all">{error.message}</p>
+        <div className="mt-4 flex justify-center">
+          <Button variant="primary" onClick={() => window.location.reload()}>
+            Reload window
+          </Button>
+        </div>
+      </EmptyState>
+    </div>
+  );
+}

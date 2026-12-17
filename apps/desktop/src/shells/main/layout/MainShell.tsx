@@ -10,6 +10,7 @@ import { NoticeCard } from '../notices/NoticeCard';
 import { findFeature } from '../registry';
 import { SettingsPage } from '../settings/SettingsPage';
 import { UpdatePrompt } from '../update/UpdatePrompt';
+import { PageBoundary } from './PageError';
 import { Sidebar } from './Sidebar';
 import { TitleBar } from './titlebar/TitleBar';
 
@@ -41,7 +42,10 @@ function FeaturePage({ id }: { id: string }) {
         </EmptyState>
       ) : Page ? (
         <div className="flex min-h-0 flex-1 flex-col">
-          <Page />
+          {/* The header stays when only the page body breaks. */}
+          <PageBoundary page={id}>
+            <Page />
+          </PageBoundary>
         </div>
       ) : (
         <EmptyState title="This feature has no page" />
@@ -57,6 +61,17 @@ function ActivePage() {
   return <FeaturePage id={page} />;
 }
 
+/** Whatever breaks on a page (its header, Settings) stays in the content area. */
+function GuardedPage() {
+  const page = useNav((s) => s.page);
+  const title = page === BUILTIN_PAGES.settings ? 'Settings' : (findFeature(page)?.title ?? page);
+  return (
+    <PageBoundary page={page} title={title}>
+      <ActivePage />
+    </PageBoundary>
+  );
+}
+
 export function MainShell() {
   return (
     <QueryClientProvider client={queryClient}>
@@ -67,7 +82,7 @@ export function MainShell() {
           {/* Pages fit without scrolling (page-fit rule); the scroll is a small-window fallback.
               min-w-0 keeps a wide page from pushing <main> past the window, where it would be cut. */}
           <main className="min-w-0 flex-1 overflow-y-auto p-6">
-            <ActivePage />
+            <GuardedPage />
           </main>
           {/* Corner cards: notices about this update, then the next update. Both can be up. */}
           <div className="pointer-events-none fixed right-5 bottom-5 z-50 flex w-80 flex-col gap-3 *:pointer-events-auto">
