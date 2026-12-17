@@ -4,6 +4,7 @@
 import type { MapHistory } from '@uberexile/domain/session';
 import { type HistoryEntry, parseTradeWhisper } from '@uberexile/domain/whisper-trade';
 import { MAP_RUNS_FILE, MAP_RUNS_KEY } from '@/features/dashboard/map-runs-store';
+import { discordPresenceOwner } from '@/features/discord-presence/settings';
 import { hotkeysSettingsOwner } from '@/features/hotkeys/settings';
 import { PINS_FILE, PINS_KEY } from '@/features/item-inspector/pins';
 import { inspectorSettingsOwner } from '@/features/item-inspector/settings';
@@ -64,6 +65,13 @@ export const showcaseFeatures = {
   }),
   ...stored(stashNamesOwner, {
     tabs: ['Currency', 'Maps', 'Scarabs', 'Essences', 'Uniques', 'Gems', 'Divination', 'Dump'],
+  }),
+  // The own build button on, with a made-up link.
+  ...stored(discordPresenceOwner, {
+    show: {
+      ...discordPresenceOwner.settings.defaults.show,
+      ownButton: { enabled: true, site: 'pobb', label: '', url: 'https://pobb.in/showcase' },
+    },
   }),
   ...stored(hotkeysSettingsOwner, {
     commands: [
