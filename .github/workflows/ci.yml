@@ -18,10 +18,11 @@ jobs:
     runs-on: ubuntu-latest
     outputs:
       rust: ${{ steps.rust.outputs.rust }}
+      app: ${{ steps.rust.outputs.app }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         if: github.event_name == 'pull_request'
-      - name: Did anything the Rust build reads change?
+      - name: Did anything the Rust build or the app reads change?
         id: rust
         env:
           EVENT: ${{ github.event_name }}
@@ -36,9 +37,18 @@ jobs:
             ^package\.json$
             ^packages/domain/src/game/profiles\.json$
             ^packages/domain/fixtures/diagnostics/syn-user-paths\.tsv$
+          # Files that can't change how the app builds or starts; anything else runs the startup
+          # smoke test. New folders count as app changes until they are added here.
+          NOT_APP_PATHS: |
+            ^docs/
+            ^apps/site/
+            \.md$
+            ^\.github/
+            ^LICENSE$
         run: |
           if [ "$EVENT" != pull_request ]; then
             echo "rust=true" >> "$GITHUB_OUTPUT"
+            echo "app=true" >> "$GITHUB_OUTPUT"
             exit 0
           fi
           # The checkout is the PR merged into its base; only the base commit is fetched on top.
@@ -51,6 +61,15 @@ jobs:
           else
             echo "rust=false" >> "$GITHUB_OUTPUT"
             echo "No Rust-related changes: the Rust job is skipped."
+          fi
+          printf '%s' "$NOT_APP_PATHS" | sed '/^$/d' > "$RUNNER_TEMP/not-app-paths"
+          # This workflow defines the smoke job itself, so a change to it runs the job.
+          if app=$(grep -vE -f "$RUNNER_TEMP/not-app-paths" <<< "$changed") ||
+            grep -qx '.github/workflows/ci.yml' <<< "$changed"; then
+            echo "app=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "app=false" >> "$GITHUB_OUTPUT"
+            echo "Only docs, site or GitHub settings changed: the startup smoke test is skipped."
           fi
 
   ts:
@@ -121,7 +140,10 @@ jobs:
 
   smoke:
     name: Startup smoke (Windows)
-    # Always runs: it builds the frontend too. Allowed to fail until it has proven stable.
+    needs: changes
+    # Runs for any change to what the app is built from (frontend included), and when the paths
+    # check itself failed. Allowed to fail until it has proven stable.
+    if: ${{ !cancelled() && (needs.changes.result != 'success' || needs.changes.outputs.app == 'true') }}
     continue-on-error: true
     runs-on: windows-latest
     timeout-minutes: 45
