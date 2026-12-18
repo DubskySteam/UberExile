@@ -1,1 +1,0 @@
-- The app log now records crashes and errors from both windows, keeps about 4 MB of history instead of a few minutes, and leaves out your Windows user name and character names.

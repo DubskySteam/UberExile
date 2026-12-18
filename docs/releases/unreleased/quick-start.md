@@ -1,1 +1,0 @@
-- A short quick start the first time you open UberExile: pick your game, find your Client.txt, choose a theme and a font, see the hotkeys, and decide on Discord Presence and crash reports. Skip it any time; everything is in Settings later, and updating players don't see it.

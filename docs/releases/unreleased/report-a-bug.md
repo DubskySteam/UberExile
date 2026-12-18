@@ -1,1 +1,0 @@
-- New Settings → Help: "Report a bug" opens a GitHub issue with your app version, Windows version, game and latest errors filled in (without your user or character names), "Copy diagnostics" copies the same for Discord, and "Open log folder" shows the app log. Error cards get a "Report a bug" button too.

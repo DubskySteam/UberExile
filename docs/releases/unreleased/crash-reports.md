@@ -1,1 +1,0 @@
-- Opt-in crash reports: turn on Settings → Help → Crash reports and a crash, or a page or overlay widget that breaks, sends a report so it can be fixed fast. Your Windows user name, PC name and character names are left out, and it stays off unless you turn it on. Everything that leaves your PC is listed in docs/legal/privacy.md.
