@@ -3,6 +3,7 @@
 import type { FeatureDefinition } from '@/core/feature';
 import { dashboard } from '@/features/dashboard';
 import { discordPresence } from '@/features/discord-presence';
+import { exportFeature } from '@/features/export';
 import { hotkeys } from '@/features/hotkeys';
 import { itemInspector } from '@/features/item-inspector';
 import { overlays } from '@/features/overlays';
@@ -21,6 +22,7 @@ export const FEATURES: readonly FeatureDefinition[] = [
   hotkeys,
   overlays,
   discordPresence,
+  exportFeature,
 ];
 
 export function findFeature(id: string): FeatureDefinition | undefined {
