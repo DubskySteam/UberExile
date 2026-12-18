@@ -65,7 +65,8 @@ export function activateMapRuns(
       let runs = h.runs;
       for (const m of changedMapRuns(prev, s)) {
         const { seed: _seed, ...run } = m;
-        runs = upsertRun(runs, { ...run, game, league });
+        const character = s.character ? { character: s.character } : {};
+        runs = upsertRun(runs, { ...run, game, league, ...character });
       }
       return { runs, spans: touchSpan(h.spans, game, league, now) };
     });

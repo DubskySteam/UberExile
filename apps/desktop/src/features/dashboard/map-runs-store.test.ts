@@ -113,6 +113,24 @@ describe('activateMapRuns', () => {
     stop();
   });
 
+  it('tags a run with the character at its start', async () => {
+    const a = setup(fakeDisk());
+    await flush();
+    const up: LogEvent = {
+      type: 'character.level-up',
+      character: 'Ann',
+      characterClass: 'Witch',
+      level: 90,
+    };
+    a.emit(up, MIN);
+    a.emit(gen, 2 * MIN);
+    a.emit({ type: 'area.entered', area: 'Strand' }, 2 * MIN);
+    a.emit({ ...up, level: 91 }, 3 * MIN);
+    a.emit({ type: 'area.entered', area: 'Hideout' }, 4 * MIN);
+    expect(runs()[0]?.character).toEqual({ name: 'Ann', characterClass: 'Witch', level: 90 });
+    a.stop();
+  });
+
   it('merges activity from before the load and does not save after a failed read', async () => {
     const disk = fakeDisk({ runs: [], spans: [] });
     let release: (v: unknown) => void = () => {};
