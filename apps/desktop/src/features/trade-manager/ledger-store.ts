@@ -1,8 +1,10 @@
 // Finished-trade ledger. Main window only; persisted in trade-history.json under `entries` (both
 // frozen).
+import type { GameId } from '@uberexile/domain';
 import {
   appendHistory,
   type HistoryEntry,
+  pruneTradeHistory,
   sanitizeHistory,
   type Trade,
   toHistoryEntry,
@@ -42,12 +44,22 @@ interface TradeSource {
   };
 }
 
-/** Loads the ledger, then records every trade that reaches `done`. Returns a disposer. */
-export function recordLedger(source: TradeSource, ledger: LedgerStore = tradeLedger): () => void {
+/**
+ * Loads the ledger, then records every trade that reaches `done`, tagged with the game, and drops
+ * trades past the age limit. Returns a disposer.
+ */
+export function recordLedger(
+  source: TradeSource,
+  ledger: LedgerStore = tradeLedger,
+  game?: () => GameId,
+): () => void {
   const stopLedger = ledger.start();
   const unsubscribe = source.useStore.subscribe((s, prev) => {
-    const entries = newlyDone(prev.trades, s.trades).map((t) => toHistoryEntry(t, t.updatedAt));
-    if (entries.length > 0) ledger.update((e) => appendHistory(e, entries));
+    const done = newlyDone(prev.trades, s.trades);
+    if (done.length === 0) return;
+    const entries = done.map((t) => toHistoryEntry(t, t.updatedAt, game?.()));
+    const now = Math.max(...entries.map((e) => e.finishedAt));
+    ledger.update((e) => appendHistory(pruneTradeHistory(e, now), entries));
   });
   return () => {
     unsubscribe();

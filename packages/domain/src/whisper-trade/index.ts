@@ -16,11 +16,14 @@ export {
 } from './history-filter';
 export {
   appendHistory,
+  entryLeague,
   type HistoryEntry,
   localDay,
   MAX_HISTORY,
   pricePaid,
+  pruneTradeHistory,
   sanitizeHistory,
+  TRADE_HISTORY_MAX_AGE_MS,
   toHistoryEntry,
 } from './ledger';
 export {
@@ -39,12 +42,19 @@ export {
 export { logEventToTradeInput } from './log-input';
 export { parseTradeWhisper } from './parse-whisper';
 export {
+  busiestDay,
   type CurrencyAmount,
   type DayTotals,
+  rangeDays,
+  rangeTotals,
   recentDays,
   startOfDay,
+  type TopTradesBy,
+  type TradeRange,
   type TradeTotals,
+  topTrades,
   totalsByDay,
   totalsSince,
+  tradesInRange,
 } from './stats';
 export type { Price, StashPosition, TradeRequest } from './types';

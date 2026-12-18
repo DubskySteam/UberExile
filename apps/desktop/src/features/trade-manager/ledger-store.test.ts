@@ -109,6 +109,21 @@ describe('trade ledger', () => {
     expect(ledger.useStore.getState()).toMatchObject({ loaded: false, value: [{ id: 'a' }] });
   });
 
+  it('tags trades with the game and drops trades past the age limit', async () => {
+    const DAY = 24 * 60 * 60 * 1000;
+    const old = { id: 'old', direction: 'incoming', player: 'X', request: REQUEST, finishedAt: 1 };
+    const disk = fakeDisk([old]);
+    const store = source();
+    ledger = createLedgerStore(disk.io);
+    const stop = recordLedger({ useStore: store }, ledger, () => 'poe2');
+    await tick();
+    store.setState({ trades: [trade('new', 'done', 400 * DAY)] });
+    stop();
+    expect(ledger.useStore.getState().value).toEqual([
+      expect.objectContaining({ id: 'new', game: 'poe2', finishedAt: 400 * DAY }),
+    ]);
+  });
+
   it('corrupt files load as empty history', async () => {
     const disk = fakeDisk({ nope: true });
     ledger = createLedgerStore(disk.io);

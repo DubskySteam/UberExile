@@ -67,7 +67,7 @@ export function activateTrades(
   pushSettings(deps.settings());
   offs.push(deps.subscribeSettings(pushSettings));
   offs.push(startTradeSender(tradeStore, { ...deps, ownName: () => deps.ownName(ctx.getGame()) }));
-  offs.push(recordLedger(tradeStore, ledger));
+  offs.push(recordLedger(tradeStore, ledger, ctx.getGame));
   // A closed trade drops its stash highlight.
   offs.push(
     tradeStore.useStore.subscribe((s) => {
