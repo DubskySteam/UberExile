@@ -18,15 +18,18 @@ const KEEP_FILES: usize = 3;
 /// Longest webview message we write; the rest is cut off.
 pub const MAX_WEBVIEW_MESSAGE: usize = 4_000;
 
-/// The log plugin: `UberExile.log` in the app's log folder (Info and up, capped and rotated, user
+/// The app log: `UberExile.log` in the app's log folder (Info and up, capped and rotated, user
 /// paths removed), plus the console in dev builds. Its logger is wrapped by the crash-report
 /// logger, and crash reports start right away if the player turned them on, so a crash early in
 /// the start is reported too.
+///
+/// Only the logger of tauri-plugin-log is used, never its plugin: the webviews log through our own
+/// `diagnostics_log` command. Registering a plugin from here would also hang the app at launch:
+/// Tauri holds its plugin list locked while it runs this setup.
 pub fn log_plugin<R: Runtime>() -> TauriPlugin<R> {
     tauri::plugin::Builder::new("uberexile-log")
         .setup(|app, _api| {
-            let (plugin, level, logger) = log_builder().split(app)?;
-            app.plugin(plugin)?;
+            let (_unused_plugin, level, logger) = log_builder().split(app)?;
             log::set_boxed_logger(Box::new(ReportingLogger::new(logger)))?;
             log::set_max_level(level);
             start_crash_reports(app);
