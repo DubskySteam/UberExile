@@ -1,3 +1,5 @@
+# The Rust version we build, lint and test with, locally and in CI. Pinned so a new Rust release
+# can't turn master red on its own; Dependabot proposes the bump (see CONTRIBUTING.md).
 [toolchain]
-channel = "stable"
+channel = "1.100.1"
 components = ["rustfmt", "clippy"]

@@ -38,7 +38,7 @@ You need:
 - Windows 10 or 11 (WebView2 is built in)
 - Node.js 26 or newer (see `.nvmrc`)
 - pnpm 10
-- Rust stable with the MSVC toolchain
+- Rust with the MSVC toolchain, through rustup: the repo's `rust-toolchain.toml` pins the version, and rustup installs it on the first build (or run `rustup toolchain install`)
 
 [Fork the repository](https://github.com/DubskySteam/uberexile/fork) on GitHub, clone your fork, then:
 
