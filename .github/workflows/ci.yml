@@ -13,6 +13,46 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  changes:
+    name: Changed paths
+    runs-on: ubuntu-latest
+    outputs:
+      rust: ${{ steps.rust.outputs.rust }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        if: github.event_name == 'pull_request'
+      - name: Did anything the Rust build reads change?
+        id: rust
+        env:
+          EVENT: ${{ github.event_name }}
+          BASE: ${{ github.event.pull_request.base.sha }}
+          # Everything the Rust build, lints and tests read. Add a path here when Rust starts
+          # reading a new file from outside src-tauri (grep for include_str! and include_bytes!).
+          RUST_PATHS: |
+            ^apps/desktop/src-tauri/
+            ^rust-toolchain\.toml$
+            ^\.github/workflows/ci\.yml$
+            ^apps/desktop/src/core/ipc/bindings\.ts$
+            ^package\.json$
+            ^packages/domain/src/game/profiles\.json$
+            ^packages/domain/fixtures/diagnostics/syn-user-paths\.tsv$
+        run: |
+          if [ "$EVENT" != pull_request ]; then
+            echo "rust=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          # The checkout is the PR merged into its base; only the base commit is fetched on top.
+          git fetch -q --depth=1 origin "$BASE"
+          printf '%s' "$RUST_PATHS" | sed '/^$/d' > "$RUNNER_TEMP/rust-paths"
+          changed=$(git diff --name-only "$BASE" HEAD)
+          if hits=$(grep -E -f "$RUNNER_TEMP/rust-paths" <<< "$changed"); then
+            echo "rust=true" >> "$GITHUB_OUTPUT"
+            printf 'Rust-related changes:\n%s\n' "$hits"
+          else
+            echo "rust=false" >> "$GITHUB_OUTPUT"
+            echo "No Rust-related changes: the Rust job is skipped."
+          fi
+
   ts:
     name: TypeScript
     runs-on: ubuntu-latest
@@ -52,6 +92,10 @@ jobs:
 
   rust:
     name: Rust (Windows)
+    needs: changes
+    # A job skipped by `if` still counts as passed for a required check. It runs when the paths
+    # check itself failed, so a broken check never lets Rust through unchecked.
+    if: ${{ !cancelled() && (needs.changes.result != 'success' || needs.changes.outputs.rust == 'true') }}
     runs-on: windows-latest
     defaults:
       run:

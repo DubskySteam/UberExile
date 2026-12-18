@@ -10,6 +10,8 @@ mod services;
 mod types;
 
 #[cfg(test)]
+mod ci_paths;
+#[cfg(test)]
 mod identity;
 
 use tauri::{Manager, WindowEvent};
