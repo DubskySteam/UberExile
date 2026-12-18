@@ -10,6 +10,11 @@ import * as __TAURI_EVENT from "@tauri-apps/api/event";
 export const commands = {
 	appInfo: (options?: InvokeOptions) => __TAURI_INVOKE<AppInfo>("app_info", undefined, options),
 	/**
+	 *  A window finished starting: the main window after its boot services (`failed`: the ids of
+	 *  those that failed), the overlay after its first render. Only a smoke run acts on it.
+	 */
+	appReady: (failed: string[], options?: InvokeOptions) => __TAURI_INVOKE<void>("app_ready", { failed }, options),
+	/**
 	 *  Writes a webview error or warning to the app log, tagged with the calling window. The text
 	 *  must already be scrubbed of game text (character names); Rust removes user paths. Long
 	 *  messages are cut.

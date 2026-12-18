@@ -17,6 +17,7 @@ pub mod log_tail;
 pub mod main_window;
 pub mod net_probe;
 pub mod overlay;
+pub mod smoke;
 pub mod tray;
 
 /// Window labels: must match `tauri.conf.json` and `capabilities/*.json`.

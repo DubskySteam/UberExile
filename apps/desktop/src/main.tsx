@@ -1,6 +1,7 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { reportCrash, startErrorForwarding } from '@/core/diagnostics';
+import { commands } from '@/core/ipc';
 import { useSettings } from '@/core/settings';
 import { Button, EmptyState, ErrorBoundary } from '@/shared/ui';
 import { dismissBootSplash, setBootProgress } from './shells/main/bootstrap/boot-splash';
@@ -15,13 +16,18 @@ import './styles.css';
 startErrorForwarding(() => Object.values(useSettings.getState().settings.characterNames));
 
 const root = createRoot(document.getElementById('root') as HTMLElement);
+let failed: string[] = [];
 
 runServices(MAIN_SERVICES, (done, total) => setBootProgress(done / total))
   .then((report) => {
+    failed = report.failed.map((f) => f.id);
     for (const f of report.failed) console.error(`boot: ${f.id} failed`, f.error);
     for (const s of report.skipped) console.warn(`boot: ${s.id} skipped (needs ${s.missing})`);
   })
-  .catch((e: unknown) => console.error('boot failed', e))
+  .catch((e: unknown) => {
+    failed = ['boot'];
+    console.error('boot failed', e);
+  })
   .finally(() => {
     root.render(
       <StrictMode>
@@ -35,6 +41,8 @@ runServices(MAIN_SERVICES, (done, total) => setBootProgress(done / total))
     );
     // Also after a failed boot, so the app (and its error states) always shows.
     dismissBootSplash();
+    // Only a startup smoke run acts on this.
+    commands.appReady(failed).catch((e: unknown) => console.error('app ready failed', e));
   });
 
 /** Last resort when the shell itself breaks: the error is logged, and a reload starts over. */

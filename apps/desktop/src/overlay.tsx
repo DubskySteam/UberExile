@@ -1,6 +1,7 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { reportCrash, startErrorForwarding } from '@/core/diagnostics';
+import { commands } from '@/core/ipc';
 import { createTauriTransport, startSyncMirror } from '@/core/sync';
 import { ErrorBoundary } from '@/shared/ui';
 import { OverlayRoot } from './shells/overlay/OverlayRoot';
@@ -26,3 +27,6 @@ createRoot(document.getElementById('root') as HTMLElement).render(
     </ErrorBoundary>
   </StrictMode>,
 );
+
+// Only a startup smoke run acts on this.
+commands.appReady([]).catch((e: unknown) => console.error('app ready failed', e));

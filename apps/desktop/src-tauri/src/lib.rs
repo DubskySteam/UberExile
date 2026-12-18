@@ -20,6 +20,11 @@ pub fn run() {
     // First thing. A panic lands in the log once the log plugin is set up inside `run`; one before
     // that (while the builder is assembled) only reaches the default hook.
     services::diagnostics::install_panic_hook();
+    let mut context = tauri::generate_context!();
+    if services::smoke::enabled() {
+        services::smoke::isolate(&mut context);
+        services::smoke::start_watchdog();
+    }
     let specta = ipc::builder();
     let invoke_handler = specta.invoke_handler();
     // Typed events are mounted from a plugin, not in `setup`: plugins are initialised before the
@@ -99,6 +104,6 @@ pub fn run() {
                 let _ = window.hide();
             }
         })
-        .run(tauri::generate_context!())
+        .run(context)
         .expect("error while running UberExile");
 }

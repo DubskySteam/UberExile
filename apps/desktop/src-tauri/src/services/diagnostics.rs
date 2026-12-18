@@ -100,6 +100,8 @@ pub fn install_panic_hook() {
         log::error!(target: "panic", "{}", panic_line(info));
         log::logger().flush();
         previous(info);
+        // Smoke runs fail on a panic on any thread, which a debug build would otherwise survive.
+        super::smoke::on_panic();
     }));
 }
 
@@ -137,6 +139,7 @@ pub fn log_webview(window: &str, level: WebviewLogLevel, message: &str) {
         WebviewLogLevel::Error => log::error!(target: &format!("webview::{window}"), "{message}"),
         WebviewLogLevel::Crash => {
             log::error!(target: &format!("webview::{window}::crash"), "{message}");
+            super::smoke::on_crash(window);
         }
     }
 }
