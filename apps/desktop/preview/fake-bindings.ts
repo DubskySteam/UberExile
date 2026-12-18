@@ -38,6 +38,7 @@ export const commands: typeof Real.commands = {
     version: __APP_VERSION__,
     debug: import.meta.env.DEV && scenarioName !== 'showcase',
   }),
+  appReady: async () => {},
   // The browser console already shows what the app would log.
   diagnosticsLog: async () => {},
   diagnosticsSnapshot: async () => ({

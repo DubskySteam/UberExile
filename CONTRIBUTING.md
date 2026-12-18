@@ -38,7 +38,7 @@ You need:
 - Windows 10 or 11 (WebView2 is built in)
 - Node.js 26 or newer (see `.nvmrc`)
 - pnpm 10
-- Rust stable with the MSVC toolchain
+- Rust with the MSVC toolchain, through rustup: the repo's `rust-toolchain.toml` pins the version, and rustup installs it on the first build (or run `rustup toolchain install`)
 
 [Fork the repository](https://github.com/DubskySteam/uberexile/fork) on GitHub, clone your fork, then:
 
@@ -89,6 +89,7 @@ Every change reaches `master` through a pull request from your fork. Nobody push
 2. **Branch in your fork** from an up-to-date `master`, named after the change: `git switch -c fix/142-whisper-parse master` (see [Branches](#branches)).
 3. **Write code and tests together.** Game logic belongs in `packages/domain`, tested with fixture pairs (`<name>.txt` + `<name>.expected.json`).
 4. **Run the checks:** `pnpm check`, plus `pnpm check:rust` if you touched Rust. CI runs the same.
+   - If you changed how the app starts (Rust setup, a boot service, either window's entry), also run `pnpm test:smoke`. It builds the app (`--release` for the build players get, as CI does) and starts it clean, with a broken settings file and with a missing Client.txt; each start has to boot and exit on its own. It uses its own data folder, not yours. CI runs it on every pull request.
    - After changing a Rust command or event, run `pnpm gen:bindings` and commit the regenerated `core/ipc/bindings.ts`. Never edit that file by hand.
 5. **Add a release note** for anything players will notice: one line in `docs/releases/unreleased/<short-name>.md`, written for players.
 6. **Commit per step** in the [commit format](#commit-messages). Every commit of your branch ends up on `master`, so history shows how a change was built: one commit per logical step (for example the parser and its tests, then the UI, then the release note), each building on its own and with a proper message. A one-line fix is one commit. Fold fixes into the commit they belong to (`git commit --fixup <commit>`, then `git rebase --autosquash master`) instead of adding "fix typo" commits.

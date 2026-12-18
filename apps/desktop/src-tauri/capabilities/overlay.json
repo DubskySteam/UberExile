@@ -3,5 +3,5 @@
   "identifier": "overlay",
   "description": "Overlay window: renders widgets only. State comes from the main window via events.",
   "windows": ["overlay"],
-  "permissions": ["core:default", "log:default"]
+  "permissions": ["core:default"]
 }

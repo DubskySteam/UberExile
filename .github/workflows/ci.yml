@@ -13,6 +13,46 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  changes:
+    name: Changed paths
+    runs-on: ubuntu-latest
+    outputs:
+      rust: ${{ steps.rust.outputs.rust }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        if: github.event_name == 'pull_request'
+      - name: Did anything the Rust build reads change?
+        id: rust
+        env:
+          EVENT: ${{ github.event_name }}
+          BASE: ${{ github.event.pull_request.base.sha }}
+          # Everything the Rust build, lints and tests read. Add a path here when Rust starts
+          # reading a new file from outside src-tauri (grep for include_str! and include_bytes!).
+          RUST_PATHS: |
+            ^apps/desktop/src-tauri/
+            ^rust-toolchain\.toml$
+            ^\.github/workflows/ci\.yml$
+            ^apps/desktop/src/core/ipc/bindings\.ts$
+            ^package\.json$
+            ^packages/domain/src/game/profiles\.json$
+            ^packages/domain/fixtures/diagnostics/syn-user-paths\.tsv$
+        run: |
+          if [ "$EVENT" != pull_request ]; then
+            echo "rust=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          # The checkout is the PR merged into its base; only the base commit is fetched on top.
+          git fetch -q --depth=1 origin "$BASE"
+          printf '%s' "$RUST_PATHS" | sed '/^$/d' > "$RUNNER_TEMP/rust-paths"
+          changed=$(git diff --name-only "$BASE" HEAD)
+          if hits=$(grep -E -f "$RUNNER_TEMP/rust-paths" <<< "$changed"); then
+            echo "rust=true" >> "$GITHUB_OUTPUT"
+            printf 'Rust-related changes:\n%s\n' "$hits"
+          else
+            echo "rust=false" >> "$GITHUB_OUTPUT"
+            echo "No Rust-related changes: the Rust job is skipped."
+          fi
+
   ts:
     name: TypeScript
     runs-on: ubuntu-latest
@@ -52,16 +92,23 @@ jobs:
 
   rust:
     name: Rust (Windows)
+    needs: changes
+    # A job skipped by `if` still counts as passed for a required check. It runs when the paths
+    # check itself failed, so a broken check never lets Rust through unchecked.
+    if: ${{ !cancelled() && (needs.changes.result != 'success' || needs.changes.outputs.rust == 'true') }}
     runs-on: windows-latest
     defaults:
       run:
         working-directory: apps/desktop/src-tauri
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: dtolnay/rust-toolchain@39008827e6b4319a349e9a42dfc90579dd25f1ca # stable
-        with:
-          toolchain: stable
-          components: rustfmt, clippy
+      # Installs the version and components pinned in rust-toolchain.toml.
+      - name: Rust toolchain
+        shell: bash
+        run: |
+          rustup toolchain install --no-self-update
+          rustc --version
+          cargo clippy --version
       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
         with:
           workspaces: apps/desktop/src-tauri
@@ -71,3 +118,47 @@ jobs:
       - run: cargo test -q
       - name: Bindings are up to date
         run: git diff --exit-code -- ../src/core/ipc/bindings.ts
+
+  smoke:
+    name: Startup smoke (Windows)
+    # Always runs: it builds the frontend too. Allowed to fail until it has proven stable.
+    continue-on-error: true
+    runs-on: windows-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - name: Rust toolchain
+        shell: bash
+        run: rustup toolchain install --no-self-update
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+        with:
+          workspaces: apps/desktop/src-tauri
+          # A release build: nothing to share with the Rust job's test build.
+          key: smoke
+      - run: pnpm install --frozen-lockfile
+      # The runner image lists Edge but not the WebView2 runtime; install it when it's missing.
+      - name: WebView2 runtime
+        shell: pwsh
+        run: |
+          $key = 'HKLM:\SOFTWARE\WOW6432Node\Microsoft\EdgeUpdate\Clients\{F3017226-FE2A-4295-8BDF-00C3A9A7E4C5}'
+          $version = (Get-ItemProperty -Path $key -ErrorAction SilentlyContinue).pv
+          if ($version) { Write-Host "WebView2 $version"; exit 0 }
+          Write-Host 'WebView2 missing, installing'
+          $setup = Join-Path $env:RUNNER_TEMP 'MicrosoftEdgeWebview2Setup.exe'
+          Invoke-WebRequest 'https://go.microsoft.com/fwlink/p/?LinkId=2124703' -OutFile $setup
+          Start-Process -FilePath $setup -ArgumentList '/silent', '/install' -Wait
+      # Builds the release app (what players run) and starts it clean, with a corrupt settings
+      # file and with a missing Client.txt, three times each; every start must boot and exit on
+      # its own. Start-up order bugs are races that a debug build rarely hits.
+      - run: node scripts/smoke.mjs --build --release --repeat 3
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: ${{ failure() }}
+        with:
+          name: smoke-logs
+          path: apps/desktop/test-results/smoke/
+          retention-days: 14

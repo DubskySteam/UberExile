@@ -11,6 +11,13 @@ vi.mock('@/core/diagnostics', () => ({
   startErrorForwarding: () => calls.push('errors'),
   reportCrash: () => {},
 }));
+vi.mock('@/core/ipc', () => ({
+  commands: {
+    appReady: async (failed: string[]) => {
+      calls.push(`ready:${failed.length}`);
+    },
+  },
+}));
 vi.mock('@/core/sync', () => ({
   createTauriTransport: (target: string) => ({ target }),
   startSyncMirror: (t: { target: string }) => calls.push(`mirror:${t.target}`),
@@ -19,9 +26,9 @@ vi.mock('@/core/sync', () => ({
 afterEach(() => vi.unstubAllGlobals());
 
 describe('overlay entry', () => {
-  it('forwards errors, then mirrors the main window stores, then renders', async () => {
+  it('forwards errors, mirrors the main window stores, renders, then reports ready', async () => {
     vi.stubGlobal('document', { getElementById: () => ({}) });
     await import('./overlay');
-    expect(calls).toEqual(['errors', 'mirror:main', 'render']);
+    expect(calls).toEqual(['errors', 'mirror:main', 'render', 'ready:0']);
   });
 });

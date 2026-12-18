@@ -5,6 +5,8 @@ description = "UberExile — Path of Exile toolbox"
 license = "GPL-3.0-or-later"
 repository = "https://github.com/DubskySteam/uberexile"
 edition = "2024"
+# The oldest Rust the code compiles with. We build and test with the version pinned in
+# rust-toolchain.toml at the repo root.
 rust-version = "1.94"
 publish = false
 

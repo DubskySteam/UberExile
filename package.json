@@ -34,6 +34,7 @@
     "typecheck": "pnpm -r typecheck",
     "test": "pnpm -r test && pnpm test:scripts",
     "test:pages": "pnpm -F @uberexile/desktop test:pages",
+    "test:smoke": "node scripts/smoke.mjs",
     "shots": "pnpm -F @uberexile/desktop shots",
     "test:scripts": "node --test --test-reporter=dot \"scripts/**/*.test.mjs\"",
     "check:rust": "cargo fmt --manifest-path apps/desktop/src-tauri/Cargo.toml --check && cargo clippy --manifest-path apps/desktop/src-tauri/Cargo.toml --all-targets -q -- -D warnings && cargo test --manifest-path apps/desktop/src-tauri/Cargo.toml -q",
