@@ -1,16 +1,18 @@
 # Commit prefixes follow the commit format in CONTRIBUTING.md ("build(deps): bump …").
+# Everything is checked once a month (on the 1st), so updates come as a few grouped pull requests
+# instead of a steady trickle that runs CI every week.
 version: 2
 updates:
   - package-ecosystem: npm
     directory: /
-    schedule: { interval: weekly }
+    schedule: { interval: monthly }
     commit-message: { prefix: build, include: scope }
     groups:
       minor-and-patch:
         update-types: [minor, patch]
   - package-ecosystem: cargo
     directory: /apps/desktop/src-tauri
-    schedule: { interval: weekly }
+    schedule: { interval: monthly }
     commit-message: { prefix: build, include: scope }
     groups:
       minor-and-patch:
