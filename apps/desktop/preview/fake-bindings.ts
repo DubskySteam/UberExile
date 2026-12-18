@@ -59,6 +59,11 @@ export const commands: typeof Real.commands = {
   discordClear: async () => {
     emitEvent('discordRpcStatus', { state: 'off', message: null });
   },
+  exportSaveImage: async (name) => {
+    note(`save export image ${name}.png`);
+    return `C:\\Users\\you\\Pictures\\UberExile\\${name}.png`;
+  },
+  exportRevealImage: async (path) => note(`show ${path} in Explorer`),
   gameWindowState: async () => scenario.gameWindow,
   gameSendChat: async (text) => note(`chat: ${text}`),
   gameCopyItem: async () => {

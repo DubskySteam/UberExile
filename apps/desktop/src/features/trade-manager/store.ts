@@ -2,6 +2,7 @@
 // Main window only: importing this registers the store.
 import type { GameId } from '@uberexile/domain';
 import { isOpenTrade, logEventToTradeInput } from '@uberexile/domain/whisper-trade';
+import { publishExportData } from '@/core/export/main';
 import type { FeatureContext } from '@/core/feature';
 import { isStaleHighlight } from '@/core/stash-highlight';
 import { stashHighlight } from '@/core/stash-highlight/main';
@@ -68,6 +69,7 @@ export function activateTrades(
   offs.push(deps.subscribeSettings(pushSettings));
   offs.push(startTradeSender(tradeStore, { ...deps, ownName: () => deps.ownName(ctx.getGame()) }));
   offs.push(recordLedger(tradeStore, ledger, ctx.getGame));
+  offs.push(publishExportData('trades', ledger));
   // A closed trade drops its stash highlight.
   offs.push(
     tradeStore.useStore.subscribe((s) => {

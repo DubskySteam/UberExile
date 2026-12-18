@@ -17,6 +17,8 @@ pub fn builder() -> Builder<tauri::Wry> {
             commands::diagnostics::diagnostics_set_crash_reports,
             commands::discord::discord_set_activity,
             commands::discord::discord_clear,
+            commands::export::export_save_image,
+            commands::export::export_reveal_image,
             commands::game::game_window_state,
             commands::game::game_send_chat,
             commands::game::game_copy_item,

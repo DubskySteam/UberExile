@@ -36,6 +36,14 @@ export const commands = {
 	discordSetActivity: (clientId: string, activity: DiscordActivity, options?: InvokeOptions) => __TAURI_INVOKE<null>("discord_set_activity", { clientId, activity }, options),
 	/**  Removes the presence and closes the connection to Discord. */
 	discordClear: (options?: InvokeOptions) => __TAURI_INVOKE<void>("discord_clear", undefined, options),
+	/**
+	 *  Saves an export image (PNG bytes) as `<Pictures>\UberExile\<name>.png`, adding `-2`, `-3`, ...
+	 *  when the name is taken. `name` is a slug of lower-case letters, digits and dashes. Returns
+	 *  the full path of the new file.
+	 */
+	exportSaveImage: (name: string, png: number[], options?: InvokeOptions) => __TAURI_INVOKE<string>("export_save_image", { name, png }, options),
+	/**  Shows a saved export image selected in Explorer. Only files in the export folder. */
+	exportRevealImage: (path: string, options?: InvokeOptions) => __TAURI_INVOKE<null>("export_reveal_image", { path }, options),
 	/**  Current game window snapshot (same shape as the `GameWindow` event). */
 	gameWindowState: (options?: InvokeOptions) => __TAURI_INVOKE<GameWindow>("game_window_state", undefined, options),
 	/**

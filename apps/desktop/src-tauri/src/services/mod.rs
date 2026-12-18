@@ -5,6 +5,7 @@ pub mod crash_reports;
 pub mod diagnostics;
 pub mod diagnostics_info;
 pub mod discord_rpc;
+pub mod export_image;
 pub mod game_process;
 pub mod game_window;
 pub mod held_keys;
