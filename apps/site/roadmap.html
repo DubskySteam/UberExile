@@ -191,6 +191,18 @@
           </article>
         </li>
 
+        <li class="stop" id="v0121" data-status="shipped" data-tools="">
+          <article class="card">
+            <div class="card-head">
+              <h2><span class="ver">0.12.1</span> Launch fix</h2>
+              <p class="meta"><span class="badge">Shipped</span> <span class="when"><time datetime="2026-12">Dec 2026</time></span></p>
+            </div>
+            <p class="summary">The app starts every time again.</p>
+            <ul class="points">
+              <li>No more closing right after launch, before the window appeared</li>
+            </ul>
+          </article>
+        </li>
         <li class="stop" id="v0120" data-status="shipped" data-tools="stash">
           <article class="card">
             <div class="card-head">
@@ -210,29 +222,60 @@
           </article>
         </li>
 
-        <li class="stop" id="v0110" data-status="shipped" data-tools="overlays trade inspector">
+        <li class="stop" id="v0111" data-status="shipped" data-tools="trade inspector hotkeys">
+          <article class="card">
+            <div class="card-head">
+              <h2><span class="ver">0.11.1</span> Trade fixes</h2>
+              <p class="meta"><span class="badge">Shipped</span> <span class="when"><time datetime="2026-12">Dec 2026</time></span></p>
+            </div>
+            <p class="summary">Japanese whispers, purchases that close on their own, and no more stuck Ctrl or Alt.</p>
+            <ul class="tools" aria-label="Tools">
+              <li data-tool="trade"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#trade" /></svg><span>Trade Manager</span></li>
+              <li data-tool="inspector"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#inspector" /></svg><span>Item Inspector</span></li>
+              <li data-tool="hotkeys"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#hotkeys" /></svg><span>Hotkeys</span></li>
+            </ul>
+            <ul class="points">
+              <li>Trade whispers from the Japanese trade site get a card too</li>
+              <li>A purchase closes once the trade goes through, and tracking purchases is now a setting, off by default</li>
+              <li>Price checks and chat hotkeys no longer leave Alt or Ctrl held, which kept the game&#x27;s item tooltip open</li>
+            </ul>
+          </article>
+        </li>
+        <li class="stop" id="v0110" data-status="shipped" data-tools="overlays trade">
           <article class="card">
             <div class="card-head">
               <h2><span class="ver">0.11</span> Fonts and widget settings</h2>
               <p class="meta"><span class="badge">Shipped</span> <span class="when"><time datetime="2026-12">Dec 2026</time></span></p>
             </div>
-            <p class="summary">A font for the whole app, every widget setting in one place, and trades that close on their own.</p>
+            <p class="summary">A font for the whole app and every widget setting in one place.</p>
             <ul class="tools" aria-label="Tools">
               <li data-tool="overlays"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#overlays" /></svg><span>Overlays</span></li>
               <li data-tool="trade"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#trade" /></svg><span>Trade Manager</span></li>
-              <li data-tool="inspector"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#inspector" /></svg><span>Item Inspector</span></li>
             </ul>
             <ul class="points">
               <li>Six fonts for the app and the overlay, each previewed before you apply it</li>
               <li>The Overlays page holds every widget&#x27;s settings, next to where it sits on screen</li>
               <li>The trade panel overlay shows all trades, only selling or only buying</li>
-              <li>Trade whispers from the Japanese trade site get a card too</li>
-              <li>A purchase closes once the trade goes through, and tracking purchases is now a setting, off by default</li>
-              <li>Price checks no longer leave Alt or Ctrl held, which kept the game&#x27;s item tooltip open</li>
             </ul>
           </article>
         </li>
 
+        <li class="stop" id="v0101" data-status="shipped" data-tools="inspector">
+          <article class="card">
+            <div class="card-head">
+              <h2><span class="ver">0.10.1</span> Rare search fix</h2>
+              <p class="meta"><span class="badge">Shipped</span> <span class="when"><time datetime="2026-12">Dec 2026</time></span></p>
+            </div>
+            <p class="summary">Path of Exile 2 rares with attack speed search the trade site again.</p>
+            <ul class="tools" aria-label="Tools">
+              <li data-tool="inspector"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#inspector" /></svg><span>Item Inspector</span></li>
+            </ul>
+            <ul class="points">
+              <li>Quivers and other rares with increased Attack Speed no longer fail with a 400 error</li>
+              <li>A refused search shows the trade site&#x27;s reason, not only the status code</li>
+            </ul>
+          </article>
+        </li>
         <li class="stop" id="v0100" data-status="shipped" data-tools="dashboard trade inspector overlays hotkeys">
           <article class="card">
             <div class="card-head">
@@ -255,7 +298,6 @@
               <li>The zone timer widget grows into your session numbers, laid out across or stacked</li>
               <li>Choose how many trades the overlay panel shows</li>
               <li>Holding a price-check hotkey no longer walks your character</li>
-              <li>Path of Exile 2 rares with attack speed search the trade site again, and a refused search says why</li>
             </ul>
           </article>
         </li>
