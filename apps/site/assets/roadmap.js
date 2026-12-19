@@ -65,6 +65,8 @@ if (root && timeline) {
     tab.dataset.status = stop.dataset.status;
     tab.setAttribute('aria-controls', stop.id);
     tab.classList.toggle('is-latest', 'current' in stop.dataset);
+    // Fix releases (x.y.z with z > 0) sit smaller on the spine than the versions they fix.
+    tab.classList.toggle('is-patch', /^\d+\.\d+\.[1-9]/.test(ver ?? ''));
     tab.addEventListener('click', () => pick(i));
     stop.setAttribute('role', 'tabpanel');
     stop.setAttribute('aria-labelledby', tab.id);

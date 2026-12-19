@@ -150,6 +150,27 @@
   font-size: 0.8rem;
 }
 
+/* Fix releases: a small node and quieter text, so the main versions carry the spine. */
+.r-stop.is-patch {
+  padding-block: 0.22rem;
+  font-size: 0.82rem;
+}
+
+.r-stop.is-patch .r-node {
+  width: 0.42rem;
+  height: 0.42rem;
+  border-width: 1.5px;
+}
+
+.r-stop.is-patch .r-ver {
+  color: var(--accent);
+  font-size: 0.85rem;
+}
+
+.r-stop.is-patch:not([aria-selected="true"]) .r-title {
+  color: var(--muted);
+}
+
 .r-stop:hover {
   background: #ffffff08;
 }
