@@ -3,14 +3,17 @@
 import type { GameId } from '@uberexile/domain';
 import {
   changedMapRuns,
+  dropRunLeagues,
   EMPTY_MAP_HISTORY,
   type MapHistory,
   pruneHistory,
+  runLeagues,
   type SessionState,
   sanitizeMapHistory,
   touchSpan,
   upsertRun,
 } from '@uberexile/domain/session';
+import type { LeagueDataSource } from '@/core/data/main';
 import type { FeatureContext } from '@/core/feature';
 import { createPersistedStore, type PersistedStore, type PersistIo } from '@/core/storage';
 
@@ -65,7 +68,8 @@ export function activateMapRuns(
       let runs = h.runs;
       for (const m of changedMapRuns(prev, s)) {
         const { seed: _seed, ...run } = m;
-        runs = upsertRun(runs, { ...run, game, league });
+        const character = s.character ? { character: s.character } : {};
+        runs = upsertRun(runs, { ...run, game, league, ...character });
       }
       return { runs, spans: touchSpan(h.spans, game, league, now) };
     });
@@ -73,5 +77,16 @@ export function activateMapRuns(
   return () => {
     unsubscribe();
     stopStore();
+  };
+}
+
+/** The map history as league data for Settings → Data (list and delete per league). */
+export function mapRunsLeagueData(store: MapRunsStore): LeagueDataSource {
+  const history = () => store.useStore.getState().value;
+  return {
+    kind: 'runs',
+    leagues: (game) => runLeagues(history(), game),
+    total: () => history().runs.length,
+    drop: (game, leagues) => store.update((prev) => dropRunLeagues(prev, game, leagues)),
   };
 }

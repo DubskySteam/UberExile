@@ -20,6 +20,7 @@ describe('settingsCategories', () => {
       'dashboard',
       'trade-manager',
       'updates',
+      'data',
       'help',
     ]);
   });
@@ -40,6 +41,7 @@ describe('settingsCategories', () => {
       'game-log',
       'network',
       'updates',
+      'data',
       'help',
     ]);
   });

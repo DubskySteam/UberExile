@@ -1,0 +1,1 @@
+- New Export page: turn your trade history, a session, your map runs, a whole league or your hotkeys into an image. Copy it straight into Discord or save it as a PNG in Pictures\UberExile, in three sizes and any of the app's themes. Other players' names stay hidden unless you show them.

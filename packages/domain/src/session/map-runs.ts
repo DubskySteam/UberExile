@@ -1,7 +1,7 @@
 // Persisted map-run history and play-session spans. Pure; the app stores the result in
 // `map-history.json`.
 import { GAME_IDS, type GameId } from '../game';
-import type { MapRun, SessionState } from './session';
+import type { MapRun, SessionCharacter, SessionState } from './session';
 
 export interface MapHistoryRun {
   game: GameId;
@@ -15,6 +15,8 @@ export interface MapHistoryRun {
   activeMs: number;
   /** Own deaths inside the run; absent in runs stored before deaths were counted. */
   deaths?: number;
+  /** The character at run start; absent in runs stored before it was recorded. */
+  character?: SessionCharacter;
 }
 
 /** Clock time of one play session: first → last log event (maps/hour uses this, not 24 h/day). */
@@ -45,12 +47,17 @@ export const SPAN_GAP_MS = 30 * 60 * 1000;
 
 export const EMPTY_MAP_HISTORY: MapHistory = { runs: [], spans: [] };
 
-/** Insert or update by game + startedAt; an existing run keeps its league (tagged at run start). */
+/**
+ * Insert or update by game + startedAt; an existing run keeps its league and character (both
+ * tagged at run start).
+ */
 export function upsertRun(runs: readonly MapHistoryRun[], run: MapHistoryRun): MapHistoryRun[] {
   const i = runs.findIndex((r) => r.game === run.game && r.startedAt === run.startedAt);
   if (i < 0) return [...runs, run].sort((a, b) => a.startedAt - b.startedAt);
   const out = runs.slice();
-  out[i] = { ...run, league: (runs[i] as MapHistoryRun).league };
+  const old = runs[i] as MapHistoryRun;
+  const character = old.character ?? run.character;
+  out[i] = { ...run, league: old.league, ...(character ? { character } : {}) };
   return out;
 }
 
@@ -138,6 +145,13 @@ export function mapStats(h: MapHistory, from: number, to: number, filter: Histor
 const isGame = (v: unknown): v is GameId => GAME_IDS.includes(v as GameId);
 const isNum = (v: unknown): v is number => typeof v === 'number' && Number.isFinite(v);
 const numOrNull = (v: unknown) => v === null || isNum(v);
+const isCharacter = (v: unknown): v is SessionCharacter =>
+  typeof v === 'object' &&
+  v !== null &&
+  typeof (v as SessionCharacter).name === 'string' &&
+  ((v as SessionCharacter).characterClass === null ||
+    typeof (v as SessionCharacter).characterClass === 'string') &&
+  numOrNull((v as SessionCharacter).level);
 
 /** Disk value → valid history; malformed entries are dropped. */
 export function sanitizeMapHistory(raw: unknown): MapHistory {
@@ -155,7 +169,8 @@ export function sanitizeMapHistory(raw: unknown): MapHistory {
         numOrNull(r.areaLevel) &&
         isNum(r.startedAt) &&
         isNum(r.activeMs) &&
-        (r.deaths === undefined || isNum(r.deaths)),
+        (r.deaths === undefined || isNum(r.deaths)) &&
+        (r.character === undefined || isCharacter(r.character)),
     ),
     spans: (Array.isArray(spans) ? spans : []).filter(
       (s): s is PlaySpan =>

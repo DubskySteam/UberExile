@@ -42,6 +42,12 @@
       <circle cx="12" cy="12" r="1.8" fill="currentColor" />
       <path d="M8.5 8.5a5 5 0 0 0 0 7M15.5 8.5a5 5 0 0 1 0 7M5.6 5.6a9 9 0 0 0 0 12.8M18.4 5.6a9 9 0 0 1 0 12.8" />
     </symbol>
+    <symbol id="export" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="2.5" y="4" width="13" height="12" rx="1.5" />
+      <circle cx="7" cy="8.5" r="1.4" />
+      <path d="m3 14.5 4-3.5 3 2.5 2.5-2 3 2.5" />
+      <path d="M19.5 9v11M16.5 17l3 3 3-3" />
+    </symbol>
     <symbol id="lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
       <rect x="5" y="11" width="14" height="10" rx="2" />
       <path d="M8 11V8a4 4 0 0 1 8 0v3" />

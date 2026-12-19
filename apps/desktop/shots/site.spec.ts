@@ -40,6 +40,12 @@ const SHOTS: Shot[] = [
   { page: 'dashboard', file: 'dashboard' },
   { page: 'discord-presence', file: 'presence' },
   {
+    page: 'export',
+    file: 'export',
+    // The tall size fills the preview, so the image reads at the site's size.
+    prepare: (page) => page.getByRole('button', { name: 'Tall', exact: true }).click(),
+  },
+  {
     page: 'hotkeys',
     file: 'hotkeys',
     prepare: (page) =>

@@ -1,3 +1,4 @@
+import { type GameId, isGameId } from '../game';
 import type { Trade, TradeDirection } from './lifecycle';
 import type { Price, TradeRequest } from './types';
 
@@ -10,13 +11,35 @@ export interface HistoryEntry {
   request: TradeRequest;
   /** Epoch ms when the trade was accepted. */
   finishedAt: number;
+  /** Game the trade happened in; absent in entries stored before it was recorded. */
+  game?: GameId;
 }
 
-export const MAX_HISTORY = 500;
+/** Hard cap against a runaway file; the age limit below normally keeps the list far shorter. */
+export const MAX_HISTORY = 20_000;
+/** Trades older than this are dropped (same as map runs), so the last league stays available. */
+export const TRADE_HISTORY_MAX_AGE_MS = 365 * 24 * 60 * 60 * 1000;
 
-export function toHistoryEntry(trade: Trade, finishedAt: number): HistoryEntry {
+export function toHistoryEntry(trade: Trade, finishedAt: number, game?: GameId): HistoryEntry {
   const { id, direction, player, request } = trade;
-  return { id, direction, player, request, finishedAt };
+  return game
+    ? { id, direction, player, request, finishedAt, game }
+    : { id, direction, player, request, finishedAt };
+}
+
+/** The league the trade was listed in (from the whisper). */
+export const entryLeague = (e: HistoryEntry): string => e.request.league;
+
+/** Drops entries finished more than `maxAgeMs` before `now`. Returns the same list when none go. */
+export function pruneTradeHistory(
+  history: readonly HistoryEntry[],
+  now: number,
+  maxAgeMs = TRADE_HISTORY_MAX_AGE_MS,
+): readonly HistoryEntry[] {
+  const cutoff = now - maxAgeMs;
+  return history.some((e) => e.finishedAt < cutoff)
+    ? history.filter((e) => e.finishedAt >= cutoff)
+    : history;
 }
 
 /** Adds entries newest first, skipping ids already present, capped at `max`. */
@@ -58,6 +81,7 @@ export function sanitizeHistory(raw: unknown): HistoryEntry[] {
       (e.direction === 'incoming' || e.direction === 'outgoing') &&
       typeof e.player === 'string' &&
       typeof e.finishedAt === 'number' &&
+      (e.game === undefined || isGameId(e.game)) &&
       typeof e.request === 'object' &&
       e.request !== null &&
       (e.request.kind === 'item' || e.request.kind === 'bulk'),

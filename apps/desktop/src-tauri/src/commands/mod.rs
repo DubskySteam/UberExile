@@ -3,8 +3,10 @@
 //! and is registered in `ipc.rs`.
 
 pub mod app;
+pub mod data;
 pub mod diagnostics;
 pub mod discord;
+pub mod export;
 pub mod game;
 pub mod hotkeys;
 pub mod log;

@@ -142,6 +142,7 @@ function mapHistory(now: number): MapHistory {
         areaLevel,
         startedAt: evening + i * 9 * MIN,
         activeMs: (5 + ((d * 7 + i * 3) % 5)) * MIN,
+        character: { name: 'Exile', characterClass: 'Witch', level: 93 },
       });
     }
     if (count > 0)
