@@ -14,6 +14,7 @@ export {
   type HistoryQuery,
   type HistorySide,
 } from './history-filter';
+export { dropTradeLeagues, tradeLeagues } from './league-data';
 export {
   appendHistory,
   entryLeague,

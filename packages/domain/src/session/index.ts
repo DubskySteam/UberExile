@@ -1,6 +1,13 @@
 // Play-session tracking from Client.txt events.
 export { type AreaKind, areaKind } from './areas';
 export {
+  dropRunLeagues,
+  keptLeagues,
+  type LeagueCount,
+  mergeLeagueCounts,
+  runLeagues,
+} from './league-data';
+export {
   bestDay,
   type CharacterRuns,
   charactersInRuns,
