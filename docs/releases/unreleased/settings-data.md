@@ -1,1 +1,0 @@
-- New Settings → Data: see how much space UberExile takes (trade history, map runs, settings, the app log, the browser cache and exported images), open each folder, and delete map runs and trades from older leagues. Your current and last league stay.
