@@ -1,5 +1,6 @@
 // Settings categories: built-in groups + one per feature with a SettingsPanel.
 import {
+  Database,
   Download,
   LifeBuoy,
   type LucideIcon,
@@ -26,7 +27,7 @@ const builtin = (id: BuiltinSection, label: string, icon: LucideIcon): SettingsC
   icon,
 });
 
-/** General, Game & log, Network, then features in registry order, Updates and Help last. */
+/** General, Game & log, Network, then features in registry order, Updates, Data and Help last. */
 export function settingsCategories(features: readonly FeatureLike[]): SettingsCategory[] {
   const featureCategories: SettingsCategory[] = features.flatMap(
     ({ id, title, icon, SettingsPanel }) =>
@@ -40,6 +41,7 @@ export function settingsCategories(features: readonly FeatureLike[]): SettingsCa
     builtin(SETTINGS_SECTIONS.network, 'Network', Network),
     ...featureCategories,
     builtin(SETTINGS_SECTIONS.updates, 'Updates', Download),
+    builtin(SETTINGS_SECTIONS.data, 'Data', Database),
     builtin(SETTINGS_SECTIONS.help, 'Help', LifeBuoy),
   ];
 }

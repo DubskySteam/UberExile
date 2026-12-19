@@ -1,7 +1,13 @@
 import { type HistoryEntry, parseTradeWhisper, type Trade } from '@uberexile/domain/whisper-trade';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { create } from 'zustand';
-import { createLedgerStore, type LedgerStore, newlyDone, recordLedger } from './ledger-store';
+import {
+  createLedgerStore,
+  type LedgerStore,
+  ledgerLeagueData,
+  newlyDone,
+  recordLedger,
+} from './ledger-store';
 
 const REQUEST = parseTradeWhisper(
   'Hi, I would like to buy your Goldrim Leather Cap listed for 2 chaos in Standard',
@@ -131,5 +137,29 @@ describe('trade ledger', () => {
     await tick();
     stop();
     expect(ledger.useStore.getState()).toEqual({ value: [], loaded: true });
+  });
+
+  it('deleting a league from Settings → Data is saved', async () => {
+    vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
+    const entry = (id: string, league: string) => ({
+      id,
+      direction: 'incoming',
+      player: 'SynBuyer',
+      request: { ...REQUEST, league },
+      finishedAt: 10,
+      outcome: 'completed',
+      game: 'poe1',
+    });
+    const disk = fakeDisk([entry('a', 'Old'), entry('b', 'Now')]);
+    ledger = createLedgerStore(disk.io);
+    const stop = ledger.start();
+    await vi.runAllTimersAsync();
+    const data = ledgerLeagueData(ledger);
+    expect(data.leagues('poe1').map((l) => l.league)).toEqual(['Old', 'Now']);
+    data.drop('poe1', ['Old']);
+    await vi.runAllTimersAsync();
+    stop();
+    expect((disk.saved as HistoryEntry[]).map((e) => e.id)).toEqual(['b']);
+    expect(data.total()).toBe(1);
   });
 });

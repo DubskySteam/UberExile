@@ -8,6 +8,7 @@ import { FEATURES } from '../registry';
 import { UpdateCard } from '../update/UpdateCard';
 import { updateBadge, useUpdater } from '../update/updater';
 import { activeCategory, type BuiltinSection, settingsCategories } from './categories';
+import { DataSection } from './DataSection';
 import { GameLogSection } from './GameLogSection';
 import { GeneralSection } from './GeneralSection';
 import { HelpSection } from './HelpSection';
@@ -28,6 +29,7 @@ const BUILTIN: Record<BuiltinSection, () => ReactNode> = {
   [SETTINGS_SECTIONS.gameLog]: () => <GameLogSection />,
   [SETTINGS_SECTIONS.network]: () => <NetworkSection />,
   [SETTINGS_SECTIONS.updates]: () => <UpdatesSection />,
+  [SETTINGS_SECTIONS.data]: () => <DataSection />,
   [SETTINGS_SECTIONS.help]: () => <HelpSection />,
 };
 

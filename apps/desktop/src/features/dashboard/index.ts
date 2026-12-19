@@ -1,9 +1,10 @@
 import { Gauge } from 'lucide-react';
+import { registerLeagueData } from '@/core/data/main';
 import { publishExportData } from '@/core/export/main';
 import type { FeatureDefinition } from '@/core/feature';
 import { appDeps, widgetDeps } from './deps';
 import { ID } from './id';
-import { activateMapRuns, mapRuns } from './map-runs-store';
+import { activateMapRuns, mapRuns, mapRunsLeagueData } from './map-runs-store';
 import { overlay } from './overlay';
 import { type DashboardSettings, dashboardSettings } from './settings';
 import { DashboardPage } from './ui/Page';
@@ -29,10 +30,12 @@ export const dashboard: FeatureDefinition<DashboardSettings> = {
     const stopRuns = activateMapRuns(ctx, appDeps);
     const stopWidget = activateWidgetSync(ctx, widgetDeps);
     const stopExport = publishExportData('mapHistory', mapRuns);
+    const stopLeagueData = registerLeagueData(mapRunsLeagueData(mapRuns));
     return () => {
       stopRuns();
       stopWidget();
       stopExport();
+      stopLeagueData();
     };
   },
 };
