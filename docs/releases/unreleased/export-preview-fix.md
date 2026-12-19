@@ -1,0 +1,1 @@
+- Fixed the Export page in the installed app: the preview stayed empty, and Copy image and Save PNG failed with "The source image cannot be decoded".
