@@ -59,6 +59,23 @@ export const commands: typeof Real.commands = {
   discordClear: async () => {
     emitEvent('discordRpcStatus', { state: 'off', message: null });
   },
+  dataStorageUsage: async () => [
+    ...(
+      [
+        ['inspector-pins.json', 2_400],
+        ['last-character.json', 164],
+        ['leagues-cache.json', 1_247],
+        ['map-history.json', 186_000],
+        ['notices.json', 2],
+        ['settings.json', 5_236],
+        ['trade-history.json', 412_000],
+      ] as const
+    ).map(([name, bytes]) => ({ location: 'appData' as const, name, bytes, files: 1 })),
+    { location: 'logs', name: '', bytes: 2_150_000, files: 3 },
+    { location: 'webView', name: '', bytes: 61_400_000, files: 912 },
+    { location: 'exports', name: '', bytes: 460_000, files: 3 },
+  ],
+  dataOpenFolder: async (location) => note(`open the ${location} folder`),
   exportSaveImage: async (name) => {
     note(`save export image ${name}.png`);
     return `C:\\Users\\you\\Pictures\\UberExile\\${name}.png`;

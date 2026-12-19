@@ -28,6 +28,10 @@ export const commands = {
 	 *  build without a crash-report address keeps them off.
 	 */
 	diagnosticsSetCrashReports: (enabled: boolean, options?: InvokeOptions) => __TAURI_INVOKE<boolean>("diagnostics_set_crash_reports", { enabled }, options),
+	/**  Size of every data file and of the log, webview and export folders (Settings → Data). */
+	dataStorageUsage: (options?: InvokeOptions) => __TAURI_INVOKE<StorageEntry[]>("data_storage_usage", undefined, options),
+	/**  Opens one of the app's folders in Explorer, creating it if it doesn't exist yet. */
+	dataOpenFolder: (location: StorageLocation, options?: InvokeOptions) => __TAURI_INVOKE<null>("data_open_folder", { location }, options),
 	/**
 	 *  Shows `activity` as the Discord Rich Presence of application `client_id`.
 	 *  Only queues it: the worker connects, keeps the latest request and rate-limits.
@@ -287,6 +291,27 @@ export type OverlayClickOutside = {
 export type OverlayVisibility = {
 	visible: boolean,
 };
+
+/**  One file of `AppData`, or a whole other folder (`name` empty). */
+export type StorageEntry = {
+	location: StorageLocation,
+	/**  File name inside `AppData` (`trade-history.json`); empty for a whole folder. */
+	name: string,
+	/**  f64: TS has no u64, and a folder never gets near 2^53 bytes. */
+	bytes: number | null,
+	files: number,
+};
+
+/**  The app's folders, by what they hold. */
+export type StorageLocation = 
+/**  Settings and the data files (`%APPDATA%\<identifier>`). */
+"appData" | 
+/**  The app log and its rotated copies. */
+"logs" | 
+/**  WebView2's own folder: cache, local storage (`%LOCALAPPDATA%\<identifier>\EBWebView`). */
+"webView" | 
+/**  Saved export images (`<Pictures>\UberExile`). */
+"exports";
 
 /**
  *  Severity of a webview message. `Crash`: an uncaught error, or a page, widget or window that

@@ -3,6 +3,7 @@
 //! and is registered in `ipc.rs`.
 
 pub mod app;
+pub mod data;
 pub mod diagnostics;
 pub mod discord;
 pub mod export;

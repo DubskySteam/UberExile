@@ -15,6 +15,8 @@ pub fn builder() -> Builder<tauri::Wry> {
             commands::diagnostics::diagnostics_snapshot,
             commands::diagnostics::diagnostics_open_log_folder,
             commands::diagnostics::diagnostics_set_crash_reports,
+            commands::data::data_storage_usage,
+            commands::data::data_open_folder,
             commands::discord::discord_set_activity,
             commands::discord::discord_clear,
             commands::export::export_save_image,
