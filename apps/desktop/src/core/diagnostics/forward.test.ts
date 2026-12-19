@@ -60,6 +60,19 @@ group('forwardErrors', () => {
     expect(t.sent).toEqual([['crash', 'uncaught: boom (app.js:3:7)']]);
   });
 
+  it('logs what the content security policy blocked', () => {
+    const t = setup();
+    const event = Object.assign(new Event('securitypolicyviolation'), {
+      effectiveDirective: 'img-src',
+      blockedURI: 'blob',
+    });
+    t.target.dispatchEvent(event);
+    expect(t.sent).toEqual([['error', 'blocked by the content security policy (img-src): blob']]);
+    t.dispose();
+    t.target.dispatchEvent(event);
+    expect(t.sent).toHaveLength(1);
+  });
+
   it('forwards console.error and console.warn and still prints them', () => {
     const t = setup();
     t.console.error('hotkey action failed:', { id: 'price' });

@@ -28,8 +28,8 @@ export interface ErrorForwarder {
 }
 
 /**
- * Sends uncaught errors and unhandled promise rejections (as crashes) and `console.error` /
- * `console.warn` to the app log, with personal data removed.
+ * Sends uncaught errors and unhandled promise rejections (as crashes), `console.error` /
+ * `console.warn` and content security policy blocks to the app log, with personal data removed.
  */
 export function forwardErrors(deps: ForwardDeps): ErrorForwarder {
   const now = deps.now ?? Date.now;
@@ -67,8 +67,18 @@ export function forwardErrors(deps: ForwardDeps): ErrorForwarder {
   const onRejection = (event: Event) => {
     forward('crash', `unhandled rejection: ${describe((event as PromiseRejectionEvent).reason)}`);
   };
+  // The browser only prints these to the devtools console, so a blocked image or request in the
+  // installed app would otherwise leave no trace.
+  const onBlocked = (event: Event) => {
+    const e = event as SecurityPolicyViolationEvent;
+    forward(
+      'error',
+      `blocked by the content security policy (${e.effectiveDirective}): ${e.blockedURI}`,
+    );
+  };
   deps.target.addEventListener('error', onError);
   deps.target.addEventListener('unhandledrejection', onRejection);
+  deps.target.addEventListener('securitypolicyviolation', onBlocked);
 
   const { error, warn } = deps.console;
   deps.console.error = (...args: unknown[]) => {
@@ -88,6 +98,7 @@ export function forwardErrors(deps: ForwardDeps): ErrorForwarder {
     stop() {
       deps.target.removeEventListener('error', onError);
       deps.target.removeEventListener('unhandledrejection', onRejection);
+      deps.target.removeEventListener('securitypolicyviolation', onBlocked);
       deps.console.error = error;
       deps.console.warn = warn;
     },
