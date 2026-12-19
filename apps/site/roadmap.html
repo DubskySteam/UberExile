@@ -54,20 +54,24 @@
 
       <div class="roadmap" data-roadmap>
         <ol class="timeline" data-timeline>
-        <li class="stop" id="v0140" data-status="planned" data-tools="">
+        <li class="stop" id="v0150" data-status="planned" data-tools="export trade dashboard">
           <article class="card">
             <div class="card-head">
-              <h2><span class="ver">0.14</span> Reliability</h2>
+              <h2><span class="ver">0.15</span> Share your stats</h2>
               <p class="meta"><span class="badge">Planned</span> <span class="when">Next</span></p>
             </div>
-            <p class="summary">A smoother first start, and when something breaks, it breaks small, leaves a trace and is easy to report.</p>
+            <p class="summary">Turn your trades, maps and league into an image for Discord, and see what UberExile keeps on your PC.</p>
+            <ul class="tools" aria-label="Tools">
+              <li data-tool="export"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#export" /></svg><span>Export</span></li>
+              <li data-tool="trade"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#trade" /></svg><span>Trade Manager</span></li>
+              <li data-tool="dashboard"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#dashboard" /></svg><span>Dashboard</span></li>
+            </ul>
             <ul class="points">
-              <li>A page or overlay widget that hits an error shows a card instead of taking the window down</li>
-              <li>Errors and crashes go to a log file on your PC, without your user or character names</li>
-              <li>Settings → Help: report a bug with the details filled in, copy diagnostics, open the log</li>
-              <li>Opt-in crash reports, off unless you turn them on</li>
-              <li>A quick start the first time you open the app: game, Client.txt, theme, font, hotkeys, Discord and crash reports</li>
-              <li>New installs price check with Alt+Shift+F and start with /hideout on F6 and /exit on F7</li>
+              <li>A new Export page: trade history, a session, map runs, your hotkeys or a whole league as one image</li>
+              <li>Copy it straight into Discord, or save it as a PNG in Pictures\UberExile</li>
+              <li>Three sizes, any of the app&#x27;s themes, and a switch for every name and the league</li>
+              <li>Trades and map runs stay for a year, so last league&#x27;s numbers are still there</li>
+              <li>Settings → Data: how much space UberExile takes, and deleting older leagues&#x27; runs and trades</li>
             </ul>
           </article>
         </li>
@@ -119,11 +123,28 @@
           </article>
         </li>
 
-        <li class="stop" id="v0130" data-status="shipped" data-tools="presence" data-current>
+        <li class="stop" id="v0140" data-status="shipped" data-tools="" data-current>
+          <article class="card">
+            <div class="card-head">
+              <h2><span class="ver">0.14</span> Reliability</h2>
+              <p class="meta"><span class="badge">Shipped, latest</span> <span class="when"><time datetime="2026-12">Dec 2026</time></span></p>
+            </div>
+            <p class="summary">A smoother first start, and when something breaks, it breaks small, leaves a trace and is easy to report.</p>
+            <ul class="points">
+              <li>A page or overlay widget that hits an error shows a card instead of taking the window down</li>
+              <li>Errors and crashes go to a log file on your PC, without your user or character names</li>
+              <li>Settings → Help: report a bug with the details filled in, copy diagnostics, open the log</li>
+              <li>Opt-in crash reports, off unless you turn them on</li>
+              <li>A quick start the first time you open the app: game, Client.txt, theme, font, hotkeys, Discord and crash reports</li>
+              <li>New installs price check with Alt+Shift+F and start with /hideout on F6 and /exit on F7</li>
+            </ul>
+          </article>
+        </li>
+        <li class="stop" id="v0130" data-status="shipped" data-tools="presence">
           <article class="card">
             <div class="card-head">
               <h2><span class="ver">0.13</span> Discord presence your way</h2>
-              <p class="meta"><span class="badge">Shipped, latest</span> <span class="when"><time datetime="2026-12">Dec 2026</time></span></p>
+              <p class="meta"><span class="badge">Shipped</span> <span class="when"><time datetime="2026-12">Dec 2026</time></span></p>
             </div>
             <p class="summary">Pick what each line of your Discord presence says, and add a link to your build.</p>
             <ul class="tools" aria-label="Tools">

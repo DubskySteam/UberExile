@@ -175,14 +175,14 @@
 }
 
 .card {
-  --d: calc(var(--i) - 4); /* the middle of nine cards */
+  --d: calc(var(--i) - 4.5); /* the middle of ten cards */
   --lift: 0rem;
   position: relative;
   flex: none;
   display: flex;
   flex-direction: column;
-  width: 8.75rem;
-  margin-inline: -0.45rem;
+  width: 8rem;
+  margin-inline: -0.5rem;
   padding: 0.35rem 0.35rem 0.65rem;
   border: 1px solid #6b4c2a;
   border-radius: 7px;

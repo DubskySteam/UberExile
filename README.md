@@ -32,7 +32,7 @@
 ## The tools
 
 <p align="center">
-  <img src=".github/assets/readme/tools.svg" alt="Item Inspector, Trade Manager, Regex Generator, Socket Helper, Stash Names, Dashboard, Hotkeys, Overlays, Discord Presence" width="100%">
+  <img src=".github/assets/readme/tools.svg" alt="Item Inspector, Trade Manager, Regex Generator, Socket Helper, Stash Names, Dashboard, Hotkeys, Overlays, Discord Presence, Export" width="100%">
 </p>
 
 <div align="center">
@@ -121,6 +121,16 @@
   <p>Put the widgets you want over the game, where you want them.</p>
   <img src=".github/assets/readme/overlays-art.svg" alt="Overlay edit mode: trade, item check and zone timer widgets with resize handles" width="100%">
   <p><sub>Drag and resize in edit mode<br>Positions saved per game resolution<br><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Space</kbd> shows and hides it all</sub></p>
+</div>
+
+<br>
+
+<div align="center">
+  <img src=".github/assets/readme/export.svg" alt="" width="48">
+  <h3>Export</h3>
+  <p>Turn your trades, maps and league into one image for Discord.</p>
+  <img src="apps/site/assets/shots/export.webp" alt="Export page with the last seven days of trades as a tall image, next to its options" width="100%">
+  <p><sub>Trade history, a session, map runs, a league recap or your hotkeys<br>Copy it straight into Discord, or save a PNG<br>Other players' names hidden unless you show them</sub></p>
 </div>
 
 <p align="center"><img src=".github/assets/readme/divider.svg" alt="" width="100%"></p>
