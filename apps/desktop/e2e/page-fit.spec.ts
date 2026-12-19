@@ -58,8 +58,16 @@ for (const scenario of SCENARIOS) {
     expect(ids.length).toBeGreaterThan(2);
     // Each page loads, replays the scenario and is measured (~3 s); one test covers them all.
     test.setTimeout(10_000 + ids.length * PER_PAGE_MS);
+    // The preview serves the built app's content security policy: anything it blocks (an image,
+    // a font, a request) works in `pnpm dev` and breaks in the installed app.
+    const blocked: string[] = [];
+    page.on('console', (m) => {
+      if (m.type() === 'error' && m.text().includes('Content Security Policy'))
+        blocked.push(m.text());
+    });
     for (const id of ids) {
       await test.step(id, async () => {
+        blocked.length = 0;
         await open(page, scenario, id);
         await page.screenshot({
           path: join(info.project.outputDir, 'pages', scenario, `${id}.png`),
@@ -67,6 +75,7 @@ for (const scenario of SCENARIOS) {
         const { document, main } = await measure(page);
         expect.soft(fitLabel(document), `${id}: document`).toBe('fits');
         expect.soft(fitLabel(main), `${id}: content area`).toBe('fits');
+        expect.soft(blocked, `${id}: blocked by the content security policy`).toEqual([]);
       });
     }
   });

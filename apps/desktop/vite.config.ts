@@ -12,6 +12,31 @@ const appVersion: string = JSON.parse(
 const devLogPath = fileURLToPath(new URL('../../.dev/Client.txt', import.meta.url));
 const ipcIndex = fileURLToPath(new URL('./src/core/ipc/index.ts', import.meta.url));
 const fakeBindings = fileURLToPath(new URL('./preview/fake-bindings.ts', import.meta.url));
+const appCsp: string = JSON.parse(
+  readFileSync(new URL('./src-tauri/tauri.conf.json', import.meta.url), 'utf8'),
+).app.security.csp;
+
+/**
+ * The built app's content security policy, so the preview blocks what the app blocks (`pnpm dev`
+ * runs without it). Added only what the Vite dev server itself needs: React Refresh's inline
+ * script and the hot reload socket.
+ */
+function previewCsp(csp: string, port: number): string {
+  const extra: Record<string, string> = {
+    'script-src': "'unsafe-inline'",
+    'connect-src': `ws://localhost:${port}`,
+  };
+  const directives = csp
+    .split(';')
+    .map((d) => d.trim())
+    .filter(Boolean);
+  for (const [name, value] of Object.entries(extra)) {
+    const i = directives.findIndex((d) => d.split(/\s+/)[0] === name);
+    if (i === -1) directives.push(`${name} 'self' ${value}`);
+    else directives[i] = `${directives[i]} ${value}`;
+  }
+  return directives.join('; ');
+}
 
 /**
  * `vite --mode preview` (`pnpm preview`): the main window in a plain browser. The IPC facade's
@@ -45,6 +70,7 @@ export default defineConfig(({ mode }) => ({
     // The preview gets its own port, so it can run next to `pnpm dev`.
     port: mode === 'preview' ? 1430 : 1420,
     strictPort: true,
+    headers: mode === 'preview' ? { 'Content-Security-Policy': previewCsp(appCsp, 1430) } : {},
     host: host || false,
     hmr: host ? { protocol: 'ws', host, port: 1421 } : undefined,
     watch: { ignored: ['**/src-tauri/**'] },
