@@ -2,6 +2,7 @@
 import type { GameId } from '@uberexile/domain';
 import { leaguesWithData, type MapHistory, type SessionState } from '@uberexile/domain/session';
 import { entryLeague, type HistoryEntry } from '@uberexile/domain/whisper-trade';
+import type { LeagueCampaignRuns } from '@/core/export/main';
 import type { ShowOptions } from '../settings';
 import { addDays, dateRange, dayStart, parseDay } from './format';
 
@@ -19,6 +20,8 @@ export interface ExportContext {
   now: number;
   trades: readonly HistoryEntry[];
   mapHistory: MapHistory;
+  /** Timed campaign runs, per game and league. */
+  campaignRuns: readonly LeagueCampaignRuns[];
   session: SessionState;
   /** Bound keys, grouped like the Hotkeys page. */
   hotkeys: readonly HotkeyGroup[];

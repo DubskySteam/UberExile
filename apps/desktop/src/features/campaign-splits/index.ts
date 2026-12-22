@@ -1,5 +1,6 @@
 import { Timer } from 'lucide-react';
 import { registerLeagueData } from '@/core/data/main';
+import { publishExportData } from '@/core/export/main';
 import type { FeatureDefinition } from '@/core/feature';
 import { appDeps, widgetDeps } from './deps';
 import { ID } from './id';
@@ -26,10 +27,12 @@ export const campaignSplits: FeatureDefinition<SplitsSettings> = {
   activate(ctx) {
     const stop = activateSplits(ctx, appDeps);
     const stopWidget = activateWidgetSync(ctx, widgetDeps);
+    const stopExport = publishExportData('campaignRuns', splitsStore);
     const stopLeagueData = registerLeagueData(splitsLeagueData(splitsStore));
     return () => {
       stopLeagueData();
       stopWidget();
+      stopExport();
       stop();
     };
   },

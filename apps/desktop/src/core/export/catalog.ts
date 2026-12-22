@@ -1,6 +1,9 @@
-// Data the Export page turns into images. Features own the files (trade history, map runs) and
-// can't be imported by the export feature, so they publish their stores here. Main window only.
+// Data the Export page turns into images. Features own the files (trade history, map runs,
+// campaign runs) and can't be imported by the export feature, so they publish their stores here.
+// Main window only.
+import type { GameId } from '@uberexile/domain';
 import { EMPTY_MAP_HISTORY, type MapHistory } from '@uberexile/domain/session';
+import type { SplitsState } from '@uberexile/domain/splits';
 import type { HistoryEntry } from '@uberexile/domain/whisper-trade';
 import { create } from 'zustand';
 
@@ -9,9 +12,21 @@ export interface ExportData {
   trades: readonly HistoryEntry[];
   /** Stored map runs and play sessions. */
   mapHistory: MapHistory;
+  /** Timed campaign runs, per game and league. */
+  campaignRuns: readonly LeagueCampaignRuns[];
 }
 
-export const EMPTY_EXPORT_DATA: ExportData = { trades: [], mapHistory: EMPTY_MAP_HISTORY };
+export interface LeagueCampaignRuns {
+  game: GameId;
+  league: string;
+  state: SplitsState;
+}
+
+export const EMPTY_EXPORT_DATA: ExportData = {
+  trades: [],
+  mapHistory: EMPTY_MAP_HISTORY,
+  campaignRuns: [],
+};
 
 export const useExportData = create<ExportData>(() => EMPTY_EXPORT_DATA);
 
