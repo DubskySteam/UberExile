@@ -7,7 +7,7 @@ import { useNow } from '@/shared/lib/use-now';
 import { EmptyState, ListItem, ListRail, RailLayout } from '@/shared/ui';
 import { formatSplit } from '../format';
 import type { SplitsSettings } from '../settings';
-import { type RunEntry, runView } from '../view';
+import { campaignZone, type RunEntry, runView } from '../view';
 import { RunAnswer } from './RunAnswer';
 import { BestRunCard, RunsCard } from './SideCards';
 import { SplitsTable } from './SplitsTable';
@@ -52,10 +52,7 @@ interface ViewProps {
 
 function ThisRun({ entry, entries, state, game, update }: ViewProps & { entry: RunEntry }) {
   const now = useNow(entry.live ? 1_000 : 60_000);
-  // Campaign zones and towns only: a hideout or a map says nothing about the run.
-  const zone = sessionStore.useStore((s) =>
-    s.zone && (s.zone.kind === 'town' || s.zone.kind === 'other') ? s.zone.name : null,
-  );
+  const zone = sessionStore.useStore(campaignZone);
   const view = runView(state, entry, entries, game, now);
   return (
     <div className="flex min-h-0 flex-1 flex-col gap-4">

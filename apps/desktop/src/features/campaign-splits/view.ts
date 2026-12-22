@@ -1,5 +1,6 @@
 // What the Campaign Splits page shows, from the stored runs of one league. Pure; the page draws it.
 import type { GameId } from '@uberexile/domain';
+import type { SessionState } from '@uberexile/domain/session';
 import {
   bestRun,
   compareRun,
@@ -11,6 +12,11 @@ import {
   type SplitsState,
 } from '@uberexile/domain/splits';
 import { formatClock } from '@/shared/lib/time';
+
+/** The zone the character is in, for the act label: campaign zones and towns, not maps or hideouts. */
+export function campaignZone(s: Pick<SessionState, 'zone'>): string | null {
+  return s.zone && (s.zone.kind === 'town' || s.zone.kind === 'other') ? s.zone.name : null;
+}
 
 export interface RunEntry {
   run: SplitRun;

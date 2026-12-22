@@ -1,12 +1,15 @@
 import { Timer } from 'lucide-react';
 import { registerLeagueData } from '@/core/data/main';
 import type { FeatureDefinition } from '@/core/feature';
-import { appDeps } from './deps';
+import { appDeps, widgetDeps } from './deps';
 import { ID } from './id';
+import { overlay } from './overlay';
 import { activateSplits, splitsLeagueData, splitsStore } from './runs-store';
 import { type SplitsSettings, splitsSettings } from './settings';
 import { HeaderBar } from './ui/HeaderBar';
 import { CampaignSplitsPage } from './ui/Page';
+import { splitsWidgetSettings } from './ui/WidgetSettings';
+import { activateWidgetSync } from './widget-sync';
 
 export const campaignSplits: FeatureDefinition<SplitsSettings> = {
   id: ID,
@@ -18,11 +21,15 @@ export const campaignSplits: FeatureDefinition<SplitsSettings> = {
   Page: CampaignSplitsPage,
   HeaderActions: HeaderBar,
   settings: splitsSettings,
+  overlayWidgets: overlay.overlayWidgets,
+  widgetSettings: { run: splitsWidgetSettings },
   activate(ctx) {
     const stop = activateSplits(ctx, appDeps);
+    const stopWidget = activateWidgetSync(ctx, widgetDeps);
     const stopLeagueData = registerLeagueData(splitsLeagueData(splitsStore));
     return () => {
       stopLeagueData();
+      stopWidget();
       stop();
     };
   },
