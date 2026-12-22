@@ -1,0 +1,116 @@
+import type { GameId } from '@uberexile/domain';
+import { describe, expect, it, vi } from 'vitest';
+import {
+  activateSplits,
+  createSplitsStore,
+  type LeagueSplits,
+  leagueSplits,
+  resetLiveRun,
+  sanitizeSplitsFile,
+  splitsLeagueData,
+} from './runs-store';
+
+const line = (time: string, message: string) =>
+  `2026/01/10 ${time} 1000 a1b2c3d4 [INFO Client 4242] ${message}`;
+const area = (time: string, id: string) =>
+  line(time, `Generating level 1 area "${id}" with seed 7`).replace('[INFO', '[DEBUG');
+const START = [area('18:00:00', '1_1_1'), line('18:01:00', ': Exile (Witch) is now level 2')];
+
+function setup(saved: unknown = [], league = 'Keepers') {
+  let resolveRead: (v: unknown) => void = () => {};
+  const io = {
+    read: vi.fn(() => new Promise<unknown>((r) => (resolveRead = r))),
+    write: vi.fn(async (_: LeagueSplits[]) => {}),
+  };
+  const store = createSplitsStore(io);
+  let feed: (lines: readonly string[]) => void = () => {};
+  let game: GameId = 'poe1';
+  const ctx = {
+    getGame: () => game,
+    onLogLines: (h: (lines: readonly string[]) => void) => {
+      feed = h;
+      return () => {
+        feed = () => {};
+      };
+    },
+  };
+  const stop = activateSplits(ctx, { getLeague: () => league }, store);
+  return {
+    store,
+    stop,
+    feed: (lines: readonly string[]) => feed(lines),
+    load: async () => {
+      resolveRead(saved);
+      await Promise.resolve();
+      await Promise.resolve();
+    },
+    setGame: (g: GameId) => {
+      game = g;
+    },
+    state: (g: GameId = 'poe1', l = league) => leagueSplits(store.useStore.getState().value, g, l),
+  };
+}
+
+describe('campaign splits store', () => {
+  it('keeps lines that arrive while the file loads, then times them', async () => {
+    const s = setup();
+    s.feed(START);
+    expect(s.state().live).toBeNull();
+    await s.load();
+    expect(s.state().live).toMatchObject({ character: 'Exile', activeMs: 60_000 });
+    s.stop();
+  });
+
+  it('times lines from before the load under the game they were logged in', async () => {
+    const s = setup();
+    s.feed(START);
+    s.setGame('poe2');
+    await s.load();
+    expect(s.state('poe1').live?.character).toBe('Exile');
+    expect(s.state('poe2').live).toBeNull();
+    s.stop();
+  });
+
+  it('times each game and league on its own', async () => {
+    const s = setup();
+    await s.load();
+    s.feed(START);
+    s.setGame('poe2');
+    s.feed([area('18:02:00', 'G1_1')]);
+    expect(s.state('poe1').live?.character).toBe('Exile');
+    expect(s.state('poe2').live?.splits).toEqual([]);
+    expect(s.store.useStore.getState().value.map((e) => e.game)).toEqual(['poe1', 'poe2']);
+    s.stop();
+  });
+
+  it('drops the live run of one league on reset, and lists the runs per league', async () => {
+    const s = setup();
+    await s.load();
+    s.feed(START);
+    const data = splitsLeagueData(s.store);
+    expect(data.leagues('poe1')).toEqual([
+      { league: 'Keepers', count: 1, lastAt: expect.any(Number) },
+    ]);
+    resetLiveRun('poe1', 'Keepers', s.store);
+    expect(s.state().live).toBeNull();
+    expect(data.total()).toBe(0);
+    s.stop();
+  });
+
+  it('reads back what it wrote, and drops entries that do not read', () => {
+    const good = { game: 'poe1', league: 'Keepers', state: { live: null, runs: [], lastAt: 5 } };
+    const badRun = {
+      ...good,
+      league: 'Old',
+      state: { live: null, runs: [{ nope: 1 }], lastAt: 1 },
+    };
+    expect(sanitizeSplitsFile([good, { game: 'poe3', league: 'x', state: {} }, badRun])).toEqual([
+      good,
+      { ...badRun, state: { ...badRun.state, runs: [] } },
+    ]);
+    expect(sanitizeSplitsFile('garbage')).toEqual([]);
+    expect(sanitizeSplitsFile([good, { ...good, state: { ...good.state, lastAt: 9 } }])).toEqual([
+      good,
+    ]);
+  });
+});

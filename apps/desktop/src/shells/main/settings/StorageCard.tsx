@@ -25,7 +25,11 @@ function useStorageRows(refresh: number): { rows: StorageRow[] | null; error: st
     let live = true;
     storageUsage()
       .then((entries) => {
-        const counts = { trades: sources.trades?.total(), runs: sources.runs?.total() };
+        const counts = {
+          trades: sources.trades?.total(),
+          runs: sources.runs?.total(),
+          splits: sources.splits?.total(),
+        };
         if (live) setState({ rows: storageRows(entries, counts), error: null });
       })
       .catch((e: unknown) => {

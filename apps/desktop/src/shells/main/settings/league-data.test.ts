@@ -4,7 +4,7 @@ import { deleteSummary, leagueName, leagueRows } from './league-data';
 describe('league rows', () => {
   const merged = [
     { league: 'Now', lastAt: 30, counts: { runs: 4, trades: 1 } },
-    { league: 'Old', lastAt: 10, counts: { trades: 1204 } },
+    { league: 'Old', lastAt: 10, counts: { trades: 1204, splits: 2 } },
     { league: '', lastAt: 5, counts: { runs: 2 } },
   ];
 
@@ -17,6 +17,14 @@ describe('league rows', () => {
     ]);
   });
 
+  it('counts campaign runs only where there are some', () => {
+    expect(leagueRows(merged, 'Now').map((r) => r.campaignLabel)).toEqual([
+      '',
+      '2 campaign runs',
+      '',
+    ]);
+  });
+
   it('lists the selected league even before it has data', () => {
     expect(leagueRows(merged, 'Fresh')[0]).toMatchObject({ league: 'Fresh', runs: 0, trades: 0 });
   });
@@ -24,7 +32,7 @@ describe('league rows', () => {
   it('names what a delete removes', () => {
     const rows = leagueRows(merged, 'Now').slice(1);
     expect(deleteSummary(rows)).toBe(
-      "Delete 2 runs and 1,204 trades from Old and Unknown league? This can't be undone.",
+      "Delete 2 runs, 2 campaign runs and 1,204 trades from Old and Unknown league? This can't be undone.",
     );
   });
 });

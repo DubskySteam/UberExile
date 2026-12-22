@@ -1,10 +1,10 @@
-// League data that features own (trade history, map runs), listed and deleted per league by
-// Settings → Data. Features can't be imported from the shell, so they register here.
+// League data that features own (trade history, map runs, campaign runs), listed and deleted per
+// league by Settings → Data. Features can't be imported from the shell, so they register here.
 import type { GameId } from '@uberexile/domain';
 import type { LeagueCount } from '@uberexile/domain/session';
 import { create } from 'zustand';
 
-export type LeagueDataKind = 'runs' | 'trades';
+export type LeagueDataKind = 'runs' | 'trades' | 'splits';
 
 export interface LeagueDataSource {
   kind: LeagueDataKind;

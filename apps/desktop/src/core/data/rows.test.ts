@@ -13,6 +13,7 @@ const entries: StorageEntry[] = [
   file('settings.json', 5_000),
   file('trade-history.json', 400_000),
   file('map-history.json', 180_000),
+  file('campaign-splits.json', 3_000),
   file('leagues-cache.json', 1_000),
   file('notices.json', 2),
   { location: 'logs', name: '', bytes: 2_000_000, files: 3 },
@@ -22,13 +23,14 @@ const entries: StorageEntry[] = [
 
 describe('storage rows', () => {
   it('groups files by what they hold, unknown data files under "Other"', () => {
-    const rows = storageRows(entries, { trades: 1204, runs: 1 });
+    const rows = storageRows(entries, { trades: 1204, runs: 1, splits: 3 });
     const by = Object.fromEntries(rows.map((r) => [r.id, r]));
     expect(by.trades).toMatchObject({ bytes: 400_000, count: '1,204 trades' });
     expect(by.runs).toMatchObject({ bytes: 180_000, count: '1 run' });
+    expect(by.splits).toMatchObject({ bytes: 3_000, count: '3 runs' });
     expect(by.app).toMatchObject({ bytes: 1_002, count: null });
     expect(by.exports).toMatchObject({ bytes: 450_000, count: '3 images' });
-    expect(totalBytes(rows)).toBe(63_036_002);
+    expect(totalBytes(rows)).toBe(63_039_002);
   });
 
   it('shows every kind, also when its file or folder is missing', () => {
@@ -36,6 +38,7 @@ describe('storage rows', () => {
     expect(rows.map((r) => r.id)).toEqual([
       'trades',
       'runs',
+      'splits',
       'settings',
       'pins',
       'app',

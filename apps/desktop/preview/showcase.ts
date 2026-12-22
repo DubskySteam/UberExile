@@ -3,6 +3,7 @@
 
 import type { MapHistory } from '@uberexile/domain/session';
 import { type HistoryEntry, parseTradeWhisper } from '@uberexile/domain/whisper-trade';
+import { SPLITS_FILE, SPLITS_KEY } from '@/features/campaign-splits/runs-store';
 import { MAP_RUNS_FILE, MAP_RUNS_KEY } from '@/features/dashboard/map-runs-store';
 import { discordPresenceOwner } from '@/features/discord-presence/settings';
 import { hotkeysSettingsOwner } from '@/features/hotkeys/settings';
@@ -22,6 +23,7 @@ import tabula from '../../../packages/domain/fixtures/poe1/items/syn-unique-tabu
 import whispers from '../../../packages/domain/fixtures/poe1/whispers/syn-trade-site.txt?raw';
 import { fakeClipboard, seedStore } from './plugins';
 import { SHOWCASE_MS } from './scenarios';
+import { campaignRuns } from './showcase-splits';
 
 /** The Socket Helper's input: a Dex and Int base with five sockets. */
 const SOCKET_INPUT = {
@@ -356,6 +358,7 @@ export function startShowcase(): void {
   seedStore(LEDGER_FILE, { [LEDGER_KEY]: tradeHistory(now) });
   seedStore(MAP_RUNS_FILE, { [MAP_RUNS_KEY]: mapHistory(now) });
   seedStore(PINS_FILE, { [PINS_KEY]: pins(now) });
+  seedStore(SPLITS_FILE, { [SPLITS_KEY]: campaignRuns(now) });
   setTimeout(() => fakeClipboard.copy(lf(goldrim)), SHOWCASE_MS - 50_000);
   setTimeout(copyShowcaseRare, SHOWCASE_MS - 20_000);
 }
