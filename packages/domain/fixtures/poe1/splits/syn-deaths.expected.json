@@ -1,0 +1,81 @@
+{
+  "live": {
+    "character": "Exile",
+    "characterClass": "Ranger",
+    "level": 2,
+    "finished": false,
+    "activeMs": "0:50:00",
+    "splits": [
+      "0:20:00",
+      "0:45:00"
+    ],
+    "deaths": [
+      1,
+      2,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "runs": [],
+  "compare": {
+    "best": null,
+    "sumOfBest": null,
+    "possibleSave": null,
+    "rows": [
+      {
+        "act": 1,
+        "split": "0:20:00",
+        "segment": "0:20:00",
+        "bestSegment": "0:20:00",
+        "mark": "best",
+        "deaths": 1
+      },
+      {
+        "act": 2,
+        "split": "0:45:00",
+        "segment": "0:25:00",
+        "bestSegment": "0:25:00",
+        "mark": "best",
+        "deaths": 2
+      },
+      {
+        "act": 3,
+        "deaths": 1
+      },
+      {
+        "act": 4,
+        "deaths": 0
+      },
+      {
+        "act": 5,
+        "deaths": 0
+      },
+      {
+        "act": 6,
+        "deaths": 0
+      },
+      {
+        "act": 7,
+        "deaths": 0
+      },
+      {
+        "act": 8,
+        "deaths": 0
+      },
+      {
+        "act": 9,
+        "deaths": 0
+      },
+      {
+        "act": 10,
+        "deaths": 0
+      }
+    ]
+  }
+}

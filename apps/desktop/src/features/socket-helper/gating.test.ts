@@ -36,6 +36,7 @@ describe('socket-helper game gating', () => {
       getGame: () => 'poe2',
       onGameChange: () => () => {},
       onLogEvent: () => () => {},
+      onLogLines: () => () => {},
     });
     expect(activate).not.toHaveBeenCalled();
     expect(rt.active()).toEqual([]);

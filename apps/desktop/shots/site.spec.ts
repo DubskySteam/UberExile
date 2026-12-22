@@ -25,6 +25,19 @@ interface Shot {
 
 const SHOTS: Shot[] = [
   { page: 'item-inspector', file: 'inspector' },
+  {
+    page: 'campaign-splits',
+    file: 'splits',
+    // The run on the second Discord line, so the Runs card says what Discord shows. Done here
+    // rather than in the seed, which keeps the Presence shot on its usual lines.
+    prepare: async (page) => {
+      const nav = page.getByRole('navigation');
+      await nav.getByRole('button', { name: 'Discord Presence' }).click();
+      await page.getByRole('combobox', { name: 'Add to Line 2' }).selectOption('campaign');
+      await nav.getByRole('button', { name: 'Campaign Splits' }).click();
+      await expect(page.getByText('Discord shows')).toBeVisible();
+    },
+  },
   { page: 'trade-manager', file: 'trade' },
   { page: 'regex-generator', file: 'regex' },
   { page: 'socket-helper', file: 'sockets' },

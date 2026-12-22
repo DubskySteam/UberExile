@@ -32,6 +32,7 @@ export function LeagueDataCard({ onDeleted }: { onDeleted: () => void }) {
         mergeLeagueCounts({
           runs: sources.runs?.leagues(game) ?? [],
           trades: sources.trades?.leagues(game) ?? [],
+          splits: sources.splits?.leagues(game) ?? [],
         }),
         current,
       ),
@@ -56,6 +57,7 @@ export function LeagueDataCard({ onDeleted }: { onDeleted: () => void }) {
     const leagues = chosen.map((r) => r.league);
     sources.runs?.drop(game, leagues);
     sources.trades?.drop(game, leagues);
+    sources.splits?.drop(game, leagues);
     setPicked(new Set());
     setConfirming(false);
     setVersion((v) => v + 1);
@@ -83,6 +85,7 @@ export function LeagueDataCard({ onDeleted }: { onDeleted: () => void }) {
               {r.league === current && <Badge tone="accent">Current</Badge>}
               {r.league !== current && kept.includes(r.league) && <Badge>Last league</Badge>}
               <span className="w-20 shrink-0 text-right text-muted">{r.runsLabel}</span>
+              <span className="w-32 shrink-0 text-right text-muted">{r.campaignLabel}</span>
               <span className="w-24 shrink-0 text-right text-muted">{r.tradesLabel}</span>
               <span className="w-28 shrink-0 text-right text-xs text-muted">
                 {r.lastAt > 0 ? DATE.format(r.lastAt) : ''}

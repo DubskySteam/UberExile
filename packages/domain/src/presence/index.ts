@@ -20,8 +20,10 @@ export {
   type PresenceTimer,
 } from './fields';
 export {
+  campaignPresenceText,
   formatLeague,
   orderParts,
+  type PresenceCampaign,
   type PresenceInput,
   presenceLine,
   uniqueParts,

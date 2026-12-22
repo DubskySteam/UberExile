@@ -5,6 +5,7 @@ import {
   type MapHistory,
   type MapHistoryRun,
 } from '@uberexile/domain/session';
+import { SOFTCORE_TRADE, type SplitRun } from '@uberexile/domain/splits';
 import type { HistoryEntry } from '@uberexile/domain/whisper-trade';
 import type { ExportContext } from './context';
 
@@ -48,6 +49,67 @@ const trade = (i: number): HistoryEntry =>
     game: 'poe1',
   }) as unknown as HistoryEntry;
 
+/** `1:02:03` or `20:31` → ms. */
+const t = (clock: string) =>
+  clock.split(':').reduce((sum, part) => sum * 60 + Number(part), 0) * 1000;
+
+const campaignRun = (n: number, cls: string, level: number, segments: string[]): SplitRun => {
+  const splits = segments.map((_, i) => segments.slice(0, i + 1).reduce((a, s) => a + t(s), 0));
+  return {
+    startedAt: NOW - (10 - n) * 24 * HOUR,
+    seed: n,
+    character: `Runner${n}`,
+    characterClass: cls,
+    level,
+    splits,
+    deaths: [0, 0, 1, 0, 2, 0, 0, 1, 0, 0],
+    activeMs: splits.at(-1) ?? 0,
+    finishedAt: NOW - (10 - n) * 24 * HOUR + 7 * HOUR,
+    category: SOFTCORE_TRADE,
+    diedAt: null,
+  };
+};
+
+/** Three finished runs: the second faster than the first, the third faster still. */
+export const CAMPAIGN_RUNS: SplitRun[] = [
+  campaignRun(1, 'Champion', 66, [
+    '26:10',
+    '33:30',
+    '41:40',
+    '36:35',
+    '38:35',
+    '36:45',
+    '42:25',
+    '47:25',
+    '49:45',
+    '48:22',
+  ]),
+  campaignRun(2, 'Deadeye', 68, [
+    '22:10',
+    '29:30',
+    '37:40',
+    '32:35',
+    '34:35',
+    '32:45',
+    '38:25',
+    '43:25',
+    '45:45',
+    '41:40',
+  ]),
+  campaignRun(3, 'Deadeye', 69, [
+    '20:31',
+    '27:31',
+    '35:45',
+    '30:23',
+    '41:14',
+    '29:45',
+    '40:10',
+    '42:05',
+    '47:00',
+    '36:38',
+  ]),
+];
+
 export function context(over: Partial<ExportContext> = {}): ExportContext {
   return {
     game: 'poe1',
@@ -55,6 +117,7 @@ export function context(over: Partial<ExportContext> = {}): ExportContext {
     now: NOW,
     trades: [],
     mapHistory: EMPTY_MAP_HISTORY,
+    campaignRuns: [],
     session: createSession(NOW - 2 * HOUR),
     hotkeys: [],
     show: { otherNames: false, characterNames: true, league: true },
@@ -66,6 +129,19 @@ export const full = () =>
   context({
     trades: Array.from({ length: 6 }, (_, i) => trade(i)),
     mapHistory: history,
+    campaignRuns: [
+      {
+        game: 'poe1',
+        league: 'Settlers',
+        state: {
+          runs: CAMPAIGN_RUNS,
+          live: null,
+          lastAt: NOW,
+          category: SOFTCORE_TRADE,
+          held: false,
+        },
+      },
+    ],
     hotkeys: [
       {
         title: 'Item Inspector',

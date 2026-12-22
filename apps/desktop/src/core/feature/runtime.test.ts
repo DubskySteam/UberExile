@@ -22,6 +22,7 @@ function fakeDeps(initial: GameId = 'poe1') {
       set.add(h);
       return () => set.delete(h);
     },
+    onLogLines: () => () => {},
   };
   return {
     deps,

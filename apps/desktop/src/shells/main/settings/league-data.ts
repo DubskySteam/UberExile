@@ -6,8 +6,12 @@ export interface LeagueRow {
   lastAt: number;
   runs: number;
   trades: number;
+  /** Timed campaign runs (Campaign Splits). */
+  campaign: number;
   runsLabel: string;
   tradesLabel: string;
+  /** Empty when there are none. */
+  campaignLabel: string;
 }
 
 const plural = (n: number, one: string) =>
@@ -27,13 +31,16 @@ export function leagueRows(
   const rows = merged.map((m) => {
     const runs = m.counts.runs ?? 0;
     const trades = m.counts.trades ?? 0;
+    const campaign = m.counts.splits ?? 0;
     return {
       league: m.league,
       lastAt: m.lastAt,
       runs,
       trades,
+      campaign,
       runsLabel: plural(runs, 'run'),
       tradesLabel: plural(trades, 'trade'),
+      campaignLabel: campaign > 0 ? plural(campaign, 'campaign run') : '',
     };
   });
   if (current && !rows.some((r) => r.league === current)) {
@@ -42,22 +49,30 @@ export function leagueRows(
       lastAt: 0,
       runs: 0,
       trades: 0,
+      campaign: 0,
       runsLabel: plural(0, 'run'),
       tradesLabel: plural(0, 'trade'),
+      campaignLabel: '',
     });
   }
   return rows;
 }
 
-/** "Delete 380 runs and 1,204 trades from Necropolis and Affliction?" */
+const list = (items: readonly string[]) =>
+  items.length > 1 ? `${items.slice(0, -1).join(', ')} and ${items.at(-1)}` : (items[0] ?? '');
+
+/** "Delete 380 runs, 2 campaign runs and 1,204 trades from Necropolis and Affliction?" */
 export function deleteSummary(rows: readonly LeagueRow[]): string {
-  const runs = rows.reduce((n, r) => n + r.runs, 0);
-  const trades = rows.reduce((n, r) => n + r.trades, 0);
-  const what = [runs > 0 ? plural(runs, 'run') : '', trades > 0 ? plural(trades, 'trade') : '']
-    .filter(Boolean)
-    .join(' and ');
-  const names = rows.map((r) => leagueName(r.league));
-  const leagues =
-    names.length > 1 ? `${names.slice(0, -1).join(', ')} and ${names.at(-1)}` : (names[0] ?? '');
+  const sum = (pick: (r: LeagueRow) => number) => rows.reduce((n, r) => n + pick(r), 0);
+  const what = list(
+    [
+      [sum((r) => r.runs), 'run'] as const,
+      [sum((r) => r.campaign), 'campaign run'] as const,
+      [sum((r) => r.trades), 'trade'] as const,
+    ]
+      .filter(([n]) => n > 0)
+      .map(([n, one]) => plural(n, one)),
+  );
+  const leagues = list(rows.map((r) => leagueName(r.league)));
   return `Delete ${what || 'the play time'} from ${leagues}? This can't be undone.`;
 }

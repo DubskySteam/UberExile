@@ -4,6 +4,7 @@ export {
   ingestLines,
   type LogFeedEntry,
   onLogEvent,
+  onLogLines,
   startLogBus,
   useLogFeed,
 } from './bus';

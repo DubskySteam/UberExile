@@ -3,7 +3,7 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import type { GameId } from '../game';
 
-export type FixtureKind = 'items' | 'logs' | 'whispers' | 'trade' | 'market';
+export type FixtureKind = 'items' | 'logs' | 'splits' | 'whispers' | 'trade' | 'market';
 
 const root = fileURLToPath(new URL('../../fixtures/', import.meta.url));
 

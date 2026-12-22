@@ -1,5 +1,5 @@
 import type { LogEvent } from '@uberexile/domain/log';
-import type { PresenceActivity } from '@uberexile/domain/presence';
+import type { PresenceActivity, PresenceCampaign } from '@uberexile/domain/presence';
 import { createSession, reduceSession } from '@uberexile/domain/session';
 import { describe, expect, it, vi } from 'vitest';
 import type { FeatureContext } from '@/core/feature';
@@ -12,7 +12,11 @@ import {
 import { activateDiscordPresence, type PresenceDeps, usePresenceStore } from './store';
 
 function fakeContext() {
-  const ctx: FeatureContext = { getGame: () => 'poe1', onLogEvent: () => () => {} };
+  const ctx: FeatureContext = {
+    getGame: () => 'poe1',
+    onLogEvent: () => () => {},
+    onLogLines: () => () => {},
+  };
   return { ctx };
 }
 
@@ -24,6 +28,9 @@ function fakeDeps() {
     league: 'Standard' as string | null,
     error: null as string | null,
     session: createSession(1_000),
+    campaign: null as PresenceCampaign | null,
+    /** What the Splits page was last told Discord shows. */
+    shown: undefined as string | null | undefined,
   };
   const sent: { clientId: string; activity: PresenceActivity }[] = [];
   let listener = () => {};
@@ -38,6 +45,10 @@ function fakeDeps() {
     session: () => world.session,
     gameRunning: () => world.running,
     league: () => world.league,
+    campaign: () => world.campaign,
+    showCampaign: (text) => {
+      world.shown = text;
+    },
     subscribe: (l) => {
       listener = l;
       return () => {
@@ -146,6 +157,57 @@ describe('discord presence store', () => {
     await vi.waitFor(() => expect(usePresenceStore.getState().sendError).toBe(world.error));
     status({ state: 'connected', message: null });
     expect(usePresenceStore.getState().rpc.state).toBe('connected');
+    off();
+  });
+
+  it('sends the campaign run and tells the Splits page once Discord shows it', async () => {
+    const { ctx } = fakeContext();
+    const { deps, world, sent, changed, status } = fakeDeps();
+    const show = world.settings.show;
+    world.settings = { ...world.settings, show: { ...show, state: [...show.state, 'campaign'] } };
+    world.campaign = { act: 7, vsBestMs: -246_000 };
+    const off = activateDiscordPresence(ctx, deps);
+    await vi.waitFor(() => expect(usePresenceStore.getState().sentAt).not.toBeNull());
+    expect(sent.at(-1)?.activity.state).toContain('Act 7 · −4:06 vs best');
+    // Not connected yet: Discord shows nothing.
+    expect(world.shown).toBeNull();
+    status({ state: 'connected', message: null });
+    expect(world.shown).toBe('Act 7 · −4:06 vs best');
+
+    world.campaign = null;
+    changed();
+    expect(world.shown).toBeNull();
+    expect(sent.at(-1)?.activity.state).not.toContain('Act');
+
+    world.campaign = { act: 8, vsBestMs: null };
+    world.running = false;
+    changed();
+    expect(world.shown).toBeNull();
+    off();
+    expect(world.shown).toBeNull();
+  });
+
+  it('says nothing to the Splits page when Discord refused the presence', async () => {
+    const { ctx } = fakeContext();
+    const { deps, world, status } = fakeDeps();
+    const show = world.settings.show;
+    world.settings = { ...world.settings, show: { ...show, state: ['campaign'] } };
+    world.campaign = { act: 2, vsBestMs: -5_000 };
+    world.error = 'invalid input: bad id';
+    const off = activateDiscordPresence(ctx, deps);
+    status({ state: 'connected', message: null });
+    await vi.waitFor(() => expect(usePresenceStore.getState().sendError).toBe(world.error));
+    expect(world.shown).toBeNull();
+    off();
+  });
+
+  it('says nothing to the Splits page while no line holds the run', () => {
+    const { ctx } = fakeContext();
+    const { deps, world, status } = fakeDeps();
+    world.campaign = { act: 3, vsBestMs: 12_000 };
+    const off = activateDiscordPresence(ctx, deps);
+    status({ state: 'connected', message: null });
+    expect(world.shown).toBeNull();
     off();
   });
 });

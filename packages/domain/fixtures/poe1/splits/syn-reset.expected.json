@@ -1,0 +1,104 @@
+{
+  "live": {
+    "character": "Exile",
+    "characterClass": "Duelist",
+    "level": 16,
+    "finished": false,
+    "activeMs": "0:39:00",
+    "splits": [
+      "0:20:00",
+      "0:39:00"
+    ],
+    "deaths": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "runs": [
+    {
+      "character": "Second",
+      "characterClass": "Templar",
+      "level": 2,
+      "finished": false,
+      "activeMs": "0:28:00",
+      "splits": [
+        "0:22:00"
+      ],
+      "deaths": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    }
+  ],
+  "compare": {
+    "best": null,
+    "sumOfBest": null,
+    "possibleSave": null,
+    "rows": [
+      {
+        "act": 1,
+        "split": "0:20:00",
+        "segment": "0:20:00",
+        "bestSegment": "0:20:00",
+        "mark": "best",
+        "deaths": 0
+      },
+      {
+        "act": 2,
+        "split": "0:39:00",
+        "segment": "0:19:00",
+        "bestSegment": "0:19:00",
+        "mark": "best",
+        "deaths": 0
+      },
+      {
+        "act": 3,
+        "deaths": 0
+      },
+      {
+        "act": 4,
+        "deaths": 0
+      },
+      {
+        "act": 5,
+        "deaths": 0
+      },
+      {
+        "act": 6,
+        "deaths": 0
+      },
+      {
+        "act": 7,
+        "deaths": 0
+      },
+      {
+        "act": 8,
+        "deaths": 0
+      },
+      {
+        "act": 9,
+        "deaths": 0
+      },
+      {
+        "act": 10,
+        "deaths": 0
+      }
+    ]
+  }
+}

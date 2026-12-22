@@ -6,7 +6,14 @@ import { ID } from './id';
 // Persisted under `features.export`: the last choices on the Export page. Every field has a
 // `.catch`, so one bad value never resets the others. Enum values are stored: append only.
 
-export const EXPORT_IDS = ['trade', 'session', 'maps', 'hotkeys', 'league'] as const;
+export const EXPORT_IDS = [
+  'trade',
+  'session',
+  'maps',
+  'hotkeys',
+  'league',
+  'campaign-run',
+] as const;
 export type ExportId = (typeof EXPORT_IDS)[number];
 
 export const IMAGE_SIZES = ['discord', 'square', 'tall'] as const;
@@ -22,6 +29,7 @@ const TRADE_SECTIONS = ['totals', 'days', 'top'] as const;
 const SESSION_SECTIONS = ['numbers', 'runs', 'trades', 'character'] as const;
 const HOTKEY_PARTS = ['tools', 'commands'] as const;
 const LEAGUE_SECTIONS = ['totals', 'weeks', 'highlights', 'trades'] as const;
+const CAMPAIGN_SECTIONS = ['totals', 'chart', 'swings'] as const;
 
 const schema = z.object({
   pick: z.enum(EXPORT_IDS).catch('trade'),
@@ -84,6 +92,15 @@ const schema = z.object({
       sections: many(LEAGUE_SECTIONS, [...LEAGUE_SECTIONS]),
     })
     .catch({ which: 'current', character: null, sections: [...LEAGUE_SECTIONS] }),
+  campaign: z
+    .object({
+      /** Start of the picked finished run (epoch ms); null is the newest. */
+      run: z.number().nullable().catch(null),
+      /** Against the best run, or against the best segments of every run. */
+      compare: z.enum(['best', 'sum']).catch('best'),
+      sections: many(CAMPAIGN_SECTIONS, [...CAMPAIGN_SECTIONS]),
+    })
+    .catch({ run: null, compare: 'best', sections: [...CAMPAIGN_SECTIONS] }),
 });
 
 export type ExportSettings = z.infer<typeof schema>;
@@ -92,6 +109,7 @@ export type SessionOptions = ExportSettings['session'];
 export type MapsOptions = ExportSettings['maps'];
 export type HotkeysOptions = ExportSettings['hotkeys'];
 export type LeagueOptions = ExportSettings['league'];
+export type CampaignOptions = ExportSettings['campaign'];
 export type ShowOptions = ExportSettings['show'];
 
 export const exportSettings: FeatureSettingsDefinition<ExportSettings> = {

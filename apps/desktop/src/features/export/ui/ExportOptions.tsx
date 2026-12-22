@@ -5,11 +5,12 @@ import { dayKey, MAP_WORDS, timeOfDay, weekdayDate } from '../exports/format';
 import { recapCharacters, recapLeague } from '../exports/league';
 import { earlierSessions } from '../exports/session';
 import type { ExportSettings } from '../settings';
+import { CampaignOptions } from './CampaignOptions';
 import { Choice, DayRange, Option, Sections } from './controls';
 
 type Update = (patch: Partial<ExportSettings>) => void;
 
-interface Props {
+export interface Props {
   settings: ExportSettings;
   update: Update;
   ctx: ExportContext;
@@ -263,5 +264,7 @@ export function ExportOptions(props: Props) {
       return <HotkeysOptions {...props} />;
     case 'league':
       return <LeagueOptions {...props} />;
+    case 'campaign-run':
+      return <CampaignOptions {...props} />;
   }
 }

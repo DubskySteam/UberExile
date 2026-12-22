@@ -3,7 +3,7 @@ import { parseLine } from './parse-line';
 import { LOG_PATTERNS } from './patterns';
 import type { LogPattern, ParsedLogEvent } from './types';
 
-export { parseLine } from './parse-line';
+export { logTimeMs, parseLine } from './parse-line';
 export { LOG_PATTERNS } from './patterns';
 export type * from './types';
 

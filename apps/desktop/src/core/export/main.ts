@@ -3,6 +3,7 @@
 export {
   EMPTY_EXPORT_DATA,
   type ExportData,
+  type LeagueCampaignRuns,
   publishExportData,
   useExportData,
 } from './catalog';

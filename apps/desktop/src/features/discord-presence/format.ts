@@ -3,13 +3,16 @@ import { GAME_LABEL, type GameId } from '@uberexile/domain';
 import {
   buildIdlePresence,
   buildPresence,
+  campaignPresenceText,
   PRESENCE_IDLE_TEXT,
   type PresenceActivity,
   type PresenceApp,
+  type PresenceCampaign,
   type PresenceInput,
 } from '@uberexile/domain/presence';
 import type { DiscordRpcStatus } from '@/core/ipc';
 import { PROJECT } from '@/core/project';
+import type { CampaignProgress } from '@/core/session/main';
 import { type DiscordPresenceSettings, PRESENCE_APPS } from './settings';
 
 /** Hover text on the app's mark and the website button. */
@@ -54,6 +57,28 @@ export function presenceTarget(
   const clientId = effectiveClientId(s);
   if (!s.enabled || !clientId || (!gameRunning && !s.showWithoutGame)) return null;
   return { clientId, activity: presenceActivity(s, gameRunning, input, game) };
+}
+
+/** The campaign run Campaign Splits times, when it is in the game the presence is for. */
+export function presenceCampaign(
+  p: CampaignProgress | null,
+  game: GameId,
+): PresenceCampaign | null {
+  return p && p.game === game ? { act: p.act, vsBestMs: p.vsBestMs } : null;
+}
+
+/**
+ * The run's text in the presence being sent, for the Splits page to repeat; null when no line
+ * holds the part, no run is timed, or no presence (or only "Not in game") goes out.
+ */
+export function campaignShown(
+  s: DiscordPresenceSettings,
+  gameRunning: boolean,
+  input: PresenceInput,
+): string | null {
+  if (!s.enabled || !gameRunning) return null;
+  if (![...s.show.details, ...s.show.state].includes('campaign')) return null;
+  return campaignPresenceText(input.campaign) || null;
 }
 
 export interface StatusView {

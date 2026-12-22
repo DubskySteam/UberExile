@@ -2,9 +2,9 @@
 // lines and the pictures and buttons below.
 import { ChevronRight } from 'lucide-react';
 import { useLeague } from '@/core/game/main';
-import { sessionStore } from '@/core/session/main';
+import { campaignShare, sessionStore } from '@/core/session/main';
 import { Card } from '@/shared/ui';
-import { presenceActivity, presenceInsight } from '../format';
+import { presenceActivity, presenceCampaign, presenceInsight } from '../format';
 import { AnswerPanel } from './AnswerPanel';
 import { ApplicationIdField } from './ApplicationIdField';
 import { LineBuilder } from './LineBuilder';
@@ -15,8 +15,9 @@ export function DiscordPresencePage() {
   const { settings, update, game, gameRunning, status } = usePresenceView();
   const league = useLeague(game);
   const session = sessionStore.useStore();
+  const progress = campaignShare((s) => s.progress);
 
-  const input = { session, league: league || null };
+  const input = { session, league: league || null, campaign: presenceCampaign(progress, game) };
   const activity = presenceActivity(settings, gameRunning, input, game);
   const show = settings.show;
   const setShow = (next: typeof show) => update({ show: next });

@@ -5,6 +5,7 @@ export type StorageRowId =
   | 'settings'
   | 'trades'
   | 'runs'
+  | 'splits'
   | 'pins'
   | 'app'
   | 'logs'
@@ -27,12 +28,14 @@ const FILE_ROWS: Record<string, StorageRowId> = {
   'settings.json': 'settings',
   'trade-history.json': 'trades',
   'map-history.json': 'runs',
+  'campaign-splits.json': 'splits',
   'inspector-pins.json': 'pins',
 };
 
 const ROWS: { id: StorageRowId; title: string; hint: string; location: StorageLocation }[] = [
   { id: 'trades', title: 'Trade history', hint: 'Finished trades', location: 'appData' },
   { id: 'runs', title: 'Map runs', hint: 'Runs and play sessions', location: 'appData' },
+  { id: 'splits', title: 'Campaign runs', hint: 'Campaign Splits timings', location: 'appData' },
   { id: 'settings', title: 'Settings', hint: 'Your choices in every tool', location: 'appData' },
   {
     id: 'pins',
@@ -67,7 +70,7 @@ const plural = (n: number, one: string, many = `${one}s`) =>
 /** One row per kind, in a fixed order; `counts` are the stored entries the app knows of. */
 export function storageRows(
   entries: readonly StorageEntry[],
-  counts: { trades?: number; runs?: number },
+  counts: { trades?: number; runs?: number; splits?: number },
 ): StorageRow[] {
   const bytes = new Map<StorageRowId, number>();
   const files = new Map<StorageRowId, number>();
@@ -79,6 +82,7 @@ export function storageRows(
   const count = (id: StorageRowId): string | null => {
     if (id === 'trades' && counts.trades !== undefined) return plural(counts.trades, 'trade');
     if (id === 'runs' && counts.runs !== undefined) return plural(counts.runs, 'run');
+    if (id === 'splits' && counts.splits !== undefined) return plural(counts.splits, 'run');
     if (id === 'exports') return plural(files.get(id) ?? 0, 'image');
     return null;
   };

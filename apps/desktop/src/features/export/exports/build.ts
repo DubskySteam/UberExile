@@ -1,6 +1,7 @@
 // One entry point: the picked export and its options → what the image shows.
 import type { ImageSpec } from '../image/spec';
 import type { ExportId, ExportSettings } from '../settings';
+import { buildCampaign } from './campaign';
 import type { ExportContext } from './context';
 import { buildHotkeys } from './hotkeys';
 import { buildLeague } from './league';
@@ -20,6 +21,8 @@ export function buildExport(id: ExportId, ctx: ExportContext, s: ExportSettings)
       return buildHotkeys(ctx, s.hotkeys);
     case 'league':
       return buildLeague(ctx, s.league);
+    case 'campaign-run':
+      return buildCampaign(ctx, s.campaign);
   }
 }
 
@@ -30,4 +33,5 @@ export const FILE_PREFIX: Record<ExportId, string> = {
   maps: 'map-runs',
   hotkeys: 'hotkeys',
   league: 'league-recap',
+  'campaign-run': 'campaign-run',
 };

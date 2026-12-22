@@ -1,8 +1,15 @@
 import { describe, expect, it } from 'vitest';
 import type { AreaKind, SessionState, ZoneVisit } from '../session';
 import { createSession } from '../session';
-import type { PresencePart } from './fields';
-import { formatLeague, orderParts, presenceLine, uniqueParts } from './lines';
+import { DEFAULT_PRESENCE_FIELDS, type PresencePart } from './fields';
+import {
+  campaignPresenceText,
+  formatLeague,
+  orderParts,
+  type PresenceInput,
+  presenceLine,
+  uniqueParts,
+} from './lines';
 
 // Synthetic sessions (no real log data needed: input is reducer state).
 const zone = (name: string, kind: AreaKind, areaLevel: number | null = 83): ZoneVisit => ({
@@ -91,6 +98,35 @@ describe('presenceLine', () => {
     const input = { session: session(), league: 'Hardcore Covens' };
     expect(presenceLine(['league'], input, { leagueStyle: 'mode', ssf: true })).toBe('HC SSF');
     expect(presenceLine(['league'], input, { leagueStyle: 'short', ssf: false })).toBe('Covens HC');
+  });
+});
+
+describe('the campaign part', () => {
+  const input = (campaign: PresenceInput['campaign']) => ({
+    session: session(),
+    league: null,
+    campaign,
+  });
+
+  it('reads the act and the gap to the best run, with a real minus sign', () => {
+    const at = (act: number, vsBestMs: number | null) =>
+      presenceLine(['campaign'], input({ act, vsBestMs }), FULL);
+    expect(at(7, -246_000)).toBe('Act 7 · −4:06 vs best');
+    expect(at(5, 66_900)).toBe('Act 5 · +1:06 vs best');
+    expect(at(10, 3_723_000)).toBe('Act 10 · +1:02:03 vs best');
+    expect(at(2, 400)).toBe('Act 2 · 0:00 vs best');
+    expect(at(1, null)).toBe('Act 1');
+  });
+
+  it('drops out of the line without a timed run', () => {
+    expect(presenceLine(['zone', 'campaign'], input(null), FULL)).toBe('Strand');
+    expect(presenceLine(['campaign'], { session: session(), league: null }, FULL)).toBe('');
+    expect(campaignPresenceText(undefined)).toBe('');
+  });
+
+  it('is in no line by default', () => {
+    const { details, state } = DEFAULT_PRESENCE_FIELDS;
+    expect([...details, ...state]).not.toContain('campaign');
   });
 });
 

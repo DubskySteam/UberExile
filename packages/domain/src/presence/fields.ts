@@ -13,7 +13,9 @@ export type PresencePart =
   | 'class'
   | 'level'
   | 'league'
-  | 'deaths';
+  | 'deaths'
+  /** The act of a timed campaign run and the gap to the best run. */
+  | 'campaign';
 
 /** Every part, in the order a line shows them whatever order they were added in. */
 export const PRESENCE_PARTS: readonly PresencePart[] = [
@@ -24,6 +26,7 @@ export const PRESENCE_PARTS: readonly PresencePart[] = [
   'level',
   'league',
   'deaths',
+  'campaign',
 ];
 
 /** Which picture Discord shows large; the other one can sit in its corner. */

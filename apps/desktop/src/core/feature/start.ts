@@ -1,6 +1,6 @@
 // Main window only: the feature runtime wired to the game setting and the log bus.
 import { create } from 'zustand';
-import { onLogEvent } from '@/core/log';
+import { onLogEvent, onLogLines } from '@/core/log';
 import { useSettings } from '@/core/settings';
 import { type FeatureFailure, type FeatureRuntime, startFeatures } from './runtime';
 import type { FeatureDefinition } from './types';
@@ -20,6 +20,7 @@ export function startAppFeatures(features: readonly FeatureDefinition[]): Featur
         if (s.settings.game !== prev.settings.game) listener();
       }),
     onLogEvent,
+    onLogLines,
     onStarted: (failed) => useFeatureFailures.setState(toRecord(failed), true),
   });
   return {

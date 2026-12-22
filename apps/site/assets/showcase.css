@@ -1,11 +1,11 @@
-/* Home: the tool deck. Ten keys, one per tool; pressing one (ui.js switches the panel) sinks it and
+/* Home: the tool deck. Eleven keys, one per tool; pressing one (ui.js switches the panel) sinks it and
    shows the tool at work: its screenshot in a frame, its tooltip beside it. All panels share one
    grid cell, so switching never changes the height. Without JS the keys can't switch anything,
    so they are hidden and every tool is listed. */
 
 .tool-keys {
   display: grid;
-  grid-template-columns: repeat(10, minmax(0, 1fr));
+  grid-template-columns: repeat(11, minmax(0, 1fr));
   gap: 1rem 0.875rem;
   margin-top: 2.75rem;
 }
@@ -170,7 +170,8 @@ html:not(.js) .play {
 
 @media (max-width: 64rem) {
   .tool-keys {
-    grid-template-columns: repeat(5, minmax(0, 1fr));
+    /* Six and five. */
+    grid-template-columns: repeat(6, minmax(0, 1fr));
   }
 }
 

@@ -30,6 +30,7 @@ describe('export settings (features.export)', () => {
         character: null,
         sections: ['totals', 'weeks', 'highlights', 'trades'],
       },
+      campaign: { run: null, compare: 'best', sections: ['totals', 'chart', 'swings'] },
     });
   });
 
@@ -46,6 +47,11 @@ describe('export settings (features.export)', () => {
     expect(s.show).toEqual({ otherNames: false, characterNames: false, league: true });
     expect(s.trade).toMatchObject({ range: 'custom', from: '2026-12-01', to: '', side: 'all' });
     expect(s.league).toMatchObject({ which: 'last', character: null });
+    expect(parse({ campaign: { run: 'x', compare: 'x' } }).campaign).toEqual({
+      run: null,
+      compare: 'best',
+      sections: ['totals', 'chart', 'swings'],
+    });
   });
 
   it('drops an unknown section and keeps the known ones', () => {

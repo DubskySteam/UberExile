@@ -26,6 +26,7 @@ export function useExportContext(show: ExportSettings['show']): ExportContext {
   const league = useLeague(game);
   const trades = useExportData((s) => s.trades);
   const mapHistory = useExportData((s) => s.mapHistory);
+  const campaignRuns = useExportData((s) => s.campaignRuns);
   const session = sessionStore.useStore((s) => s);
   const actions = useHotkeyCatalog((s) => s.actions);
   const titles = useHotkeyCatalog((s) => s.groups);
@@ -44,11 +45,24 @@ export function useExportContext(show: ExportSettings['show']): ExportContext {
       now: Math.max(now, Date.now()),
       trades,
       mapHistory,
+      campaignRuns,
       session,
       hotkeys: hotkeyGroups(bindings, titles, formatAccelerator),
       show,
     };
-  }, [game, league, trades, mapHistory, session, actions, titles, userKeys, show, now]);
+  }, [
+    game,
+    league,
+    trades,
+    mapHistory,
+    campaignRuns,
+    session,
+    actions,
+    titles,
+    userKeys,
+    show,
+    now,
+  ]);
 }
 
 /** The export's colours: the app theme or the picked one, always in the app font. */

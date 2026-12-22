@@ -1,0 +1,11 @@
+2026/01/10 18:00:00 1250 a1b2c3d4 [DEBUG Client 4242] Generating level 1 area "1_1_1" with seed 1000
+2026/01/10 18:00:01 2250 a1b2c3d4 [INFO Client 4242] : You have entered The Twilight Strand.
+2026/01/10 18:01:00 61250 a1b2c3d4 [INFO Client 4242] : Exile (Shadow) is now level 2
+2026/01/10 18:08:00 481250 a1b2c3d4 [DEBUG Client 4242] Generating level 4 area "1_1_2" with seed 1003
+2026/01/10 18:12:00 721250 a1b2c3d4 [DEBUG Client 4242] Generating level 13 area "1_1_town" with seed 1
+2026/01/10 19:12:00 4321250 a1b2c3d4 [DEBUG Client 4242] Generating level 4 area "1_1_3" with seed 1005
+2026/01/10 19:20:00 4801250 a1b2c3d4 [DEBUG Client 4242] Generating level 5 area "1_1_4" with seed 1006
+2026/01/10 19:23:00 ***** LOG FILE OPENING *****
+2026/01/10 19:24:00 61250 a1b2c3d4 [INFO Client 5151] : Connected to fra.login.pathofexile.com in 30ms.
+2026/01/10 19:25:00 121250 a1b2c3d4 [DEBUG Client 5151] Generating level 5 area "1_1_4" with seed 1009
+2026/01/10 19:35:00 721250 a1b2c3d4 [DEBUG Client 5151] Generating level 23 area "1_2_town" with seed 1

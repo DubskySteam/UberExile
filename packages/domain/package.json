@@ -20,6 +20,7 @@
     "./stash-names": "./src/stash-names/index.ts",
     "./stash-names/glyph-test": "./src/stash-names/glyph-test.ts",
     "./sockets": "./src/sockets/index.ts",
+    "./splits": "./src/splits/index.ts",
     "./diagnostics": "./src/diagnostics/index.ts"
   },
   "scripts": {
