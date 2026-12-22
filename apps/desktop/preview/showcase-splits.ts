@@ -1,6 +1,6 @@
 // Campaign Splits for the showcase: two finished runs and one in act 7, as on the page's design.
 // Made up in place; nobody's real runs.
-import type { SplitRun } from '@uberexile/domain/splits';
+import { SOFTCORE_TRADE, type SplitRun } from '@uberexile/domain/splits';
 import type { LeagueSplits } from '@/features/campaign-splits/runs-store';
 import { SHOWCASE_MS } from './scenarios';
 
@@ -43,6 +43,8 @@ function finished(
     deaths: [1, 0, 2, 1, 1, 0, 3, 1, 0, 2],
     activeMs: total,
     finishedAt: startedAt + total + 2 * 60 * 60_000,
+    category: SOFTCORE_TRADE,
+    diedAt: null,
   };
 }
 
@@ -70,8 +72,12 @@ export function campaignRuns(now: number): LeagueSplits[] {
           deaths: [0, 0, 1, 0, 2, 0, 0, 0, 0, 0],
           activeMs: t('3:12:47') - SHOWCASE_MS - 15_000,
           finishedAt: null,
+          category: SOFTCORE_TRADE,
+          diedAt: null,
         },
         lastAt: now,
+        category: SOFTCORE_TRADE,
+        held: false,
       },
     },
   ];

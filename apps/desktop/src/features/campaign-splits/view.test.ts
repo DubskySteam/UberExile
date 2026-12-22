@@ -1,4 +1,4 @@
-import type { SplitRun, SplitsState } from '@uberexile/domain/splits';
+import { SOFTCORE_TRADE, type SplitRun, type SplitsState } from '@uberexile/domain/splits';
 import { describe, expect, it } from 'vitest';
 import { formatDelta, formatSplit } from './format';
 import { listRuns, runView } from './view';
@@ -17,6 +17,8 @@ const run = (startedAt: number, splits: string[], extra: Partial<SplitRun> = {})
   deaths: Array.from({ length: 10 }, () => 0),
   activeMs: t(splits.at(-1) ?? '0'),
   finishedAt: splits.length === 10 ? startedAt + 1 : null,
+  category: SOFTCORE_TRADE,
+  diedAt: null,
   ...extra,
 });
 
@@ -45,6 +47,8 @@ const state: SplitsState = {
     deaths: [0, 0, 1, 0, 2, 0, 0, 0, 0, 0],
   }),
   lastAt: NOW,
+  category: SOFTCORE_TRADE,
+  held: false,
 };
 
 describe('listRuns', () => {
@@ -106,7 +110,7 @@ describe('runView', () => {
   });
 
   it('has nothing to say on the first run', () => {
-    const first: SplitsState = { runs: [], live: state.live, lastAt: NOW };
+    const first: SplitsState = { ...state, runs: [] };
     const [only] = listRuns(first);
     expect(only && runView(first, only, [only], 'poe1', NOW).insight).toBeNull();
   });

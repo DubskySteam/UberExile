@@ -12,6 +12,7 @@ import {
   readSplitsInput,
   reduceSplits,
   resetRun,
+  SOFTCORE_TRADE,
   type SplitRun,
   type SplitsState,
 } from './index';
@@ -108,6 +109,8 @@ describe('compareRun', () => {
     deaths: [],
     activeMs: 10 * perAct * MIN,
     finishedAt: startedAt + 1,
+    category: SOFTCORE_TRADE,
+    diedAt: null,
   });
 
   it('marks an old run against the runs before it, and races it against the fastest other', () => {
@@ -122,12 +125,29 @@ describe('compareRun', () => {
   it('numbers the finished runs and the live one by start, not the ones waiting', () => {
     const waiting = { ...run(2, 30), finishedAt: null };
     const live = { ...run(4, 30), finishedAt: null };
-    const s: SplitsState = { runs: [run(1, 30), waiting, run(3, 30)], live, lastAt: null };
+    const died = { ...run(5, 30), finishedAt: null, diedAt: 9 };
+    const s: SplitsState = {
+      ...createSplits(),
+      runs: [run(1, 30), waiting, run(3, 30), died],
+      live: { ...live, startedAt: 6 },
+    };
     expect(numberedRuns(s).map((e) => [e.run.startedAt, e.number, e.live])).toEqual([
       [1, 1, false],
       [3, 2, false],
-      [4, 3, true],
+      [5, 3, false],
+      [6, 4, true],
     ]);
+  });
+
+  it('races a run only against runs of its own category', () => {
+    const hcSsf = { hardcore: true, ssf: true };
+    const [sc, hc] = [run(1, 20), { ...run(2, 40), category: hcSsf }];
+    const live = { ...run(3, 30), category: hcSsf, finishedAt: null };
+    const c = compareRun(live, [sc, hc, live], 'poe1');
+    expect(c.best).toBe(hc);
+    expect(c.rows[0]?.bestSegment).toBe(30 * MIN);
+    expect(c.rows[0]?.mark).toBe('best');
+    expect(compareRun(sc, [sc, hc, live], 'poe1').best).toBeNull();
   });
 });
 

@@ -5,7 +5,7 @@ import {
   type MapHistory,
   type MapHistoryRun,
 } from '@uberexile/domain/session';
-import type { SplitRun } from '@uberexile/domain/splits';
+import { SOFTCORE_TRADE, type SplitRun } from '@uberexile/domain/splits';
 import type { HistoryEntry } from '@uberexile/domain/whisper-trade';
 import type { ExportContext } from './context';
 
@@ -65,6 +65,8 @@ const campaignRun = (n: number, cls: string, level: number, segments: string[]):
     deaths: [0, 0, 1, 0, 2, 0, 0, 1, 0, 0],
     activeMs: splits.at(-1) ?? 0,
     finishedAt: NOW - (10 - n) * 24 * HOUR + 7 * HOUR,
+    category: SOFTCORE_TRADE,
+    diedAt: null,
   };
 };
 
@@ -128,7 +130,17 @@ export const full = () =>
     trades: Array.from({ length: 6 }, (_, i) => trade(i)),
     mapHistory: history,
     campaignRuns: [
-      { game: 'poe1', league: 'Settlers', state: { runs: CAMPAIGN_RUNS, live: null, lastAt: NOW } },
+      {
+        game: 'poe1',
+        league: 'Settlers',
+        state: {
+          runs: CAMPAIGN_RUNS,
+          live: null,
+          lastAt: NOW,
+          category: SOFTCORE_TRADE,
+          held: false,
+        },
+      },
     ],
     hotkeys: [
       {

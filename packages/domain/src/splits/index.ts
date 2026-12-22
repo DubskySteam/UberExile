@@ -13,12 +13,16 @@ export {
 export {
   BREAK_AFTER_MS,
   createSplits,
+  getReady,
   liveElapsedMs,
   MAX_RUNS,
+  type RunCategory,
   readSplitsInput,
   reduceSplits,
   resetRun,
+  SOFTCORE_TRADE,
   type SplitRun,
   type SplitsInput,
   type SplitsState,
+  sameCategory,
 } from './splits';

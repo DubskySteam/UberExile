@@ -1,4 +1,4 @@
-import type { SplitRun } from '@uberexile/domain/splits';
+import { createSplits, type SplitRun } from '@uberexile/domain/splits';
 import { describe, expect, it } from 'vitest';
 import { exportSettings } from '../settings';
 import { buildCampaign, finishedRuns, runLabel } from './campaign';
@@ -76,7 +76,7 @@ describe('campaign run image', () => {
         {
           game: 'poe1',
           league: 'Settlers',
-          state: { runs: only ? [only] : [], live: null, lastAt: NOW },
+          state: { ...createSplits(), runs: only ? [only] : [], lastAt: NOW },
         },
       ],
     });
@@ -92,7 +92,11 @@ describe('campaign run image', () => {
     const live = { ...c, startedAt: c.startedAt + 2, finishedAt: null, seed: 10 };
     const withTie = context({
       campaignRuns: [
-        { game: 'poe1', league: 'Settlers', state: { runs: [a, b, tie], live, lastAt: NOW } },
+        {
+          game: 'poe1',
+          league: 'Settlers',
+          state: { ...createSplits(), runs: [a, b, tie], live, lastAt: NOW },
+        },
       ],
     });
     expect(finishedRuns(withTie).map(runLabel)).toEqual([

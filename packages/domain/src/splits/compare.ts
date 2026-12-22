@@ -1,7 +1,7 @@
 // A run against the others: segments, best run, best segments and sum of best.
 import type { GameId } from '../game';
 import { campaignFor } from './campaign';
-import type { SplitRun, SplitsState } from './splits';
+import { type SplitRun, type SplitsState, sameCategory } from './splits';
 
 export interface SplitRow {
   act: number;
@@ -70,23 +70,30 @@ export interface NumberedRun {
 }
 
 /**
- * The runs a player sees, oldest first: every finished run and the live one. Unfinished runs of
- * other characters wait to be picked up again and get no number until then.
+ * The runs a player sees, oldest first: every finished run, every Hardcore run that died and the
+ * live one. Unfinished runs of other characters wait to be picked up again and get no number
+ * until then.
  */
 export function numberedRuns(s: SplitsState): NumberedRun[] {
-  return [...s.runs.filter((r) => r.finishedAt !== null), ...(s.live ? [s.live] : [])]
+  const ended = s.runs.filter((r) => r.finishedAt !== null || r.diedAt !== null);
+  return [...ended, ...(s.live ? [s.live] : [])]
     .sort((a, b) => a.startedAt - b.startedAt)
     .map((run, i) => ({ run, number: i + 1, live: run === s.live }));
 }
 
-/** `run` against every other run in `runs` (the run itself is left out by its start). */
+/**
+ * `run` against every other run of its category in `runs` (the run itself is left out by its
+ * start): a Hardcore SSF run only races Hardcore SSF runs.
+ */
 export function compareRun(
   run: SplitRun,
   runs: readonly SplitRun[],
   game: GameId,
 ): SplitsComparison {
   const acts = campaignFor(game).splits;
-  const others = runs.filter((r) => r.startedAt !== run.startedAt);
+  const others = runs.filter(
+    (r) => r.startedAt !== run.startedAt && sameCategory(r.category, run.category),
+  );
   const best = bestRun(others);
   const earlierBest = bestSegments(
     others.filter((r) => r.startedAt < run.startedAt),

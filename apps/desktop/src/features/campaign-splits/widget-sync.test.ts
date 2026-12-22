@@ -1,4 +1,4 @@
-import type { SplitRun, SplitsState } from '@uberexile/domain/splits';
+import { SOFTCORE_TRADE, type SplitRun, type SplitsState } from '@uberexile/domain/splits';
 import { describe, expect, it, vi } from 'vitest';
 import { createSplitsStore, type LeagueSplits } from './runs-store';
 import type { SplitsWidgetState } from './state';
@@ -17,12 +17,20 @@ const run = (startedAt: number, perAct: number[], finished: boolean): SplitRun =
     deaths: [],
     activeMs: splits.at(-1) ?? 0,
     finishedAt: finished ? startedAt + 1 : null,
+    category: SOFTCORE_TRADE,
+    diedAt: null,
   };
 };
 
 const best = run(1, [20, 30, 40, 30, 30, 30, 40, 40, 40, 40], true);
 const live = { ...run(2, [19, 31, 35, 31], false), activeMs: 120 * MIN };
-const state: SplitsState = { runs: [best], live, lastAt: 5_000 };
+const state: SplitsState = {
+  runs: [best],
+  live,
+  lastAt: 5_000,
+  category: SOFTCORE_TRADE,
+  held: false,
+};
 
 describe('widgetState', () => {
   const w = widgetState(state, 'poe1', 'The Crossroads', 'stacked');

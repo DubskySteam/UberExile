@@ -6,8 +6,20 @@ import { type Campaign, campaignFor } from './campaign';
 
 /** A log quiet for longer than this is a break, and the whole gap is left out. */
 export const BREAK_AFTER_MS = 10 * 60_000;
-/** Earlier runs kept; when full, unfinished runs go first, then the oldest. */
+/** Earlier runs kept; when full, runs left unfinished go first, then the oldest. */
 export const MAX_RUNS = 100;
+
+/** How a run is played. The log never says it, so the player picks it. */
+export interface RunCategory {
+  hardcore: boolean;
+  ssf: boolean;
+}
+
+export const SOFTCORE_TRADE: RunCategory = { hardcore: false, ssf: false };
+
+export function sameCategory(a: RunCategory, b: RunCategory): boolean {
+  return a.hardcore === b.hardcore && a.ssf === b.ssf;
+}
 
 export interface SplitRun {
   /** When the first zone was entered (ms since the epoch). */
@@ -28,6 +40,10 @@ export interface SplitRun {
   activeMs: number;
   /** When the last split was reached; null while unfinished. */
   finishedAt: number | null;
+  /** The one it started with. */
+  category: RunCategory;
+  /** Hardcore: when the character died, which ended the run; null otherwise. */
+  diedAt: number | null;
 }
 
 export interface SplitsState {
@@ -37,6 +53,10 @@ export interface SplitsState {
   runs: SplitRun[];
   /** Time of the last log line. */
   lastAt: number | null;
+  /** The category picked last; a run that starts on its own gets it. */
+  category: RunCategory;
+  /** After a Hardcore death no run starts on its own until `getReady`. */
+  held: boolean;
 }
 
 export type SplitsInput =
@@ -48,8 +68,8 @@ export type SplitsInput =
 const OPENING_RE = /^(\d{4}\/\d{2}\/\d{2} \d{2}:\d{2}:\d{2}) \*{5} LOG FILE OPENING \*{5}\s*$/;
 const TIME_PREFIX_RE = /^(\d{4}\/\d{2}\/\d{2} \d{2}:\d{2}:\d{2}) /;
 
-export function createSplits(): SplitsState {
-  return { live: null, runs: [], lastAt: null };
+export function createSplits(category: RunCategory = SOFTCORE_TRADE): SplitsState {
+  return { live: null, runs: [], lastAt: null, category, held: false };
 }
 
 /** A raw Client.txt line as splits input, timed by the line itself; null without a timestamp. */
@@ -86,7 +106,7 @@ export function reduceSplits(s: SplitsState, input: SplitsInput, game: GameId): 
     case 'character.level-up':
       return levelUp(next, event.character, event.characterClass, event.level);
     case 'character.died':
-      return died(next, event.character);
+      return died(next, event.character, input.at);
     default:
       return next;
   }
@@ -95,6 +115,14 @@ export function reduceSplits(s: SplitsState, input: SplitsInput, game: GameId): 
 /** Drops the run in progress; the next new character starts a new one. */
 export function resetRun(s: SplitsState): SplitsState {
   return { ...s, live: null };
+}
+
+/**
+ * The player is about to race: the next new character starts a run of `category`, also after a
+ * Hardcore death. The run in progress is dropped, as on Reset.
+ */
+export function getReady(s: SplitsState, category: RunCategory): SplitsState {
+  return { ...s, live: null, category, held: false };
 }
 
 /** The live run's play time at `now`: it stops counting once the log has been quiet too long. */
@@ -111,7 +139,7 @@ function enterArea(
 ): SplitsState {
   // A new instance of the first zone is a new character. If it is an old one walking back,
   // its next level-up picks its run up again.
-  if (areaId === c.startAreaId && s.live?.seed !== seed) {
+  if (areaId === c.startAreaId && s.live?.seed !== seed && !s.held) {
     const run: SplitRun = {
       startedAt: at,
       seed,
@@ -122,6 +150,8 @@ function enterArea(
       deaths: c.splits.map(() => 0),
       activeMs: 0,
       finishedAt: null,
+      category: s.category,
+      diedAt: null,
     };
     return { ...s, live: run, runs: shelve(s.runs, s.live) };
   }
@@ -143,7 +173,9 @@ function levelUp(s: SplitsState, name: string, characterClass: string, level: nu
     return { ...s, live: { ...live, character: name, characterClass, level } };
   }
   // Back on a character with an unfinished run: that run goes on, the live one waits.
-  const i = s.runs.findLastIndex((r) => r.finishedAt === null && r.character === name);
+  const i = s.runs.findLastIndex(
+    (r) => r.finishedAt === null && r.diedAt === null && r.character === name,
+  );
   if (i >= 0) {
     const resumed = { ...(s.runs[i] as SplitRun), characterClass, level };
     return { ...s, live: resumed, runs: shelve(s.runs.toSpliced(i, 1), live) };
@@ -158,11 +190,17 @@ function levelUp(s: SplitsState, name: string, characterClass: string, level: nu
   return s; // a party member, or a character without a run
 }
 
-function died(s: SplitsState, name: string): SplitsState {
+function died(s: SplitsState, name: string, at: number): SplitsState {
   const live = s.live;
+  // Before its first level-up the run has no owner, so a death then can't be told apart from a
+  // party member's: it isn't counted, and a Hardcore run goes on (a new character still gets a
+  // new run, by its first zone).
   if (!live || live.character !== name) return s;
   const act = Math.min(live.splits.length, live.deaths.length - 1);
-  return { ...s, live: { ...live, deaths: live.deaths.with(act, (live.deaths[act] ?? 0) + 1) } };
+  const run = { ...live, deaths: live.deaths.with(act, (live.deaths[act] ?? 0) + 1) };
+  if (!live.category.hardcore) return { ...s, live: run };
+  // Hardcore: the character is gone and the run with it. The next one waits for Get ready.
+  return { ...s, live: null, held: true, runs: shelve(s.runs, { ...run, diedAt: at }) };
 }
 
 /** Adds a run to the earlier ones; a run nobody can resume (no character, no split) is dropped. */
@@ -170,7 +208,9 @@ function shelve(runs: SplitRun[], run: SplitRun | null): SplitRun[] {
   if (!run || (run.character === null && run.splits.length === 0)) return runs;
   const all = [...runs, run].sort((a, b) => a.startedAt - b.startedAt);
   while (all.length > MAX_RUNS) {
-    const unfinished = all.findIndex((r) => r.finishedAt === null && r !== run);
+    const unfinished = all.findIndex(
+      (r) => r.finishedAt === null && r.diedAt === null && r !== run,
+    );
     const oldest = all[0] === run ? 1 : 0;
     all.splice(unfinished >= 0 ? unfinished : oldest, 1);
   }

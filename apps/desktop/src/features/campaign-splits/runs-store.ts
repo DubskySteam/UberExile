@@ -3,9 +3,12 @@
 import { type GameId, isGameId } from '@uberexile/domain';
 import {
   createSplits,
+  getReady,
+  type RunCategory,
   readSplitsInput,
   reduceSplits,
   resetRun,
+  SOFTCORE_TRADE,
   type SplitRun,
   type SplitsState,
 } from '@uberexile/domain/splits';
@@ -29,6 +32,10 @@ export type SplitsStore = PersistedStore<LeagueSplits[]>;
 
 export const EMPTY_SPLITS: SplitsState = createSplits();
 
+const categorySchema = z
+  .object({ hardcore: z.boolean(), ssf: z.boolean() })
+  .catch({ ...SOFTCORE_TRADE });
+
 const runSchema = z.object({
   startedAt: z.number(),
   seed: z.number(),
@@ -39,6 +46,8 @@ const runSchema = z.object({
   deaths: z.array(z.number()),
   activeMs: z.number(),
   finishedAt: z.number().nullable(),
+  category: categorySchema,
+  diedAt: z.number().nullable().catch(null),
 });
 
 /** Keeps the runs that read, drops the ones that don't. */
@@ -59,6 +68,8 @@ const entrySchema = z.object({
     live: runSchema.nullable().catch(null),
     runs,
     lastAt: z.number().nullable().catch(null),
+    category: categorySchema,
+    held: z.boolean().catch(false),
   }),
 });
 
@@ -182,6 +193,16 @@ export function activateSplits(
 /** Drops the run in progress for the game and league. */
 export function resetLiveRun(game: GameId, league: string, store: SplitsStore = splitsStore) {
   store.update((all) => withLeague(all, game, league, resetRun));
+}
+
+/** Get ready in a league: the next new character starts a run of `category`. */
+export function getReadyFor(
+  game: GameId,
+  league: string,
+  category: RunCategory,
+  store: SplitsStore = splitsStore,
+) {
+  store.update((all) => withLeague(all, game, league, (s) => getReady(s, category)));
 }
 
 /** The runs as league data for Settings → Data (list and delete per league). */

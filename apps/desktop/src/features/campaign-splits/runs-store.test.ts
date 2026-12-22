@@ -98,17 +98,42 @@ describe('campaign splits store', () => {
   });
 
   it('reads back what it wrote, and drops entries that do not read', () => {
-    const good = { game: 'poe1', league: 'Keepers', state: { live: null, runs: [], lastAt: 5 } };
+    const category = { hardcore: false, ssf: false };
+    const good = {
+      game: 'poe1',
+      league: 'Keepers',
+      state: { live: null, runs: [], lastAt: 5, category, held: false },
+    };
     const badRun = {
       ...good,
       league: 'Old',
-      state: { live: null, runs: [{ nope: 1 }], lastAt: 1 },
+      state: { live: null, runs: [{ nope: 1 }], lastAt: 1, category, held: false },
     };
     expect(sanitizeSplitsFile([good, { game: 'poe3', league: 'x', state: {} }, badRun])).toEqual([
       good,
       { ...badRun, state: { ...badRun.state, runs: [] } },
     ]);
     expect(sanitizeSplitsFile('garbage')).toEqual([]);
+    // A bad category or hold reads as Softcore trade, not held; a run without them too.
+    const run = {
+      startedAt: 1,
+      seed: 1,
+      character: 'Exile',
+      characterClass: 'Witch',
+      level: 2,
+      splits: [],
+      deaths: [],
+      activeMs: 0,
+      finishedAt: null,
+    };
+    const old = { ...good, state: { live: run, runs: [], lastAt: 5, category: 'x', held: 2 } };
+    expect(sanitizeSplitsFile([old])[0]?.state).toEqual({
+      ...good.state,
+      live: { ...run, category, diedAt: null },
+    });
+    const died = { ...run, category: { hardcore: true, ssf: true }, diedAt: 9 };
+    const hc = { ...good, state: { ...good.state, runs: [died], held: true } };
+    expect(sanitizeSplitsFile([hc])).toEqual([hc]);
     expect(sanitizeSplitsFile([good, { ...good, state: { ...good.state, lastAt: 9 } }])).toEqual([
       good,
     ]);
