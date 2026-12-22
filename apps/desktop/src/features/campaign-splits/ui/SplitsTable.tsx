@@ -1,6 +1,6 @@
 // One row per act: split, segment (gold a new best, red slower than the best), against the best
-// run, the best segment and deaths. The act being played reads "running"; acts ahead show the
-// best run's split, dimmed.
+// run, the best segment and deaths. The act being played reads "running" (or "died", where a
+// Hardcore run ended); acts ahead show the best run's split, dimmed.
 import { formatClock } from '@/shared/lib/time';
 import { Card, cn } from '@/shared/ui';
 import { formatDelta, formatSplit } from '../format';
@@ -47,13 +47,21 @@ function Row({ row: r }: { row: ViewRow }) {
       className={cn(
         COLUMNS,
         'h-[30px] items-center border-b border-border/40 font-mono text-[13px]',
-        r.state === 'running' && 'bg-panel-2',
+        (r.state === 'running' || r.state === 'died') && 'bg-panel-2',
         todo ? 'text-muted/70' : 'text-text',
       )}
     >
       <span className="font-sans">Act {r.act}</span>
       <span className="text-right">
-        {r.state === 'running' ? 'running' : r.split !== null ? formatSplit(r.split) : ''}
+        {r.state === 'running' ? (
+          'running'
+        ) : r.state === 'died' ? (
+          <span className="font-sans text-danger">died</span>
+        ) : r.split !== null ? (
+          formatSplit(r.split)
+        ) : (
+          ''
+        )}
       </span>
       <span
         className={cn(

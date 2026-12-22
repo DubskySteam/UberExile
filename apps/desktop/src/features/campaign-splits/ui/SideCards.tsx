@@ -1,12 +1,13 @@
 // Right of the splits: the run being raced (its time, sum of best, what is left on the table) and
 // every run of the league, what Discord shows of the run and the way into Export.
+import { type RunCategory, sameCategory } from '@uberexile/domain/splits';
 import { ArrowRight } from 'lucide-react';
 import { useNav } from '@/core/nav';
 import { campaignShare } from '@/core/session/main';
 import { formatClock } from '@/shared/lib/time';
 import { Button, Card, cn } from '@/shared/ui';
-import { formatSplit } from '../format';
-import type { RunEntry, RunView } from '../view';
+import { categoryLabel, formatSplit } from '../format';
+import { type RunEntry, type RunView, runTime } from '../view';
 
 /** Export's page (its frozen feature id) and the image it opens with. */
 const EXPORT_PAGE = 'export';
@@ -58,14 +59,20 @@ function Line({
 export function RunsCard({
   entries,
   act,
+  category,
   onOpen,
 }: {
   entries: readonly RunEntry[];
   /** The act the live run is in. */
   act: number | null;
+  /** The shown run's, or the next one's. */
+  category: RunCategory;
   onOpen(entry: RunEntry): void;
 }) {
   const go = useNav((s) => s.go);
+  // Every run says its category once they aren't all the shown one's.
+  const labelled = entries.some((e) => !sameCategory(e.run.category, category));
+  const finished = entries.some((e) => e.run.finishedAt !== null);
   // Set by Discord Presence while one of its lines holds the run.
   const shown = campaignShare((s) => s.shownInDiscord);
   return (
@@ -84,24 +91,42 @@ export function RunsCard({
                 <span>Run {e.number}</span>
                 {e.live && <span className="ml-2 text-[11px] text-accent-strong">LIVE</span>}
                 {e.best && <span className="ml-2 text-[11px] text-success">BEST</span>}
-                <span className={cn('ml-auto font-mono', e.live && 'text-muted')}>
-                  {e.live ? `Act ${act ?? ''}` : formatSplit(e.run.splits.at(-1) ?? 0)}
+                {e.run.diedAt !== null && (
+                  <span className="ml-2 text-[11px] text-danger">DIED</span>
+                )}
+                {labelled && (
+                  <span className="ml-auto text-[11px] text-muted">
+                    {categoryLabel(e.run.category)}
+                  </span>
+                )}
+                <span
+                  className={cn('font-mono', labelled ? 'ml-3' : 'ml-auto', e.live && 'text-muted')}
+                >
+                  {e.live ? `Act ${act ?? ''}` : formatSplit(runTime(e))}
                 </span>
               </button>
             </li>
           ))}
         </ul>
-        <div className="mt-auto border-t border-border/70 pt-2.5">
-          {shown && (
-            <p className="mb-2.5 text-[13px] text-muted">
-              Discord shows <b className="font-semibold text-text">{shown}</b>
-            </p>
-          )}
-          <Button onClick={() => go(EXPORT_PAGE, EXPORT_PICK)}>
-            Open in Export
-            <ArrowRight size={14} aria-hidden="true" />
-          </Button>
-        </div>
+        {entries.length === 0 && (
+          <p className="text-[13px] text-muted">No runs in this league yet.</p>
+        )}
+        {(shown || finished) && (
+          <div className="mt-auto border-t border-border/70 pt-2.5">
+            {shown && (
+              <p className="mb-2.5 text-[13px] text-muted">
+                Discord shows <b className="font-semibold text-text">{shown}</b>
+              </p>
+            )}
+            {/* Export draws finished runs only. */}
+            {finished && (
+              <Button onClick={() => go(EXPORT_PAGE, EXPORT_PICK)}>
+                Open in Export
+                <ArrowRight size={14} aria-hidden="true" />
+              </Button>
+            )}
+          </div>
+        )}
       </div>
     </Card>
   );

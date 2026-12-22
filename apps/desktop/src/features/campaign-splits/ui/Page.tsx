@@ -1,34 +1,30 @@
-// Campaign Splits: This run is the live run (or the newest) against the best run, Past runs picks a
-// finished run from a rail. Fits the window; the live clock ticks once a second while visible.
+// Campaign Splits: This run is the live run against the best run, the Hardcore run that just died,
+// or, between runs, the next one getting ready; Past runs picks an ended run from a rail. Fits the
+// window; the live clock ticks once a second while visible.
 import type { GameId } from '@uberexile/domain';
 import type { SplitsState } from '@uberexile/domain/splits';
 import { sessionStore } from '@/core/session/main';
 import { useNow } from '@/shared/lib/use-now';
 import { EmptyState, ListItem, ListRail, RailLayout } from '@/shared/ui';
-import { formatSplit } from '../format';
+import { categoryLabel, formatSplit } from '../format';
+import { getReadyFor } from '../runs-store';
 import type { SplitsSettings } from '../settings';
-import { campaignZone, type RunEntry, runView } from '../view';
+import { campaignZone, type RunEntry, readyView, runTime, runView } from '../view';
+import { ReadyCard } from './ReadyCard';
 import { RunAnswer } from './RunAnswer';
 import { BestRunCard, RunsCard } from './SideCards';
 import { SplitsTable } from './SplitsTable';
-import { END_ZONE, START_ZONE, useLeagueRuns } from './use-runs';
+import { END_ZONE, useLeagueRuns } from './use-runs';
 
 const DATE = new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric' });
 
 export function CampaignSplitsPage() {
-  const { game, state, entries, finished, current, past, settings, update } = useLeagueRuns();
-  if (!current) {
-    return (
-      <EmptyState title="No run yet">
-        A run starts when a new character enters {START_ZONE[game]}.
-      </EmptyState>
-    );
-  }
-  if (settings.view === 'past') {
+  const { game, league, state, entries, ended, current, past, view, update } = useLeagueRuns();
+  if (view === 'past') {
     return past ? (
       <PastRuns
         picked={past}
-        finished={finished}
+        ended={ended}
         entries={entries}
         state={state}
         game={game}
@@ -40,6 +36,9 @@ export function CampaignSplitsPage() {
       </EmptyState>
     );
   }
+  if (!current) {
+    return <ReadyRun entries={entries} state={state} game={game} league={league} update={update} />;
+  }
   return <ThisRun entry={current} entries={entries} state={state} game={game} update={update} />;
 }
 
@@ -50,13 +49,45 @@ interface ViewProps {
   update(patch: Partial<SplitsSettings>): void;
 }
 
+function ReadyRun({ entries, state, game, league, update }: ViewProps & { league: string }) {
+  const view = readyView(state, entries, game);
+  return (
+    <div className="flex min-h-0 flex-1 flex-col gap-4">
+      <ReadyCard
+        category={state.category}
+        next={view.entry.number}
+        game={game}
+        onPick={(c) => getReadyFor(game, league, c)}
+      />
+      <div className="grid min-h-0 flex-1 grid-cols-[1.7fr_1fr] grid-rows-[minmax(0,1fr)] gap-4">
+        <SplitsTable rows={view.rows} />
+        <div className="flex min-h-0 flex-col gap-4">
+          <BestRunCard view={view} />
+          <RunsCard
+            entries={entries}
+            act={null}
+            category={state.category}
+            onOpen={(e) => update({ view: 'past', pastRun: e.run.startedAt })}
+          />
+        </div>
+      </div>
+    </div>
+  );
+}
+
 function ThisRun({ entry, entries, state, game, update }: ViewProps & { entry: RunEntry }) {
   const now = useNow(entry.live ? 1_000 : 60_000);
   const zone = sessionStore.useStore(campaignZone);
   const view = runView(state, entry, entries, game, now);
+  // Shown after a Hardcore death, until Get ready.
+  const held = view.died && state.held;
   return (
     <div className="flex min-h-0 flex-1 flex-col gap-4">
-      <RunAnswer view={view} zone={entry.live ? zone : null} />
+      <RunAnswer
+        view={view}
+        zone={entry.live ? zone : null}
+        insight={held ? "Your next character isn't timed until you press Get ready." : undefined}
+      />
       <div className="grid min-h-0 flex-1 grid-cols-[1.7fr_1fr] grid-rows-[minmax(0,1fr)] gap-4">
         <SplitsTable rows={view.rows} />
         <div className="flex min-h-0 flex-col gap-4">
@@ -64,6 +95,7 @@ function ThisRun({ entry, entries, state, game, update }: ViewProps & { entry: R
           <RunsCard
             entries={entries}
             act={view.act}
+            category={entry.run.category}
             onOpen={(e) => update({ view: 'past', pastRun: e.run.startedAt })}
           />
         </div>
@@ -74,18 +106,18 @@ function ThisRun({ entry, entries, state, game, update }: ViewProps & { entry: R
 
 function PastRuns({
   picked,
-  finished,
+  ended,
   entries,
   state,
   game,
   update,
-}: ViewProps & { picked: RunEntry; finished: readonly RunEntry[] }) {
+}: ViewProps & { picked: RunEntry; ended: readonly RunEntry[] }) {
   const view = runView(state, picked, entries, game, Date.now());
   return (
     <RailLayout
       rail={
         <ListRail title="Past runs" aria-label="Past runs">
-          {finished.map((e) => (
+          {ended.map((e) => (
             <ListItem
               key={e.run.startedAt}
               picked={e === picked}
@@ -94,10 +126,17 @@ function PastRuns({
                 <>
                   Run {e.number}
                   {e.best && <span className="ml-2 text-[11px] text-success">BEST</span>}
+                  {e.run.diedAt !== null && (
+                    <span className="ml-2 text-[11px] text-danger">DIED</span>
+                  )}
                 </>
               }
-              trailing={formatSplit(e.run.splits.at(-1) ?? 0)}
-              detail={[e.run.characterClass, DATE.format(e.run.finishedAt ?? e.run.startedAt)]
+              trailing={formatSplit(runTime(e))}
+              detail={[
+                e.run.characterClass,
+                categoryLabel(e.run.category),
+                DATE.format(e.run.finishedAt ?? e.run.diedAt ?? e.run.startedAt),
+              ]
                 .filter(Boolean)
                 .join(' · ')}
             />

@@ -6,11 +6,22 @@ import type { RunView, ViewRow } from '../view';
 
 const DATE = new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric' });
 
-export function RunAnswer({ view, zone }: { view: RunView; zone: string | null }) {
+export function RunAnswer({
+  view,
+  zone,
+  insight = view.insight,
+}: {
+  view: RunView;
+  zone: string | null;
+  /** In place of the run's own insight. */
+  insight?: string | null;
+}) {
   const { delta, act, entry } = view;
-  const title =
-    act === null
-      ? `Finished${entry.run.finishedAt ? ` · ${DATE.format(entry.run.finishedAt)}` : ''}`
+  const { finishedAt, diedAt } = entry.run;
+  const title = view.died
+    ? `Died in Act ${act ?? ''}${diedAt ? ` · ${DATE.format(diedAt)}` : ''}`
+    : act === null
+      ? `Finished${finishedAt ? ` · ${DATE.format(finishedAt)}` : ''}`
       : [`Act ${act}`, zone].filter(Boolean).join(' · ');
   return (
     <AnswerCard
@@ -34,14 +45,14 @@ export function RunAnswer({ view, zone }: { view: RunView; zone: string | null }
             </b>
             <span className="text-[13px] text-muted">
               vs your {view.isBest ? 'next best' : 'best'} run
-              {act !== null && `, after Act ${delta.afterAct}`}
+              {act !== null && !view.died && `, after Act ${delta.afterAct}`}
             </span>
           </div>
         )}
       </div>
       <div className="flex min-w-0 flex-col gap-2.5">
         <ActBar rows={view.rows} fill={view.fill} bestAt={view.bestAt} />
-        {view.insight && <Insight className="mt-4">{view.insight}</Insight>}
+        {insight && <Insight className="mt-4">{insight}</Insight>}
       </div>
     </AnswerCard>
   );
@@ -70,6 +81,7 @@ function ActBar({
               r.state === 'done' && 'border-accent bg-accent text-bg',
               r.state === 'running' &&
                 'border-accent-strong bg-bg text-accent-strong motion-safe:animate-glow',
+              r.state === 'died' && 'border-danger bg-bg text-danger',
               r.state === 'todo' && 'border-border bg-bg text-muted/70',
             )}
           >

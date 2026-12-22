@@ -25,9 +25,14 @@ export function useLeagueRuns() {
   const state = splitsStore.useStore((s) => leagueSplits(s.value, game, league));
   const entries = useMemo(() => listRuns(state), [state]);
   const [settings, update] = useFeatureSettings(splitsSettingsOwner);
-  const finished = entries.filter((e) => e.run.finishedAt !== null);
-  const past = finished.find((e) => e.run.startedAt === settings.pastRun) ?? finished[0] ?? null;
-  // This run: the live one, else the newest.
-  const current: RunEntry | null = entries.find((e) => e.live) ?? entries[0] ?? null;
-  return { game, league, state, entries, finished, current, past, settings, update };
+  // Past runs: finished ones and Hardcore runs that died.
+  const ended = entries.filter((e) => e.run.finishedAt !== null || e.run.diedAt !== null);
+  const past = ended.find((e) => e.run.startedAt === settings.pastRun) ?? ended[0] ?? null;
+  // This run: the live one; after a Hardcore death the run that died, until Get ready; else
+  // none, and the page waits for the next one.
+  const died = state.held ? (entries.find((e) => e.run.diedAt !== null) ?? null) : null;
+  const current: RunEntry | null = entries.find((e) => e.live) ?? died;
+  // Before the first run there are no past runs to switch to.
+  const view = entries.length === 0 ? 'run' : settings.view;
+  return { game, league, state, entries, ended, current, past, view, settings, update };
 }

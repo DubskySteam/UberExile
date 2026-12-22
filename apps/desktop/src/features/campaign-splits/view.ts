@@ -7,10 +7,12 @@ import {
   liveElapsedMs,
   numberedRuns,
   progressAt,
+  type RunCategory,
   type SplitRow,
   type SplitRun,
   type SplitsComparison,
   type SplitsState,
+  sameCategory,
 } from '@uberexile/domain/splits';
 import { formatClock } from '@/shared/lib/time';
 
@@ -24,20 +26,25 @@ export interface RunEntry {
   /** Counted in the order the runs started. */
   number: number;
   live: boolean;
-  /** The fastest finished run. */
+  /** The fastest finished run of its category. */
   best: boolean;
 }
 
-/** The live run and every finished one, newest first. */
+/** The live run, every finished one and every Hardcore run that died, newest first. */
 export function listRuns(s: SplitsState): RunEntry[] {
-  const best = bestRun(s.runs);
+  const best = (c: RunCategory) => bestRun(s.runs.filter((r) => sameCategory(r.category, c)));
   return numberedRuns(s)
-    .map((e) => ({ ...e, best: e.run === best }))
+    .map((e) => ({ ...e, best: e.run === best(e.run.category) }))
     .reverse();
 }
 
-/** `done` reached, `running` the act being played, `todo` still ahead. */
-export type RowState = 'done' | 'running' | 'todo';
+/** A finished run's final time; a Hardcore run's time when it died. */
+export function runTime(e: RunEntry): number {
+  return e.run.finishedAt !== null ? (e.run.splits.at(-1) ?? 0) : e.run.activeMs;
+}
+
+/** `done` reached, `running` the act being played, `died` where a Hardcore run ended, `todo` ahead. */
+export type RowState = 'done' | 'running' | 'died' | 'todo';
 
 export interface ViewRow extends SplitRow {
   state: RowState;
@@ -47,8 +54,9 @@ export interface RunView {
   entry: RunEntry;
   /** The live clock, or the final time. */
   elapsed: number;
-  /** The act being played; null once finished. */
+  /** The act being played, or the one a Hardcore run died in; null once finished. */
   act: number | null;
+  died: boolean;
   /** Against the run compared with, at the last split. */
   delta: { ms: number; afterAct: number } | null;
   /** Running: `segment` is the time in the act so far. To do: `split` is the best run's. */
@@ -77,11 +85,14 @@ export function runView(
   const comparison = compareRun(run, all, game);
   const done = run.splits.length;
   const finished = run.finishedAt !== null;
+  const died = run.diedAt !== null;
   const lastSplit = run.splits.at(-1) ?? 0;
   const elapsed = finished ? lastSplit : entry.live ? (liveElapsedMs(s, now) ?? 0) : run.activeMs;
   const rows = comparison.rows.map((r, i): ViewRow => {
     if (i < done) return { ...r, state: 'done' };
-    if (i === done && !finished) return { ...r, state: 'running', segment: elapsed - lastSplit };
+    if (i === done && !finished) {
+      return { ...r, state: died ? 'died' : 'running', segment: elapsed - lastSplit };
+    }
     return { ...r, state: 'todo', split: r.bestSplit };
   });
   const running = rows[done];
@@ -93,6 +104,7 @@ export function runView(
     entry,
     elapsed,
     act: finished ? null : (running?.act ?? null),
+    died,
     delta:
       last?.vsBest !== null && last?.vsBest !== undefined
         ? { ms: last.vsBest, afterAct: last.act }
@@ -106,17 +118,55 @@ export function runView(
     comparison,
     bestNumber: entries.find((e) => e.run === best)?.number ?? null,
     isBest: entry.best,
-    insight: earlier ? insightFor(rows, !finished) : null,
+    insight: earlier
+      ? insightFor(rows, died ? ` before Act ${running?.act}` : finished ? '' : ' so far')
+      : null,
+  };
+}
+
+/** Before a run: what the next one races, the best run of the category picked, act by act. */
+export function readyView(s: SplitsState, entries: readonly RunEntry[], game: GameId): RunView {
+  const run: SplitRun = {
+    startedAt: Number.MAX_SAFE_INTEGER,
+    seed: -1,
+    character: null,
+    characterClass: null,
+    level: null,
+    splits: [],
+    deaths: [],
+    activeMs: 0,
+    finishedAt: null,
+    category: s.category,
+    diedAt: null,
+  };
+  const all = [...s.runs, ...(s.live ? [s.live] : [])];
+  const comparison = compareRun(run, all, game);
+  const best = comparison.best;
+  return {
+    entry: { run, number: (entries[0]?.number ?? 0) + 1, live: false, best: false },
+    elapsed: 0,
+    act: null,
+    died: false,
+    delta: null,
+    rows: comparison.rows.map((r) => ({ ...r, state: 'todo', split: r.bestSplit, mark: null })),
+    fill: 0,
+    bestAt: null,
+    comparison,
+    bestNumber: entries.find((e) => e.run === best)?.number ?? null,
+    isBest: false,
+    insight: null,
   };
 }
 
 const over = (r: ViewRow) => (r.segment ?? 0) - (r.bestSegment ?? 0);
 
-/** The act that cost the most against its best segment, or that every act was a new best. */
-function insightFor(rows: readonly ViewRow[], live: boolean): string | null {
+/**
+ * The act that cost the most against its best segment, or that every act was a new best. `soFar`
+ * says which acts count: those so far, or those before a Hardcore death.
+ */
+function insightFor(rows: readonly ViewRow[], soFar: string): string | null {
   const done = rows.filter((r) => r.state === 'done');
   if (done.length === 0) return null;
-  const soFar = live ? ' so far' : '';
   const slower = done.filter((r) => r.mark === 'slower');
   const worst = slower.reduce<ViewRow | null>((w, r) => (!w || over(r) > over(w) ? r : w), null);
   if (!worst)

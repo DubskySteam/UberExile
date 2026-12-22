@@ -1,4 +1,5 @@
 // Times as the Campaign Splits page writes them.
+import type { RunCategory } from '@uberexile/domain/splits';
 import { formatClock } from '@/shared/lib/time';
 
 /** A split or the run clock, always with hours: `0:20:31`, `12:31:56`. */
@@ -13,4 +14,9 @@ export function formatSplit(ms: number): string {
 export function formatDelta(ms: number): string {
   const sign = ms <= -1000 ? '−' : ms >= 1000 ? '+' : '';
   return `${sign}${formatClock(Math.abs(ms))}`;
+}
+
+/** `SC`, `SC SSF`, `HC`, `HC SSF`, as players write them. */
+export function categoryLabel(c: RunCategory): string {
+  return `${c.hardcore ? 'HC' : 'SC'}${c.ssf ? ' SSF' : ''}`;
 }

@@ -1,7 +1,7 @@
 import { SOFTCORE_TRADE, type SplitRun, type SplitsState } from '@uberexile/domain/splits';
 import { describe, expect, it } from 'vitest';
 import { formatDelta, formatSplit } from './format';
-import { listRuns, runView } from './view';
+import { listRuns, readyView, runTime, runView } from './view';
 
 /** `1:02:03` or `20:31` → ms. */
 const t = (clock: string) =>
@@ -121,5 +121,52 @@ describe('runView', () => {
     expect([v.isBest, v.bestNumber, v.act, v.bestAt]).toEqual([true, 1, null, null]);
     expect(v.insight).toBe('Every act is a new best.');
     expect(formatSplit(v.elapsed)).toBe('5:58:30');
+  });
+});
+
+describe('between runs and after a Hardcore death', () => {
+  const HC = { hardcore: true, ssf: false };
+  const between: SplitsState = { ...state, live: null };
+
+  it('gets the next run ready to race the best run of its category', () => {
+    const v = readyView(between, listRuns(between), 'poe1');
+    expect([v.entry.number, v.act, v.delta, v.elapsed]).toEqual([3, null, null, 0]);
+    expect(v.rows.every((r) => r.state === 'todo' && r.mark === null)).toBe(true);
+    expect(formatSplit(v.rows[9]?.split ?? 0)).toBe('5:58:30');
+    expect(v.bestNumber).toBe(2);
+    const hc = readyView({ ...between, category: HC }, listRuns(between), 'poe1');
+    expect([hc.comparison.best, hc.rows[0]?.split]).toEqual([null, null]);
+  });
+
+  it('marks the best run per category', () => {
+    // Slower than the Softcore best, and still the best Hardcore run.
+    const hcRun = run(4, RUN2, { category: HC, splits: RUN2.map((s) => t(s) + t('1:00')) });
+    const s: SplitsState = { ...between, runs: [...between.runs, hcRun] };
+    expect(listRuns(s).map((e) => [e.number, e.best])).toEqual([
+      [3, true],
+      [2, true],
+      [1, false],
+    ]);
+  });
+
+  it('reads a Hardcore run that died as died in its act, at its time then', () => {
+    const live = state.live as SplitRun;
+    const died = { ...live, category: HC, diedAt: NOW, activeMs: t('3:20:11') };
+    const s: SplitsState = {
+      ...state,
+      live: null,
+      held: true,
+      runs: [...state.runs.map((r) => ({ ...r, category: HC })), died],
+    };
+    const entries = listRuns(s);
+    const entry = entries.find((e) => e.run === died);
+    expect(entry?.number).toBe(3);
+    const v = entry && runView(s, entry, entries, 'poe1', NOW);
+    expect([v?.died, v?.act, v?.rows[6]?.state, v?.fill]).toEqual([true, 7, 'died', 0]);
+    expect(formatSplit(v?.rows[6]?.segment ?? 0)).toBe('0:15:02');
+    expect(v?.insight).toBe(
+      'Act 5 cost you 6:39 over your best segment, with 2 deaths. Every other act before Act 7 is a new best.',
+    );
+    expect(entry && formatSplit(runTime(entry))).toBe('3:20:11');
   });
 });
