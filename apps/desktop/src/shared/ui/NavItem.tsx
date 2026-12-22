@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 import { cn } from './cn';
 
-/** Sidebar row and category list row (Settings, Hotkeys). */
+/** Sidebar row and category list row (Settings, Hotkeys). `compact`: the sidebar footer's rows. */
 export function NavItem({
   active,
   disabled,
@@ -10,6 +10,7 @@ export function NavItem({
   icon,
   label,
   badge,
+  compact = false,
 }: {
   active: boolean;
   disabled?: boolean;
@@ -18,6 +19,7 @@ export function NavItem({
   icon: ReactNode;
   label: string;
   badge?: ReactNode;
+  compact?: boolean;
 }) {
   return (
     <button
@@ -26,8 +28,9 @@ export function NavItem({
       aria-current={active ? 'page' : undefined}
       title={disabled ? disabledTitle : undefined}
       className={cn(
-        'flex w-full items-center gap-3 rounded-md px-3 py-2 text-left text-sm transition',
-        active ? 'bg-panel-2 text-accent' : 'text-text hover:bg-panel-2',
+        'flex w-full items-center gap-3 rounded-[7px] px-3 py-1 text-left text-sm transition',
+        compact ? 'min-h-8' : 'min-h-[34px]',
+        active ? 'bg-panel-2 text-accent-strong' : 'text-text hover:bg-panel-2',
         disabled && 'opacity-40',
       )}
     >

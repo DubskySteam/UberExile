@@ -22,15 +22,53 @@ export function Card({
       )}
       {...props}
     >
-      {(title || actions) && (
-        <header className={cn('mb-3 flex items-center justify-between gap-2', fill && 'shrink-0')}>
-          <h2 className="font-title text-sm font-semibold tracking-wide text-accent uppercase">
-            {title}
-          </h2>
-          {actions}
-        </header>
-      )}
+      <CardHeader title={title} actions={actions} className={cn('mb-3', fill && 'shrink-0')} />
       {fill ? <div className="min-h-0 flex-1 overflow-y-auto">{children}</div> : children}
     </section>
+  );
+}
+
+/**
+ * A card's title: small gold capitals. Card, AnswerCard and ListRail draw it; use it directly for
+ * a title inside a card's own layout.
+ */
+export function CardTitle({
+  as: Tag = 'h2',
+  className,
+  children,
+}: {
+  as?: 'h2' | 'h3' | 'div';
+  className?: string;
+  children: ReactNode;
+}) {
+  return (
+    <Tag
+      className={cn(
+        'min-w-0 truncate font-title text-[11px] font-semibold tracking-[0.1em] text-accent uppercase',
+        className,
+      )}
+    >
+      {children}
+    </Tag>
+  );
+}
+
+/** Title on the left, actions on the right (also without a title); nothing when both are empty. */
+export function CardHeader({
+  title,
+  actions,
+  className,
+}: {
+  title?: ReactNode;
+  actions?: ReactNode;
+  className?: string;
+}) {
+  if (!title && !actions) return null;
+  return (
+    <header className={cn('flex items-center justify-between gap-2', className)}>
+      {/* Without a title an empty span keeps the actions on the right (no empty heading). */}
+      {title ? <CardTitle>{title}</CardTitle> : <span />}
+      {actions}
+    </header>
   );
 }

@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import { reportCrash } from '@/core/diagnostics';
-import { Button, EmptyState, ErrorBoundary } from '@/shared/ui';
+import { Button, EmptyState, ErrorBoundary, PageHeader } from '@/shared/ui';
 import { ReportBugButton } from '../help/ReportBugButton';
 
 function PageErrorCard({ error, onReload }: { error: Error; onReload: () => void }) {
@@ -40,9 +40,7 @@ export function PageBoundary({
           <PageErrorCard error={error} onReload={reset} />
         ) : (
           <div className="flex h-full flex-col gap-4">
-            <header className="flex shrink-0 items-center gap-3">
-              <h1 className="font-title text-xl font-semibold">{title}</h1>
-            </header>
+            <PageHeader title={title} />
             <PageErrorCard error={error} onReload={reset} />
           </div>
         )

@@ -8,7 +8,7 @@ import {
 } from '@/core/feature';
 import { BUILTIN_PAGES, START_PAGE, useNav } from '@/core/nav';
 import { useSettings } from '@/core/settings';
-import { Badge, NavItem } from '@/shared/ui';
+import { Badge, cn, NavItem } from '@/shared/ui';
 import { useAppInfo } from '../bootstrap/app-info';
 import { FEATURES, findFeature } from '../registry';
 import { updateBadge, useUpdater } from '../update/updater';
@@ -42,7 +42,7 @@ function NavCount({ use }: { use: () => number }) {
   const n = use();
   if (n <= 0) return null;
   return (
-    <span className="min-w-5 rounded-full bg-accent px-1.5 text-center text-xs font-semibold text-bg tabular-nums">
+    <span className="flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-accent px-1 text-[11px] font-bold text-bg tabular-nums">
       {n}
     </span>
   );
@@ -54,7 +54,7 @@ function FeatureRow({ f, active }: { f: FeatureDefinition; active: boolean }) {
     <NavItem
       active={active}
       onClick={() => go(f.id)}
-      icon={<f.icon size={16} />}
+      icon={<f.icon size={17} />}
       label={f.title}
       badge={f.useNavCount ? <NavCount use={f.useNavCount} /> : undefined}
     />
@@ -67,6 +67,9 @@ export function Sidebar() {
   const info = useAppInfo((s) => s.info);
   const update = useUpdater(updateBadge);
   const visible = FEATURES.filter((f) => supportsGame(f, game));
+  const groups = FEATURE_GROUPS.map(
+    (group) => [group, visible.filter((f) => (f.group ?? 'setup') === group)] as const,
+  ).filter(([, items]) => items.length > 0);
 
   // Tools the game doesn't support are hidden, so their open page goes back to the start.
   useEffect(() => {
@@ -75,45 +78,46 @@ export function Sidebar() {
   }, [page, game, go]);
 
   return (
-    <nav className="flex w-60 shrink-0 flex-col gap-1 border-r border-border bg-panel p-3">
-      <div className="mb-2">
-        <GameSwitcher />
-      </div>
-      {FEATURE_GROUPS.map((group) => {
-        const items = visible.filter((f) => (f.group ?? 'setup') === group);
-        if (items.length === 0) return null;
-        return (
-          <div key={group} className="flex flex-col gap-0.5">
-            <p className="px-3 pt-3 pb-1 text-[10px] font-semibold tracking-widest text-muted uppercase">
-              {GROUP_LABEL[group]}
-            </p>
-            {items.map((f) => (
-              <FeatureRow key={f.id} f={f} active={page === f.id} />
-            ))}
-          </div>
-        );
-      })}
-      <div className="mt-auto flex flex-col gap-0.5 border-t border-border pt-2">
+    <nav className="flex w-60 shrink-0 flex-col border-r border-panel-2 bg-bg p-3">
+      <GameSwitcher />
+      {groups.map(([group, items], i) => (
+        <div key={group} className="flex flex-col">
+          <p
+            className={cn(
+              'mx-3 mb-1 text-[11px] leading-[1.4] font-semibold tracking-[0.1em] text-muted uppercase',
+              i === 0 ? 'mt-[18px]' : 'mt-3.5',
+            )}
+          >
+            {GROUP_LABEL[group]}
+          </p>
+          {items.map((f) => (
+            <FeatureRow key={f.id} f={f} active={page === f.id} />
+          ))}
+        </div>
+      ))}
+      <div className="mt-auto flex flex-col border-t border-panel-2 pt-2">
         <RequestIndicator />
         <GameProcessButton />
         {import.meta.env.DEV && (
           <NavItem
+            compact
             active={page === BUILTIN_PAGES.dev}
             onClick={() => go(BUILTIN_PAGES.dev)}
-            icon={<Bug size={16} />}
+            icon={<Bug size={17} />}
             label="Dev"
           />
         )}
         <NavItem
+          compact
           active={page === BUILTIN_PAGES.settings}
           onClick={() => go(BUILTIN_PAGES.settings)}
-          icon={<Settings size={16} />}
+          icon={<Settings size={17} />}
           label="Settings"
           badge={
             update ? (
               <UpdateBadge pulse={update === 'new'} />
             ) : info ? (
-              <span className="text-xs text-muted tabular-nums">
+              <span className="font-mono text-[11px] text-muted tabular-nums">
                 v{info.version}
                 {info.debug && ' · dev'}
               </span>

@@ -50,8 +50,8 @@ const LOG_STATE = {
 /** A status entry: a diamond in the state's colour, then the text. */
 function Status({ tone, children }: { tone: Tone; children: string }) {
   return (
-    <span className="flex items-center gap-2 text-[11px] text-muted">
-      <span className={cn('size-1.5 rotate-45', TONE_BG[tone])} />
+    <span className="flex items-center gap-1.5 text-xs text-muted">
+      <span className={cn('size-[7px] rotate-45', TONE_BG[tone])} />
       {children}
     </span>
   );
@@ -96,10 +96,10 @@ export function TitleBar() {
       data-tauri-drag-region
       className="relative flex h-9 shrink-0 select-none items-center bg-gradient-to-b from-panel-2 to-panel"
     >
-      <div className="pointer-events-none relative flex items-center gap-4 pl-3">
+      <div className="pointer-events-none relative flex items-center gap-3.5 pl-3">
         <Mark />
         <Status tone={gameTone}>{`${GAME_LABEL[game]} · ${gameLabel}`}</Status>
-        <span className="h-3 w-px bg-border" />
+        <span className="h-3.5 w-px bg-border" />
         <Status tone={logTone}>{logLabel}</Status>
       </div>
       <div className="pointer-events-none absolute inset-0 flex items-center justify-center gap-3">
