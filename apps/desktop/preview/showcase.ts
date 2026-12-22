@@ -23,6 +23,13 @@ import whispers from '../../../packages/domain/fixtures/poe1/whispers/syn-trade-
 import { fakeClipboard, seedStore } from './plugins';
 import { SHOWCASE_MS } from './scenarios';
 
+/** The Socket Helper's input: a Dex and Int base with five sockets. */
+const SOCKET_INPUT = {
+  requirements: { str: 0, dex: 155, int: 62 },
+  socketCount: 5,
+  desired: { red: 1, green: 3, blue: 1 },
+};
+
 /** The Regex Generator's map search: reflect, no regen and a curse avoided, plus ground and
  * hexproof near the top of the mod list so coloured rows show; more life or speed, 70% quantity. */
 const JUICY_MAPS: MapsState = {
@@ -101,12 +108,30 @@ export const showcaseFeatures = {
       },
     ],
   }),
+  // The page shows the first recent item; the names are bases, the numbers made up.
   ...stored(socketSettingsOwner, {
-    lastInput: {
-      requirements: { str: 0, dex: 155, int: 62 },
-      socketCount: 5,
-      desired: { red: 1, green: 3, blue: 1 },
-    },
+    lastInput: SOCKET_INPUT,
+    recent: [
+      { id: 'showcase-coat', name: 'Varnished Coat', input: SOCKET_INPUT },
+      {
+        id: 'showcase-pelt',
+        name: 'Lion Pelt',
+        input: {
+          requirements: { str: 0, dex: 150, int: 0 },
+          socketCount: 6,
+          desired: { red: 0, green: 2, blue: 2 },
+        },
+      },
+      {
+        id: 'showcase-bow',
+        name: 'Thicket Bow',
+        input: {
+          requirements: { str: 0, dex: 124, int: 0 },
+          socketCount: 6,
+          desired: { red: 2, green: 4, blue: 0 },
+        },
+      },
+    ],
   }),
   ...stored(stashNamesOwner, {
     tabs: ['Currency', 'Maps', 'Scarabs', 'Essences', 'Uniques', 'Gems', 'Divination', 'Dump'],
