@@ -26,13 +26,22 @@ export function changePercent(points: readonly { chaos: number }[]): number | nu
  * The headline of a trade result: the cheapest listing in chaos, else (no rate for its currency)
  * the cheapest listing's own price ("1 alch"), else "–".
  */
-export function cheapestLabel(trade: {
+export function cheapestLabel(trade: CheapestSource): string {
+  const p = cheapestPrice(trade);
+  return p ? `${p.amount} ${p.unit}` : '–';
+}
+
+interface CheapestSource {
   summary: { minChaos: number | null };
   listings: readonly { price: { amount: number; currency: string } | null }[];
-}): string {
-  if (trade.summary.minChaos !== null) return `${formatChaos(trade.summary.minChaos)} c`;
+}
+
+/** `cheapestLabel` in parts, for a big figure with a small unit; null without a priced listing. */
+export function cheapestPrice(trade: CheapestSource): { amount: string; unit: string } | null {
+  if (trade.summary.minChaos !== null)
+    return { amount: formatChaos(trade.summary.minChaos), unit: 'c' };
   const first = trade.listings.find((l) => l.price)?.price;
-  return first ? `${first.amount} ${first.currency}` : '–';
+  return first ? { amount: String(first.amount), unit: first.currency } : null;
 }
 
 /**

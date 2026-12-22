@@ -12,11 +12,15 @@ export function LinkButton({
   label,
   title,
   compact = false,
+  variant,
+  className,
 }: {
   url: string;
   label: string;
   title?: string;
   compact?: boolean;
+  variant?: 'primary' | 'ghost';
+  className?: string;
 }) {
   const [failed, setFailed] = useState(false);
   const open = () =>
@@ -30,7 +34,8 @@ export function LinkButton({
   return (
     <>
       <Button
-        className={cn(compact && 'px-2 py-1 text-xs')}
+        variant={variant}
+        className={cn(compact && 'px-2 py-1 text-xs', className)}
         title={failed ? 'Could not open the browser.' : title}
         onClick={() => void open()}
       >

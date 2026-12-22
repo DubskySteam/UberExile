@@ -49,11 +49,14 @@ export function ListingStrip({
   listings,
   medianChaos,
   rates,
+  className,
 }: {
   listings: readonly TradeListing[];
   medianChaos: number | null;
   /** Chaos per unit of the listings' other currencies (trade ids). */
   rates?: Readonly<Record<string, number>>;
+  /** E.g. a larger text size on the page. */
+  className?: string;
 }) {
   const axis = listingAxis(prices(listings), medianChaos, rates);
   const shown = axis.dots.length + axis.divine.length;
@@ -76,7 +79,11 @@ export function ListingStrip({
     .join('; ');
 
   return (
-    <div role="img" aria-label={label} className="flex gap-1 font-mono text-[9px] text-muted">
+    <div
+      role="img"
+      aria-label={label}
+      className={cn('flex gap-1 font-mono text-[9px] text-muted', className)}
+    >
       {hasChaos && (
         <div className="relative mx-3 flex-1" style={{ height }}>
           {axis.median && (

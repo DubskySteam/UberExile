@@ -4,6 +4,7 @@ import {
   changePct,
   changeSinceDays,
   chartRows,
+  checkedToday,
   dashboardSeries,
   HISTORY_DAYS,
   MAX_INSPECTED,
@@ -144,6 +145,18 @@ describe('inspected history', () => {
     // 7 days before 11-26 is 11-19.
     expect(series.change7d).toBeCloseTo(((150 - 120) / 120) * 100, 9);
     expect(changeSinceDays([{ date: '2026-11-26', chaos: 1 }], 7)).toBeNull();
+  });
+});
+
+describe('checkedToday', () => {
+  it('counts what was inspected or priced since local midnight', () => {
+    const now = new Date(2026, 11, 22, 18, 0).getTime();
+    const midnight = new Date(2026, 11, 22).getTime();
+    const at = (a: number, pricedAt?: number) =>
+      ({ at: a, pricedAt }) as Parameters<typeof checkedToday>[0][number];
+    const items = [at(now), at(midnight), at(midnight - 1), at(midnight - 9e7, midnight + 5)];
+    expect(checkedToday(items, now)).toBe(3);
+    expect(checkedToday([], now)).toBe(0);
   });
 });
 

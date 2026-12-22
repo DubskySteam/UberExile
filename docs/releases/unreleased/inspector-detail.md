@@ -1,0 +1,1 @@
+- Item Inspector shows the price first: the item, its price and one line on what to make of it at the top, with the search filters and the first listings side by side below, old listings greyed, and a count of the items you checked today.

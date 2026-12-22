@@ -1,6 +1,6 @@
 // Inspector rail: pinned items first, then the recent checks (newest first), one compact row
 // each (pin toggle, name in its rarity colour, price); Import pins / Export pins at the bottom.
-import { Pin, PinOff } from 'lucide-react';
+import { Pin } from 'lucide-react';
 import { useState } from 'react';
 import { readClipboard, writeClipboard } from '@/core/input';
 import { formatAge } from '@/shared/lib/time';
@@ -28,38 +28,6 @@ export function checkedLabel(entry: InspectedItem, now: number): string {
   const at = entry.pricedAt ?? entry.at;
   const age = formatAge(new Date(at).toISOString(), now);
   return age === '0 min' ? 'checked just now' : `checked ${age} ago`;
-}
-
-export function PinButton({
-  entry,
-  full,
-  className,
-}: {
-  entry: InspectedItem;
-  /** MAX_PINS reached: only unpinning works. */
-  full: boolean;
-  className?: string;
-}) {
-  const pinned = !!entry.pinned;
-  const blocked = full && !pinned;
-  const label = pinned ? 'Unpin' : 'Pin (kept after restart)';
-  return (
-    <button
-      type="button"
-      onClick={() => togglePin(entry.id)}
-      disabled={blocked}
-      aria-pressed={pinned}
-      aria-label={pinned ? `Unpin ${entry.title}` : `Pin ${entry.title}`}
-      title={blocked ? `${MAX_PINS} pins at most: unpin one first` : label}
-      className={cn(
-        'rounded p-1 text-muted hover:bg-panel-2 hover:text-accent disabled:opacity-40',
-        pinned && 'text-accent',
-        className,
-      )}
-    >
-      {pinned ? <PinOff className="size-3.5" /> : <Pin className="size-3.5" />}
-    </button>
-  );
 }
 
 /** The rail's own toggle: a pin, filled gold when pinned. */
