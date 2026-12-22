@@ -12,7 +12,10 @@ import { regexSettingsOwner } from '@/features/regex-generator/settings';
 import { socketSettingsOwner } from '@/features/socket-helper/settings';
 import { stashNamesOwner } from '@/features/stash-names/settings';
 import { LEDGER_FILE, LEDGER_KEY } from '@/features/trade-manager/ledger-store';
+import divine from '../../../packages/domain/fixtures/poe1/items/syn-currency-divine.txt?raw';
+import arc from '../../../packages/domain/fixtures/poe1/items/syn-gem-arc.txt?raw';
 import bodyArmour from '../../../packages/domain/fixtures/poe1/items/syn-rare-body-armour.txt?raw';
+import map from '../../../packages/domain/fixtures/poe1/items/syn-rare-map.txt?raw';
 import ring from '../../../packages/domain/fixtures/poe1/items/syn-rare-ring-advanced.txt?raw';
 import goldrim from '../../../packages/domain/fixtures/poe1/items/syn-unique-goldrim.txt?raw';
 import tabula from '../../../packages/domain/fixtures/poe1/items/syn-unique-tabula-rasa.txt?raw';
@@ -203,7 +206,13 @@ const WHISPER_TABULA =
   'Hi, I would like to buy your Tabula Rasa Simple Robe listed for 12 chaos in Standard (stash tab "Sale"; position: left 1, top 2)';
 
 function pins(now: number) {
-  const pin = (id: string, title: string, subtitle: string, itemText: string, ago: number) => ({
+  const pin = (
+    id: string,
+    title: string,
+    subtitle: string | null,
+    itemText: string,
+    ago: number,
+  ) => ({
     id,
     game: 'poe1',
     league: 'Standard',
@@ -213,6 +222,18 @@ function pins(now: number) {
     at: now - ago,
     pricedAt: now - ago,
     pinnedAt: now - ago,
+  });
+  /** A poe.ninja-style quote over the last week, ending at `chaos`. */
+  const ninja = (chaos: number, listings: number, drift: number[]) => ({
+    chaos,
+    divine: chaos / 180,
+    listings,
+    confidence: 'high',
+    quantity: 1,
+    points: drift.map((d, i) => ({
+      date: new Date(now - (drift.length - 1 - i) * DAY).toISOString().slice(0, 10),
+      chaos: Math.round(chaos * d * 10) / 10,
+    })),
   });
   return [
     {
@@ -235,6 +256,26 @@ function pins(now: number) {
       ...pin('syn-pin-plate', 'Doom Shell', 'Astral Plate', bodyArmour, 25 * MIN),
       quote: null,
       minChaos: 65,
+    },
+    {
+      ...pin('syn-pin-divine', 'Divine Orb', null, divine, 3 * HOUR),
+      quote: ninja(180, 2400, [0.97, 0.98, 1, 0.99, 1.01, 1, 1]),
+      minChaos: null,
+    },
+    {
+      ...pin('syn-pin-goldrim', 'Goldrim', 'Leather Cap', goldrim, 5 * HOUR),
+      quote: ninja(1, 640, [1, 1, 1.1, 1, 0.9, 1, 1]),
+      minChaos: null,
+    },
+    {
+      ...pin('syn-pin-arc', 'Arc', null, arc, 8 * HOUR),
+      quote: ninja(2, 310, [1.2, 1.1, 1, 1, 0.9, 1, 1]),
+      minChaos: null,
+    },
+    {
+      ...pin('syn-pin-map', 'Grim Haven', 'Strand Map', map, 26 * HOUR),
+      quote: null,
+      minChaos: 3,
     },
   ];
 }

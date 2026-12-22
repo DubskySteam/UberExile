@@ -1,8 +1,11 @@
-// Inspector rail: pinned items first, then the recent checks (newest
-// first); scrolls inside the page. Each row has a pin toggle.
+// Inspector rail: pinned items first, then the recent checks (newest first), one compact row
+// each (pin toggle, name in its rarity colour, price); Import pins / Export pins at the bottom.
 import { Pin, PinOff } from 'lucide-react';
+import { useState } from 'react';
+import { readClipboard, writeClipboard } from '@/core/input';
 import { formatAge } from '@/shared/lib/time';
-import { cn } from '@/shared/ui';
+import { Button, CardTitle, cn, ListItem, ListRail } from '@/shared/ui';
+import { importPins, pinsFromText, pinsToText } from '../pin-list';
 import {
   type InspectedItem,
   MAX_PINS,
@@ -59,57 +62,25 @@ export function PinButton({
   );
 }
 
-function Row({
-  entry,
-  selected,
-  full,
-  now,
-}: {
-  entry: InspectedItem;
-  selected: boolean;
-  full: boolean;
-  now: number;
-}) {
+/** The rail's own toggle: a pin, filled gold when pinned. */
+function RowPin({ entry, full }: { entry: InspectedItem; full: boolean }) {
+  const pinned = !!entry.pinned;
+  const blocked = full && !pinned;
   return (
-    <li className="group relative">
-      <button
-        type="button"
-        onClick={() => useInspected.setState({ selectedId: entry.id })}
-        aria-current={selected ? 'true' : undefined}
-        title={checkedLabel(entry, now)}
-        className={cn(
-          'flex w-full flex-col gap-0.5 rounded-lg border px-2.5 py-2 text-left text-sm transition-colors',
-          selected ? 'border-accent/60 bg-panel-2' : 'border-transparent hover:bg-panel-2/60',
-        )}
-      >
-        <span className="flex w-full items-baseline gap-2">
-          <span className={cn('min-w-0 flex-1 truncate font-semibold', rarityText(entry))}>
-            {entry.title}
-          </span>
-          <span className="shrink-0 font-mono">
-            <ListPrice entry={entry} />
-          </span>
-        </span>
-        <span className="truncate pr-6 text-muted text-xs">{baseLine(entry)}</span>
-      </button>
-      <PinButton
-        entry={entry}
-        full={full}
-        // Pins always show their toggle; other rows on hover / keyboard focus.
-        className={cn(
-          'absolute right-1 bottom-1',
-          !entry.pinned && 'opacity-0 group-hover:opacity-100 focus-visible:opacity-100',
-        )}
-      />
-    </li>
-  );
-}
-
-function GroupLabel({ children }: { children: string }) {
-  return (
-    <li className="px-2.5 pt-2.5 pb-1 font-semibold text-[11px] text-muted uppercase tracking-widest">
-      {children}
-    </li>
+    <button
+      type="button"
+      onClick={() => togglePin(entry.id)}
+      disabled={blocked}
+      aria-pressed={pinned}
+      aria-label={pinned ? `Unpin ${entry.title}` : `Pin ${entry.title}`}
+      title={blocked ? `${MAX_PINS} pins at most: unpin one first` : pinned ? 'Unpin' : 'Pin'}
+      className={cn(
+        '-m-1 rounded p-1 hover:bg-panel-2 disabled:opacity-40',
+        pinned ? 'text-accent' : 'text-muted/70 hover:text-accent',
+      )}
+    >
+      <Pin className="size-3.5" fill={pinned ? 'currentColor' : 'none'} aria-hidden="true" />
+    </button>
   );
 }
 
@@ -119,6 +90,15 @@ const rarityText = (entry: InspectedItem) =>
 /** The base under a named item, else its class. */
 const baseLine = (entry: InspectedItem): string =>
   entry.subtitle ?? (entry.item.name ? entry.item.baseType : (entry.item.itemClass ?? ''));
+
+function Group({ title, note }: { title: string; note: string }) {
+  return (
+    <div className="flex shrink-0 items-center justify-between gap-3 px-1.5 pt-3 pb-1 first:pt-0">
+      <CardTitle as="h3">{title}</CardTitle>
+      <span className="text-xs text-muted">{note}</span>
+    </div>
+  );
+}
 
 export function Rail({
   items,
@@ -130,15 +110,78 @@ export function Rail({
   const { pinned, recent } = railGroups(items);
   const full = pinCount(items) >= MAX_PINS;
   const now = Date.now();
-  const row = (i: InspectedItem) => (
-    <Row key={i.id} entry={i} selected={i.id === selectedId} full={full} now={now} />
-  );
+  const row = (i: InspectedItem) => {
+    const base = baseLine(i);
+    return (
+      <ListItem
+        key={i.id}
+        picked={i.id === selectedId}
+        onPick={() => useInspected.setState({ selectedId: i.id })}
+        title={`${i.title}${base ? ` · ${base}` : ''} · ${checkedLabel(i, now)}`}
+        className="py-1 pl-2.5 text-[13px]"
+        leading={<RowPin entry={i} full={full} />}
+        label={<span className={rarityText(i)}>{i.title}</span>}
+        trailing={
+          <span className="text-[13px] font-semibold">
+            <ListPrice entry={i} />
+          </span>
+        }
+      />
+    );
+  };
   return (
-    <ul className="flex min-h-0 flex-col gap-0.5 overflow-y-auto pr-1" aria-label="Checked items">
-      {pinned.length > 0 && <GroupLabel>{`Pinned (${pinned.length})`}</GroupLabel>}
+    <ListRail aria-label="Checked items" footer={<PinFile items={items} />}>
+      {pinned.length > 0 && (
+        <Group title="Pinned" note={`${pinned.length} ${pinned.length === 1 ? 'item' : 'items'}`} />
+      )}
       {pinned.map(row)}
-      {pinned.length > 0 && recent.length > 0 && <GroupLabel>Recent</GroupLabel>}
+      {recent.length > 0 && <Group title="Recent" note="newest first" />}
       {recent.map(row)}
-    </ul>
+    </ListRail>
+  );
+}
+
+/** Export pins copies them as text; Import pins adds the pins from a copied pin list. */
+function PinFile({ items }: { items: readonly InspectedItem[] }) {
+  const [note, setNote] = useState<string | null>(null);
+  const pins = pinCount(items);
+  const copy = async () => {
+    try {
+      await writeClipboard(pinsToText(items));
+      setNote(`${pins} ${pins === 1 ? 'pin' : 'pins'} copied`);
+    } catch (e) {
+      console.error('inspector pins: copy failed', e);
+      setNote('Could not copy the pins');
+    }
+  };
+  const paste = async () => {
+    const list = pinsFromText((await readClipboard()) ?? '');
+    if (!list) return setNote('Copy a pin list first');
+    const { added, skipped } = importPins(list);
+    setNote(skipped > 0 ? `${added} added, ${skipped} already here or no room` : `${added} added`);
+  };
+  return (
+    <>
+      <Button
+        className="h-7 rounded-[7px] px-2.5 text-xs font-semibold"
+        title="Adds the pins from a pin list you copied"
+        onClick={() => void paste()}
+      >
+        Import pins
+      </Button>
+      <Button
+        className="h-7 rounded-[7px] px-2.5 text-xs font-semibold"
+        title="Copies your pins as text, to keep or share"
+        disabled={pins === 0}
+        onClick={() => void copy()}
+      >
+        Export pins
+      </Button>
+      {note && (
+        <span role="status" className="min-w-0 truncate text-xs text-muted">
+          {note}
+        </span>
+      )}
+    </>
   );
 }

@@ -1,6 +1,6 @@
-// Market dashboard: last inspected items in a rail + the selected one in
-// detail (item card, price, chart). Fits the page: rail and detail scroll inside.
-import { EmptyState } from '@/shared/ui';
+// Market dashboard: pinned and recent items in the rail, the picked one in detail (item card,
+// price, chart). Fits the page: rail and detail scroll inside.
+import { EmptyState, RailLayout } from '@/shared/ui';
 import { useInspected } from '../recent-items';
 import { Detail } from './Detail';
 import { Rail } from './Rail';
@@ -47,10 +47,9 @@ export function ItemInspectorPage() {
   return (
     <div className="flex min-h-0 flex-1 flex-col gap-3">
       {notice && <p className="shrink-0 text-sm text-muted">Last check: {notice}</p>}
-      <div className="grid min-h-0 flex-1 grid-cols-[minmax(14rem,21%)_minmax(0,1fr)] grid-rows-[minmax(0,1fr)] gap-4">
-        <Rail items={items} selectedId={selected?.id ?? null} />
+      <RailLayout rail={<Rail items={items} selectedId={selected?.id ?? null} />}>
         {selected && <Detail entry={selected} />}
-      </div>
+      </RailLayout>
     </div>
   );
 }

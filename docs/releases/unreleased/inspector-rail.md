@@ -1,0 +1,1 @@
+- Item Inspector's list of checked items is more compact, so six pins and your recent checks fit at once, and Export pins and Import pins let you keep or share your pins as text.
