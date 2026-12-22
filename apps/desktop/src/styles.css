@@ -101,6 +101,13 @@
   --font-mono: "Cascadia Mono", Consolas, monospace;
 }
 
+/* Tokens mixed from the theme colours. `inline` puts the mix into each utility, so it follows the
+   theme of the element it is used on (a Settings preview too). `soft`: text between `text` and
+   `muted` (insight lines, header chips). */
+@theme inline {
+  --color-soft: color-mix(in srgb, var(--color-text) 35%, var(--color-muted));
+}
+
 /* Themes: `data-theme` on <html> (core/theme), or on any element to preview a theme
    inside it (Settings). "ember" repeats the @theme defaults above so it can be scoped too; keep
    the two in sync. Themes override only the UI chrome tokens; game colours (sockets, rarity,
