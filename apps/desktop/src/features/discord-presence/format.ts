@@ -104,3 +104,21 @@ export function formatElapsed(ms: number): string {
   const pad = (n: number) => String(n).padStart(2, '0');
   return h > 0 ? `${h}:${pad(m)}:${pad(s)}` : `${pad(m)}:${pad(s)}`;
 }
+
+/** Where to turn on activity sharing, if friends see nothing. */
+export const ACTIVITY_SHARING_HINT =
+  'Friends see it while the Discord desktop app shares your activity (Discord settings → Activity Privacy).';
+
+/** The one line beside the preview: what the status asks for first, else what the timer counts. */
+export function presenceInsight(status: StatusView, s: DiscordPresenceSettings): string | null {
+  if (status.detail) return status.detail;
+  if (!s.enabled) return null;
+  switch (s.show.timer) {
+    case 'zone':
+      return 'The timer counts your time in this zone. Pick Session to count from when UberExile started.';
+    case 'session':
+      return 'The timer counts from when UberExile started. Pick Zone to count your time in each zone.';
+    default:
+      return ACTIVITY_SHARING_HINT;
+  }
+}

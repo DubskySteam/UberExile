@@ -127,6 +127,17 @@ describe('discord presence store', () => {
     off();
   });
 
+  it('notes when the presence was last sent, and forgets it once cleared', async () => {
+    const { ctx } = fakeContext();
+    const { deps, world, changed } = fakeDeps();
+    const off = activateDiscordPresence(ctx, deps);
+    await vi.waitFor(() => expect(usePresenceStore.getState().sentAt).toBeTypeOf('number'));
+    world.running = false;
+    changed();
+    expect(usePresenceStore.getState().sentAt).toBeNull();
+    off();
+  });
+
   it('stores Rust status events and command errors', async () => {
     const { ctx } = fakeContext();
     const { deps, world, status } = fakeDeps();

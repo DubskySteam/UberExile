@@ -5,6 +5,7 @@ import {
   effectiveClientId,
   formatElapsed,
   PRESENCE_APP,
+  presenceInsight,
   presenceTarget,
   statusView,
 } from './format';
@@ -83,5 +84,27 @@ describe('formatElapsed', () => {
     [3_723_000, '1:02:03'],
   ])('%i ms → %s', (ms, text) => {
     expect(formatElapsed(ms)).toBe(text);
+  });
+});
+
+describe('presenceInsight', () => {
+  const connected = { state: 'connected', message: null } as const;
+  const view = (s: typeof defaults, running = true) =>
+    presenceInsight(statusView(s, running, connected, null, 'poe1'), s);
+
+  it('says what the status asks for first', () => {
+    expect(view(defaults, false)).toBe('Your presence shows while Path of Exile is running.');
+    expect(view({ ...defaults, showWithoutGame: true }, false)).toBe(
+      'Showing "Not in game" until Path of Exile starts.',
+    );
+    expect(view({ ...defaults, enabled: false })).toBeNull();
+  });
+
+  it('else what the timer counts', () => {
+    const timer = (t: 'zone' | 'session' | 'off') =>
+      view({ ...defaults, show: { ...defaults.show, timer: t } });
+    expect(timer('zone')).toMatch(/^The timer counts your time in this zone/);
+    expect(timer('session')).toMatch(/^The timer counts from when UberExile started/);
+    expect(timer('off')).toMatch(/Activity Privacy/);
   });
 });
