@@ -27,13 +27,13 @@ export function WidgetDetail({
   return (
     <Card
       aria-label={`${widget.title} settings`}
-      className="flex min-h-0 flex-1 flex-col gap-3 py-3"
+      title={widget.title}
+      actions={<span className="text-xs text-muted">{tool} widget</span>}
+      className="flex min-h-0 flex-1 flex-col"
     >
-      <div className="flex shrink-0 items-start gap-3">
+      <div className="flex shrink-0 items-center gap-3">
         <div className="min-w-0 flex-1">
-          <h2 className="text-base font-semibold">
-            {widget.title} <span className="text-xs font-normal text-muted">· {tool}</span>
-          </h2>
+          <p className="text-[13px] text-soft">Show it over the game</p>
           {widget.description && (
             <p className="text-xs leading-snug text-muted">{widget.description}</p>
           )}
@@ -49,9 +49,9 @@ export function WidgetDetail({
           }
         />
       </div>
-      <div className="@container min-h-0 flex-1 overflow-y-auto border-t border-border pt-3 text-sm">
+      <div className="@container mt-3 min-h-0 flex-1 overflow-y-auto border-t border-border pt-3 text-sm">
         <div className="grid gap-x-6 gap-y-4 @xl:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
-          <Section title="What it shows">
+          <Section title="It shows">
             {Options ? (
               <Options />
             ) : (

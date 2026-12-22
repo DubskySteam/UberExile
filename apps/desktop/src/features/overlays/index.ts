@@ -3,6 +3,7 @@ import type { FeatureDefinition } from '@/core/feature';
 import { ID } from './id';
 import { overlay } from './overlay';
 import { activateEditModeEscape, toggleEditMode } from './store';
+import { HeaderBar } from './ui/HeaderBar';
 import { OverlaysPage } from './ui/Page';
 import { stashGridSettings } from './ui/StashGridSettings';
 
@@ -14,6 +15,7 @@ export const overlays: FeatureDefinition = {
   status: 'beta',
   group: 'setup',
   Page: OverlaysPage,
+  HeaderActions: HeaderBar,
   overlayWidgets: overlay.overlayWidgets,
   widgetSettings: { 'stash-grid': stashGridSettings },
   hotkeyActions: [

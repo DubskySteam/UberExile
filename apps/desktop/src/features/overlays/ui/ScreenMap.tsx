@@ -61,28 +61,15 @@ const REGION = {
   backgroundSize: '8.333% 8.333%',
 };
 
-/** What the box styles mean, next to the map. */
-export function MapKey({ className }: { className?: string }) {
-  const swatch = 'inline-block h-2.5 w-4 rounded-[2px] border align-middle';
-  return (
-    <ul className={cn('flex flex-wrap gap-x-4 gap-y-1 text-xs text-muted', className)}>
-      <li>
-        <span className={cn(swatch, 'border-muted/50 bg-panel-2')} /> Shown
-      </li>
-      <li>
-        <span className={cn(swatch, 'border-accent/50')} style={REGION} /> Highlight you click
-        through
-      </li>
-      <li>
-        <span className={cn(swatch, 'border-dashed border-border')} /> Off
-      </li>
-      <li>
-        <span className={cn(swatch, 'border-dashed border-border')} style={HATCH} /> Not in this
-        game
-      </li>
-    </ul>
-  );
-}
+/** What a box's look means, for its tooltip. */
+const boxState = (b: MapBox) =>
+  b.gated
+    ? ' (not in this game)'
+    : !b.enabled
+      ? ' (off)'
+      : b.passThrough
+        ? ' (a highlight you click through)'
+        : '';
 
 export function ScreenMap({
   boxes,
@@ -174,7 +161,7 @@ export function ScreenMap({
             data-shown={shown}
             aria-pressed={active}
             aria-keyshortcuts="ArrowLeft ArrowRight ArrowUp ArrowDown"
-            title={`${b.gated ? `${b.title} (not available in this game)` : b.title}. Drag to move.`}
+            title={`${b.title}${boxState(b)}. Drag to move.`}
             onClick={() => {
               if (dragged.current) dragged.current = false;
               else onSelect(b.key);

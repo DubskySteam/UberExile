@@ -1,0 +1,1 @@
+- Overlays has a new look: every widget on the left with its switch, the map of where they sit over the game, and when two widgets cover each other it says so and moves one aside in one click. Move widgets in the game and Reset positions sit at the top.
