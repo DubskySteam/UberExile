@@ -12,7 +12,11 @@ import {
 import { activateDiscordPresence, type PresenceDeps, usePresenceStore } from './store';
 
 function fakeContext() {
-  const ctx: FeatureContext = { getGame: () => 'poe1', onLogEvent: () => () => {} };
+  const ctx: FeatureContext = {
+    getGame: () => 'poe1',
+    onLogEvent: () => () => {},
+    onLogLines: () => () => {},
+  };
   return { ctx };
 }
 

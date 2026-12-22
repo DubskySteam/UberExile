@@ -1,5 +1,5 @@
 // Reference pipeline: Rust `LogLines` event → domain parseLogEvent → typed in-process events.
-// Features subscribe through FeatureContext.onLogEvent (see core/feature.ts).
+// Features subscribe through FeatureContext.onLogEvent, or onLogLines for every raw line.
 import type { GameId } from '@uberexile/domain';
 import {
   LOG_PATTERNS,
@@ -16,12 +16,18 @@ import { createEmitter } from '@/shared/lib/emitter';
 type LogEventMap = { [K in LogEventType]: ParsedLogEvent<LogEventOf<K>> };
 
 const bus = createEmitter<LogEventMap>();
+const lineBus = createEmitter<{ lines: readonly string[] }>();
 
 export function onLogEvent<T extends LogEventType>(
   type: T,
   handler: (e: ParsedLogEvent<LogEventOf<T>>) => void,
 ): () => void {
   return bus.on(type, handler as (e: LogEventMap[T]) => void);
+}
+
+/** Every batch of raw lines, after its events went out. */
+export function onLogLines(handler: (lines: readonly string[]) => void): () => void {
+  return lineBus.on('lines', handler);
 }
 
 /** Recent lines for the Dev panel (ring buffer). */
@@ -77,6 +83,7 @@ export function ingestLines(
     if (i >= feedFrom) fresh.push({ id: nextId++, raw, parsed });
     if (parsed) bus.emit(parsed.event.type, parsed as LogEventMap[typeof parsed.event.type]);
   }
+  if (lines.length > 0) lineBus.emit('lines', lines);
   if (fresh.length === 0 && errors === 0) return;
   useLogFeed.setState((s) => ({
     entries: fresh.length >= FEED_SIZE ? fresh : [...s.entries, ...fresh].slice(-FEED_SIZE),

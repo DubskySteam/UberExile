@@ -35,6 +35,7 @@ function fakeContext(game: GameId = 'poe1') {
       handlers.set(type, set);
       return () => set.delete(handler as Handler);
     },
+    onLogLines: () => () => {},
   };
   const emit = (event: LogEvent) => {
     const line = { timestamp: '', uptimeMs: 0, hash: '', level: 'INFO', pid: 1, message: '' };

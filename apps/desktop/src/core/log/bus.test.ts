@@ -1,6 +1,6 @@
 import { LOG_PATTERNS, type LogPattern } from '@uberexile/domain/log';
 import { describe, expect, it, vi } from 'vitest';
-import { FEED_SIZE, ingestLines, onLogEvent, useLogFeed } from './bus';
+import { FEED_SIZE, ingestLines, onLogEvent, onLogLines, useLogFeed } from './bus';
 
 const prefix = '2026/11/21 14:00:05 5000 cff94598 [INFO Client 4242] ';
 
@@ -33,6 +33,18 @@ describe('log bus', () => {
     ]);
     offW();
     offA();
+  });
+
+  it('hands every raw line to line subscribers, once per batch', () => {
+    const batches = vi.fn();
+    const off = onLogLines(batches);
+    ingestLines([`${prefix}: You have entered The Coast.`, 'garbage line'], 'poe1');
+    ingestLines([], 'poe1');
+    off();
+    ingestLines(['after off'], 'poe1');
+    expect(batches.mock.calls).toEqual([
+      [[`${prefix}: You have entered The Coast.`, 'garbage line']],
+    ]);
   });
 
   it('notes when the last lines arrived', () => {

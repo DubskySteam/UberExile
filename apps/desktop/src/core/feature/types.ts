@@ -66,6 +66,8 @@ export interface FeatureContext {
     type: T,
     handler: (e: ParsedLogEvent<LogEventOf<T>>) => void,
   ): () => void;
+  /** Every new Client.txt line, once per batch, also the ones no event is parsed from. */
+  onLogLines(handler: (lines: readonly string[]) => void): () => void;
 }
 
 /** True when `feature` runs for `game`. */

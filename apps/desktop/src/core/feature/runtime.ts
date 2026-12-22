@@ -9,6 +9,7 @@ export interface FeatureRuntimeDeps {
   /** Calls `listener` after the game setting changed. Returns a disposer. */
   onGameChange(listener: () => void): () => void;
   onLogEvent: FeatureContext['onLogEvent'];
+  onLogLines: FeatureContext['onLogLines'];
   /** After each start-up (boot and every game switch): the features whose `activate` threw. */
   onStarted?(failed: readonly FeatureFailure[]): void;
 }
@@ -34,16 +35,17 @@ function activateOne(
   deps: FeatureRuntimeDeps,
 ): { dispose: () => void; error?: unknown } {
   const subscriptions = new Set<() => void>();
+  const track = (off: () => void) => {
+    const remove = () => {
+      if (subscriptions.delete(remove)) off();
+    };
+    subscriptions.add(remove);
+    return remove;
+  };
   const ctx: FeatureContext = {
     getGame: () => game,
-    onLogEvent(type, handler) {
-      const off = deps.onLogEvent(type, handler);
-      const remove = () => {
-        if (subscriptions.delete(remove)) off();
-      };
-      subscriptions.add(remove);
-      return remove;
-    },
+    onLogEvent: (type, handler) => track(deps.onLogEvent(type, handler)),
+    onLogLines: (handler) => track(deps.onLogLines(handler)),
   };
   let dispose: (() => void) | undefined;
   let error: unknown;
