@@ -44,7 +44,14 @@ export {
   touchSpan,
   upsertRun,
 } from './map-runs';
-export { fastestRun, type MapCount, mostRunMaps } from './run-stats';
+export {
+  fastestRun,
+  type MapCount,
+  type MapPace,
+  mapPaces,
+  mostRunMaps,
+  slowestRun,
+} from './run-stats';
 export {
   averageMapMs,
   createSession,

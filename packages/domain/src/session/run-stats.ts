@@ -23,6 +23,52 @@ export function fastestRun<T extends RunLike>(
   return best;
 }
 
+/** The finished run with the most time inside; the same runs count as for `fastestRun`. */
+export function slowestRun<T extends RunLike>(
+  runs: readonly T[],
+  runningStartedAt: number | null = null,
+): T | null {
+  let worst: T | null = null;
+  for (const r of runs) {
+    if (r.activeMs <= 0 || r.startedAt === runningStartedAt) continue;
+    if (worst === null || r.activeMs > worst.activeMs) worst = r;
+  }
+  return worst;
+}
+
+/** One map's pace over its finished runs. */
+export interface MapPace {
+  bestMs: number;
+  avgMs: number;
+  /** Finished runs with time recorded. */
+  count: number;
+}
+
+/**
+ * Best and mean time per map name, over finished runs with time recorded; the running run
+ * (`runningStartedAt`) is left out because its time is still growing.
+ */
+export function mapPaces(
+  runs: readonly RunLike[],
+  runningStartedAt: number | null = null,
+): Map<string, MapPace> {
+  const acc = new Map<string, { bestMs: number; totalMs: number; count: number }>();
+  for (const r of runs) {
+    if (r.activeMs <= 0 || r.startedAt === runningStartedAt) continue;
+    const e = acc.get(r.name);
+    if (e) {
+      e.bestMs = Math.min(e.bestMs, r.activeMs);
+      e.totalMs += r.activeMs;
+      e.count += 1;
+    } else acc.set(r.name, { bestMs: r.activeMs, totalMs: r.activeMs, count: 1 });
+  }
+  const out = new Map<string, MapPace>();
+  for (const [name, e] of acc) {
+    out.set(name, { bestMs: e.bestMs, avgMs: e.totalMs / e.count, count: e.count });
+  }
+  return out;
+}
+
 export interface MapCount {
   name: string;
   count: number;
