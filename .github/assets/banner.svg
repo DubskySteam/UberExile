@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 320" width="1280" height="320" role="img" aria-labelledby="t d">
   <title id="t">UberExile</title>
-  <desc id="d">Fewer browser tabs. More maps. A desktop toolbox for Path of Exile.</desc>
+  <desc id="d">Never alt-tab again. A desktop toolbox for Path of Exile.</desc>
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0" stop-color="#1a1714"/>
@@ -81,7 +81,7 @@
     <!-- type -->
     <text x="352" y="112" class="eyebrow" fill="#c8a45a">DESKTOP TOOLBOX FOR PATH OF EXILE</text>
     <text x="346" y="200" class="word"><tspan fill="#ebe3d5">Uber</tspan><tspan fill="url(#gold)">Exile</tspan></text>
-    <text x="352" y="246" class="tag" fill="#9b8f7f">Fewer browser tabs. More maps.</text>
+    <text x="352" y="246" class="tag" fill="#9b8f7f">Never alt-tab again.</text>
 
     <rect x="0" y="318" width="1280" height="2" fill="url(#rule)"/>
   </g>
