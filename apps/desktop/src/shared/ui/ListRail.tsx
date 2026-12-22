@@ -79,6 +79,7 @@ export function ListItem({
   detail,
   title,
   className,
+  children,
 }: {
   picked: boolean;
   onPick(): void;
@@ -87,6 +88,8 @@ export function ListItem({
   detail?: ReactNode;
   title?: string;
   className?: string;
+  /** More lines under the detail. */
+  children?: ReactNode;
 }) {
   return (
     <div
@@ -112,6 +115,7 @@ export function ListItem({
         )}
       </div>
       {detail && <span className="truncate text-xs text-muted">{detail}</span>}
+      {children}
     </div>
   );
 }

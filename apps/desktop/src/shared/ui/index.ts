@@ -6,6 +6,7 @@ export { cn } from './cn';
 export { EmptyState } from './EmptyState';
 export { ErrorBoundary, type ErrorBoundaryProps } from './ErrorBoundary';
 export { Checkbox, Field, Input, Select, Slider, Textarea, Toggle } from './form';
+export { type HeaderTab, HeaderTabs } from './HeaderTabs';
 export { Insight } from './Insight';
 export { ListItem, ListRail, RailLayout } from './ListRail';
 export { NavItem } from './NavItem';
