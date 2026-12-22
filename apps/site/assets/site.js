@@ -37,9 +37,9 @@ async function fillDownload() {
     const setup = release.assets.find((a) => /-setup\.exe$/i.test(a.name));
     if (!setup) return;
     for (const b of buttons) b.href = setup.browser_download_url;
-    setMeta(
-      `Version ${release.tag_name.replace(/^v/, '')} · ${formatSize(setup.size)} · Windows 10 and 11 · No account needed`,
-    );
+    // Each line keeps its own words after the version (systems, games, no account).
+    const head = `Version ${release.tag_name.replace(/^v/, '')} · ${formatSize(setup.size)}`;
+    for (const m of metas) m.textContent = `${head} · ${m.textContent.trim()}`;
   } catch {
     // Offline or rate limited: the button keeps pointing at the releases page.
   }

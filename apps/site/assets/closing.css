@@ -1,0 +1,176 @@
+/* Home, the last sections: the roadmap teaser, the closing download and the footer row. Shared
+   section parts are in home.css. */
+
+/* Roadmap teaser: the stops on one line, solid where shipped and dashed ahead. */
+.next {
+  padding-block: 1.875rem 6.25rem;
+}
+
+.next-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 1rem;
+}
+
+.next-head a {
+  font-weight: 600;
+}
+
+.path {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(12.5rem, 1fr));
+  margin: 2.75rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.path li {
+  position: relative;
+  padding: 1.875rem 1.5rem 0 0;
+  border-top: 2px dashed #5a4a36;
+  color: var(--muted);
+  font-size: 0.94rem;
+}
+
+.path li::before {
+  content: "";
+  position: absolute;
+  top: -8px;
+  left: 0;
+  width: 13px;
+  height: 13px;
+  border: 2px solid var(--accent);
+  background: var(--bg);
+  transform: rotate(45deg);
+}
+
+.path .is-shipped {
+  border-top-style: solid;
+  border-top-color: var(--accent);
+}
+
+.path .is-shipped::before {
+  border: 0;
+  background: var(--accent-strong);
+  box-shadow: 0 0 14px #e2bf7099;
+}
+
+.path .is-later::before {
+  border-color: #8a7d6b;
+}
+
+.path .is-blocked::before {
+  border-color: #d0573f;
+}
+
+.path p {
+  margin: 0;
+}
+
+.path .path-when {
+  color: #b9ad9a;
+  font: 0.8rem var(--mono);
+}
+
+.path .is-shipped .path-when {
+  color: var(--accent-strong);
+}
+
+.path h3 {
+  margin: 0.375rem 0 0.25rem;
+  color: var(--text);
+  font-size: 1.375rem;
+}
+
+/* Phones: the path runs down the left instead of across. */
+@media (max-width: 40rem) {
+  .path li {
+    padding: 0 0 1.75rem 1.75rem;
+    border-top: 0;
+    border-left: 2px dashed #5a4a36;
+  }
+
+  .path li::before {
+    top: 0.2rem;
+    left: -8px;
+  }
+
+  .path .is-shipped {
+    border-left-style: solid;
+    border-left-color: var(--accent);
+  }
+}
+
+/* Download: centred under a last pool of light, the button a wide Enter key. */
+.download {
+  --glow: radial-gradient(34rem 18rem at 50% 55%, #c7773a2e, transparent 70%);
+  padding-block: 5.625rem 6.875rem;
+  text-align: center;
+}
+
+.download h2 {
+  font-size: clamp(2.6rem, 5vw, 4.2rem);
+}
+
+.download .sec-intro {
+  max-width: 34rem;
+  margin-inline: auto;
+  font-size: 1.125rem;
+}
+
+.enter {
+  gap: 0.875rem;
+  width: min(25rem, 100%);
+  height: 6rem;
+  margin-top: 2.75rem;
+  color: var(--accent-strong);
+  font-size: 1.3rem;
+  text-decoration: none;
+  transition:
+    transform 120ms,
+    box-shadow 120ms;
+}
+
+.enter kbd {
+  position: absolute;
+  z-index: 1;
+  top: 0.625rem;
+  left: 1rem;
+  color: #8a7d6b;
+  font: 0.7rem var(--mono);
+}
+
+.enter:hover,
+.enter:active {
+  color: var(--accent-strong);
+  transform: translateY(5px);
+  box-shadow: var(--key-down);
+}
+
+.download .meta {
+  margin: 1.375rem 0 0;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.dl-help {
+  margin: 0.375rem 0 0;
+  color: var(--muted);
+}
+
+/* Footer: the notice on the left, the other pages on the right. */
+.foot-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 0.75rem 2rem;
+}
+
+.foot .foot-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+}

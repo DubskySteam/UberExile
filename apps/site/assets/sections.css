@@ -1,0 +1,144 @@
+/* Home sections under the hero: the deck's light, overlays over a game screenshot and the fair
+   play vows. Shared section parts are in home.css, the deck in showcase.css, the rest closing.css. */
+
+.tools {
+  --glow: radial-gradient(40rem 26rem at 22% 72%, #c7773a1f, transparent 70%);
+  padding-top: 2.125rem;
+}
+
+/* Overlays: the shot with numbered spots, the key to them underneath. */
+.overlays {
+  --glow: radial-gradient(44rem 24rem at 78% 30%, #c7773a1a, transparent 70%);
+  background: linear-gradient(180deg, transparent, #110e0b 20%, #110e0b 80%, transparent);
+}
+
+.over-shot {
+  position: relative;
+  margin: 2.5rem 0 0;
+  overflow: hidden;
+  border: 1px solid #4a3c2e;
+  border-radius: 14px;
+  box-shadow: 0 40px 90px #00000099;
+}
+
+.over-shot img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.spot {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: 2.125rem;
+  height: 2.125rem;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 6px #c8a45a40;
+  color: #17120c;
+  font: 700 1rem var(--serif);
+}
+
+.over-key {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  gap: 1.75rem;
+  margin: 1.9rem 0 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: spot;
+  color: #a89c89;
+}
+
+.over-key li {
+  display: flex;
+  gap: 0.875rem;
+  counter-increment: spot;
+}
+
+.over-key li::before {
+  content: counter(spot);
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  border: 1px solid var(--accent);
+  border-radius: 50%;
+  color: var(--accent-strong);
+  font: 700 0.875rem var(--serif);
+}
+
+.over-key p {
+  margin: 0;
+}
+
+.over-key b {
+  color: var(--text);
+}
+
+/* Fair play: three vows, each under a seal. */
+.fair {
+  --glow: radial-gradient(36rem 20rem at 20% 60%, #c8a45a12, transparent 70%);
+}
+
+.vows {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+  gap: 1.5rem;
+  margin: 2.75rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.vows li {
+  padding: 1.875rem 1.75rem;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--panel-deep);
+}
+
+.seal {
+  display: grid;
+  place-items: center;
+  width: 4rem;
+  height: 4rem;
+  border: 2px solid var(--accent);
+  border-radius: 50%;
+  box-shadow:
+    inset 0 0 0 5px var(--panel-deep),
+    inset 0 0 0 6px #6b5636;
+  color: var(--accent-strong);
+  font: 700 1.375rem var(--serif);
+}
+
+.seal .icon {
+  width: 1.625rem;
+  height: 1.625rem;
+}
+
+.vows h3 {
+  margin: 1.25rem 0 0.375rem;
+  font-size: 1.5rem;
+}
+
+.vows p,
+.fair-foot {
+  margin: 0;
+  color: #a89c89;
+}
+
+.fair .fair-foot {
+  margin-top: 1.75rem;
+  color: var(--muted);
+}
+
+@media (max-width: 40rem) {
+  .spot {
+    width: 1.5rem;
+    height: 1.5rem;
+    box-shadow: 0 0 0 4px #c8a45a40;
+    font-size: 0.8rem;
+  }
+}

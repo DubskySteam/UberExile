@@ -35,3 +35,8 @@
   stroke-linecap: round;
   stroke-linejoin: round;
 }
+
+.key:focus-visible {
+  border-radius: 14px;
+  outline-offset: 6px;
+}
