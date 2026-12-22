@@ -50,8 +50,8 @@ const SHOTS: Shot[] = [
     file: 'hotkeys',
     prepare: (page) =>
       page
-        .getByRole('main')
-        .getByRole('button', { name: /^Hotkeys/ })
+        .getByRole('region', { name: 'Hotkey categories' })
+        .getByRole('button', { name: 'Chat commands' })
         .click(),
   },
 ];

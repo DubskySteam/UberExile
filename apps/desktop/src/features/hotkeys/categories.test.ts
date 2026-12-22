@@ -10,11 +10,17 @@ vi.mock('@/core/hotkeys', () => ({
   actionGroup: (id: string) => id.slice(0, id.indexOf('.')),
 }));
 
-const groups = { app: 'App', 'item-inspector': 'Item Inspector', 'trade-manager': 'Trade Manager' };
+const groups = {
+  app: 'App',
+  'item-inspector': 'Item Inspector',
+  'trade-manager': 'Trade Manager',
+  hotkeys: 'Hotkeys',
+};
 const actions = [
   { id: 'app.toggle-overlay' },
   { id: 'item-inspector.inspect' },
   { id: 'item-inspector.price' },
+  { id: 'hotkeys.cmd.hideout' },
 ];
 
 describe('hotkeyCategories', () => {
@@ -26,7 +32,11 @@ describe('hotkeyCategories', () => {
       COMMANDS_CATEGORY,
       TRANSFER_CATEGORY,
     ]);
-    expect(cats[1]).toMatchObject({ kind: 'group', label: 'Item Inspector', count: 2 });
+    expect(cats[1]).toMatchObject({ kind: 'group', label: 'Item Inspector' });
+    expect(cats[1]?.actionIds).toHaveLength(2);
+    // The chat commands are this feature's own actions, not a group of their own.
+    expect(cats[2]?.actionIds).toEqual(['hotkeys.cmd.hideout']);
+    expect(cats[3]?.actionIds).toHaveLength(4);
   });
 
   it('picks the requested category, else the first', () => {

@@ -1,21 +1,19 @@
-// Binding editor: category list on the left (one per action group, then custom chat commands and
-// import/export); the chosen one fills the rest and scrolls inside, so the page never scrolls.
-// Rebinding applies immediately (startHotkeys re-registers when settings.hotkeys changes).
-import { ArrowDownUp, Keyboard, MessageSquare } from 'lucide-react';
+// Binding editor: the categories on the left (one per tool, the chat commands, import/export) with
+// a search over actions and keys; on the right the picked category's keys lit on a keyboard, and
+// its bindings below. Rebinding applies immediately (startHotkeys re-registers on a change).
 import { useCallback, useState } from 'react';
-import { actionGroup, useHotkeyCatalog } from '@/core/hotkeys';
+import { formatAccelerator, resolveHotkeys, useHotkeyCatalog } from '@/core/hotkeys';
 import { useSettings } from '@/core/settings';
-import { Badge, Card, EmptyState, NavItem } from '@/shared/ui';
+import { Card, EmptyState, RailLayout } from '@/shared/ui';
 import { activeHotkeyCategory, type HotkeyCategory, hotkeyCategories } from '../categories';
-import { BindingRow } from './BindingRow';
-import { CommandsEditor } from './CommandsEditor';
+import { type BoundKey, freeFunctionKeys, keyLights } from '../keyboard';
+import { BindingRow, Table } from './BindingRow';
+import { CategoryRail } from './CategoryRail';
+import { CommandsEditor, type Recorder } from './CommandsEditor';
+import { KeyboardCard } from './KeyboardCard';
 import { TransferCard } from './TransferCard';
 
-const ICON: Record<HotkeyCategory['kind'], typeof Keyboard> = {
-  group: Keyboard,
-  commands: MessageSquare,
-  transfer: ArrowDownUp,
-};
+const GROUP_COLUMNS = 'grid-cols-[minmax(0,1fr)_auto_auto]';
 
 export function HotkeysPage() {
   const actions = useHotkeyCatalog((s) => s.actions);
@@ -24,9 +22,9 @@ export function HotkeysPage() {
   const update = useSettings((s) => s.update);
   const [recordingId, setRecordingId] = useState<string | null>(null);
   const [requested, setRequested] = useState<string | null>(null);
+  const [query, setQuery] = useState('');
   const [error, setError] = useState<string | null>(null);
 
-  const titles = Object.fromEntries(actions.map((a) => [a.id, a.title]));
   const save = useCallback(
     (next: Record<string, string | null>) => {
       setError(null);
@@ -48,8 +46,23 @@ export function HotkeysPage() {
     );
   }
 
-  const categories = hotkeyCategories(groups, actions);
-  const active = activeHotkeyCategory(categories, requested);
+  const titles = Object.fromEntries(actions.map((a) => [a.id, a.title]));
+  const { bindings, conflicts } = resolveHotkeys(actions, user);
+  const keyOf = new Map(bindings.map((b) => [b.action.id, formatAccelerator(b.accelerator)]));
+  const bound: BoundKey[] = bindings.map((b) => ({ actionId: b.action.id, key: b.key }));
+  const q = query.trim().toLowerCase();
+  const matches = (text: string) => q === '' || text.toLowerCase().includes(q);
+  const matchesAction = (id: string) => matches(`${titles[id] ?? id} ${keyOf.get(id) ?? ''}`);
+
+  const all = hotkeyCategories(groups, actions);
+  const shown = all.filter((c) => matches(c.label) || c.actionIds.some(matchesAction));
+  const active = activeHotkeyCategory(all, requested);
+  const mine = (id: string) => active.actionIds.includes(id);
+  const keysOf = (c: HotkeyCategory) =>
+    c.actionIds.flatMap((id) => {
+      const key = keyOf.get(id);
+      return key ? [key] : [];
+    });
   const open = (id: string) => {
     // A recording row that leaves the screen must not keep listening.
     setRecordingId(null);
@@ -57,56 +70,65 @@ export function HotkeysPage() {
     setRequested(id);
   };
 
+  const clash = conflicts.find((c) => c.actionIds.some(mine));
+  const free = freeFunctionKeys(bound);
+  const insight = clash
+    ? `${keyOf.get(clash.winner) ?? clash.key} is set for ${clash.actionIds
+        .map((id) => titles[id] ?? id)
+        .join(' and ')}; ${titles[clash.winner] ?? clash.winner} gets it.`
+    : free
+      ? `${free} ${/ and |, | to /.test(free) ? 'are' : 'is'} still free.`
+      : null;
+  const label = active.kind === 'transfer' ? 'Every key' : active.label;
+  const rec: Recorder = { actions, user, titles, onSave: save, recordingId, setRecordingId };
+
   return (
-    <div className="flex min-h-0 flex-1 flex-col gap-3">
-      <p className="shrink-0 text-sm text-muted">
-        Hotkeys work only while the game (or the overlay) is in front. Each press runs one action.
-      </p>
+    <RailLayout
+      rail={
+        <CategoryRail
+          categories={shown}
+          active={active.id}
+          keysOf={keysOf}
+          query={query}
+          onQuery={(q) => {
+            // A recording row the search hides must not come back still recording.
+            setRecordingId(null);
+            setQuery(q);
+          }}
+          onPick={open}
+        />
+      }
+    >
+      <KeyboardCard
+        label={label}
+        lights={keyLights(bound, mine)}
+        bound={keysOf(active).length}
+        total={active.actionIds.length}
+        insight={insight}
+        every={active.kind === 'transfer'}
+      />
       {error && <p className="shrink-0 text-sm text-danger">{error}</p>}
-      <div className="flex min-h-0 flex-1 gap-6">
-        <nav
-          aria-label="Hotkey categories"
-          className="flex w-52 shrink-0 flex-col gap-1 overflow-y-auto"
-        >
-          {categories.map((c) => {
-            const Icon = ICON[c.kind];
-            return (
-              <NavItem
-                key={c.id}
-                active={c.id === active.id}
-                onClick={() => open(c.id)}
-                icon={<Icon size={16} />}
-                label={c.label}
-                badge={c.kind === 'group' ? <Badge>{c.count}</Badge> : undefined}
-              />
-            );
-          })}
-        </nav>
-        <div key={active.id} className="flex min-h-0 min-w-0 flex-1 flex-col">
-          {active.kind === 'group' && (
-            <Card fill className="flex-1" title={active.label}>
-              <ul>
-                {actions
-                  .filter((a) => actionGroup(a.id) === active.id)
-                  .map((a) => (
-                    <BindingRow
-                      key={a.id}
-                      action={a}
-                      actions={actions}
-                      user={user}
-                      titles={titles}
-                      recording={recordingId === a.id}
-                      onRecording={(on) => setRecordingId(on ? a.id : null)}
-                      onSave={save}
-                    />
-                  ))}
-              </ul>
-            </Card>
-          )}
-          {active.kind === 'commands' && <CommandsEditor />}
-          {active.kind === 'transfer' && <TransferCard />}
-        </div>
+      <div key={active.id} className="flex min-h-0 flex-1 flex-col">
+        {active.kind === 'group' && (
+          <Card fill className="flex-1" title={active.label}>
+            <Table columns={GROUP_COLUMNS} titles={['Action', 'Key', '']}>
+              {actions
+                .filter((a) => mine(a.id) && matchesAction(a.id))
+                .map((a) => (
+                  <BindingRow
+                    key={a.id}
+                    {...rec}
+                    action={a}
+                    recording={recordingId === a.id}
+                    onRecording={(on) => setRecordingId(on ? a.id : null)}
+                  />
+                ))}
+            </Table>
+          </Card>
+        )}
+        {active.kind === 'commands' && <CommandsEditor rec={rec} matches={matches} />}
+        {active.kind === 'transfer' && <TransferCard />}
       </div>
-    </div>
+    </RailLayout>
   );
 }

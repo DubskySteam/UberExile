@@ -1,5 +1,6 @@
-// One action row of the binding editor: shows the binding, records a new one, previews conflicts.
-import { useEffect, useRef, useState } from 'react';
+// A binding in the editor's tables: shows the key, records a new one, previews conflicts.
+import { RotateCcw, X } from 'lucide-react';
+import { type ReactNode, useEffect, useRef, useState } from 'react';
 import {
   type BindingChange,
   formatAccelerator,
@@ -9,7 +10,7 @@ import {
   type UserBindings,
 } from '@/core/hotkeys';
 import { useSettings } from '@/core/settings';
-import { Badge, Button, cn } from '@/shared/ui';
+import { Button, cn } from '@/shared/ui';
 import { movementKey } from '../movement';
 
 export interface BindingRowProps {
@@ -22,11 +23,17 @@ export interface BindingRowProps {
   onRecording(on: boolean): void;
   /** Resolves true once saved. */
   onSave(user: Record<string, string | null>): Promise<boolean>;
+  /** After the buttons (e.g. delete). */
+  end?: ReactNode;
 }
 
 const keyLabel = (acc: string | null) => (acc ? formatAccelerator(acc) : 'Unbound');
 
-export function BindingRow({
+/**
+ * The key and its buttons as two cells of the caller's grid row, with any notes on their own
+ * full-width lines under it. The row around it stays mounted, so inputs in it keep their focus.
+ */
+export function BindingCells({
   action,
   actions,
   user,
@@ -34,6 +41,7 @@ export function BindingRow({
   recording,
   onRecording,
   onSave,
+  end,
 }: BindingRowProps) {
   const game = useSettings((s) => s.settings.game);
   const [draft, setDraft] = useState<BindingChange | undefined>(undefined);
@@ -92,13 +100,12 @@ export function BindingRow({
   };
 
   return (
-    <li className="flex flex-col gap-1 border-b border-border py-2 last:border-b-0">
-      <div className="flex flex-wrap items-center gap-2">
-        <span className="min-w-48 flex-1 text-sm">{action.title}</span>
+    <>
+      <span>
         <kbd
           className={cn(
-            'min-w-28 rounded border px-2 py-0.5 text-center font-mono text-xs',
-            recording ? 'border-accent text-accent' : 'border-border',
+            'inline-block rounded border bg-panel-2 px-1.5 py-0.5 font-mono text-xs whitespace-nowrap',
+            recording ? 'border-accent text-accent' : 'border-border text-text',
             preview && !preview.canSave && 'border-danger text-danger',
           )}
         >
@@ -108,47 +115,137 @@ export function BindingRow({
               : 'Press keys…'
             : keyLabel(preview ? preview.effective : current.effective)}
         </kbd>
-        {custom && !preview && <Badge tone="accent">custom</Badge>}
+      </span>
+      <span className="flex items-center justify-end gap-1">
         {preview ? (
           <>
-            <Button variant="primary" disabled={!preview.canSave} onClick={save}>
+            <Button
+              variant="primary"
+              className="h-7 px-3 text-xs"
+              disabled={!preview.canSave}
+              onClick={save}
+            >
               Save
             </Button>
-            <Button onClick={() => setDraft(undefined)}>Cancel</Button>
+            <Button className="h-7 px-3 text-xs" onClick={() => setDraft(undefined)}>
+              Cancel
+            </Button>
           </>
         ) : (
           <>
-            <Button onClick={() => onRecording(!recording)}>{recording ? 'Stop' : 'Record'}</Button>
-            <Button disabled={current.effective === null} onClick={() => setDraft(null)}>
-              Clear
-            </Button>
-            <Button
+            <IconButton
+              label={`Clear ${action.title}`}
+              title="Clear the key"
+              disabled={current.effective === null}
+              onClick={() => setDraft(null)}
+            >
+              <X size={14} />
+            </IconButton>
+            <IconButton
+              label={`Reset ${action.title}`}
+              title={`Back to the default: ${keyLabel(action.defaultBinding ?? null)}`}
               disabled={!custom}
               onClick={() => setDraft('default')}
-              title={`Default: ${keyLabel(action.defaultBinding ?? null)}`}
             >
-              Reset
+              <RotateCcw size={14} />
+            </IconButton>
+            {end}
+            <Button className="h-7 px-3 text-xs" onClick={() => onRecording(!recording)}>
+              {recording ? 'Stop' : 'Record'}
             </Button>
           </>
         )}
-      </div>
-      {recording && hint && !hint.endsWith('…') && <p className="text-xs text-danger">{hint}</p>}
-      {recording && <p className="text-xs text-muted">Esc cancels.</p>}
+      </span>
+      {recording && hint && !hint.endsWith('…') && (
+        <p className={cn(NOTE, 'text-danger')}>{hint}</p>
+      )}
+      {recording && <p className={cn(NOTE, 'text-muted')}>Esc cancels.</p>}
       {conflictWith.length > 0 && (
-        <p className="text-xs text-danger">
+        <p className={cn(NOTE, 'text-danger')}>
           Also bound to {conflictWith.join(', ')}.
           {preview ? ' Pick another key to save.' : ' Only one of them works.'}
         </p>
       )}
       {movement && (
-        <p className="text-xs text-accent">
+        <p className={cn(NOTE, 'text-accent')}>
           Path of Exile 2 still sees the {movement} key: with WASD movement, this hotkey also takes
           a step. Pick another key to avoid that.
         </p>
       )}
       {preview?.invalid && (
-        <p className="text-xs text-danger">That key combination is not valid.</p>
+        <p className={cn(NOTE, 'text-danger')}>That key combination is not valid.</p>
       )}
+    </>
+  );
+}
+
+/** Notes under a row span the whole row. */
+const NOTE = 'col-span-full text-xs';
+
+/**
+ * A row of a `Table`: it takes the table's columns (subgrid), so every row and the header line up
+ * while auto columns still fit the widest key. Its icon buttons show on hover or focus.
+ */
+export const ROW =
+  'group col-span-full grid grid-cols-subgrid items-center gap-y-1 border-b border-border/60 py-1.5 last:border-b-0';
+
+/** One action of a tool: its title, key and buttons. */
+export function BindingRow(props: BindingRowProps) {
+  return (
+    <li className={ROW}>
+      <span className="min-w-0 truncate text-[13.5px]">{props.action.title}</span>
+      <BindingCells {...props} />
     </li>
+  );
+}
+
+/** Column titles over a list of `ROW` items, all on one grid. */
+export function Table({
+  columns,
+  titles,
+  children,
+}: {
+  columns: string;
+  titles: readonly string[];
+  children: ReactNode;
+}) {
+  return (
+    <div className={cn('grid gap-x-3', columns)}>
+      <div className="col-span-full grid grid-cols-subgrid border-b border-border pb-1.5 text-[11px] tracking-[0.1em] text-muted uppercase">
+        {titles.map((t, i) => (
+          // biome-ignore lint/suspicious/noArrayIndexKey: fixed columns, never reordered.
+          <span key={i}>{t}</span>
+        ))}
+      </div>
+      <ul className="col-span-full grid grid-cols-subgrid">{children}</ul>
+    </div>
+  );
+}
+
+/** A small square button with only an icon, shown on row hover or focus; `label` names it. */
+export function IconButton({
+  label,
+  title,
+  disabled,
+  onClick,
+  children,
+}: {
+  label: string;
+  title: string;
+  disabled?: boolean;
+  onClick(): void;
+  children: ReactNode;
+}) {
+  return (
+    <button
+      type="button"
+      aria-label={label}
+      title={title}
+      disabled={disabled}
+      onClick={onClick}
+      className="flex size-7 shrink-0 items-center justify-center rounded-md border border-border text-muted opacity-0 transition group-focus-within:opacity-100 group-hover:opacity-100 hover:bg-panel-2 hover:text-text disabled:border-border/40 disabled:text-muted/40 disabled:hover:bg-transparent"
+    >
+      {children}
+    </button>
   );
 }

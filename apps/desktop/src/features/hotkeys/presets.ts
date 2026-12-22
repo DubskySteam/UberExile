@@ -35,3 +35,15 @@ export function withPresets(
     bindings: { ...bindings, ...added },
   };
 }
+
+/**
+ * The bindings "Reset to defaults" leaves: every action on its own default, plus the preset chat
+ * commands the player still has on their keys, as on a new install.
+ */
+export function defaultBindings(commands: readonly CustomCommand[]): Record<string, string | null> {
+  const out: Record<string, string | null> = {};
+  for (const p of PRESET_COMMANDS) {
+    if (commands.some((c) => c.id === p.command.id)) out[commandActionId(p.command.id)] = p.key;
+  }
+  return out;
+}
