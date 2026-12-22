@@ -12,6 +12,7 @@ const run = (startedAt: number, perAct: number[], finished: boolean): SplitRun =
     seed: startedAt,
     character: `Exile${startedAt}`,
     characterClass: 'Witch',
+    level: null,
     splits,
     deaths: [],
     activeMs: splits.at(-1) ?? 0,

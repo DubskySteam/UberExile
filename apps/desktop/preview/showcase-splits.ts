@@ -25,13 +25,20 @@ const BEST = [
 const FIRST = [...BEST.slice(0, 9).map((s, i) => t(s) + (i + 1) * t('4:00')), t('6:41:12')];
 const LIVE = ['20:31', '48:02', '1:23:47', '1:54:10', '2:35:24', '3:05:09'].map(t);
 
-function finished(startedAt: number, character: string, cls: string, splits: number[]): SplitRun {
+function finished(
+  startedAt: number,
+  character: string,
+  cls: string,
+  level: number,
+  splits: number[],
+): SplitRun {
   const total = splits.at(-1) ?? 0;
   return {
     startedAt,
     seed: startedAt % 100_000,
     character,
     characterClass: cls,
+    level,
     splits,
     deaths: [1, 0, 2, 1, 1, 0, 3, 1, 0, 2],
     activeMs: total,
@@ -50,14 +57,15 @@ export function campaignRuns(now: number): LeagueSplits[] {
       league: 'Standard',
       state: {
         runs: [
-          finished(now - 9 * DAY, 'StrandWalker', 'Champion', FIRST),
-          finished(now - 4 * DAY, 'ArrowOfDawn', 'Deadeye', BEST.map(t)),
+          finished(now - 9 * DAY, 'StrandWalker', 'Champion', 66, FIRST),
+          finished(now - 4 * DAY, 'ArrowOfDawn', 'Deadeye', 68, BEST.map(t)),
         ],
         live: {
           startedAt: now - 2 * DAY,
           seed: 31_337,
           character: 'QuickQuiver',
           characterClass: 'Deadeye',
+          level: 54,
           splits: LIVE,
           deaths: [0, 0, 1, 0, 2, 0, 0, 0, 0, 0],
           activeMs: t('3:12:47') - SHOWCASE_MS - 15_000,

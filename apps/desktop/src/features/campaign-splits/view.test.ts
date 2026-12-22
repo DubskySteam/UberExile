@@ -12,6 +12,7 @@ const run = (startedAt: number, splits: string[], extra: Partial<SplitRun> = {})
   seed: startedAt,
   character: `Exile${startedAt}`,
   characterClass: 'Deadeye',
+  level: null,
   splits: splits.map(t),
   deaths: Array.from({ length: 10 }, () => 0),
   activeMs: t(splits.at(-1) ?? '0'),

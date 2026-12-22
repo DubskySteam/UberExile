@@ -2,6 +2,7 @@
   "live": {
     "character": "Exilethree",
     "characterClass": "Marauder",
+    "level": 2,
     "finished": false,
     "activeMs": "1:32:00",
     "splits": [
@@ -26,6 +27,7 @@
     {
       "character": "Exile",
       "characterClass": "Witch",
+      "level": 2,
       "finished": true,
       "activeMs": "6:09:00",
       "splits": [
@@ -56,6 +58,7 @@
     {
       "character": "Exiletwo",
       "characterClass": "Ranger",
+      "level": 2,
       "finished": true,
       "activeMs": "5:58:00",
       "splits": [

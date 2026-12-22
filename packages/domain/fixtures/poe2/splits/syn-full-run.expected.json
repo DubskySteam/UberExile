@@ -4,6 +4,7 @@
     {
       "character": "Exile",
       "characterClass": "Invoker",
+      "level": 60,
       "finished": true,
       "activeMs": "4:33:00",
       "splits": [

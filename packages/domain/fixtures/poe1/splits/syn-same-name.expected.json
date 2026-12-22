@@ -1,0 +1,99 @@
+{
+  "live": {
+    "character": "Exile",
+    "characterClass": "Duelist",
+    "level": 2,
+    "finished": false,
+    "activeMs": "0:18:00",
+    "splits": [
+      "0:18:00"
+    ],
+    "deaths": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "runs": [
+    {
+      "character": "Exile",
+      "characterClass": "Duelist",
+      "level": 2,
+      "finished": false,
+      "activeMs": "0:28:00",
+      "splits": [
+        "0:20:00"
+      ],
+      "deaths": [
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    }
+  ],
+  "compare": {
+    "best": null,
+    "sumOfBest": null,
+    "possibleSave": null,
+    "rows": [
+      {
+        "act": 1,
+        "split": "0:18:00",
+        "segment": "0:18:00",
+        "bestSegment": "0:18:00",
+        "mark": "best",
+        "deaths": 0
+      },
+      {
+        "act": 2,
+        "deaths": 0
+      },
+      {
+        "act": 3,
+        "deaths": 0
+      },
+      {
+        "act": 4,
+        "deaths": 0
+      },
+      {
+        "act": 5,
+        "deaths": 0
+      },
+      {
+        "act": 6,
+        "deaths": 0
+      },
+      {
+        "act": 7,
+        "deaths": 0
+      },
+      {
+        "act": 8,
+        "deaths": 0
+      },
+      {
+        "act": 9,
+        "deaths": 0
+      },
+      {
+        "act": 10,
+        "deaths": 0
+      }
+    ]
+  }
+}

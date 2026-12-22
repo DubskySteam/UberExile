@@ -2,6 +2,7 @@
   "live": {
     "character": "Exile",
     "characterClass": "Ranger",
+    "level": 2,
     "finished": false,
     "activeMs": "0:50:00",
     "splits": [

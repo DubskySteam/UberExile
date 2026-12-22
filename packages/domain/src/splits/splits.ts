@@ -18,6 +18,8 @@ export interface SplitRun {
   character: string | null;
   /** From the latest level-up: the ascendancy once ascended. */
   characterClass: string | null;
+  /** From the latest own level-up; null until then. */
+  level: number | null;
   /** Play time when each split was reached, in order. */
   splits: number[];
   /** Own deaths per act, one entry per split of the campaign. */
@@ -82,7 +84,7 @@ export function reduceSplits(s: SplitsState, input: SplitsInput, game: GameId): 
     case 'area.generated':
       return enterArea(next, event.areaId, event.seed, input.at, campaign);
     case 'character.level-up':
-      return levelUp(next, event.character, event.characterClass);
+      return levelUp(next, event.character, event.characterClass, event.level);
     case 'character.died':
       return died(next, event.character);
     default:
@@ -115,6 +117,7 @@ function enterArea(
       seed,
       character: null,
       characterClass: null,
+      level: null,
       splits: [],
       deaths: c.splits.map(() => 0),
       activeMs: 0,
@@ -129,13 +132,20 @@ function enterArea(
   return { ...s, live: null, runs: shelve(s.runs, { ...run, finishedAt: at }) };
 }
 
-function levelUp(s: SplitsState, name: string, characterClass: string): SplitsState {
+/** A character's first level-up: every new character starts at level 1. */
+const NEW_CHARACTER_LEVEL = 2;
+
+function levelUp(s: SplitsState, name: string, characterClass: string, level: number): SplitsState {
   const live = s.live;
-  if (live?.character === name) return { ...s, live: { ...live, characterClass } };
+  if (live?.character === name) return { ...s, live: { ...live, characterClass, level } };
+  // A new character, even one remade under an old name (a speedrunner after a death): its own run.
+  if (live && live.character === null && level === NEW_CHARACTER_LEVEL) {
+    return { ...s, live: { ...live, character: name, characterClass, level } };
+  }
   // Back on a character with an unfinished run: that run goes on, the live one waits.
   const i = s.runs.findLastIndex((r) => r.finishedAt === null && r.character === name);
   if (i >= 0) {
-    const resumed = { ...(s.runs[i] as SplitRun), characterClass };
+    const resumed = { ...(s.runs[i] as SplitRun), characterClass, level };
     return { ...s, live: resumed, runs: shelve(s.runs.toSpliced(i, 1), live) };
   }
   if (live && live.character === null) {
@@ -143,7 +153,7 @@ function levelUp(s: SplitsState, name: string, characterClass: string): SplitsSt
     if (s.runs.some((r) => r.character === name)) return { ...s, live: null };
     // The first level-up names the owner. Level 2 comes within a minute of the start, so a party
     // member levelling first is the one case this gets wrong.
-    return { ...s, live: { ...live, character: name, characterClass } };
+    return { ...s, live: { ...live, character: name, characterClass, level } };
   }
   return s; // a party member, or a character without a run
 }

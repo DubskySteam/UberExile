@@ -34,6 +34,7 @@ const runSchema = z.object({
   seed: z.number(),
   character: z.string().nullable(),
   characterClass: z.string().nullable(),
+  level: z.number().nullable().catch(null),
   splits: z.array(z.number()),
   deaths: z.array(z.number()),
   activeMs: z.number(),

@@ -3,6 +3,8 @@ export {
   bestRun,
   bestSegments,
   compareRun,
+  type NumberedRun,
+  numberedRuns,
   progressAt,
   type SplitRow,
   type SplitsComparison,

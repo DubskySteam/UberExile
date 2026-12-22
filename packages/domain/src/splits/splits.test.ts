@@ -7,6 +7,7 @@ import {
   createSplits,
   liveElapsedMs,
   MAX_RUNS,
+  numberedRuns,
   progressAt,
   readSplitsInput,
   reduceSplits,
@@ -41,6 +42,7 @@ function summarise(run: SplitRun) {
   return {
     character: run.character,
     characterClass: run.characterClass,
+    level: run.level,
     finished: run.finishedAt !== null,
     activeMs: hms(run.activeMs),
     splits: run.splits.map(hms),
@@ -101,6 +103,7 @@ describe('compareRun', () => {
     seed: startedAt,
     character: null,
     characterClass: null,
+    level: null,
     splits: Array.from({ length: 10 }, (_, i) => (i + 1) * perAct * MIN),
     deaths: [],
     activeMs: 10 * perAct * MIN,
@@ -114,6 +117,17 @@ describe('compareRun', () => {
     expect(c.best).toBe(third);
     expect(c.rows[0]?.bestSegment).toBe(20 * MIN);
     expect(compareRun(first, [first, second, third], 'poe1').rows[0]?.mark).toBe('best');
+  });
+
+  it('numbers the finished runs and the live one by start, not the ones waiting', () => {
+    const waiting = { ...run(2, 30), finishedAt: null };
+    const live = { ...run(4, 30), finishedAt: null };
+    const s: SplitsState = { runs: [run(1, 30), waiting, run(3, 30)], live, lastAt: null };
+    expect(numberedRuns(s).map((e) => [e.run.startedAt, e.number, e.live])).toEqual([
+      [1, 1, false],
+      [3, 2, false],
+      [4, 3, true],
+    ]);
   });
 });
 
@@ -166,6 +180,35 @@ describe('reduceSplits', () => {
     expect(reset.runs).toEqual([]);
     const again = feed(area('18:30:00', '1_1_1'), reset);
     expect(again.live?.startedAt).toBe(new Date(2026, 0, 10, 18, 30).getTime());
+  });
+
+  it('gives a character remade under the name of a finished run a run of its own', () => {
+    const done = feed(
+      [area('18:00:00', '1_1_1'), L('18:01:00', ': Exile (Witch) is now level 2')].join('\n'),
+    );
+    const finished: SplitsState = {
+      ...done,
+      live: null,
+      runs: [{ ...(done.live as SplitRun), finishedAt: 1 }],
+    };
+    const s = feed(
+      [area('20:00:00', '1_1_1'), L('20:01:00', ': Exile (Witch) is now level 2')].join('\n'),
+      finished,
+    );
+    expect(s.live).toMatchObject({ character: 'Exile', level: 2, splits: [] });
+    expect(s.runs).toHaveLength(1);
+  });
+
+  it("leaves a run that has its owner alone when a party member's new character levels", () => {
+    const s = feed(
+      [
+        area('18:00:00', '1_1_1'),
+        L('18:01:00', ': Exile (Witch) is now level 2'),
+        L('18:01:30', ': Friend (Templar) is now level 2'),
+      ].join('\n'),
+    );
+    expect(s.live).toMatchObject({ character: 'Exile', characterClass: 'Witch' });
+    expect(s.runs).toEqual([]);
   });
 
   it('never takes a finished character walking back into the first zone for a new run', () => {

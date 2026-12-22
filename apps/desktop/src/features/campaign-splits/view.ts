@@ -5,6 +5,7 @@ import {
   bestRun,
   compareRun,
   liveElapsedMs,
+  numberedRuns,
   progressAt,
   type SplitRow,
   type SplitRun,
@@ -29,11 +30,9 @@ export interface RunEntry {
 
 /** The live run and every finished one, newest first. */
 export function listRuns(s: SplitsState): RunEntry[] {
-  const finished = s.runs.filter((r) => r.finishedAt !== null);
-  const best = bestRun(finished);
-  return [...finished, ...(s.live ? [s.live] : [])]
-    .sort((a, b) => a.startedAt - b.startedAt)
-    .map((run, i) => ({ run, number: i + 1, live: run === s.live, best: run === best }))
+  const best = bestRun(s.runs);
+  return numberedRuns(s)
+    .map((e) => ({ ...e, best: e.run === best }))
     .reverse();
 }
 

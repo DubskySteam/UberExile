@@ -1,7 +1,7 @@
 // A run against the others: segments, best run, best segments and sum of best.
 import type { GameId } from '../game';
 import { campaignFor } from './campaign';
-import type { SplitRun } from './splits';
+import type { SplitRun, SplitsState } from './splits';
 
 export interface SplitRow {
   act: number;
@@ -60,6 +60,23 @@ export function bestSegments(runs: readonly SplitRun[], count: number): (number 
       });
   }
   return best;
+}
+
+export interface NumberedRun {
+  run: SplitRun;
+  /** Counted from 1 in the order the runs started. */
+  number: number;
+  live: boolean;
+}
+
+/**
+ * The runs a player sees, oldest first: every finished run and the live one. Unfinished runs of
+ * other characters wait to be picked up again and get no number until then.
+ */
+export function numberedRuns(s: SplitsState): NumberedRun[] {
+  return [...s.runs.filter((r) => r.finishedAt !== null), ...(s.live ? [s.live] : [])]
+    .sort((a, b) => a.startedAt - b.startedAt)
+    .map((run, i) => ({ run, number: i + 1, live: run === s.live }));
 }
 
 /** `run` against every other run in `runs` (the run itself is left out by its start). */

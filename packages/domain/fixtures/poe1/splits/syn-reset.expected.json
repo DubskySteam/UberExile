@@ -2,6 +2,7 @@
   "live": {
     "character": "Exile",
     "characterClass": "Duelist",
+    "level": 16,
     "finished": false,
     "activeMs": "0:39:00",
     "splits": [
@@ -25,6 +26,7 @@
     {
       "character": "Second",
       "characterClass": "Templar",
+      "level": 2,
       "finished": false,
       "activeMs": "0:28:00",
       "splits": [
