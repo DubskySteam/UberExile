@@ -90,7 +90,7 @@ test('Skip setup leaves crash reports off and closes the quick start', async ({ 
   await page.goto('/?scenario=fresh&page=settings');
   await page.getByRole('button', { name: 'Skip setup' }).click();
   await expect(page.locator('main h1')).toHaveText('Settings');
-  await page.locator('main').getByRole('button', { name: 'Help' }).click();
+  await page.locator('main').getByRole('tab', { name: 'Help' }).click();
   await expect(
     page.getByRole('checkbox', { name: /Send anonymous crash reports/ }),
   ).not.toBeChecked();
