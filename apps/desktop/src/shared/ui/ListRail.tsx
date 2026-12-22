@@ -77,6 +77,7 @@ export function ListRail({
 export function ListItem({
   picked,
   onPick,
+  leading,
   label,
   trailing,
   detail,
@@ -86,6 +87,8 @@ export function ListItem({
 }: {
   picked: boolean;
   onPick(): void;
+  /** Before the label, e.g. a toggle; stays clickable on its own. */
+  leading?: ReactNode;
   label: ReactNode;
   trailing?: ReactNode;
   detail?: ReactNode;
@@ -103,6 +106,9 @@ export function ListItem({
       )}
     >
       <div className="flex min-w-0 items-baseline gap-2">
+        {leading !== undefined && (
+          <span className="relative flex shrink-0 self-center">{leading}</span>
+        )}
         {/* The button's ::after covers the row, so a click anywhere on it picks the row. */}
         <button
           type="button"
