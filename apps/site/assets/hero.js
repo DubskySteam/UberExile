@@ -1,6 +1,6 @@
-// Home hero: a slow parallax as the hero scrolls away (--p, 0..1, read by home.css), and a ring
-// of sparks from the page embers when the tooltip lands at the end of the load sequence. Both
-// are off for reduced motion, where the hero is shown in its final state.
+// Home hero: a slow parallax as the hero scrolls away (--p, 0..1, read by hero-stage.css and
+// scroll-cue.css), and a ring of sparks from the page embers when the item tooltip lands in the
+// load sequence. Both are off for reduced motion, where the hero is shown in its final state.
 const hero = document.querySelector('[data-hero]');
 
 if (hero && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
@@ -31,9 +31,10 @@ if (hero && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
   });
   update();
 
-  const tip = hero.querySelector('.tip');
-  tip?.addEventListener('animationend', () => {
-    const r = tip.getBoundingClientRect();
+  const item = hero.querySelector('.item');
+  item?.addEventListener('animationend', (e) => {
+    if (e.target !== item) return;
+    const r = item.getBoundingClientRect();
     document.dispatchEvent(
       new CustomEvent('embers:burst', {
         detail: { left: r.left, top: r.top, width: r.width, height: r.height },

@@ -1,0 +1,158 @@
+/* The FAQ without JS: every topic with its questions as tooltip-framed <details>, beside the
+   topics. With JS (html.js) faq.js shows the questions and the answer in columns instead. */
+
+.faq {
+  grid-column: 2 / -1;
+  max-width: var(--measure);
+  interpolate-size: allow-keywords;
+}
+
+.js .faq {
+  display: none;
+}
+
+.topic {
+  scroll-margin-top: 1.5rem;
+}
+
+.topic + .topic {
+  margin-top: 2.75rem;
+}
+
+.topic h2 {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 0 0 1rem;
+  font-size: 1.5rem;
+}
+
+.topic h2 .icon {
+  width: 1.35rem;
+  height: 1.35rem;
+  color: var(--unique);
+}
+
+.q {
+  margin-bottom: 0.6rem;
+  border: 1px solid var(--border);
+  background: var(--panel);
+  scroll-margin-top: 1.5rem;
+  transition: border-color 200ms;
+}
+
+.q:hover,
+.q[open] {
+  border-color: var(--frame);
+}
+
+.q[open] {
+  background: linear-gradient(180deg, var(--unique-band), var(--panel) 4.5rem);
+}
+
+.q summary {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 0.95rem 1.1rem;
+  font: 600 1.1rem var(--serif);
+  list-style: none;
+  cursor: pointer;
+}
+
+.q summary::-webkit-details-marker {
+  display: none;
+}
+
+/* The socket: empty when closed, filled gold when open. */
+.q summary::before {
+  content: "";
+  flex: none;
+  width: 0.7rem;
+  height: 0.7rem;
+  rotate: 45deg;
+  border: 1.5px solid #8a6d44;
+  background: var(--panel-deep);
+  transition:
+    background-color 220ms,
+    border-color 220ms,
+    box-shadow 220ms;
+}
+
+.q summary::after {
+  content: "";
+  flex: none;
+  width: 0.45rem;
+  height: 0.45rem;
+  margin-left: auto;
+  border-right: 2px solid var(--muted);
+  border-bottom: 2px solid var(--muted);
+  rotate: 45deg;
+  translate: 0 -0.15rem;
+  transition: rotate 260ms var(--ease-out);
+}
+
+.q summary:hover,
+.q[open] summary {
+  color: var(--accent-strong);
+}
+
+.q[open] summary::before {
+  border-color: var(--accent-strong);
+  background: var(--accent-strong);
+  box-shadow: 0 0 10px #e2bf7099;
+}
+
+.q[open] summary::after {
+  rotate: 225deg;
+  translate: 0 0.1rem;
+}
+
+/* Open and close animate their height where the browser can (::details-content). */
+.q::details-content {
+  block-size: 0;
+  overflow: clip;
+  transition:
+    block-size 300ms var(--ease-out),
+    content-visibility 300ms allow-discrete;
+}
+
+.q[open]::details-content {
+  block-size: auto;
+}
+
+.a {
+  padding: 0 1.25rem 1.15rem 2.65rem;
+  color: var(--muted);
+}
+
+.a p,
+.a ul {
+  margin: 0.65rem 0 0;
+}
+
+.a > :first-child {
+  margin-top: 0;
+}
+
+.a b {
+  color: var(--text);
+}
+
+@media (max-width: 68.75rem) {
+  .faq {
+    grid-column: auto;
+  }
+
+  .a {
+    padding-left: 1.1rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .q::details-content,
+  .q summary::before,
+  .q summary::after {
+    transition: none;
+  }
+}

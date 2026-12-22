@@ -20,7 +20,10 @@
     <link rel="icon" href="assets/icon-32.png" />
     <link rel="apple-touch-icon" href="assets/icon-128.png" />
     <link rel="stylesheet" href="assets/site.css" />
+    <link rel="stylesheet" href="assets/chrome.css" />
     <link rel="stylesheet" href="assets/faq.css" />
+    <link rel="stylesheet" href="assets/faq-panels.css" />
+    <link rel="stylesheet" href="assets/faq-answer.css" />
     <link rel="stylesheet" href="assets/faq-callouts.css" />
     <script>
       document.documentElement.classList.add('js');
@@ -29,44 +32,66 @@
     <script src="assets/site.js" defer></script>
     <script src="assets/faq.js" defer></script>
   </head>
-  <body>
+  <body class="wide">
     <a class="skip" href="#main">Skip to content</a>
     <header class="bar">
       <div class="wrap">
         <a class="brand" href="./"><img src="assets/icon-128.png" alt="" />UberExile</a>
         <nav class="nav" aria-label="Main">
           <a href="./#tools">Tools</a>
+          <a href="./#fair">Fair play</a>
           <a href="roadmap.html">Roadmap</a>
           <a href="faq.html" aria-current="page">FAQ</a>
-          <a href="credits.html">Credits</a>
           <a data-discord href="https://discord.gg/sPABykE3js">Discord</a>
+          <a class="nav-dl" data-download href="https://github.com/DubskySteam/uberexile/releases/latest">Download<span data-download-version></span></a>
         </nav>
       </div>
     </header>
 
-    <main id="main" class="wrap">
-      <div class="page-head">
-        <h1>Questions and answers</h1>
-        <p>Installing, staying within the game's rules, and where your data goes. Missing a question? Ask on <a data-discord href="https://discord.gg/sPABykE3js">Discord</a>.</p>
+    <main id="main" class="wrap faq-page">
+      <div class="faq-head">
+        <div>
+          <p class="kicker">FAQ</p>
+          <h1>Questions and answers</h1>
+          <p class="faq-sub">Installing, staying within the game's rules, and where your data goes.</p>
+        </div>
+        <label class="faq-search">
+          <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#search" /></svg>
+          <input type="search" placeholder="Search the questions" aria-label="Search the questions" autocomplete="off" data-faq-search />
+        </label>
       </div>
 
-      <div class="faq-layout">
-        <aside class="faq-side">
-          <div class="faq-filter" data-faq-filter hidden>
-            <label class="sr" for="faq-q">Filter questions</label>
-            <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#inspector" /></svg>
-            <input id="faq-q" type="search" placeholder="Filter questions" autocomplete="off" />
-            <p class="faq-note" aria-live="polite" data-faq-note></p>
-          </div>
+      <div class="fq">
+        <aside class="fq-side">
+          <p class="colh">Topics</p>
           <nav class="topics" aria-label="Topics">
             <ul>
-              <li><a href="#rules"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#shield" /></svg><span>Game rules and safety</span><span class="count">2</span></a></li>
+              <li><a href="#rules"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#shield" /></svg><span>Game rules and safety</span><span class="count">3</span></a></li>
               <li><a href="#install"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#download" /></svg><span>Install and updates</span><span class="count">3</span></a></li>
               <li><a href="#privacy"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#eye" /></svg><span>Privacy</span><span class="count">2</span></a></li>
-              <li><a href="#using"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#hotkeys" /></svg><span>Using the tools</span><span class="count">3</span></a></li>
+              <li><a href="#using"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#hotkeys" /></svg><span>Using the tools</span><span class="count">4</span></a></li>
             </ul>
           </nav>
+          <div class="stuck">
+            <h2>Still stuck?</h2>
+            <p>Ask on Discord, or report a bug from the app: Settings, Help, Report a bug.</p>
+            <a class="btn btn-primary" data-discord href="https://discord.gg/sPABykE3js">Ask on Discord</a>
+          </div>
         </aside>
+
+        <div class="fq-list">
+          <p class="colh" data-faq-list-label>Questions</p>
+          <ul class="fq-qs" aria-label="Questions" data-faq-list></ul>
+          <p class="sr-only" role="status" data-faq-status></p>
+          <p class="fq-empty" data-faq-empty hidden>
+            Nothing matches. Try another word, or ask on <a data-discord href="https://discord.gg/sPABykE3js">Discord</a>.
+          </p>
+        </div>
+
+        <div class="fq-answer">
+          <p class="colh">Answer</p>
+          <article class="answer" data-faq-answer></article>
+        </div>
 
         <div class="faq" data-faq>
           <section class="topic" id="rules" aria-labelledby="rules-h">
@@ -102,9 +127,6 @@
                 <p>No, and it will never ask. Everything it shows comes from your log file, your clipboard and public price data.</p>
               </div>
             </details>
-          </section>
-          <section class="topic" id="install" aria-labelledby="install-h">
-            <h2 id="install-h"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#download" /></svg>Install and updates</h2>
             <details class="q" id="smartscreen">
               <summary>Windows warns me when I run the installer. Is it safe?</summary>
               <div class="a">
@@ -122,6 +144,9 @@
                 </figure>
               </div>
             </details>
+          </section>
+          <section class="topic" id="install" aria-labelledby="install-h">
+            <h2 id="install-h"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#download" /></svg>Install and updates</h2>
             <details class="q" id="systems">
               <summary>Which systems and games does it support?</summary>
               <div class="a">
@@ -185,17 +210,17 @@
               </div>
             </details>
           </section>
-          <p class="faq-empty" data-faq-empty hidden>No question matches that. Ask it on <a data-discord href="https://discord.gg/sPABykE3js">Discord</a>.</p>
         </div>
       </div>
     </main>
 
     <footer class="foot">
-      <div class="wrap">
+      <div class="wrap foot-row">
         <p>
           UberExile is a fan-made tool. It is not affiliated with or endorsed by Grinding Gear
           Games. Path of Exile is a trademark of Grinding Gear Games.
         </p>
+        <p class="foot-links"><a href="faq.html">FAQ</a><a href="roadmap.html">Roadmap</a><a href="credits.html">Credits and inspirations</a></p>
       </div>
     </footer>
   </body>

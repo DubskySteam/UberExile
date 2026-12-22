@@ -20,10 +20,10 @@ test('og image', async ({ page }) => {
   });
   await page.goto(ORIGIN);
   await expect(page.locator('.hero h1')).toBeVisible();
-  await page.locator('.window-shot').evaluate((img: HTMLImageElement) => img.decode());
+  await page.locator('.stage-shot').evaluate((img: HTMLImageElement) => img.decode());
   await page.evaluate(() => document.fonts.ready);
-  // The scroll cue points at content that isn't in the picture.
-  await page.locator('.scroll-cue').evaluate((el) => {
+  // The cue points at tools that aren't in the picture.
+  await page.locator('.cue').evaluate((el) => {
     (el as HTMLElement).style.visibility = 'hidden';
   });
   const jpg = await page.screenshot({ type: 'jpeg', quality: 88 });

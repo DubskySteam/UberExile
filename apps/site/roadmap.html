@@ -20,6 +20,7 @@
     <link rel="icon" href="assets/icon-32.png" />
     <link rel="apple-touch-icon" href="assets/icon-128.png" />
     <link rel="stylesheet" href="assets/site.css" />
+    <link rel="stylesheet" href="assets/chrome.css" />
     <link rel="stylesheet" href="assets/roadmap.css" />
     <link rel="stylesheet" href="assets/roadmap-rail.css" />
     <link rel="stylesheet" href="assets/roadmap-controls.css" />
@@ -28,52 +29,338 @@
     </script>
     <script src="assets/project.js" defer></script>
     <script src="assets/site.js" defer></script>
-    <script src="assets/ui.js" defer></script>
     <script src="assets/roadmap.js" defer></script>
   </head>
-  <body>
+  <body class="wide">
     <a class="skip" href="#main">Skip to content</a>
     <header class="bar">
       <div class="wrap">
         <a class="brand" href="./"><img src="assets/icon-128.png" alt="" />UberExile</a>
         <nav class="nav" aria-label="Main">
           <a href="./#tools">Tools</a>
+          <a href="./#fair">Fair play</a>
           <a href="roadmap.html" aria-current="page">Roadmap</a>
           <a href="faq.html">FAQ</a>
-          <a href="credits.html">Credits</a>
           <a data-discord href="https://discord.gg/sPABykE3js">Discord</a>
+          <a class="nav-dl" data-download href="https://github.com/DubskySteam/uberexile/releases/latest">Download<span data-download-version></span></a>
         </nav>
       </div>
     </header>
 
-    <main id="main" class="wrap">
-      <div class="page-head">
-        <h1>Roadmap</h1>
-        <p>What comes next and every release so far, newest first. Pick a stop for its details, or a tool to see every stop that touched it. Plans can shift with the game's leagues.</p>
+    <main id="main" class="wrap rm-page">
+      <div class="rm-head">
+        <div>
+          <p class="kicker">Roadmap</p>
+          <h1>The path so far, and ahead</h1>
+        </div>
+        <div class="latest">
+          <p><span>Latest</span><b data-latest></b></p>
+          <a class="btn btn-primary" data-download href="https://github.com/DubskySteam/uberexile/releases/latest">Download for Windows</a>
+        </div>
       </div>
 
       <div class="roadmap" data-roadmap>
         <ol class="timeline" data-timeline>
-        <li class="stop" id="acct" data-status="blocked" data-tools="dashboard">
+        <li class="stop" id="v070" data-status="shipped" data-tools="">
           <article class="card">
             <div class="card-head">
-              <h2><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#lock" /></svg>Account data</h2>
-              <p class="meta"><span class="badge">Waiting on GGG</span> <span class="when">Unknown</span></p>
+              <h2>Open source</h2>
+              <p class="meta"><span class="ver">0.7.0</span> <span class="badge">Shipped</span> <span class="when"><time datetime="2026-12">Dec 2026</time></span></p>
             </div>
-            <p class="summary">Characters and stash, once GGG allows it.</p>
+            <p class="summary">The project is no longer a private tool.</p>
+          </article>
+        </li>
+        <li class="stop" id="v071" data-status="shipped" data-tools="inspector overlays">
+          <article class="card">
+            <div class="card-head">
+              <h2>Hold to price</h2>
+              <p class="meta"><span class="ver">0.7.1</span> <span class="badge">Shipped</span> <span class="when"><time datetime="2026-12">Dec 2026</time></span></p>
+            </div>
+            <p class="summary">Hold the hotkey to see a price, let go to get back to the game.</p>
             <ul class="tools" aria-label="Tools">
+              <li data-tool="inspector"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#inspector" /></svg><span>Item Inspector</span></li>
+              <li data-tool="overlays"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#overlays" /></svg><span>Overlays</span></li>
+            </ul>
+            <ul class="points">
+              <li>The price popup closes when you release its hotkey, or on a click outside it</li>
+              <li>Rare checks search the totals for life, resistances, attributes and speed</li>
+              <li>Gems at levels poe.ninja doesn&#x27;t list are priced from the nearest lower level</li>
+              <li>Currency poe.ninja doesn&#x27;t track links to the trade site instead</li>
+            </ul>
+          </article>
+        </li>
+        <li class="stop" id="v072" data-status="shipped" data-tools="inspector overlays">
+          <article class="card">
+            <div class="card-head">
+              <h2>Popup polish</h2>
+              <p class="meta"><span class="ver">0.7.2</span> <span class="badge">Shipped</span> <span class="when"><time datetime="2026-12">Dec 2026</time></span></p>
+            </div>
+            <p class="summary">The game keeps focus after you click a widget, and merchant tabs are back in price checks.</p>
+            <ul class="tools" aria-label="Tools">
+              <li data-tool="inspector"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#inspector" /></svg><span>Item Inspector</span></li>
+              <li data-tool="overlays"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#overlays" /></svg><span>Overlays</span></li>
+            </ul>
+            <ul class="points">
+              <li>The game gets focus back as soon as the cursor leaves an overlay widget</li>
+              <li>The full and the minimal price popup each have their own close setting</li>
+              <li>Price checks search &ldquo;Instant Buyout and In Person&rdquo;, so items in merchant tabs show up again</li>
+              <li>Item Inspector settings grouped into cards</li>
+            </ul>
+          </article>
+        </li>
+        <li class="stop" id="v080" data-status="shipped" data-tools="">
+          <article class="card">
+            <div class="card-head">
+              <h2>Title bar</h2>
+              <p class="meta"><span class="ver">0.8.0</span> <span class="badge">Shipped</span> <span class="when"><time datetime="2026-12">Dec 2026</time></span></p>
+            </div>
+            <p class="summary">The window gets a title bar in the style of the game.</p>
+            <ul class="points">
+              <li>Gold ornaments and diamond buttons in place of the Windows frame</li>
+              <li>Shows at a glance whether the game runs, has focus and whether its log is read</li>
+            </ul>
+          </article>
+        </li>
+        <li class="stop" id="v090" data-status="shipped" data-tools="inspector dashboard presence">
+          <article class="card">
+            <div class="card-head">
+              <h2>Path of Exile 2</h2>
+              <p class="meta"><span class="ver">0.9.0</span> <span class="badge">Shipped</span> <span class="when"><time datetime="2026-12">Dec 2026</time></span></p>
+            </div>
+            <p class="summary">The tools follow you into the second game.</p>
+            <ul class="tools" aria-label="Tools">
+              <li data-tool="inspector"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#inspector" /></svg><span>Item Inspector</span></li>
+              <li data-tool="dashboard"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#dashboard" /></svg><span>Dashboard</span></li>
+              <li data-tool="presence"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#presence" /></svg><span>Discord Presence</span></li>
+            </ul>
+            <ul class="points">
+              <li>Switches between Path of Exile 1 and 2 by itself when you start the other game</li>
+              <li>Price checks for Path of Exile 2 rare, magic and unique items on the trade site</li>
+              <li>The dashboard, session tracker and Discord presence follow your Path of Exile 2 zones</li>
+              <li>Your last character for each game shows right after start</li>
+            </ul>
+          </article>
+        </li>
+        <li class="stop" id="v092" data-status="shipped" data-tools="hotkeys inspector">
+          <article class="card">
+            <div class="card-head">
+              <h2>Steady start</h2>
+              <p class="meta"><span class="ver">0.9.2</span> <span class="badge">Shipped</span> <span class="when"><time datetime="2026-12">Dec 2026</time></span></p>
+            </div>
+            <p class="summary">The app starts every time, and a held hotkey stays out of the game.</p>
+            <ul class="tools" aria-label="Tools">
+              <li data-tool="hotkeys"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#hotkeys" /></svg><span>Hotkeys</span></li>
+              <li data-tool="inspector"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#inspector" /></svg><span>Item Inspector</span></li>
+            </ul>
+            <ul class="points">
+              <li>No more closing right after launch, before the window or tray icon appeared</li>
+              <li>Holding a hotkey a moment too long no longer sends its letter to the game, so WASD movement in Path of Exile 2 stays put</li>
+            </ul>
+          </article>
+        </li>
+        <li class="stop" id="v093" data-status="shipped" data-tools="regex inspector">
+          <article class="card">
+            <div class="card-head">
+              <h2>Waystones and names</h2>
+              <p class="meta"><span class="ver">0.9.3</span> <span class="badge">Shipped</span> <span class="when"><time datetime="2026-12">Dec 2026</time></span></p>
+            </div>
+            <p class="summary">The Regex Generator learns Path of Exile 2, and each game keeps its own character.</p>
+            <ul class="tools" aria-label="Tools">
+              <li data-tool="regex"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#regex" /></svg><span>Regex Generator</span></li>
+              <li data-tool="inspector"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#inspector" /></svg><span>Item Inspector</span></li>
+            </ul>
+            <ul class="points">
+              <li>Waystone and tablet search strings for Path of Exile 2, plus vendor searches for movement speed and skill levels</li>
+              <li>One character name per game, so another character no longer hides your own level-ups and deaths</li>
+              <li>Path of Exile 2 shield price checks search the right trade category again</li>
+            </ul>
+          </article>
+        </li>
+        <li class="stop" id="v0100" data-status="shipped" data-tools="dashboard trade inspector overlays hotkeys">
+          <article class="card">
+            <div class="card-head">
+              <h2>Page rework</h2>
+              <p class="meta"><span class="ver">0.10</span> <span class="badge">Shipped</span> <span class="when"><time datetime="2026-12">Dec 2026</time></span></p>
+            </div>
+            <p class="summary">Every page reworked around what you check most, and an overlay widget for your session.</p>
+            <ul class="tools" aria-label="Tools">
+              <li data-tool="dashboard"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#dashboard" /></svg><span>Dashboard</span></li>
+              <li data-tool="trade"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#trade" /></svg><span>Trade Manager</span></li>
+              <li data-tool="inspector"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#inspector" /></svg><span>Item Inspector</span></li>
+              <li data-tool="overlays"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#overlays" /></svg><span>Overlays</span></li>
+              <li data-tool="hotkeys"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#hotkeys" /></svg><span>Hotkeys</span></li>
+            </ul>
+            <ul class="points">
+              <li>A tidier sidebar: tools grouped by when you use them, one menu for the game and trade league</li>
+              <li>The Dashboard becomes a run log, with maps per hour, your fastest run and your most run maps</li>
+              <li>Trade Manager splits open trades from history, with a search and what you earned per day</li>
+              <li>Item Inspector puts the price next to the item, and a rare&#x27;s listings beside its search filters</li>
+              <li>The zone timer widget grows into your session numbers, laid out across or stacked</li>
+              <li>Choose how many trades the overlay panel shows</li>
+              <li>Holding a price-check hotkey no longer walks your character</li>
+            </ul>
+          </article>
+        </li>
+        <li class="stop" id="v0101" data-status="shipped" data-tools="inspector">
+          <article class="card">
+            <div class="card-head">
+              <h2>Rare search fix</h2>
+              <p class="meta"><span class="ver">0.10.1</span> <span class="badge">Shipped</span> <span class="when"><time datetime="2026-12">Dec 2026</time></span></p>
+            </div>
+            <p class="summary">Path of Exile 2 rares with attack speed search the trade site again.</p>
+            <ul class="tools" aria-label="Tools">
+              <li data-tool="inspector"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#inspector" /></svg><span>Item Inspector</span></li>
+            </ul>
+            <ul class="points">
+              <li>Quivers and other rares with increased Attack Speed no longer fail with a 400 error</li>
+              <li>A refused search shows the trade site&#x27;s reason, not only the status code</li>
+            </ul>
+          </article>
+        </li>
+        <li class="stop" id="v0110" data-status="shipped" data-tools="overlays trade">
+          <article class="card">
+            <div class="card-head">
+              <h2>Fonts and widget settings</h2>
+              <p class="meta"><span class="ver">0.11</span> <span class="badge">Shipped</span> <span class="when"><time datetime="2026-12">Dec 2026</time></span></p>
+            </div>
+            <p class="summary">A font for the whole app and every widget setting in one place.</p>
+            <ul class="tools" aria-label="Tools">
+              <li data-tool="overlays"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#overlays" /></svg><span>Overlays</span></li>
+              <li data-tool="trade"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#trade" /></svg><span>Trade Manager</span></li>
+            </ul>
+            <ul class="points">
+              <li>Six fonts for the app and the overlay, each previewed before you apply it</li>
+              <li>The Overlays page holds every widget&#x27;s settings, next to where it sits on screen</li>
+              <li>The trade panel overlay shows all trades, only selling or only buying</li>
+            </ul>
+          </article>
+        </li>
+        <li class="stop" id="v0111" data-status="shipped" data-tools="trade inspector hotkeys">
+          <article class="card">
+            <div class="card-head">
+              <h2>Trade fixes</h2>
+              <p class="meta"><span class="ver">0.11.1</span> <span class="badge">Shipped</span> <span class="when"><time datetime="2026-12">Dec 2026</time></span></p>
+            </div>
+            <p class="summary">Japanese whispers, purchases that close on their own, and no more stuck Ctrl or Alt.</p>
+            <ul class="tools" aria-label="Tools">
+              <li data-tool="trade"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#trade" /></svg><span>Trade Manager</span></li>
+              <li data-tool="inspector"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#inspector" /></svg><span>Item Inspector</span></li>
+              <li data-tool="hotkeys"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#hotkeys" /></svg><span>Hotkeys</span></li>
+            </ul>
+            <ul class="points">
+              <li>Trade whispers from the Japanese trade site get a card too</li>
+              <li>A purchase closes once the trade goes through, and tracking purchases is now a setting, off by default</li>
+              <li>Price checks and chat hotkeys no longer leave Alt or Ctrl held, which kept the game&#x27;s item tooltip open</li>
+            </ul>
+          </article>
+        </li>
+        <li class="stop" id="v0120" data-status="shipped" data-tools="stash">
+          <article class="card">
+            <div class="card-head">
+              <h2>Stash names</h2>
+              <p class="meta"><span class="ver">0.12</span> <span class="badge">Shipped</span> <span class="when"><time datetime="2026-12">Dec 2026</time></span></p>
+            </div>
+            <p class="summary">A new tool gives every stash tab the same decorated name.</p>
+            <ul class="tools" aria-label="Tools">
+              <li data-tool="stash"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#stash" /></svg><span>Stash Names</span></li>
+            </ul>
+            <ul class="points">
+              <li>One theme for all your stash tabs, in Path of Exile 1 and 2</li>
+              <li>Marks like ♛ or 【 】, letters in small caps, fullwidth, circled or boxed, or a symbol of your own</li>
+              <li>Copy next walks through your tabs, one paste per tab</li>
+              <li>Only symbols checked to show in game, with a length meter against the 31-character limit</li>
+            </ul>
+          </article>
+        </li>
+        <li class="stop" id="v0121" data-status="shipped" data-tools="">
+          <article class="card">
+            <div class="card-head">
+              <h2>Launch fix</h2>
+              <p class="meta"><span class="ver">0.12.1</span> <span class="badge">Shipped</span> <span class="when"><time datetime="2026-12">Dec 2026</time></span></p>
+            </div>
+            <p class="summary">The app starts every time again.</p>
+            <ul class="points">
+              <li>No more closing right after launch, before the window appeared</li>
+            </ul>
+          </article>
+        </li>
+        <li class="stop" id="v0130" data-status="shipped" data-tools="presence">
+          <article class="card">
+            <div class="card-head">
+              <h2>Discord presence your way</h2>
+              <p class="meta"><span class="ver">0.13</span> <span class="badge">Shipped</span> <span class="when"><time datetime="2026-12">Dec 2026</time></span></p>
+            </div>
+            <p class="summary">Pick what each line of your Discord presence says, and add a link to your build.</p>
+            <ul class="tools" aria-label="Tools">
+              <li data-tool="presence"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#presence" /></svg><span>Discord Presence</span></li>
+            </ul>
+            <ul class="points">
+              <li>The game's logo as the picture, with the UberExile mark in its corner</li>
+              <li>Zone, class, level, league and deaths on the line you pick</li>
+              <li>A button to your build on pobb.in or your character on poe.ninja</li>
+              <li>Optionally stays on while the game is closed, as "Not in game"</li>
+              <li>Show up as playing UberExile or CuteExile</li>
+            </ul>
+          </article>
+        </li>
+        <li class="stop" id="v0140" data-status="shipped" data-tools="">
+          <article class="card">
+            <div class="card-head">
+              <h2>Reliability</h2>
+              <p class="meta"><span class="ver">0.14</span> <span class="badge">Shipped</span> <span class="when"><time datetime="2026-12">Dec 2026</time></span></p>
+            </div>
+            <p class="summary">A smoother first start, and when something breaks, it breaks small, leaves a trace and is easy to report.</p>
+            <ul class="points">
+              <li>A page or overlay widget that hits an error shows a card instead of taking the window down</li>
+              <li>Errors and crashes go to a log file on your PC, without your user or character names</li>
+              <li>Settings → Help: report a bug with the details filled in, copy diagnostics, open the log</li>
+              <li>Opt-in crash reports, off unless you turn them on</li>
+              <li>A quick start the first time you open the app: game, Client.txt, theme, font, hotkeys, Discord and crash reports</li>
+              <li>New installs price check with Alt+Shift+F and start with /hideout on F6 and /exit on F7</li>
+            </ul>
+          </article>
+        </li>
+        <li class="stop" id="v0150" data-status="shipped" data-tools="export trade dashboard">
+          <article class="card">
+            <div class="card-head">
+              <h2>Share your stats</h2>
+              <p class="meta"><span class="ver">0.15</span> <span class="badge">Shipped</span> <span class="when"><time datetime="2026-12">Dec 2026</time></span></p>
+            </div>
+            <p class="summary">Turn your trades, maps and league into an image for Discord, and see what UberExile keeps on your PC.</p>
+            <ul class="tools" aria-label="Tools">
+              <li data-tool="export"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#export" /></svg><span>Export</span></li>
+              <li data-tool="trade"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#trade" /></svg><span>Trade Manager</span></li>
               <li data-tool="dashboard"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#dashboard" /></svg><span>Dashboard</span></li>
             </ul>
             <ul class="points">
-              <li>Needs GGG&#x27;s official login, which isn&#x27;t open to new apps right now</li>
+              <li>A new Export page: trade history, a session, map runs, your hotkeys or a whole league as one image</li>
+              <li>Copy it straight into Discord, or save it as a PNG in Pictures\UberExile</li>
+              <li>Three sizes, any of the app&#x27;s themes, and a switch for every name and the league</li>
+              <li>Trades and map runs stay for a year, so last league&#x27;s numbers are still there</li>
+              <li>Settings → Data: how much space UberExile takes, and deleting older leagues&#x27; runs and trades</li>
+            </ul>
+          </article>
+        </li>
+        <li class="stop" id="v0151" data-status="shipped" data-tools="export" data-current>
+          <article class="card">
+            <div class="card-head">
+              <h2>Export fix</h2>
+              <p class="meta"><span class="ver">0.15.1</span> <span class="badge">Shipped, latest</span> <span class="when"><time datetime="2026-12">Dec 2026</time></span></p>
+            </div>
+            <p class="summary">The Export page works in the installed app.</p>
+            <ul class="tools" aria-label="Tools">
+              <li data-tool="export"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#export" /></svg><span>Export</span></li>
+            </ul>
+            <ul class="points">
+              <li>The preview shows your image, and Copy image and Save PNG no longer fail with &ldquo;The source image cannot be decoded&rdquo;</li>
             </ul>
           </article>
         </li>
         <li class="stop" id="v0160" data-status="planned" data-tools="">
           <article class="card">
             <div class="card-head">
-              <h2><span class="ver">0.16</span> UI 2.0</h2>
-              <p class="meta"><span class="badge">Planned</span> <span class="when">Soon</span></p>
+              <h2>UI 2.0</h2>
+              <p class="meta"><span class="ver">0.16</span> <span class="badge">Planned</span> <span class="when">Soon</span></p>
             </div>
             <p class="summary">A new look for every page: what you came for at the top, one line that tells you something, and the main action in the header.</p>
             <ul class="points">
@@ -134,408 +421,19 @@
             </ul>
           </article>
         </li>
-
-        <li class="stop" id="v0151" data-status="shipped" data-tools="export" data-current>
+        <li class="stop" id="acct" data-status="blocked" data-tools="dashboard">
           <article class="card">
             <div class="card-head">
-              <h2><span class="ver">0.15.1</span> Export fix</h2>
-              <p class="meta"><span class="badge">Shipped, latest</span> <span class="when"><time datetime="2026-12">Dec 2026</time></span></p>
+              <h2><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#lock" /></svg>Account data</h2>
+              <p class="meta"><span class="badge">Waiting on GGG</span> <span class="when">Unknown</span></p>
             </div>
-            <p class="summary">The Export page works in the installed app.</p>
-            <ul class="tools" aria-label="Tools">
-              <li data-tool="export"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#export" /></svg><span>Export</span></li>
-            </ul>
-            <ul class="points">
-              <li>The preview shows your image, and Copy image and Save PNG no longer fail with &ldquo;The source image cannot be decoded&rdquo;</li>
-            </ul>
-          </article>
-        </li>
-        <li class="stop" id="v0150" data-status="shipped" data-tools="export trade dashboard">
-          <article class="card">
-            <div class="card-head">
-              <h2><span class="ver">0.15</span> Share your stats</h2>
-              <p class="meta"><span class="badge">Shipped</span> <span class="when"><time datetime="2026-12">Dec 2026</time></span></p>
-            </div>
-            <p class="summary">Turn your trades, maps and league into an image for Discord, and see what UberExile keeps on your PC.</p>
-            <ul class="tools" aria-label="Tools">
-              <li data-tool="export"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#export" /></svg><span>Export</span></li>
-              <li data-tool="trade"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#trade" /></svg><span>Trade Manager</span></li>
-              <li data-tool="dashboard"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#dashboard" /></svg><span>Dashboard</span></li>
-            </ul>
-            <ul class="points">
-              <li>A new Export page: trade history, a session, map runs, your hotkeys or a whole league as one image</li>
-              <li>Copy it straight into Discord, or save it as a PNG in Pictures\UberExile</li>
-              <li>Three sizes, any of the app&#x27;s themes, and a switch for every name and the league</li>
-              <li>Trades and map runs stay for a year, so last league&#x27;s numbers are still there</li>
-              <li>Settings → Data: how much space UberExile takes, and deleting older leagues&#x27; runs and trades</li>
-            </ul>
-          </article>
-        </li>
-        <li class="stop" id="v0140" data-status="shipped" data-tools="">
-          <article class="card">
-            <div class="card-head">
-              <h2><span class="ver">0.14</span> Reliability</h2>
-              <p class="meta"><span class="badge">Shipped</span> <span class="when"><time datetime="2026-12">Dec 2026</time></span></p>
-            </div>
-            <p class="summary">A smoother first start, and when something breaks, it breaks small, leaves a trace and is easy to report.</p>
-            <ul class="points">
-              <li>A page or overlay widget that hits an error shows a card instead of taking the window down</li>
-              <li>Errors and crashes go to a log file on your PC, without your user or character names</li>
-              <li>Settings → Help: report a bug with the details filled in, copy diagnostics, open the log</li>
-              <li>Opt-in crash reports, off unless you turn them on</li>
-              <li>A quick start the first time you open the app: game, Client.txt, theme, font, hotkeys, Discord and crash reports</li>
-              <li>New installs price check with Alt+Shift+F and start with /hideout on F6 and /exit on F7</li>
-            </ul>
-          </article>
-        </li>
-        <li class="stop" id="v0130" data-status="shipped" data-tools="presence">
-          <article class="card">
-            <div class="card-head">
-              <h2><span class="ver">0.13</span> Discord presence your way</h2>
-              <p class="meta"><span class="badge">Shipped</span> <span class="when"><time datetime="2026-12">Dec 2026</time></span></p>
-            </div>
-            <p class="summary">Pick what each line of your Discord presence says, and add a link to your build.</p>
-            <ul class="tools" aria-label="Tools">
-              <li data-tool="presence"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#presence" /></svg><span>Discord Presence</span></li>
-            </ul>
-            <ul class="points">
-              <li>The game's logo as the picture, with the UberExile mark in its corner</li>
-              <li>Zone, class, level, league and deaths on the line you pick</li>
-              <li>A button to your build on pobb.in or your character on poe.ninja</li>
-              <li>Optionally stays on while the game is closed, as "Not in game"</li>
-              <li>Show up as playing UberExile or CuteExile</li>
-            </ul>
-          </article>
-        </li>
-
-        <li class="stop" id="v0121" data-status="shipped" data-tools="">
-          <article class="card">
-            <div class="card-head">
-              <h2><span class="ver">0.12.1</span> Launch fix</h2>
-              <p class="meta"><span class="badge">Shipped</span> <span class="when"><time datetime="2026-12">Dec 2026</time></span></p>
-            </div>
-            <p class="summary">The app starts every time again.</p>
-            <ul class="points">
-              <li>No more closing right after launch, before the window appeared</li>
-            </ul>
-          </article>
-        </li>
-        <li class="stop" id="v0120" data-status="shipped" data-tools="stash">
-          <article class="card">
-            <div class="card-head">
-              <h2><span class="ver">0.12</span> Stash names</h2>
-              <p class="meta"><span class="badge">Shipped</span> <span class="when"><time datetime="2026-12">Dec 2026</time></span></p>
-            </div>
-            <p class="summary">A new tool gives every stash tab the same decorated name.</p>
-            <ul class="tools" aria-label="Tools">
-              <li data-tool="stash"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#stash" /></svg><span>Stash Names</span></li>
-            </ul>
-            <ul class="points">
-              <li>One theme for all your stash tabs, in Path of Exile 1 and 2</li>
-              <li>Marks like ♛ or 【 】, letters in small caps, fullwidth, circled or boxed, or a symbol of your own</li>
-              <li>Copy next walks through your tabs, one paste per tab</li>
-              <li>Only symbols checked to show in game, with a length meter against the 31-character limit</li>
-            </ul>
-          </article>
-        </li>
-
-        <li class="stop" id="v0111" data-status="shipped" data-tools="trade inspector hotkeys">
-          <article class="card">
-            <div class="card-head">
-              <h2><span class="ver">0.11.1</span> Trade fixes</h2>
-              <p class="meta"><span class="badge">Shipped</span> <span class="when"><time datetime="2026-12">Dec 2026</time></span></p>
-            </div>
-            <p class="summary">Japanese whispers, purchases that close on their own, and no more stuck Ctrl or Alt.</p>
-            <ul class="tools" aria-label="Tools">
-              <li data-tool="trade"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#trade" /></svg><span>Trade Manager</span></li>
-              <li data-tool="inspector"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#inspector" /></svg><span>Item Inspector</span></li>
-              <li data-tool="hotkeys"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#hotkeys" /></svg><span>Hotkeys</span></li>
-            </ul>
-            <ul class="points">
-              <li>Trade whispers from the Japanese trade site get a card too</li>
-              <li>A purchase closes once the trade goes through, and tracking purchases is now a setting, off by default</li>
-              <li>Price checks and chat hotkeys no longer leave Alt or Ctrl held, which kept the game&#x27;s item tooltip open</li>
-            </ul>
-          </article>
-        </li>
-        <li class="stop" id="v0110" data-status="shipped" data-tools="overlays trade">
-          <article class="card">
-            <div class="card-head">
-              <h2><span class="ver">0.11</span> Fonts and widget settings</h2>
-              <p class="meta"><span class="badge">Shipped</span> <span class="when"><time datetime="2026-12">Dec 2026</time></span></p>
-            </div>
-            <p class="summary">A font for the whole app and every widget setting in one place.</p>
-            <ul class="tools" aria-label="Tools">
-              <li data-tool="overlays"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#overlays" /></svg><span>Overlays</span></li>
-              <li data-tool="trade"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#trade" /></svg><span>Trade Manager</span></li>
-            </ul>
-            <ul class="points">
-              <li>Six fonts for the app and the overlay, each previewed before you apply it</li>
-              <li>The Overlays page holds every widget&#x27;s settings, next to where it sits on screen</li>
-              <li>The trade panel overlay shows all trades, only selling or only buying</li>
-            </ul>
-          </article>
-        </li>
-
-        <li class="stop" id="v0101" data-status="shipped" data-tools="inspector">
-          <article class="card">
-            <div class="card-head">
-              <h2><span class="ver">0.10.1</span> Rare search fix</h2>
-              <p class="meta"><span class="badge">Shipped</span> <span class="when"><time datetime="2026-12">Dec 2026</time></span></p>
-            </div>
-            <p class="summary">Path of Exile 2 rares with attack speed search the trade site again.</p>
-            <ul class="tools" aria-label="Tools">
-              <li data-tool="inspector"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#inspector" /></svg><span>Item Inspector</span></li>
-            </ul>
-            <ul class="points">
-              <li>Quivers and other rares with increased Attack Speed no longer fail with a 400 error</li>
-              <li>A refused search shows the trade site&#x27;s reason, not only the status code</li>
-            </ul>
-          </article>
-        </li>
-        <li class="stop" id="v0100" data-status="shipped" data-tools="dashboard trade inspector overlays hotkeys">
-          <article class="card">
-            <div class="card-head">
-              <h2><span class="ver">0.10</span> Page rework</h2>
-              <p class="meta"><span class="badge">Shipped</span> <span class="when"><time datetime="2026-12">Dec 2026</time></span></p>
-            </div>
-            <p class="summary">Every page reworked around what you check most, and an overlay widget for your session.</p>
+            <p class="summary">Characters and stash, once GGG allows it.</p>
             <ul class="tools" aria-label="Tools">
               <li data-tool="dashboard"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#dashboard" /></svg><span>Dashboard</span></li>
-              <li data-tool="trade"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#trade" /></svg><span>Trade Manager</span></li>
-              <li data-tool="inspector"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#inspector" /></svg><span>Item Inspector</span></li>
-              <li data-tool="overlays"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#overlays" /></svg><span>Overlays</span></li>
-              <li data-tool="hotkeys"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#hotkeys" /></svg><span>Hotkeys</span></li>
             </ul>
             <ul class="points">
-              <li>A tidier sidebar: tools grouped by when you use them, one menu for the game and trade league</li>
-              <li>The Dashboard becomes a run log, with maps per hour, your fastest run and your most run maps</li>
-              <li>Trade Manager splits open trades from history, with a search and what you earned per day</li>
-              <li>Item Inspector puts the price next to the item, and a rare&#x27;s listings beside its search filters</li>
-              <li>The zone timer widget grows into your session numbers, laid out across or stacked</li>
-              <li>Choose how many trades the overlay panel shows</li>
-              <li>Holding a price-check hotkey no longer walks your character</li>
+              <li>Needs GGG&#x27;s official login, which isn&#x27;t open to new apps right now</li>
             </ul>
-          </article>
-        </li>
-
-        <li class="stop" id="v093" data-status="shipped" data-tools="regex inspector">
-          <article class="card">
-            <div class="card-head">
-              <h2><span class="ver">0.9.3</span> Waystones and names</h2>
-              <p class="meta"><span class="badge">Shipped</span> <span class="when"><time datetime="2026-12">Dec 2026</time></span></p>
-            </div>
-            <p class="summary">The Regex Generator learns Path of Exile 2, and each game keeps its own character.</p>
-            <ul class="tools" aria-label="Tools">
-              <li data-tool="regex"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#regex" /></svg><span>Regex Generator</span></li>
-              <li data-tool="inspector"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#inspector" /></svg><span>Item Inspector</span></li>
-            </ul>
-            <ul class="points">
-              <li>Waystone and tablet search strings for Path of Exile 2, plus vendor searches for movement speed and skill levels</li>
-              <li>One character name per game, so another character no longer hides your own level-ups and deaths</li>
-              <li>Path of Exile 2 shield price checks search the right trade category again</li>
-            </ul>
-          </article>
-        </li>
-
-        <li class="stop" id="v092" data-status="shipped" data-tools="hotkeys inspector">
-          <article class="card">
-            <div class="card-head">
-              <h2><span class="ver">0.9.2</span> Steady start</h2>
-              <p class="meta"><span class="badge">Shipped</span> <span class="when"><time datetime="2026-12">Dec 2026</time></span></p>
-            </div>
-            <p class="summary">The app starts every time, and a held hotkey stays out of the game.</p>
-            <ul class="tools" aria-label="Tools">
-              <li data-tool="hotkeys"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#hotkeys" /></svg><span>Hotkeys</span></li>
-              <li data-tool="inspector"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#inspector" /></svg><span>Item Inspector</span></li>
-            </ul>
-            <ul class="points">
-              <li>No more closing right after launch, before the window or tray icon appeared</li>
-              <li>Holding a hotkey a moment too long no longer sends its letter to the game, so WASD movement in Path of Exile 2 stays put</li>
-            </ul>
-          </article>
-        </li>
-        <li class="stop" id="v090" data-status="shipped" data-tools="inspector dashboard presence">
-          <article class="card">
-            <div class="card-head">
-              <h2><span class="ver">0.9.0</span> Path of Exile 2</h2>
-              <p class="meta"><span class="badge">Shipped</span> <span class="when"><time datetime="2026-12">Dec 2026</time></span></p>
-            </div>
-            <p class="summary">The tools follow you into the second game.</p>
-            <ul class="tools" aria-label="Tools">
-              <li data-tool="inspector"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#inspector" /></svg><span>Item Inspector</span></li>
-              <li data-tool="dashboard"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#dashboard" /></svg><span>Dashboard</span></li>
-              <li data-tool="presence"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#presence" /></svg><span>Discord Presence</span></li>
-            </ul>
-            <ul class="points">
-              <li>Switches between Path of Exile 1 and 2 by itself when you start the other game</li>
-              <li>Price checks for Path of Exile 2 rare, magic and unique items on the trade site</li>
-              <li>The dashboard, session tracker and Discord presence follow your Path of Exile 2 zones</li>
-              <li>Your last character for each game shows right after start</li>
-            </ul>
-          </article>
-        </li>
-        <li class="stop" id="v080" data-status="shipped" data-tools="">
-          <article class="card">
-            <div class="card-head">
-              <h2><span class="ver">0.8.0</span> Title bar</h2>
-              <p class="meta"><span class="badge">Shipped</span> <span class="when"><time datetime="2026-12">Dec 2026</time></span></p>
-            </div>
-            <p class="summary">The window gets a title bar in the style of the game.</p>
-            <ul class="points">
-              <li>Gold ornaments and diamond buttons in place of the Windows frame</li>
-              <li>Shows at a glance whether the game runs, has focus and whether its log is read</li>
-            </ul>
-          </article>
-        </li>
-        <li class="stop" id="v072" data-status="shipped" data-tools="inspector overlays">
-          <article class="card">
-            <div class="card-head">
-              <h2><span class="ver">0.7.2</span> Popup polish</h2>
-              <p class="meta"><span class="badge">Shipped</span> <span class="when"><time datetime="2026-12">Dec 2026</time></span></p>
-            </div>
-            <p class="summary">The game keeps focus after you click a widget, and merchant tabs are back in price checks.</p>
-            <ul class="tools" aria-label="Tools">
-              <li data-tool="inspector"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#inspector" /></svg><span>Item Inspector</span></li>
-              <li data-tool="overlays"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#overlays" /></svg><span>Overlays</span></li>
-            </ul>
-            <ul class="points">
-              <li>The game gets focus back as soon as the cursor leaves an overlay widget</li>
-              <li>The full and the minimal price popup each have their own close setting</li>
-              <li>Price checks search &ldquo;Instant Buyout and In Person&rdquo;, so items in merchant tabs show up again</li>
-              <li>Item Inspector settings grouped into cards</li>
-            </ul>
-          </article>
-        </li>
-        <li class="stop" id="v071" data-status="shipped" data-tools="inspector overlays">
-          <article class="card">
-            <div class="card-head">
-              <h2><span class="ver">0.7.1</span> Hold to price</h2>
-              <p class="meta"><span class="badge">Shipped</span> <span class="when"><time datetime="2026-12">Dec 2026</time></span></p>
-            </div>
-            <p class="summary">Hold the hotkey to see a price, let go to get back to the game.</p>
-            <ul class="tools" aria-label="Tools">
-              <li data-tool="inspector"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#inspector" /></svg><span>Item Inspector</span></li>
-              <li data-tool="overlays"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#overlays" /></svg><span>Overlays</span></li>
-            </ul>
-            <ul class="points">
-              <li>The price popup closes when you release its hotkey, or on a click outside it</li>
-              <li>Rare checks search the totals for life, resistances, attributes and speed</li>
-              <li>Gems at levels poe.ninja doesn&#x27;t list are priced from the nearest lower level</li>
-              <li>Currency poe.ninja doesn&#x27;t track links to the trade site instead</li>
-            </ul>
-          </article>
-        </li>
-        <li class="stop" id="v070" data-status="shipped" data-tools="overlays trade inspector dashboard">
-          <article class="card">
-            <div class="card-head">
-              <h2><span class="ver">0.7.0</span> Open source</h2>
-              <p class="meta"><span class="badge">Shipped</span> <span class="when"><time datetime="2026-12">Dec 2026</time></span></p>
-            </div>
-            <p class="summary">The code goes public, with new themes and a reworked overlays page.</p>
-            <ul class="tools" aria-label="Tools">
-              <li data-tool="overlays"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#overlays" /></svg><span>Overlays</span></li>
-              <li data-tool="trade"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#trade" /></svg><span>Trade Manager</span></li>
-              <li data-tool="inspector"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#inspector" /></svg><span>Item Inspector</span></li>
-              <li data-tool="dashboard"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#dashboard" /></svg><span>Dashboard</span></li>
-            </ul>
-            <ul class="points">
-              <li>UberExile is open source, with a new website</li>
-              <li>Three new colour themes: Blossom, Verdant and Crimson</li>
-              <li>An overlays page with a map of the game window</li>
-              <li>A minimal price popup with just the price and the mods to tick</li>
-              <li>More trade sounds and a clearer trade history</li>
-              <li>Rare price checks across the whole item class</li>
-              <li>A network page with a request timeline and a ping test</li>
-            </ul>
-          </article>
-        </li>
-        <li class="stop" id="v060" data-status="shipped" data-tools="dashboard inspector trade hotkeys">
-          <article class="card">
-            <div class="card-head">
-              <h2><span class="ver">0.6.0</span> A new look</h2>
-              <p class="meta"><span class="badge">Shipped</span> <span class="when"><time datetime="2025">2025</time></span></p>
-            </div>
-            <p class="summary">A cleaner dashboard and pages that fit the window.</p>
-            <ul class="tools" aria-label="Tools">
-              <li data-tool="dashboard"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#dashboard" /></svg><span>Dashboard</span></li>
-              <li data-tool="inspector"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#inspector" /></svg><span>Item Inspector</span></li>
-              <li data-tool="trade"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#trade" /></svg><span>Trade Manager</span></li>
-              <li data-tool="hotkeys"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#hotkeys" /></svg><span>Hotkeys</span></li>
-            </ul>
-            <ul class="points">
-              <li>A new dashboard: big numbers, the map tracker and recent runs side by side</li>
-              <li>Pinned items that keep their last price across restarts</li>
-              <li>Every page fills the window; long lists scroll in their own box</li>
-              <li>Settings and hotkeys grouped by tool</li>
-            </ul>
-          </article>
-        </li>
-        <li class="stop" id="v051" data-status="shipped" data-tools="">
-          <article class="card">
-            <div class="card-head">
-              <h2><span class="ver">0.5.1</span> Update popup</h2>
-              <p class="meta"><span class="badge">Shipped</span> <span class="when"><time datetime="2025">2025</time></span></p>
-            </div>
-            <p class="summary">A new version tells you it is there.</p>
-            <ul class="points">
-              <li>A card in the corner of the window when an update is out</li>
-              <li>Checks every 6 hours while UberExile runs, not only at start</li>
-            </ul>
-          </article>
-        </li>
-        <li class="stop" id="v050" data-status="shipped" data-tools="inspector">
-          <article class="card">
-            <div class="card-head">
-              <h2><span class="ver">0.5.0</span> Rare price checks</h2>
-              <p class="meta"><span class="badge">Shipped</span> <span class="when"><time datetime="2025">2025</time></span></p>
-            </div>
-            <p class="summary">Rares priced from the official trade site.</p>
-            <ul class="tools" aria-label="Tools">
-              <li data-tool="inspector"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#inspector" /></svg><span>Item Inspector</span></li>
-            </ul>
-            <ul class="points">
-              <li>Ctrl+Shift+D on a rare shows the cheapest listing and the median</li>
-              <li>Mod filters you can tweak, starting at 80% of your rolls</li>
-              <li>A request indicator that shows rate limits and cooldowns</li>
-            </ul>
-          </article>
-        </li>
-        <li class="stop" id="v040" data-status="shipped" data-tools="inspector regex sockets trade dashboard hotkeys overlays presence">
-          <article class="card">
-            <div class="card-head">
-              <h2><span class="ver">0.4.0</span> First public release</h2>
-              <p class="meta"><span class="badge">Shipped</span> <span class="when"><time datetime="2025">2025</time></span></p>
-            </div>
-            <p class="summary">Eight tools in one window, beside the game.</p>
-            <ul class="tools" aria-label="Tools">
-              <li data-tool="inspector"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#inspector" /></svg><span>Item Inspector</span></li>
-              <li data-tool="regex"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#regex" /></svg><span>Regex Generator</span></li>
-              <li data-tool="sockets"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#sockets" /></svg><span>Socket Helper</span></li>
-              <li data-tool="trade"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#trade" /></svg><span>Trade Manager</span></li>
-              <li data-tool="dashboard"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#dashboard" /></svg><span>Dashboard</span></li>
-              <li data-tool="hotkeys"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#hotkeys" /></svg><span>Hotkeys</span></li>
-              <li data-tool="overlays"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#overlays" /></svg><span>Overlays</span></li>
-              <li data-tool="presence"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#presence" /></svg><span>Discord Presence</span></li>
-            </ul>
-            <ul class="points">
-              <li>Item Inspector: uniques, gems, currency, cards, scarabs and maps priced with one key</li>
-              <li>Regex Generator: map, vendor and stash search strings, with presets</li>
-              <li>Socket Helper: chromatic odds against every bench recipe</li>
-              <li>Trade Manager: whispers as cards with one-click invite, trade and kick</li>
-              <li>Dashboard: session stats and a map tracker, straight from Client.txt</li>
-              <li>Hotkeys, widgets over the game and Discord presence</li>
-              <li>A per-user installer without admin rights, and in-app updates</li>
-            </ul>
-          </article>
-        </li>
-        <li class="stop" id="start" data-status="start" data-tools="">
-          <article class="card">
-            <div class="card-head">
-              <h2>The first lines</h2>
-              <p class="meta"><span class="badge">Started</span> <span class="when"><time datetime="2025-05">May 2025</time></span></p>
-            </div>
-            <p class="summary">Work on UberExile begins: one window for the small jobs around Path of Exile.</p>
           </article>
         </li>
         </ol>
@@ -544,11 +442,12 @@
     </main>
 
     <footer class="foot">
-      <div class="wrap">
+      <div class="wrap foot-row">
         <p>
           UberExile is a fan-made tool. It is not affiliated with or endorsed by Grinding Gear
           Games. Path of Exile is a trademark of Grinding Gear Games.
         </p>
+        <p class="foot-links"><a href="faq.html">FAQ</a><a href="roadmap.html">Roadmap</a><a href="credits.html">Credits and inspirations</a></p>
       </div>
     </footer>
   </body>

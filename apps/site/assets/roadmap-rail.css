@@ -1,288 +1,299 @@
-/* Roadmap rail (built by roadmap.js, so it never exists without JS): the stops newest first on a
-   spine, grouped into "Up next" and one group per year. The spine is dashed through what is
-   planned and solid gold from the latest release down to the start. The panel's controls are
-   in roadmap-controls.css. */
+/* The roadmap path (built by roadmap.js): stops in rows, an arrow between stops and at every turn.
+   Shipped stops are solid, fix releases smaller, planned ones dashed and the blocked one red. The
+   path's width sets how many stops share a row. */
 
-.roadmap.is-live {
-  display: grid;
-  grid-template-columns: minmax(16rem, 20rem) minmax(0, 1fr);
-  gap: 2.5rem;
-  align-items: start;
-  margin-bottom: 2.5rem;
+.rm-path {
+  container: rm-path / inline-size;
+  min-width: 0;
 }
 
-.rail {
-  position: sticky;
-  top: 1.5rem;
-}
-
-.rail-list {
-  display: grid;
-}
-
-.rail-group {
-  position: relative;
-  margin: 0;
-  padding: 0.7rem 0 0.25rem 2.4rem;
+.lane {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin: 0 0 0.625rem;
   color: var(--accent);
-  font: italic 600 1rem var(--serif);
+  font: 600 0.75rem var(--sans);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
 }
 
-.rail-group:first-child {
-  padding-top: 0;
+.lane i {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, #6b5636, transparent);
 }
 
-.rail-group[data-group="next"] {
-  color: var(--muted);
+.lane em {
+  color: #8a7d6b;
+  font: 400 0.8rem var(--sans);
+  letter-spacing: 0;
+  text-transform: none;
 }
 
-.r-stop {
-  --c: var(--accent);
-  position: relative;
+.snake {
+  --per-row: 7;
   display: grid;
-  grid-template-columns: 1.75rem auto minmax(0, 1fr) auto;
-  align-items: baseline;
-  gap: 0 0.55rem;
-  padding: 0.42rem 0.75rem 0.42rem 0;
-  border: 0;
-  border-radius: 0 3px 3px 0;
-  background: none;
+  padding-top: 0.5rem;
+}
+
+@container rm-path (max-width: 56rem) {
+  .snake {
+    --per-row: 6;
+  }
+}
+
+@container rm-path (max-width: 48rem) {
+  .snake {
+    --per-row: 5;
+  }
+}
+
+@container rm-path (max-width: 40rem) {
+  .snake {
+    --per-row: 4;
+  }
+}
+
+@container rm-path (max-width: 32rem) {
+  .snake {
+    --per-row: 1;
+  }
+}
+
+/* A stop */
+.st {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  min-width: 0;
+  padding: 1rem 0.75rem 0.625rem;
+  border: 1px solid #2f281f;
+  border-radius: 6px;
+  background: var(--panel-deep);
   color: var(--text);
   font: inherit;
-  font-size: 0.95rem;
   text-align: left;
   cursor: pointer;
   transition:
-    background-color 160ms,
-    opacity 200ms;
+    opacity 200ms,
+    box-shadow 200ms;
 }
 
-.r-stop[data-status="planned"] {
-  --c: #7a6c59;
+.st:hover {
+  border-color: #6b5636;
 }
 
-.r-stop[data-status="blocked"] {
-  --c: var(--socket-r);
+.st:focus-visible {
+  outline: 2px solid var(--accent-strong);
+  outline-offset: 2px;
 }
 
-/* The spine runs through every row and group label; the first and last rows only draw half. */
-.r-stop::before,
-.rail-group::before {
-  content: "";
+.st.is-start {
+  border-color: #6b5636;
+  background: linear-gradient(160deg, #1f1a14, var(--panel-deep));
+}
+
+.st.is-here {
+  border-color: var(--accent);
+  background: linear-gradient(160deg, #2a2219, #15120e);
+}
+
+.st.is-planned {
+  border-style: dashed;
+  background: #13110e99;
+}
+
+.st[aria-selected="true"] {
+  border-color: var(--accent-strong);
+  background: linear-gradient(160deg, #2a2219, #15120e);
+  box-shadow:
+    0 0 0 1px var(--accent-strong),
+    0 10px 30px #0006;
+}
+
+.st.is-lit {
+  box-shadow:
+    0 0 0 1px #e2bf7099,
+    0 0 18px #e2bf7040;
+}
+
+.st.is-dim {
+  opacity: 0.3;
+}
+
+/* The node: a socket on the path, filled for a release, small for a fix, hollow for a plan. */
+.st .node {
   position: absolute;
-  top: 0;
-  bottom: 0;
-  left: calc(0.875rem - 1px);
-  width: 2px;
-  background: linear-gradient(var(--accent), var(--accent-strong));
-  box-shadow: 0 0 8px #e2bf7055;
-}
-
-.r-stop:is([data-status="planned"], [data-status="blocked"])::before,
-.rail-group[data-group="next"]::before {
-  background: repeating-linear-gradient(180deg, #4a3f31 0 5px, transparent 5px 10px);
-  box-shadow: none;
-}
-
-.r-stop.is-first::before,
-.rail-group:first-child::before {
-  top: 50%;
-}
-
-.r-stop.is-last::before {
-  bottom: 50%;
-}
-
-.r-node {
-  align-self: center;
-  justify-self: center;
-  width: 0.7rem;
-  height: 0.7rem;
-  transform: rotate(45deg);
-  border: 2px solid var(--c);
-  background: var(--bg);
-  z-index: 1;
-  transition: transform 200ms var(--ease-out);
-}
-
-.r-stop[data-status="shipped"] .r-node {
+  top: -7px;
+  left: 14px;
+  width: 13px;
+  height: 13px;
+  border: 2px solid var(--accent);
   background: var(--accent);
+  box-shadow: 0 0 0 4px var(--bg);
+  rotate: 45deg;
 }
 
-.r-stop[data-status="start"] .r-node {
-  border-radius: 50%;
+.st.is-fix .node {
+  top: -5px;
+  width: 10px;
+  height: 10px;
+  background: #6b5636;
+}
+
+.st.is-here .node {
   background: var(--accent-strong);
-  box-shadow: 0 0 10px #e2bf70aa;
 }
 
-.r-stop.is-latest .r-node {
-  animation: beacon 2.4s ease-out infinite;
+.st.is-planned .node {
+  border-style: dashed;
+  background: var(--bg);
 }
 
-@keyframes beacon {
-  0% {
-    box-shadow: 0 0 0 0 #e2bf70aa;
-  }
-  70%,
-  100% {
-    box-shadow: 0 0 0 10px #e2bf7000;
-  }
+.st.is-blocked .node {
+  border-color: #e5765d;
 }
 
-.r-ver {
-  color: var(--accent-strong);
-  font: 600 1rem var(--serif);
-  font-variant-numeric: lining-nums tabular-nums;
-}
-
-.r-title {
+.flag {
+  position: absolute;
+  top: -9px;
+  left: 30px;
+  max-width: calc(100% - 34px);
   overflow: hidden;
+  padding: 1px 7px;
+  border-radius: 99px;
+  background: var(--accent);
+  box-shadow: 0 0 0 3px var(--bg);
+  color: #17120c;
+  font: 700 0.625rem / 1.5 var(--sans);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.st .top {
+  color: var(--accent-strong);
+  font: 600 0.8rem var(--mono);
+}
+
+.st.is-planned .top {
+  color: #b9ad9a;
+}
+
+.st.is-blocked .top {
+  color: #e5765d;
+}
+
+.st .nm {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  font: 600 1.06rem / 1.2 var(--serif);
+}
+
+.st.is-fix .nm {
+  font-size: 0.94rem;
+}
+
+.st .tl {
+  max-width: 100%;
+  margin-top: auto;
+  overflow: hidden;
+  padding-top: 4px;
+  color: #8a7d6b;
+  font-size: 0.75rem;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
-.r-stop:not([data-status="shipped"]) .r-title {
-  color: var(--muted);
+/* Arrows between stops: gold along the releases, dashed into the plans, red into the blocked. */
+.cn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--accent);
 }
 
-.r-when {
+.cn svg {
+  width: 22px;
+  height: 12px;
+  overflow: visible;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.cn.left svg {
+  scale: -1 1;
+}
+
+.cn.down svg {
+  rotate: 90deg;
+}
+
+.cn.is-planned {
+  color: #8a7d6b;
+}
+
+.cn.is-planned svg path:first-child {
+  stroke-dasharray: 3 3;
+}
+
+.cn.is-blocked {
+  color: #e5765d;
+}
+
+/* The legend, with the Discord line at its end. */
+.rm-key {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1.375rem;
+  margin-top: 1rem;
   color: var(--muted);
   font-size: 0.8rem;
 }
 
-/* Fix releases: a small node and quieter text, so the main versions carry the spine. */
-.r-stop.is-patch {
-  padding-block: 0.22rem;
-  font-size: 0.82rem;
+.rm-key > span {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
 }
 
-.r-stop.is-patch .r-node {
-  width: 0.42rem;
-  height: 0.42rem;
-  border-width: 1.5px;
+.kd {
+  flex: none;
+  width: 11px;
+  height: 11px;
+  margin: 0 2px;
+  border: 2px solid var(--accent);
+  background: var(--accent);
+  rotate: 45deg;
 }
 
-.r-stop.is-patch .r-ver {
-  color: var(--accent);
-  font-size: 0.85rem;
+.kd.is-fix {
+  width: 8px;
+  height: 8px;
+  background: #6b5636;
 }
 
-.r-stop.is-patch:not([aria-selected="true"]) .r-title {
-  color: var(--muted);
+.kd.is-planned,
+.kd.is-blocked {
+  border-style: dashed;
+  background: var(--bg);
 }
 
-.r-stop:hover {
-  background: #ffffff08;
-}
-
-.r-stop:hover .r-node {
-  transform: rotate(45deg) scale(1.25);
-}
-
-.r-stop[aria-selected="true"] {
-  background: linear-gradient(90deg, #2a211300, #2a2113 2.2rem);
-}
-
-.r-stop[aria-selected="true"] .r-title {
-  color: var(--accent-strong);
-}
-
-.r-stop[aria-selected="true"] .r-node {
-  transform: rotate(45deg) scale(1.2);
-  box-shadow:
-    0 0 0 3px var(--bg),
-    0 0 0 4px var(--c);
-}
-
-/* A bar on the right edge points the picked row at the panel. */
-.r-stop[aria-selected="true"]::after {
-  content: "";
-  position: absolute;
-  top: 0.35rem;
-  bottom: 0.35rem;
-  right: 0;
-  width: 2px;
-  background: var(--accent-strong);
-  box-shadow: 0 0 10px #e2bf70aa;
-}
-
-.r-stop.is-dim {
-  opacity: 0.32;
-}
-
-.r-stop.is-match .r-node {
-  box-shadow: 0 0 10px var(--accent-strong);
-}
-
-.js .rail-list > * {
-  animation: rail-in 420ms var(--ease-out) backwards;
-  animation-delay: calc(var(--i, 0) * 35ms);
-}
-
-@keyframes rail-in {
-  from {
-    opacity: 0;
-    transform: translateX(-0.5rem);
-  }
-}
-
-/* Narrow screens: the rail turns into a row of stops that scrolls sideways above the panel. */
-@media (max-width: 56rem) {
-  .roadmap.is-live {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 1.25rem;
-  }
-
-  .rail {
-    position: static;
-  }
-
-  .rail-list {
-    display: flex;
-    align-items: center;
-    overflow-x: auto;
-    margin-inline: -1.25rem;
-    padding: 0.2rem 1.25rem 0.5rem;
-    scrollbar-width: none;
-  }
-
-  .rail-group {
-    flex: none;
-    padding: 0 0.5rem 0 0.75rem;
-    font-size: 0.9rem;
-  }
-
-  .rail-group:first-child {
-    padding-left: 0;
-  }
-
-  .r-stop {
-    flex: none;
-    grid-template-columns: auto auto;
-    gap: 0.45rem;
-    padding: 0.35rem 0.7rem;
-    border-radius: 999px;
-  }
-
-  .r-stop::before,
-  .rail-group::before,
-  .r-stop::after,
-  .r-when {
-    display: none;
-  }
-
-  .r-stop:has(.r-ver) .r-title {
-    display: none;
-  }
-
-  .r-stop[aria-selected="true"] {
-    background: #2a2113;
-  }
+.kd.is-blocked {
+  border-color: #e5765d;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .r-stop.is-latest .r-node,
-  .js .rail-list > * {
-    animation: none;
+  .st {
+    transition: none;
   }
 }

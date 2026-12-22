@@ -91,6 +91,48 @@
   font-style: italic;
 }
 
+/* A rare's tooltip: yellow name on a dark gold band, no corner studs. */
+.tip-rare {
+  border-color: #6b5636;
+  background: #080605f0;
+  font-size: 0.875rem;
+  box-shadow: 0 24px 50px #00000099;
+}
+
+.tip-rare::before,
+.tip-rare::after {
+  display: none;
+}
+
+.tip-rare .tip-head {
+  padding: 0.5rem 0.6rem;
+  border-bottom-color: #6b5636;
+  background: linear-gradient(180deg, #3a3012, #231d0b);
+  color: #f2e66f;
+  font-variant: normal;
+  letter-spacing: 0;
+}
+
+.tip-rare .tip-head p {
+  font-size: 1.06rem;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.tip-rare .tip-body {
+  padding: 0.6rem 0.9rem 0.75rem;
+}
+
+.tip-rare hr {
+  width: 100%;
+  margin: 0.4rem 0;
+  background: linear-gradient(90deg, transparent, #6b5636, transparent);
+}
+
+.crafted {
+  color: #b8b8ff;
+}
+
 .tip-link {
   display: inline-block;
   margin-top: 0.35rem;

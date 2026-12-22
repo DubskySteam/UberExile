@@ -1,0 +1,153 @@
+/* What every page shares around its content: the header with the main links and a Download
+   button (site.js adds the latest version), and the footer with the notice and the other pages.
+   A thin rule sets each off from the page. */
+
+/* A short page still puts the footer at the bottom of the window. */
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100svh;
+}
+
+/* Header */
+.bar {
+  position: relative;
+  z-index: 2;
+  border-bottom: 1px solid #382f2699;
+}
+
+.bar .wrap {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem 1.5rem;
+  min-height: 4rem;
+  flex-wrap: wrap;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: var(--text);
+  text-decoration: none;
+  font: 600 1.2rem var(--serif);
+}
+
+.brand img {
+  width: 28px;
+  height: 28px;
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem 1.6rem;
+  margin-left: auto;
+  flex-wrap: wrap;
+  font-size: 0.94rem;
+}
+
+.nav a {
+  color: #b9ad9a;
+  text-decoration: none;
+  padding-block: 0.25rem;
+  background: linear-gradient(var(--accent), var(--accent)) left bottom / 0 1px no-repeat;
+  transition:
+    background-size 200ms var(--ease-out),
+    color 200ms;
+}
+
+.nav a:hover {
+  color: var(--text);
+  background-size: 100% 1px;
+}
+
+.nav a[aria-current="page"] {
+  color: var(--accent-strong);
+}
+
+.nav .nav-dl {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.5rem;
+  padding: 0 1rem;
+  border: 1px solid #5a4a36;
+  border-radius: 8px;
+  background: none;
+  color: var(--accent-strong);
+  font-weight: 600;
+}
+
+.nav .nav-dl:hover {
+  border-color: var(--accent);
+  color: var(--accent-strong);
+}
+
+.nav-dl span {
+  color: var(--muted);
+  font: 400 0.75rem var(--mono);
+}
+
+.nav-dl span:empty {
+  display: none;
+}
+
+/* Footer: the notice on the left, the other pages on the right. */
+.foot {
+  margin-top: auto;
+  border-top: 1px solid #382f2699;
+  padding-block: 2rem;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.foot p {
+  margin: 0;
+  max-width: 42rem;
+}
+
+.foot-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 0.75rem 2rem;
+}
+
+.foot .foot-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+}
+
+/* Phones: the brand and Download share the top row, the links get the row under them (Fair play
+   is also under Tools there, so it makes room). */
+@media (max-width: 30rem) {
+  .bar .wrap {
+    padding-block: 0.5rem;
+  }
+
+  .bar .wrap::after {
+    content: "";
+    flex-basis: 100%;
+    order: 2;
+  }
+
+  .nav {
+    display: contents;
+  }
+
+  .nav .nav-dl {
+    order: 1;
+    margin-left: auto;
+  }
+
+  .nav a {
+    order: 3;
+  }
+
+  .nav a[href$="#fair"] {
+    display: none;
+  }
+}

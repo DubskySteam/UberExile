@@ -1,91 +1,53 @@
-// Character select (credits page): the roster picks which credit stands on the stage (click or
-// arrow keys, or Previous and Next), each row with its emblem as the portrait, and the league menu
-// filters it. The first character in view stays picked when the league changes; the panel's
-// Visit button follows the pick. Without JS every stage is shown with its own Visit link and the roster stays hidden.
-const root = document.querySelector('[data-select]');
+// Credits: pick a project in the list to see in the card beside it exactly what UberExile uses
+// from it. The first starts picked, or the one in the URL hash (credits.html#st-poere); arrow keys
+// step through the list. Without JS every card shows and the list links to them.
+const root = document.querySelector('[data-credits]');
 
-if (root) {
-  const roster = root.querySelector('[data-roster]');
-  const list = roster.querySelector('.chars');
-  const league = roster.querySelector('[data-league]');
-  const chars = [...roster.querySelectorAll('.char')];
-  const play = roster.querySelector('[data-play]');
-  const stageOf = (c) => document.getElementById(c.getAttribute('aria-controls'));
+function setup() {
+  const cards = [...root.querySelectorAll('.credit')];
+  const links = [...root.querySelectorAll('.roster a')];
+  const holder = root.querySelector('.cr-cards');
+  const stacked = () =>
+    holder.getBoundingClientRect().top <
+    root.querySelector('.roster').getBoundingClientRect().top - 1;
+  const calm = matchMedia('(prefers-reduced-motion: reduce)');
+  const indexOf = (hash) => cards.findIndex((c) => `#${c.id}` === hash);
 
-  list.setAttribute('role', 'tablist');
-  list.setAttribute('aria-orientation', 'vertical');
-  list.setAttribute('aria-label', 'Credits');
-  for (const li of list.children) li.setAttribute('role', 'presentation');
-
-  const pick = (char, focus = false) => {
-    root.dataset.cat = char.dataset.cat;
-    for (const c of chars) {
-      const on = c === char;
-      c.setAttribute('aria-selected', String(on));
-      c.tabIndex = on ? 0 : -1;
-      stageOf(c).classList.toggle('is-on', on);
-      stageOf(c).inert = !on;
+  const pick = (i, { scroll = false, quiet = false } = {}) => {
+    for (const [n, card] of cards.entries()) card.classList.toggle('is-active', n === i);
+    for (const a of links) a.setAttribute('aria-current', String(a.hash === `#${cards[i].id}`));
+    if (!quiet) history.replaceState(null, '', `#${cards[i].id}`);
+    // One column: the card is above the list, so bring it into view.
+    if (scroll && stacked()) {
+      holder.scrollIntoView({ block: 'start', behavior: calm.matches ? 'auto' : 'smooth' });
     }
-    // A credit whose site is gone has no Visit link; the button then shows as unavailable.
-    const visit = stageOf(char).querySelector('.play');
-    if (visit) {
-      play.href = visit.href;
-      play.removeAttribute('aria-disabled');
-    } else {
-      play.removeAttribute('href');
-      play.setAttribute('aria-disabled', 'true');
-    }
-    play.setAttribute('aria-label', `Visit ${char.querySelector('.char-name').textContent}`);
-    if (focus) char.focus();
   };
 
-  for (const c of chars) {
-    c.hidden = false;
-    c.setAttribute('role', 'tab');
-    const emblem = stageOf(c).querySelector('.figure svg').cloneNode(true);
-    c.querySelector('.char-portrait').append(emblem);
-    stageOf(c).setAttribute('role', 'tabpanel');
-    c.addEventListener('click', () => pick(c));
-  }
-
-  // Moves the pick to another character in view: by key (position from the current one) or by
-  // the Previous and Next buttons.
-  const go = (where, focus) => {
-    const shown = chars.filter((c) => !c.hidden);
-    const i = shown.findIndex((c) => c.getAttribute('aria-selected') === 'true');
-    const to = where(i, shown.length);
-    if (to === undefined) return false;
-    pick(shown[(to + shown.length) % shown.length], focus);
-    return true;
-  };
-
-  list.addEventListener('keydown', (e) => {
-    const moved = go(
-      (i, n) =>
-        ({
-          ArrowDown: i + 1,
-          ArrowRight: i + 1,
-          ArrowUp: i - 1,
-          ArrowLeft: i - 1,
-          Home: 0,
-          End: n - 1,
-        })[e.key],
-      true,
-    );
-    if (moved) e.preventDefault();
+  root.addEventListener('click', (e) => {
+    if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    const a = e.target.closest('.roster a');
+    const i = a ? indexOf(a.hash) : -1;
+    if (i < 0) return;
+    e.preventDefault();
+    pick(i, { scroll: true });
   });
 
-  for (const b of roster.querySelectorAll('[data-step]')) {
-    b.addEventListener('click', () => go((i) => i + Number(b.dataset.step), false));
-  }
-
-  league.addEventListener('change', () => {
-    for (const c of chars) c.hidden = league.value !== 'all' && c.dataset.cat !== league.value;
-    const current = chars.find((c) => c.getAttribute('aria-selected') === 'true');
-    if (current.hidden) pick(chars.find((c) => !c.hidden));
+  root.querySelector('.roster').addEventListener('keydown', (e) => {
+    const at = links.indexOf(document.activeElement);
+    if (at < 0) return;
+    const to = { ArrowDown: at + 1, ArrowRight: at + 1, ArrowUp: at - 1, ArrowLeft: at - 1 }[e.key];
+    if (to === undefined || to < 0 || to >= links.length) return;
+    e.preventDefault();
+    links[to].focus();
+    pick(indexOf(links[to].hash));
   });
 
-  roster.hidden = false;
+  addEventListener('hashchange', () => {
+    if (indexOf(location.hash) >= 0) pick(indexOf(location.hash), { quiet: true });
+  });
+
   root.classList.add('is-live');
-  pick(chars[0]);
+  pick(Math.max(0, indexOf(location.hash)), { quiet: true });
 }
+
+if (root) setup();

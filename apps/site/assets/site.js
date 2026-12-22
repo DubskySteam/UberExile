@@ -20,10 +20,6 @@ function formatSize(bytes) {
   return `${(bytes / 1024 / 1024).toFixed(1)} MB`;
 }
 
-function formatDate(iso) {
-  return new Date(iso).toLocaleDateString(undefined, { dateStyle: 'medium' });
-}
-
 async function fillDownload() {
   const buttons = document.querySelectorAll('[data-download]');
   const metas = document.querySelectorAll('[data-download-meta]');
@@ -41,9 +37,11 @@ async function fillDownload() {
     const setup = release.assets.find((a) => /-setup\.exe$/i.test(a.name));
     if (!setup) return;
     for (const b of buttons) b.href = setup.browser_download_url;
-    setMeta(
-      `${release.tag_name}, ${formatSize(setup.size)}, released ${formatDate(release.published_at)}. Windows 10 and 11.`,
-    );
+    const version = release.tag_name.replace(/^v/, '');
+    for (const v of document.querySelectorAll('[data-download-version]')) v.textContent = version;
+    // Each line keeps its own words after the version (systems, games, no account).
+    const head = `Version ${version} · ${formatSize(setup.size)}`;
+    for (const m of metas) m.textContent = `${head} · ${m.textContent.trim()}`;
   } catch {
     // Offline or rate limited: the button keeps pointing at the releases page.
   }

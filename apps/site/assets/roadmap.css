@@ -1,231 +1,156 @@
-/* Roadmap stops, newest first. Without JS they are a plain list of open cards. With JS
-   (roadmap.js) a rail of stops sits on the left (roadmap-rail.css) and the stops share one panel
-   cell on the right, only the picked one shown. */
+/* Roadmap page: the head with the latest version, the tool chips, and the path (roadmap-rail.css)
+   beside the picked stop's card (roadmap-controls.css). Without JS the cards are one list, oldest
+   first. Every box takes the height of what is in it. */
 
-.timeline {
-  --c: var(--border);
-  display: grid;
-  gap: 1rem;
-  margin: 0 0 3rem;
-  padding: 0;
-  list-style: none;
-}
-
-.stop {
-  --c: var(--border);
-}
-
-.stop[data-status="shipped"],
-.stop[data-status="start"] {
-  --c: var(--accent);
-}
-
-.stop[data-status="planned"] {
-  --c: #7a6c59;
-}
-
-.stop[data-status="blocked"] {
-  --c: var(--socket-r);
-}
-
-/* Card */
-.card {
+.rm-page {
   position: relative;
-  height: 100%;
-  padding: 1.1rem 1.4rem 1.2rem;
-  border: 1px solid var(--border);
-  border-left: 2px solid var(--c);
-  background: var(--panel);
+  isolation: isolate;
+  display: grid;
+  gap: 0.875rem;
+  padding-block: 1rem 2.5rem;
 }
 
-.card-head {
+.rm-page::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(44rem 20rem at 70% 10%, #c7773a1f, transparent 70%);
+  pointer-events: none;
+}
+
+.rm-head {
   display: flex;
   flex-wrap: wrap;
-  align-items: baseline;
   justify-content: space-between;
-  gap: 0.25rem 1.5rem;
+  align-items: flex-end;
+  gap: 1rem 2.5rem;
 }
 
-.card h2 {
+.rm-head .kicker {
+  font-size: 1.125rem;
+}
+
+.rm-head h1 {
+  font-size: clamp(2.1rem, 3.4vw, 2.9rem);
+  font-weight: 700;
+  line-height: 1.08;
+}
+
+.latest {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.625rem 0.875rem 0.625rem 1.125rem;
+  border: 1px solid #6b5636;
+  background: linear-gradient(160deg, #241d15, var(--panel-deep));
+}
+
+.latest p {
+  display: grid;
+  margin: 0;
+}
+
+.latest span {
+  color: var(--muted);
+  font: 600 0.69rem var(--sans);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.latest b {
+  color: var(--accent-strong);
+  font: 700 1.5rem / 1.1 var(--mono);
+}
+
+/* The version comes from the latest stop, so without JS only the button shows. */
+html:not(.js) .latest p {
+  display: none;
+}
+
+.latest .btn {
+  min-height: 2.625rem;
+}
+
+/* Tool chips */
+.rm-tools {
   display: flex;
   flex-wrap: wrap;
-  align-items: baseline;
-  gap: 0 0.6rem;
-  font-size: 1.35rem;
+  align-items: center;
+  gap: 0.5rem;
 }
 
-.card h2 .icon {
-  align-self: center;
-  width: 1.1rem;
-  height: 1.1rem;
-  color: var(--c);
+.chip {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.25rem;
+  padding: 0 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: 99px;
+  background: var(--panel-deep);
+  color: #cfc4b2;
+  font: 0.84rem var(--sans);
+  cursor: pointer;
 }
 
-.ver {
-  color: var(--accent-strong);
-  font-variant-numeric: lining-nums tabular-nums;
+.chip:hover {
+  border-color: #6b5636;
 }
 
-.meta {
-  margin: 0;
-  color: var(--muted);
-  font-size: 0.88rem;
-}
-
-.badge {
-  color: var(--c);
+.chip[aria-pressed="true"] {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: #17120c;
   font-weight: 600;
 }
 
-.stop[data-status="planned"] .badge {
-  color: var(--muted);
+.rm-count {
+  margin-left: 0.5rem;
+  color: var(--accent-strong);
+  font-size: 0.875rem;
 }
 
-.badge + .when::before {
-  content: "· ";
-}
-
-.summary {
-  margin: 0.35rem 0 0;
-  max-width: 46rem;
-  color: var(--muted);
-}
-
-.tools {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.4rem 0.9rem;
-  margin: 0.8rem 0 0;
-  padding: 0;
-  list-style: none;
-}
-
-.tools li {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35rem;
-  color: var(--muted);
-  font-size: 0.82rem;
-}
-
-.card .tools .icon {
-  width: 1rem;
-  height: 1rem;
-  color: var(--accent);
-}
-
-.points {
-  margin: 0.9rem 0 0;
-  padding: 0;
-  max-width: 46rem;
-  list-style: none;
-}
-
-.points li {
-  position: relative;
-  padding-left: 1.2rem;
-}
-
-.points li + li {
-  margin-top: 0.3rem;
-}
-
-.points li::before {
-  content: "";
-  position: absolute;
-  left: 0.1rem;
-  top: 0.62em;
-  width: 0.38rem;
-  height: 0.38rem;
-  transform: rotate(45deg);
-  background: var(--c);
-  opacity: 0.8;
-}
-
-.ideas {
-  margin: 0 0 4rem;
-  color: var(--muted);
-}
-
-/* The panel (JS, wide screens: roadmap-rail.css lays out the two columns). Every stop sits in
-   the same grid cell, so the panel keeps the height of the longest one and never jumps. */
-.roadmap.is-live .timeline {
-  grid-template-areas: "panel";
+/* Without JS: every card, oldest first, as many to a row as fit. */
+.timeline {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(22rem, 100%), 1fr));
+  gap: 1rem;
+  align-items: start;
   margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
-.roadmap.is-live .stop {
-  grid-area: panel;
-  visibility: hidden;
+/* With JS: the path, and the picked card beside it. */
+.roadmap.is-live {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(20rem, 24rem);
+  gap: 1.5rem;
+  align-items: start;
 }
 
-.roadmap.is-live .stop.is-active {
-  visibility: visible;
+.is-live .timeline {
+  display: block;
+  scroll-margin-top: 1rem;
 }
 
-.roadmap.is-live .card {
-  display: flex;
-  flex-direction: column;
-  padding: 1.6rem 2rem 1.3rem;
-  border: 1px solid var(--frame);
-  background:
-    radial-gradient(ellipse 60% 70% at 0% 0%, #e2bf7014, transparent 70%), var(--panel-deep);
-  box-shadow: 0 1.5rem 3rem -1.5rem #000;
+/* A link to a stop (roadmap.html#v0100) picks it: the page stays at its head instead of
+   scrolling the card to the top of the window. */
+.js .stop {
+  scroll-margin-top: 100vh;
 }
 
-.roadmap.is-live .card::before {
-  content: "";
-  position: absolute;
-  inset: -1px auto -1px -1px;
-  width: 2px;
-  background: var(--c);
-  box-shadow: 0 0 14px var(--c);
+.is-live .stop:not(.is-active) {
+  display: none;
 }
 
-.roadmap.is-live .card h2 {
-  font-size: clamp(1.6rem, 2.6vw, 2.1rem);
-}
-
-.roadmap.is-live .ver {
-  font-size: 1.6em;
-  line-height: 1;
-}
-
-.roadmap.is-live .summary {
-  margin-top: 0.6rem;
-  color: var(--text);
-  font-size: 1.12rem;
-}
-
-.roadmap.is-live .tools {
-  gap: 0.4rem;
-}
-
-.roadmap.is-live .points {
-  margin-top: 1.2rem;
-}
-
-.is-active .card > * {
-  animation: stop-in 320ms var(--ease-out) backwards;
-}
-
-.is-active .card > :nth-child(2) {
-  animation-delay: 40ms;
-}
-
-.is-active .card > :nth-child(n + 3) {
-  animation-delay: 80ms;
-}
-
-@keyframes stop-in {
-  from {
-    opacity: 0;
-    transform: translateY(calc(var(--dir, 1) * 0.5rem));
+/* One column: the card first, then the path to pick another stop. */
+@media (max-width: 68.75rem) {
+  .roadmap.is-live {
+    grid-template-columns: minmax(0, 1fr);
   }
-}
 
-@media (prefers-reduced-motion: reduce) {
-  .is-active .card > * {
-    animation: none;
+  .is-live .timeline {
+    order: -1;
   }
 }

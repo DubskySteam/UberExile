@@ -1,4 +1,4 @@
-/* UberExile website: tokens, base, header, buttons, footer, reveal.
+/* UberExile website: tokens, base, type, buttons, reveal. The header and footer are chrome.css.
    Colours mirror apps/desktop/src/styles.css (ember theme). */
 :root {
   --bg: #0f0d0b;
@@ -77,6 +77,27 @@ code {
   margin-inline: auto;
 }
 
+/* The FAQ, roadmap and credits use the width of a large screen. */
+.wide .wrap {
+  width: min(96rem, 100% - 2.5rem);
+}
+
+@media (min-width: 48rem) {
+  .wide .wrap {
+    width: min(96rem, 100% - 4rem);
+  }
+}
+
+/* Read out by screen readers, not shown. */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
 .skip {
   position: absolute;
   left: -999px;
@@ -88,57 +109,6 @@ code {
   z-index: 10;
   background: var(--panel);
   padding: 0.5rem 0.75rem;
-}
-
-/* Header */
-.bar {
-  position: relative;
-  z-index: 2;
-}
-
-.bar .wrap {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem 1.5rem;
-  min-height: 4rem;
-  flex-wrap: wrap;
-}
-
-.brand {
-  display: flex;
-  align-items: center;
-  gap: 0.6rem;
-  color: var(--text);
-  text-decoration: none;
-  font: 600 1.2rem var(--serif);
-}
-
-.brand img {
-  width: 28px;
-  height: 28px;
-}
-
-.nav {
-  display: flex;
-  gap: 1.25rem;
-  margin-left: auto;
-  flex-wrap: wrap;
-}
-
-.nav a {
-  color: var(--muted);
-  text-decoration: none;
-  padding-block: 0.25rem;
-  background: linear-gradient(var(--accent), var(--accent)) left bottom / 0 1px no-repeat;
-  transition:
-    background-size 200ms var(--ease-out),
-    color 200ms;
-}
-
-.nav a:hover,
-.nav a[aria-current="page"] {
-  color: var(--text);
-  background-size: 100% 1px;
 }
 
 /* Type */
@@ -165,15 +135,14 @@ h3 {
   font-size: 1.2rem;
 }
 
-.page-head {
-  padding-block: 3.5rem 2rem;
-}
-
-.page-head p {
-  color: var(--muted);
-  max-width: 40rem;
-  margin: 0.75rem 0 0;
-  font-size: 1.1rem;
+/* A small-caps line over a page or section heading, in the unique colour. */
+.kicker {
+  position: relative;
+  margin: 0;
+  color: var(--unique);
+  font-size: 1.2rem;
+  font-variant: small-caps;
+  letter-spacing: 0.04em;
 }
 
 /* Buttons */
@@ -212,19 +181,6 @@ h3 {
   border-color: var(--accent-strong);
   color: #1a1308;
   box-shadow: 0 0.5rem 1.75rem -0.5rem #e2bf7088;
-}
-
-/* Footer */
-/* No rule above it: the page fades out into the footer like the sections fade into each other. */
-.foot {
-  padding-block: 3rem 2.5rem;
-  color: var(--muted);
-  font-size: 0.875rem;
-}
-
-.foot p {
-  margin: 0.25rem 0;
-  max-width: var(--measure);
 }
 
 /* Reveal on scroll: only hidden when JS is running (html.js), see ui.js. */

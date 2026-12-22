@@ -1,7 +1,6 @@
 // Embers drifting up behind the whole page. Scrolling stirs them (the bigger, nearer ones move
-// more), and the 'embers:burst' event throws a ring of sparks around a rectangle (deck.js sends it
-// when a card lands). 'embers:hold' (true/false) halves the frame rate while a card is in flight,
-// so the flight gets the frames. Each ember is a pre-rendered glow sprite: canvas shadowBlur per
+// more), and the 'embers:burst' event throws a ring of sparks around a rectangle (hero.js sends it
+// when the item tooltip lands). Each ember is a pre-rendered glow sprite: canvas shadowBlur per
 // dot was the slowest part of the page. Off for reduced motion; paused while the tab is hidden.
 const canvas = document.querySelector('canvas.embers');
 const ctx = canvas?.getContext('2d');
@@ -13,8 +12,6 @@ if (ctx && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
   let embers = [];
   let sparks = [];
   let running = false;
-  let hold = false;
-  let odd = false;
   let lastScroll = scrollY;
 
   // One soft glow per colour, drawn once and stamped for every ember and spark.
@@ -76,11 +73,6 @@ if (ctx && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
 
   const frame = () => {
     if (!running) return;
-    odd = !odd;
-    if (hold && odd) {
-      requestAnimationFrame(frame);
-      return;
-    }
     // Capped, so a jump to an anchor doesn't send every ember round at once.
     const scrolled = Math.max(-40, Math.min(40, scrollY - lastScroll));
     lastScroll = scrollY;
@@ -147,7 +139,4 @@ if (ctx && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
   addEventListener('resize', resize);
   document.addEventListener('visibilitychange', update);
   document.addEventListener('embers:burst', (e) => burst(e.detail));
-  document.addEventListener('embers:hold', (e) => {
-    hold = Boolean(e.detail);
-  });
 }
