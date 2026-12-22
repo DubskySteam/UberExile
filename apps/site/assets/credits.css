@@ -1,195 +1,83 @@
-/* Credits as the character select screen. With JS (credits.js) the page is one scene: the picked
-   credit stands in the firelight as its emblem on a turning rune circle, its item tooltip says
-   what we use, embers drift over it (embers.js), the roster sits in a framed panel on the right
-   (credits-roster.css) and Visit takes the place of Play. Without JS every credit is shown as a
-   tooltip with its emblem, one after another. */
-.select {
-  --hue: 35;
-  width: min(72rem, 100% - 2.5rem);
-  margin: 0 auto 4rem;
-}
+/* Credits: the picked project's card (credits-scene.css) beside every project grouped by league
+   (credits-roster.css). With JS (credits.js) one card shows at a time; without it every card
+   shows, and the list links to them. Every box takes the height of what is in it. */
 
-.select-head {
-  padding-block: 3rem 1.5rem;
-}
-
-.select-head p {
-  max-width: 34rem;
-  margin: 0.6rem 0 0;
-  color: var(--muted);
-}
-
-.stage {
-  --hue: 35;
+.cr-page {
+  position: relative;
+  isolation: isolate;
   display: grid;
-  grid-template-columns: 14rem minmax(0, 26rem);
-  gap: 2rem;
-  align-items: center;
-  margin-bottom: 2.5rem;
+  gap: 1.75rem;
+  padding-block: 1.875rem 2.5rem;
 }
 
-.stage[data-cat="formulas"],
-.select[data-cat="formulas"],
-.char[data-cat="formulas"] {
-  --hue: 175;
-}
-
-.stage[data-cat="data"],
-.select[data-cat="data"],
-.char[data-cat="data"] {
-  --hue: 40;
-}
-
-.stage[data-cat="tools"],
-.select[data-cat="tools"],
-.char[data-cat="tools"] {
-  --hue: 20;
-}
-
-.stage[data-cat="game"],
-.select[data-cat="game"],
-.char[data-cat="game"] {
-  --hue: 220;
-}
-
-/* The "character": the credit's emblem, glowing in its colour. */
-.figure {
-  position: relative;
-  color: hsl(var(--hue) 70% 86%);
-}
-
-.figure svg {
-  position: relative;
-  z-index: 1;
-}
-
-:is(.figure, .char-portrait) svg {
-  display: block;
-  width: 100%;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 2.5;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  filter: drop-shadow(0 0 6px hsl(var(--hue) 80% 70% / 0.85));
-}
-
-:is(.figure, .char-portrait) .bold {
-  stroke-width: 5;
-}
-
-:is(.figure, .char-portrait) .fill {
-  fill: hsl(var(--hue) 40% 12% / 0.75);
-}
-
-:is(.figure, .char-portrait) :is(.dot, text) {
-  fill: currentColor;
-}
-
-:is(.figure, .char-portrait) text {
-  stroke: none;
-  font: 600 54px var(--serif);
-}
-
-:is(.figure, .char-portrait) .code {
-  font: 600 40px var(--mono);
-}
-
-:is(.figure, .char-portrait) .sock-r {
-  stroke: #e0574a;
-  fill: #5a1a14;
-}
-
-:is(.figure, .char-portrait) .sock-g {
-  stroke: #7cc455;
-  fill: #1f3a14;
-}
-
-:is(.figure, .char-portrait) .sock-b {
-  stroke: #5f93e6;
-  fill: #14244a;
-}
-
-/* Rune circle on the ground, tilted flat; its inner ring turns slowly. */
-.circle {
-  position: absolute;
-  left: 50%;
-  top: calc(100% - 0.25rem);
-  width: 92%;
-  aspect-ratio: 1;
-  translate: -50% -50%;
-  transform: rotateX(76deg);
-  border: 2px solid hsl(var(--hue) 60% 62% / 0.75);
-  border-radius: 50%;
-  box-shadow:
-    0 0 18px hsl(var(--hue) 70% 55% / 0.6),
-    inset 0 0 40px hsl(var(--hue) 70% 50% / 0.35);
-}
-
-.circle::before {
+.cr-page::before {
   content: "";
   position: absolute;
-  inset: 9%;
-  border: 2px dashed hsl(var(--hue) 70% 70% / 0.7);
-  border-radius: 50%;
-  animation: rune-turn 40s linear infinite;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(36rem 18rem at 30% 50%, #c7773a24, transparent 70%);
+  pointer-events: none;
 }
 
-@keyframes rune-turn {
-  to {
-    rotate: 360deg;
-  }
+.cr-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 0.75rem 3rem;
 }
 
-.stage .tip {
-  text-align: center;
+.cr-head h1 {
+  margin-top: 0.25rem;
+  font-size: clamp(2.4rem, 4vw, 3.3rem);
+  font-weight: 700;
+  line-height: 1.05;
 }
 
-.stage .tip-head p {
-  font-size: 1rem;
+.cr-head > p {
+  max-width: 36rem;
+  margin: 0;
+  color: #a89c89;
+  font-size: 1.125rem;
 }
 
-.flavour {
-  color: #b46a32;
-  font-family: var(--serif);
-  font-style: italic;
+.cr-body {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 2.25rem;
 }
 
-.tip-links {
-  font-size: 0.9rem;
+.cr-cards {
+  flex: 1 1 32.5rem;
+  min-width: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(18rem, 100%), 1fr));
+  gap: 1.25rem;
+  align-items: start;
 }
 
-/* Play, as in game: a framed button, here it visits the project. */
-.play {
+/* With JS: the picked card only. A link to a credit (credits.html#st-poere) picks it and the page
+   stays at its head. */
+.is-live .cr-cards {
   display: block;
-  padding: 0.75rem 2rem 0.8rem;
-  border: 1px solid #000;
-  background: linear-gradient(#5b4526, #2e2213);
-  box-shadow:
-    inset 0 0 0 1px #c9a464,
-    inset 0 0 0 3px #2a1f12,
-    0 0 1.5rem -0.3rem #e2bf7055;
-  color: #fbe9bd;
-  font: 600 1.45rem var(--serif);
-  font-variant: small-caps;
-  letter-spacing: 0.06em;
-  text-align: center;
-  text-decoration: none;
+  scroll-margin-top: 1rem;
 }
 
-.play:hover {
-  background: linear-gradient(#6e5530, #3a2b17);
-  color: #fff;
+.js .credit {
+  scroll-margin-top: 100vh;
 }
 
-.stage > .play {
-  grid-column: 2;
-  justify-self: start;
-  min-width: 12rem;
+.is-live .credit:not(.is-active) {
+  display: none;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .circle::before {
-    animation: none;
-  }
+/* The page's embers drift over the background, under the content. */
+.embers {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
 }
