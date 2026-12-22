@@ -39,12 +39,15 @@ interface LogFeedState {
   entries: LogFeedEntry[];
   /** Lines whose parsing threw (a handler throwing is caught by the emitter instead). */
   errors: number;
+  /** When the last batch of lines arrived (ms), null before the first one. */
+  lastLineAt: number | null;
   clear(): void;
 }
 
 export const useLogFeed = create<LogFeedState>((set) => ({
   entries: [],
   errors: 0,
+  lastLineAt: null,
   clear: () => set({ entries: [], errors: 0 }),
 }));
 
@@ -57,6 +60,7 @@ export function ingestLines(
   lines: readonly string[],
   game: GameId,
   patterns: readonly LogPattern[] = LOG_PATTERNS,
+  now: number = Date.now(),
 ): void {
   const feedFrom = Math.max(0, lines.length - FEED_SIZE);
   const fresh: LogFeedEntry[] = [];
@@ -77,6 +81,7 @@ export function ingestLines(
   useLogFeed.setState((s) => ({
     entries: fresh.length >= FEED_SIZE ? fresh : [...s.entries, ...fresh].slice(-FEED_SIZE),
     errors: s.errors + errors,
+    lastLineAt: now,
   }));
 }
 

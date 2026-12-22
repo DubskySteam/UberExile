@@ -35,6 +35,13 @@ describe('log bus', () => {
     offA();
   });
 
+  it('notes when the last lines arrived', () => {
+    ingestLines([`${prefix}: You have entered The Coast.`], 'poe1', LOG_PATTERNS, 1_000);
+    expect(useLogFeed.getState().lastLineAt).toBe(1_000);
+    ingestLines([], 'poe1', LOG_PATTERNS, 2_000);
+    expect(useLogFeed.getState().lastLineAt).toBe(1_000);
+  });
+
   it('keeps going when a pattern throws, and counts the failure', () => {
     const areas = vi.fn();
     const off = onLogEvent('area.entered', areas);
