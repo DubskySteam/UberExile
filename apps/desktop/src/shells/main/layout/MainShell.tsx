@@ -3,7 +3,7 @@ import { supportsGame, useFeatureFailures } from '@/core/feature';
 import { BUILTIN_PAGES, useNav } from '@/core/nav';
 import { queryClient } from '@/core/net/main';
 import { useSettings } from '@/core/settings';
-import { EmptyState } from '@/shared/ui';
+import { EmptyState, PageHeader } from '@/shared/ui';
 import { DevPanel } from '../dev/DevPanel';
 import { OverflowBadge } from '../dev/OverflowBadge';
 import { NoticeCard } from '../notices/NoticeCard';
@@ -23,16 +23,12 @@ function FeaturePage({ id }: { id: string }) {
   const { Page } = feature;
   return (
     <div className="flex h-full flex-col gap-4">
-      <header className="flex shrink-0 items-center gap-3">
-        <feature.icon className="text-accent" size={22} />
-        <h1 className="font-title text-xl font-semibold">{feature.title}</h1>
+      <PageHeader icon={feature.icon} title={feature.title}>
         {import.meta.env.DEV && <OverflowBadge />}
         {feature.HeaderActions && supportsGame(feature, game) && failure === undefined && (
-          <div className="flex min-w-0 flex-1 items-center gap-3 pl-2">
-            <feature.HeaderActions />
-          </div>
+          <feature.HeaderActions />
         )}
-      </header>
+      </PageHeader>
       {!supportsGame(feature, game) ? (
         <EmptyState title="Not available for the selected game">
           Switch the game in Settings to use this feature.
