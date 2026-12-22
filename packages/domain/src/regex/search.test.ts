@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { anyOf, buildSearch, escapeTerm, SEARCH_MAX_LENGTH } from './search';
+import { anyOf, buildSearch, escapeTerm, SEARCH_MAX_LENGTH, searchSegments } from './search';
 
 describe('buildSearch', () => {
   it('joins AND terms with spaces and quotes terms containing spaces', () => {
@@ -73,5 +73,31 @@ describe('escapeTerm', () => {
 describe('anyOf', () => {
   it('joins alternatives with | and drops empty/duplicate entries', () => {
     expect(anyOf(['life', ' mana ', '', 'life'])).toBe('life|mana');
+  });
+});
+
+describe('searchSegments', () => {
+  const kinds = (q: string) => searchSegments(q).map((s) => `${s.kind}:${s.text}`);
+
+  it('tells avoided terms from wanted ones and keeps the quotes as marks', () => {
+    expect(kinds('"!eflec|rege" "m q.*(7\\d)%" ze')).toEqual([
+      'mark:"!',
+      'exclude:eflec|rege',
+      'mark:" "',
+      'include:m q.*(7\\d)%',
+      'mark:" ',
+      'include:ze',
+    ]);
+    expect(kinds('!curs')).toEqual(['mark:!', 'exclude:curs']);
+  });
+
+  it('gives back the string unchanged, even with an open quote', () => {
+    for (const q of ['', '"!a|b', 'a  b', '"x" !y "z"']) {
+      expect(
+        searchSegments(q)
+          .map((s) => s.text)
+          .join(''),
+      ).toBe(q);
+    }
   });
 });
