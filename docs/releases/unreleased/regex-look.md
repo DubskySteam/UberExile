@@ -1,0 +1,1 @@
+- Regex Generator has a new look: your saved searches on the left, the search string on top coloured by what it avoids and wants, and a switch on every map mod to avoid it, want it or leave it either way, which also works with the arrow keys.

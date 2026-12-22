@@ -1,13 +1,10 @@
 import { cn } from '@/shared/ui';
 import type { ModMark } from '../selection';
-
-const HALF =
-  'h-full w-1/2 cursor-pointer bg-linear-to-r from-transparent to-transparent outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-inset';
+import { ModSwitch } from './ModSwitch';
 
 /**
- * One map mod. Left half = want (green), right half = avoid (red); a green → red gradient hints
- * which side does what, and the hovered side glows from its edge. Clicking the active side
- * clears the mod.
+ * One map mod: its text, then the avoid · either · want switch. An avoided or wanted row takes
+ * the colour on its left edge, its text and a faint wash from the left.
  */
 export function MapModRow({
   label,
@@ -16,45 +13,26 @@ export function MapModRow({
 }: {
   label: string;
   mark: ModMark | null;
-  onMark: (mark: ModMark) => void;
+  onMark: (mark: ModMark | null) => void;
 }) {
   return (
     <li
       className={cn(
-        'relative shrink-0 overflow-hidden rounded border text-sm transition duration-150 has-[button:active]:scale-[0.99]',
-        mark === 'want' &&
-          'border-success/70 bg-linear-to-r from-success/40 via-success/15 to-success/5',
-        mark === 'avoid' &&
-          'border-danger/70 bg-linear-to-l from-danger/40 via-danger/15 to-danger/5',
-        !mark && 'border-border bg-linear-to-r from-success/15 via-transparent to-danger/15',
+        'relative flex h-[31px] shrink-0 items-center gap-3 border-b border-border/60 pr-1.5 pl-3 text-[13px] before:absolute before:top-[7px] before:bottom-[7px] before:left-0 before:w-[3px] before:rounded-sm',
+        mark === 'avoid' && 'bg-linear-to-r from-danger/10 to-transparent to-60% before:bg-danger',
+        mark === 'want' && 'bg-linear-to-r from-success/10 to-transparent to-60% before:bg-success',
       )}
     >
-      {/* Click targets: left/right halves under the (click-through) label. */}
-      <div className="absolute inset-0 flex">
-        <button
-          type="button"
-          aria-label={`Want: ${label}`}
-          aria-pressed={mark === 'want'}
-          onClick={() => onMark('want')}
-          className={cn(HALF, 'hover:from-success/35')}
-        />
-        <button
-          type="button"
-          aria-label={`Avoid: ${label}`}
-          aria-pressed={mark === 'avoid'}
-          onClick={() => onMark('avoid')}
-          className={cn(HALF, 'hover:to-danger/35')}
-        />
-      </div>
-      <p
+      <span
         className={cn(
-          'pointer-events-none relative px-3 py-1.5 text-center',
-          mark === 'want' && 'font-medium text-success',
-          mark === 'avoid' && 'font-medium text-danger line-through decoration-danger/60',
+          'min-w-0 flex-1 truncate',
+          mark === 'avoid' ? 'text-danger' : mark === 'want' ? 'text-success' : 'text-soft',
         )}
+        title={label}
       >
         {label}
-      </p>
+      </span>
+      <ModSwitch label={label} mark={mark} onMark={onMark} />
     </li>
   );
 }

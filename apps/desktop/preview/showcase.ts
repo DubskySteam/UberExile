@@ -8,7 +8,7 @@ import { discordPresenceOwner } from '@/features/discord-presence/settings';
 import { hotkeysSettingsOwner } from '@/features/hotkeys/settings';
 import { PINS_FILE, PINS_KEY } from '@/features/item-inspector/pins';
 import { inspectorSettingsOwner } from '@/features/item-inspector/settings';
-import { regexSettingsOwner } from '@/features/regex-generator/settings';
+import { type MapsState, regexSettingsOwner } from '@/features/regex-generator/settings';
 import { socketSettingsOwner } from '@/features/socket-helper/settings';
 import { stashNamesOwner } from '@/features/stash-names/settings';
 import { LEDGER_FILE, LEDGER_KEY } from '@/features/trade-manager/ledger-store';
@@ -22,6 +22,24 @@ import tabula from '../../../packages/domain/fixtures/poe1/items/syn-unique-tabu
 import whispers from '../../../packages/domain/fixtures/poe1/whispers/syn-trade-site.txt?raw';
 import { fakeClipboard, seedStore } from './plugins';
 import { SHOWCASE_MS } from './scenarios';
+
+/** The Regex Generator's map search: reflect, no regen and a curse avoided, plus ground and
+ * hexproof near the top of the mod list so coloured rows show; more life or speed, 70% quantity. */
+const JUICY_MAPS: MapsState = {
+  set: 'map',
+  avoid: [
+    'MapBurningGroundMapWorlds',
+    'MapHexproofMapWorlds',
+    'MapMonsterPhysicalReflectionMapWorlds',
+    'MapMonsterElementalReflectionMapWorlds',
+    'MapPlayerNoLifeESRegenMapWorlds',
+    'MapPlayerReducedRegenMapWorlds',
+    'MapPlayerCurseElementalWeaknessMapWorlds',
+  ],
+  want: ['MapMonsterLifeMapWorlds', 'MapMonsterFastMapWorlds'],
+  wantMode: 'any',
+  minQuantity: 70,
+};
 
 const MIN = 60_000;
 const HOUR = 60 * MIN;
@@ -43,21 +61,45 @@ export const showcaseFeatures = {
     watchAction: 'price',
     display: 'page',
   }),
+  // The current map search is the first saved one, so the answer card carries its name.
   ...stored(regexSettingsOwner, {
     tab: 'maps',
-    maps: {
-      set: 'map',
-      avoid: [
-        'MapMonsterPhysicalReflectionMapWorlds',
-        'MapMonsterElementalReflectionMapWorlds',
-        'MapPlayerNoLifeESRegenMapWorlds',
-        'MapPlayerReducedRegenMapWorlds',
-        'MapPlayerCurseElementalWeaknessMapWorlds',
-      ],
-      want: ['MapMonsterLifeMapWorlds', 'MapMonsterFastMapWorlds'],
-      wantMode: 'any',
-      minQuantity: 70,
-    },
+    maps: JUICY_MAPS,
+    presets: [
+      { id: 'showcase-juicy', name: 'T16 juicy', tab: 'maps', state: JUICY_MAPS },
+      {
+        id: 'showcase-speed',
+        name: 'Speed farm',
+        tab: 'maps',
+        state: {
+          ...JUICY_MAPS,
+          avoid: JUICY_MAPS.avoid.slice(0, 4),
+          want: [],
+          minQuantity: 0,
+        },
+      },
+      {
+        id: 'showcase-boss',
+        name: 'Boss rush',
+        tab: 'maps',
+        state: {
+          ...JUICY_MAPS,
+          avoid: [
+            'MapDangerousBossMapWorlds',
+            'MapPlayerNoLifeESRegenMapWorlds',
+            'MapHexproofMapWorlds',
+          ],
+          want: ['MapMassiveBossMapWorlds'],
+          minQuantity: 0,
+        },
+      },
+      {
+        id: 'showcase-rgb',
+        name: 'Linked R-G-B',
+        tab: 'vendor',
+        state: { links: 0, colours: 'rgb', movementSpeed: 0, gemLevel: 0 },
+      },
+    ],
   }),
   ...stored(socketSettingsOwner, {
     lastInput: {
