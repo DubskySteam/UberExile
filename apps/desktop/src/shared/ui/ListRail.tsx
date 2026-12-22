@@ -36,12 +36,13 @@ export function RailLayout({
 }
 
 /**
- * The list column: title and actions on top, the list (`ListItem`s, group titles) scrolling in
- * the middle, an optional footer pinned to the bottom.
+ * The list column: title and actions on top, then optional tools (a search, a filter), the list
+ * (`ListItem`s, group titles) scrolling in the middle, an optional footer pinned to the bottom.
  */
 export function ListRail({
   title,
   actions,
+  tools,
   footer,
   className,
   children,
@@ -49,6 +50,7 @@ export function ListRail({
 }: Omit<HTMLAttributes<HTMLElement>, 'title'> & {
   title?: ReactNode;
   actions?: ReactNode;
+  tools?: ReactNode;
   footer?: ReactNode;
 }) {
   return (
@@ -60,6 +62,7 @@ export function ListRail({
       {...props}
     >
       <CardHeader title={title} actions={actions} className="min-h-[22px] shrink-0" />
+      {tools && <div className="flex shrink-0 flex-col items-start gap-2">{tools}</div>}
       <div className="flex min-h-0 flex-1 flex-col gap-1 overflow-y-auto">{children}</div>
       {footer && <div className="flex shrink-0 flex-wrap items-center gap-1.5">{footer}</div>}
     </section>
