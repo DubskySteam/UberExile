@@ -2,6 +2,7 @@ import { Tags } from 'lucide-react';
 import type { FeatureDefinition } from '@/core/feature';
 import { ID } from './id';
 import { type StashNamesSettings, stashNamesSettings } from './settings';
+import { HeaderBar } from './ui/HeaderBar';
 import { StashNamesPage } from './ui/Page';
 
 export const stashNames: FeatureDefinition<StashNamesSettings> = {
@@ -12,5 +13,6 @@ export const stashNames: FeatureDefinition<StashNamesSettings> = {
   status: 'beta',
   group: 'crafting',
   Page: StashNamesPage,
+  HeaderActions: HeaderBar,
   settings: stashNamesSettings,
 };

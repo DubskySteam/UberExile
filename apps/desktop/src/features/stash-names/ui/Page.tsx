@@ -1,7 +1,10 @@
-import { lazy, Suspense, useMemo, useState } from 'react';
+// Stash Names page: the names as tabs in the game with "Copy next" on top; the tab texts and the
+// theme (marks and letters) below.
+import { lazy, Suspense, useLayoutEffect, useMemo } from 'react';
 import { useFeatureSettings, useSettings } from '@/core/settings';
-import { Button } from '@/shared/ui';
+import { stashInsight } from '../insight';
 import { stashNamesOwner } from '../settings';
+import { nextAfterCopy, useStashVisit } from '../store';
 import { tabNames } from '../theme';
 import { StashStrip } from './StashStrip';
 import { TabList } from './TabList';
@@ -17,41 +20,48 @@ export function StashNamesPage() {
   const game = useSettings((s) => s.settings.game);
   const [s, update] = useFeatureSettings(stashNamesOwner);
   const names = useMemo(() => tabNames(s.tabs, s), [s]);
-  // Where "Copy next" is; per visit, not saved.
-  const [next, setNext] = useState(0);
+  const next = Math.min(
+    useStashVisit((v) => v.next),
+    s.tabs.length,
+  );
+  const testing = useStashVisit((v) => v.testing);
   const { copy, copied, error } = useCopy();
-  // The numbered glyph test, for checking new glyphs in game during development.
-  const [testing, setTesting] = useState(false);
+
+  // Each visit starts at the first tab, with the tabs (not the glyph test) open.
+  useLayoutEffect(() => useStashVisit.setState({ next: 0, testing: false }), []);
 
   const copyAt = (i: number) => {
     const name = names[i];
     if (!name) return;
     void copy(name, i).then((ok) => {
       // Copying an earlier row again never moves "Copy next" back.
-      if (ok) setNext((n) => Math.min(Math.max(n, i + 1), s.tabs.length));
+      if (ok) useStashVisit.setState((v) => ({ next: nextAfterCopy(v.next, i, s.tabs.length) }));
     });
   };
 
   return (
-    <div className="flex h-full min-h-0 flex-col gap-3">
-      <StashStrip names={names} next={next} copied={copied} />
-      <div className="grid min-h-0 flex-1 grid-cols-[minmax(0,1fr)_42%] gap-3">
+    <div className="flex min-h-0 flex-1 flex-col gap-3">
+      <StashStrip
+        names={names}
+        next={next}
+        insight={stashInsight(game, names, s)}
+        error={error}
+        onCopyNext={() => copyAt(next)}
+      />
+      <div className="grid min-h-0 flex-1 grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] gap-3">
         {testing && GlyphTest ? (
           <Suspense fallback={null}>
-            <GlyphTest game={game} onClose={() => setTesting(false)} />
+            <GlyphTest game={game} onClose={() => useStashVisit.setState({ testing: false })} />
           </Suspense>
         ) : (
           <TabList
             game={game}
             tabs={s.tabs}
             names={names}
-            next={Math.min(next, s.tabs.length)}
+            next={next}
             copied={copied}
-            error={error}
             onCopy={copyAt}
-            onReset={() => setNext(0)}
             onTabsChange={(tabs) => update({ tabs })}
-            extraActions={GlyphTest && <Button onClick={() => setTesting(true)}>Glyph test</Button>}
           />
         )}
         <ThemePanel game={game} theme={s} onChange={update} />

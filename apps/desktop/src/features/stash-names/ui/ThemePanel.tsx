@@ -2,14 +2,15 @@ import type { GameId } from '@uberexile/domain';
 import {
   composeName,
   mark,
+  markStatus,
   styleStatus,
   usableMarks,
   usableStyles,
   usableThemes,
 } from '@uberexile/domain/stash-names';
 import { Card, Checkbox, cn } from '@/shared/ui';
-import { activeTheme, applyTheme, glyphWarning, rightMarkId, type ThemeState } from '../theme';
-import { MarkPicker } from './MarkPicker';
+import { activeTheme, applyTheme, rightMarkId, type ThemeState } from '../theme';
+import { MarkPicker, ThemeHeading, UntestedDot } from './MarkPicker';
 
 /** Theme presets, then the parts they set: left mark, letters, right mark. */
 export function ThemePanel({
@@ -22,17 +23,17 @@ export function ThemePanel({
   onChange: (patch: Partial<ThemeState>) => void;
 }) {
   const active = activeTheme(theme);
-  const warning = glyphWarning(game, theme);
   // Glyphs known not to show in this game are never offered.
   const marks = usableMarks(game);
+  const status = (id: Parameters<typeof markStatus>[1]) => markStatus(game, id);
   return (
     <Card
       fill
       title="Theme"
-      actions={<span className="text-xs text-accent-strong">{active?.label ?? 'Custom'}</span>}
+      actions={<span className="text-xs text-accent">{active?.label ?? 'Custom'}</span>}
     >
-      <div className="flex flex-col gap-2.5">
-        <div className="grid grid-cols-3 gap-1.5">
+      <div className="flex flex-col gap-3">
+        <div className="grid grid-cols-6 gap-1.5">
           {usableThemes(game).map((t) => (
             <button
               key={t.id}
@@ -40,14 +41,14 @@ export function ThemePanel({
               aria-pressed={t.id === active?.id}
               onClick={() => onChange(applyTheme(t))}
               className={cn(
-                'flex min-w-0 flex-col items-start rounded-md border px-2.5 py-1 text-left transition hover:border-accent',
+                'flex min-w-0 flex-col items-center gap-0.5 rounded-md border px-1 py-1.5 transition hover:border-accent',
                 t.id === active?.id ? 'border-accent bg-panel-2' : 'border-border bg-bg',
               )}
             >
-              <span className="text-[11px] text-muted">{t.label}</span>
-              <span className="w-full truncate text-[15px]">
-                {composeName('Currency', t.style, mark(t.left).left, mark(t.right).right)}
+              <span className="w-full truncate text-center text-xs">
+                {composeName('Map', t.style, mark(t.left).left, mark(t.right).right)}
               </span>
+              <span className="text-[11px] text-muted">{t.label}</span>
             </button>
           ))}
         </div>
@@ -57,15 +58,16 @@ export function ThemePanel({
           side="left"
           value={theme.left}
           custom={theme.customLeft}
+          status={status}
           onPick={(left) => onChange({ left, customLeft: '' })}
           onCustom={(customLeft) => onChange({ customLeft })}
         />
         <div className="flex flex-col gap-1.5">
-          <h3 className="text-xs font-semibold text-muted">Letters</h3>
-          <div className="flex gap-1">
+          <ThemeHeading label="Letters" />
+          <div className="grid grid-cols-6 gap-1">
             {usableStyles(game).map((st) => {
-              const risky = st.astral && styleStatus(game, st.id) !== 'tested';
-              const title = risky ? `${st.label} (may not render in game)` : st.label;
+              const untested = styleStatus(game, st.id) === 'untested';
+              const title = untested ? `${st.label} (not tested in game yet)` : st.label;
               return (
                 <button
                   key={st.id}
@@ -75,12 +77,12 @@ export function ThemePanel({
                   aria-pressed={st.id === theme.style}
                   onClick={() => onChange({ style: st.id })}
                   className={cn(
-                    'h-9 min-w-0 flex-1 rounded border text-base transition hover:border-accent',
+                    'relative h-8 min-w-0 rounded border text-[15px] transition hover:border-accent',
                     st.id === theme.style ? 'border-accent bg-panel-2' : 'border-border bg-bg',
-                    risky && 'text-accent-strong',
                   )}
                 >
-                  {st.apply('Aa')}
+                  {st.apply('Abc')}
+                  {untested && <UntestedDot />}
                 </button>
               );
             })}
@@ -92,12 +94,13 @@ export function ThemePanel({
           side="right"
           value={rightMarkId(theme)}
           custom={theme.mirror ? '' : theme.customRight}
+          status={status}
           dimmed={theme.mirror}
           extra={
             <Checkbox
               size="sm"
               label="Mirror"
-              className="text-xs text-muted"
+              className="text-xs text-soft"
               checked={theme.mirror}
               onChange={(e) =>
                 onChange({ mirror: e.target.checked, right: theme.left, customRight: '' })
@@ -107,7 +110,6 @@ export function ThemePanel({
           onPick={(right) => onChange({ right, mirror: false, customRight: '' })}
           onCustom={(customRight) => onChange({ customRight, mirror: false })}
         />
-        {warning && <p className="text-xs text-accent-strong">{warning}</p>}
       </div>
     </Card>
   );
