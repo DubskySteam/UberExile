@@ -2,11 +2,13 @@
 // best segments.
 import {
   bestRun,
+  categoryLabel,
   compareRun,
   type NumberedRun,
   numberedRuns,
   type SplitRow,
   type SplitRun,
+  sameCategory,
 } from '@uberexile/domain/splits';
 import type { Bar, ImageSpec, ListRow, Panel, Tile } from '../image/spec';
 import type { CampaignOptions } from '../settings';
@@ -17,7 +19,7 @@ import { clock } from './format';
 const SWINGS = 6;
 
 export interface CampaignRunEntry extends NumberedRun {
-  /** Faster than every finished run before it. */
+  /** Faster than every finished run of its category before it. */
   newBest: boolean;
 }
 
@@ -34,7 +36,11 @@ export function finishedRuns(ctx: ExportContext): CampaignRunEntry[] {
   return numberedRuns(s)
     .filter((e) => e.run.finishedAt !== null)
     .map((e) => {
-      const before = bestRun(s.runs.filter((r) => r.startedAt < e.run.startedAt));
+      const before = bestRun(
+        s.runs.filter(
+          (r) => r.startedAt < e.run.startedAt && sameCategory(r.category, e.run.category),
+        ),
+      );
       return { ...e, newBest: before !== null && total(e.run) < total(before) };
     })
     .reverse();
@@ -44,9 +50,9 @@ export function finishedRuns(ctx: ExportContext): CampaignRunEntry[] {
 export const signed = (ms: number) =>
   `${ms <= -1000 ? '−' : ms >= 1000 ? '+' : ''}${clock(Math.abs(ms))}`;
 
-/** `Run 3 · 5:51:02, a new best`, for the Run list. */
+/** `Run 3 · SC · 5:51:02, a new best`, for the Run list. */
 export const runLabel = (e: CampaignRunEntry) =>
-  `Run ${e.number} · ${clock(total(e.run))}${e.newBest ? ', a new best' : ''}`;
+  `Run ${e.number} · ${categoryLabel(e.run.category)} · ${clock(total(e.run))}${e.newBest ? ', a new best' : ''}`;
 
 interface Swing {
   row: SplitRow;
@@ -72,7 +78,10 @@ export function buildCampaign(ctx: ExportContext, o: CampaignOptions): ImageSpec
   const s = leagueRuns(ctx);
   if (!entry || !s) return { ...base, empty: 'No finished campaign run in this league yet' };
   const { run } = entry;
-  const every = [...s.runs, ...(s.live ? [s.live] : [])];
+  // Only runs of the same category race each other.
+  const every = [...s.runs, ...(s.live ? [s.live] : [])].filter((r) =>
+    sameCategory(r.category, run.category),
+  );
   const c = compareRun(run, every, ctx.game);
   // A lone run is only compared with itself: nothing to say against it.
   const others = every.some((r) => r.startedAt !== run.startedAt && r.splits.length > 0);
@@ -86,6 +95,7 @@ export function buildCampaign(ctx: ExportContext, o: CampaignOptions): ImageSpec
       run.characterClass ?? '',
       run.level === null ? '' : `Level ${run.level}`,
       leaguePart(ctx),
+      categoryLabel(run.category),
       `Run ${entry.number}${entry.newBest ? ', a new best' : ''}`,
     ],
   };
@@ -94,8 +104,8 @@ export function buildCampaign(ctx: ExportContext, o: CampaignOptions): ImageSpec
     (w, x) => (x.swing > 0 && (!w || x.swing > w.swing) ? x : w),
     null,
   );
-  const golds = c.rows.filter((r) => r.segment !== null && r.segment === r.bestSegment).length;
-  // Faster than every run before it, as the Campaign Splits page marks them.
+  // Faster than every run before it, as the Campaign Splits page marks them: a later run that beat
+  // an act doesn't take it away.
   const newBests = c.rows.filter((r) => r.mark === 'best').length;
   const has = (section: CampaignOptions['sections'][number]) => o.sections.includes(section);
 
@@ -112,7 +122,7 @@ export function buildCampaign(ctx: ExportContext, o: CampaignOptions): ImageSpec
         tone: ms < 0 ? 'success' : ms > 0 ? 'danger' : undefined,
       });
     }
-    if (others) tiles.push({ label: 'Best segments', value: `${golds} of ${c.rows.length}` });
+    if (earlier) tiles.push({ label: 'New bests', value: `${newBests} of ${c.rows.length}` });
     if (c.sumOfBest !== null) tiles.push({ label: 'Sum of best', value: clock(c.sumOfBest) });
     tiles.push({ label: 'Deaths', value: String(run.deaths.reduce((n, d) => n + d, 0)) });
   }
@@ -123,18 +133,14 @@ export function buildCampaign(ctx: ExportContext, o: CampaignOptions): ImageSpec
     panels.push({
       kind: 'bars',
       title: 'Time per act',
-      note: [{ text: 'Gold: best segment ever', tone: 'accent' }],
+      // The first run has nothing to be faster than.
+      ...(earlier ? { note: [{ text: 'Gold: a new best segment', tone: 'accent' as const }] } : {}),
       bars: c.rows.map(
         (r): Bar => ({
           label: String(r.act),
           value: r.segment ?? 0,
           valueLabel: r.segment === null ? undefined : clock(r.segment),
-          tone:
-            r.segment !== null && r.segment === r.bestSegment
-              ? 'highlight'
-              : r === worst?.row
-                ? 'danger'
-                : 'base',
+          tone: r.mark === 'best' ? 'highlight' : r === worst?.row ? 'danger' : 'base',
         }),
       ),
     });

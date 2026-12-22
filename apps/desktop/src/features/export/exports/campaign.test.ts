@@ -9,11 +9,11 @@ const options = exportSettings.defaults.campaign;
 describe('campaign run image', () => {
   it('draws the newest run against the best run', () => {
     const spec = buildCampaign(full(), options);
-    expect(spec.subtitle).toEqual(['Deadeye', 'Level 69', 'Settlers', 'Run 3, a new best']);
+    expect(spec.subtitle).toEqual(['Deadeye', 'Level 69', 'Settlers', 'SC', 'Run 3, a new best']);
     expect(spec.tiles.map((t) => [t.label, t.value])).toEqual([
       ['Final time', '5:51:02'],
       ['Vs your best run', '−7:28'],
-      ['Best segments', '7 of 10'],
+      ['New bests', '7 of 10'],
       ['Sum of best', '5:41:23'],
       ['Deaths', '4'],
     ]);
@@ -100,20 +100,53 @@ describe('campaign run image', () => {
       ],
     });
     expect(finishedRuns(withTie).map(runLabel)).toEqual([
-      'Run 3 · 5:58:30',
-      'Run 2 · 5:58:30, a new best',
-      'Run 1 · 6:41:12',
+      'Run 3 · SC · 5:58:30',
+      'Run 2 · SC · 5:58:30, a new best',
+      'Run 1 · SC · 6:41:12',
     ]);
     const runs = finishedRuns(full());
     expect(runs.map(runLabel)).toEqual([
-      'Run 3 · 5:51:02, a new best',
-      'Run 2 · 5:58:30, a new best',
-      'Run 1 · 6:41:12',
+      'Run 3 · SC · 5:51:02, a new best',
+      'Run 2 · SC · 5:58:30, a new best',
+      'Run 1 · SC · 6:41:12',
     ]);
     const first = buildCampaign(full(), { ...options, run: runs[2]?.run.startedAt ?? null });
     expect(first.subtitle.at(-1)).toBe('Run 1');
     // Against the fastest other run, the newest here.
     expect(first.tiles[1]).toMatchObject({ value: '+50:10', tone: 'danger' });
+  });
+
+  it('keeps the new bests a run made, also once a later run beat them', () => {
+    const run2 = finishedRuns(full())[1]?.run.startedAt ?? null;
+    const spec = buildCampaign(full(), { ...options, run: run2 });
+    expect(spec.tiles.find((t) => t.label === 'New bests')?.value).toBe('10 of 10');
+    const bars = spec.panels.find((p) => p.kind === 'bars');
+    expect(bars?.kind === 'bars' && bars.bars.every((b) => b.tone === 'highlight')).toBe(true);
+    // Against the run that is the best now, Run 3.
+    expect(spec.insight).toBe(
+      '10 of 10 acts are new bests. Act 10 lost the most against your best run: 5:02.',
+    );
+  });
+
+  it('races only runs of the same category', () => {
+    const [a, b, c] = CAMPAIGN_RUNS as [SplitRun, SplitRun, SplitRun];
+    const hc = { ...c, category: { hardcore: true, ssf: true } };
+    const ctx = context({
+      campaignRuns: [
+        {
+          game: 'poe1',
+          league: 'Settlers',
+          state: { ...createSplits(), runs: [a, b, hc], lastAt: NOW },
+        },
+      ],
+    });
+    expect(finishedRuns(ctx).map(runLabel)[0]).toBe('Run 3 · HC SSF · 5:51:02');
+    const spec = buildCampaign(ctx, options);
+    expect(spec.subtitle.slice(-2)).toEqual(['HC SSF', 'Run 3']);
+    // Its first Hardcore SSF run: nothing to race, so no gap, new bests or swings.
+    expect(spec.tiles.map((t) => t.label)).toEqual(['Final time', 'Sum of best', 'Deaths']);
+    expect(spec.panels.map((p) => p.kind)).toEqual(['bars']);
+    expect(spec.insight).toBeUndefined();
   });
 
   it('says when the league has no finished run', () => {
