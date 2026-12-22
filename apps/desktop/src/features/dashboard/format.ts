@@ -1,6 +1,7 @@
 // Display helpers for the dashboard.
 import type { GameId } from '@uberexile/domain';
 import type { AreaKind, ZoneVisit } from '@uberexile/domain/session';
+import { formatClock } from '@/shared/lib/time';
 
 /** What a map run is called: PoE 2 players run waystones. Overlay-safe. */
 export interface MapNoun {
@@ -19,6 +20,12 @@ export const MAP_NOUN: Record<GameId, MapNoun> = {
 export function formatRate(perHour: number | null): string {
   if (perHour === null) return '–';
   return perHour >= 10 ? perHour.toFixed(0) : perHour.toFixed(1);
+}
+
+/** Signed clock difference: `+0:15`, `−1:18` (a true minus), `0:00` when even. */
+export function formatDelta(ms: number): string {
+  const sign = ms >= 1000 ? '+' : ms <= -1000 ? '−' : '';
+  return `${sign}${formatClock(Math.abs(ms))}`;
 }
 
 /** "Maps", "Waystones". */

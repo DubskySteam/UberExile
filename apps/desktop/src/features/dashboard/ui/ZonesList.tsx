@@ -1,7 +1,7 @@
 // Zones view of the run log card: recently left zones, hideouts and towns optional.
 import type { SessionState } from '@uberexile/domain/session';
 import { useFeatureSettings } from '@/core/settings';
-import { formatDuration } from '@/shared/lib/time';
+import { formatClock } from '@/shared/lib/time';
 import { Checkbox } from '@/shared/ui';
 import { visibleZones } from '../format';
 import { dashboardSettingsOwner } from '../settings';
@@ -37,7 +37,7 @@ export function ZonesList({ session }: { session: SessionState }) {
             >
               <span className="truncate">{z.name}</span>
               <span className="font-mono text-muted">
-                {formatDuration((z.leftAt ?? z.enteredAt) - z.enteredAt)}
+                {formatClock((z.leftAt ?? z.enteredAt) - z.enteredAt)}
               </span>
             </li>
           ))}

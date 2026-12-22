@@ -1,20 +1,22 @@
-// Main card: the runs of the chosen period as a table (newest first, duration bars scaled to
-// the longest run), or today's zones. The list scrolls inside the card.
+// The rail at full height: the runs of the chosen period (newest first, each against its map's
+// average) with the fastest and slowest underneath, or the zones just left. Scrolls inside.
 import type { SessionState } from '@uberexile/domain/session';
+import type { ReactNode } from 'react';
 import { useFeatureSettings } from '@/core/settings';
-import { formatDuration } from '@/shared/lib/time';
-import { Card, cn, Segmented } from '@/shared/ui';
-import { capitalize, type MapNoun } from '../format';
-import type { RunLog } from '../run-log';
-import { type ActivityTab, dashboardSettingsOwner } from '../settings';
+import { formatClock } from '@/shared/lib/time';
+import { cn, ListRail } from '@/shared/ui';
+import { formatDelta, type MapNoun } from '../format';
+import type { RunLog, RunPick } from '../run-log';
+import { dashboardSettingsOwner } from '../settings';
 import type { TrackerPeriod } from '../tracker';
 import { ZonesList } from './ZonesList';
 
-const PERIODS: { value: TrackerPeriod; label: string }[] = [
-  { value: 'session', label: 'Session' },
-  { value: 'week', label: '7 days' },
-  { value: 'league', label: 'League' },
-];
+/** After the run count in the rail's header. */
+const COUNT_SCOPE: Record<TrackerPeriod, string> = {
+  session: 'this session',
+  week: 'in 7 days',
+  league: 'this league',
+};
 
 const time = new Intl.DateTimeFormat(undefined, { hour: '2-digit', minute: '2-digit' });
 const dayTime = new Intl.DateTimeFormat(undefined, {
@@ -27,112 +29,126 @@ interface Props {
   log: RunLog;
   session: SessionState;
   noun: MapNoun;
+  period: TrackerPeriod;
 }
 
-export function RunLogCard({ log, session, noun }: Props) {
+export function RunLogCard({ log, session, noun, period }: Props) {
   const [settings, update] = useFeatureSettings(dashboardSettingsOwner);
-  const view = settings.activityTab;
+  const runs = settings.activityTab === 'runs';
   return (
-    <Card
-      fill
-      title={view === 'runs' ? noun.runs : 'Zones'}
-      actions={
-        <div className="flex items-center gap-2">
-          <Segmented<ActivityTab>
-            aria-label="Run log view"
-            value={view}
-            onChange={(activityTab) => update({ activityTab })}
-            options={[
-              { value: 'runs', label: 'Runs' },
-              { value: 'zones', label: 'Zones' },
-            ]}
-          />
-          {view === 'runs' && (
-            <Segmented<TrackerPeriod>
-              aria-label="Run log period"
-              value={settings.trackerPeriod}
-              onChange={(trackerPeriod) => update({ trackerPeriod })}
-              options={PERIODS}
-            />
-          )}
-        </div>
+    <ListRail
+      aria-label={runs ? noun.runs : 'Zones'}
+      title={
+        <span className="flex gap-3">
+          <ViewTab on={runs} onClick={() => update({ activityTab: 'runs' })}>
+            {noun.runs}
+          </ViewTab>
+          <ViewTab on={!runs} onClick={() => update({ activityTab: 'zones' })}>
+            Zones
+          </ViewTab>
+        </span>
       }
+      actions={
+        runs && (
+          <span className="text-xs whitespace-nowrap text-muted">
+            {log.total} {COUNT_SCOPE[period]}
+          </span>
+        )
+      }
+      footer={runs && (log.fastest || log.slowest) && <Picks log={log} />}
     >
-      {view === 'zones' ? (
+      {!runs ? (
         <ZonesList session={session} />
       ) : log.rows.length === 0 ? (
-        <p className="text-muted text-sm">No {noun.many} in this period yet.</p>
+        <p className="text-sm text-muted">No {noun.many} in this period yet.</p>
       ) : (
-        <RunTable log={log} noun={noun} session={settings.trackerPeriod === 'session'} />
+        <RunTable log={log} noun={noun} session={period === 'session'} />
       )}
-    </Card>
+    </ListRail>
+  );
+}
+
+/** Runs | Zones, drawn as the rail's title. */
+function ViewTab({ on, onClick, children }: { on: boolean; onClick(): void; children: ReactNode }) {
+  return (
+    <button
+      type="button"
+      aria-pressed={on}
+      onClick={onClick}
+      className={cn('uppercase', on ? 'text-accent' : 'text-muted hover:text-text')}
+    >
+      {children}
+    </button>
   );
 }
 
 const th =
-  'sticky top-0 bg-panel px-2 pb-2 font-semibold text-muted text-xs uppercase tracking-wide';
+  'sticky top-0 border-b border-border/60 bg-panel pb-1.5 text-[11px] font-normal tracking-[0.08em] text-muted uppercase';
 
 function RunTable({ log, noun, session }: { log: RunLog; noun: MapNoun; session: boolean }) {
   const started = session ? time : dayTime;
   return (
-    <table className="w-full table-fixed border-separate border-spacing-0 text-sm">
+    <table className="w-full table-fixed border-separate border-spacing-0 text-[13px]">
+      <colgroup>
+        <col />
+        <col className="w-[52px]" />
+        <col className="w-[58px]" />
+      </colgroup>
       <thead>
-        <tr className="text-left">
-          <th scope="col" className={cn(th, 'w-[8%]')}>
-            #
+        <tr>
+          <th scope="col" className={cn(th, 'text-left')}>
+            {noun.one}
           </th>
-          <th scope="col" className={cn(th, 'w-[31%]')}>
-            {capitalize(noun.one)}
-          </th>
-          <th scope="col" className={cn(th, 'w-[9%]')}>
-            Lvl
-          </th>
-          <th scope="col" className={cn(th, 'w-[20%]')}>
-            Duration
-          </th>
-          <th scope="col" className={cn(th, 'w-[12%] text-right')}>
+          <th scope="col" className={cn(th, 'text-right')}>
             Time
           </th>
-          <th scope="col" className={cn(th, 'w-[20%] text-right')}>
-            Started
+          <th scope="col" className={cn(th, 'text-right')}>
+            Vs avg
           </th>
         </tr>
       </thead>
       <tbody>
         {log.rows.map((r) => {
-          const tone = r.running ? 'text-accent' : r.fastest ? 'text-success' : undefined;
-          const pct = log.maxMs > 0 ? (r.ms / log.maxMs) * 100 : 0;
+          const lvl = r.areaLevel !== null ? ` · area level ${r.areaLevel}` : '';
+          const when = r.running ? 'running' : `started ${started.format(r.startedAt)}`;
           return (
             <tr
               key={r.startedAt}
-              className="[&>td]:border-border/50 [&>td]:border-t [&>td]:px-2 [&>td]:py-1.5"
+              title={`${r.index}. ${r.name}${lvl} · ${when}`}
+              className={cn(
+                'h-[33px] [&>td]:border-b [&>td]:border-border/40',
+                r.running && 'bg-linear-to-r from-accent/15 to-transparent to-80%',
+              )}
             >
-              <td className="font-mono text-muted text-xs">{r.index}</td>
-              <td className={cn('truncate', r.running && 'text-accent')}>
+              <td className={cn('truncate', r.running && 'font-semibold text-accent-strong')}>
                 {r.name}
+                {r.running && ' · now'}
                 {r.deaths > 0 && (
-                  <span className="text-danger text-xs">
+                  <span className="text-xs font-normal text-danger">
                     {' '}
                     · {r.deaths === 1 ? 'died' : `died ×${r.deaths}`}
                   </span>
                 )}
               </td>
-              <td className="text-muted">{r.areaLevel ?? '–'}</td>
-              <td>
-                <div
-                  className={cn(
-                    'h-1.5 rounded-full',
-                    r.running ? 'bg-accent' : r.fastest ? 'bg-success/80' : 'bg-accent/40',
-                  )}
-                  style={{ width: `${Math.max(2, pct)}%` }}
-                  title={r.fastest ? `Fastest ${noun.one} in this period` : undefined}
-                />
+              <td
+                className={cn(
+                  'text-right font-mono font-semibold',
+                  r.running && 'text-accent-strong',
+                )}
+              >
+                {r.ms > 0 ? formatClock(r.ms) : '–'}
               </td>
-              <td className={cn('text-right font-mono', tone ?? 'text-text/80')}>
-                {r.ms > 0 ? formatDuration(r.ms) : '–'}
-              </td>
-              <td className="truncate whitespace-nowrap text-right text-muted">
-                {r.running ? 'running' : started.format(r.startedAt)}
+              <td
+                className={cn(
+                  'text-right font-mono text-xs',
+                  r.vsAvgMs === null || Math.abs(r.vsAvgMs) < 1000
+                    ? 'text-muted'
+                    : r.vsAvgMs < 0
+                      ? 'text-success'
+                      : 'text-danger',
+                )}
+              >
+                {r.running ? '…' : r.vsAvgMs !== null ? formatDelta(r.vsAvgMs) : '–'}
               </td>
             </tr>
           );
@@ -141,12 +157,32 @@ function RunTable({ log, noun, session }: { log: RunLog; noun: MapNoun; session:
       {log.total > log.rows.length && (
         <tfoot>
           <tr>
-            <td colSpan={6} className="px-2 pt-2 text-muted text-xs">
+            <td colSpan={3} className="pt-2 text-xs text-muted">
               Newest {log.rows.length} of {log.total} {noun.many}.
             </td>
           </tr>
         </tfoot>
       )}
     </table>
+  );
+}
+
+function Picks({ log }: { log: RunLog }) {
+  return (
+    <div className="flex w-full flex-col gap-1.5 rounded-[9px] border border-dashed border-border px-3 py-2.5 text-[13px] text-muted">
+      {log.fastest && <Pick label="Fastest" run={log.fastest} tone="text-success" />}
+      {log.slowest && <Pick label="Slowest" run={log.slowest} tone="text-danger" />}
+    </div>
+  );
+}
+
+function Pick({ label, run, tone }: { label: string; run: RunPick; tone: string }) {
+  return (
+    <div className="flex h-[22px] items-center gap-2.5">
+      <span>{label}</span>
+      <b className="ml-auto min-w-0 truncate text-right font-semibold text-text">
+        {run.name} <span className={cn('font-mono', tone)}>{formatClock(run.ms)}</span>
+      </b>
+    </div>
   );
 }
