@@ -1,76 +1,77 @@
 // Discord-style preview of the presence. Placeholder art: the real images (the game's logo,
 // the app's `logo`) live on the Discord application.
+import type { GameId } from '@uberexile/domain';
 import { PRESENCE_APP_IMAGE, type PresenceActivity } from '@uberexile/domain/presence';
-import { Gamepad2, Hexagon } from 'lucide-react';
-import { useEffect, useState } from 'react';
+import { Hexagon } from 'lucide-react';
 import { formatElapsed } from '../format';
+import { useNow } from './usePresenceView';
 
-/** Current time, ticking every second only while `active` (and the preview is mounted). */
-function useTick(active: boolean): number {
-  const [now, setNow] = useState(Date.now);
-  useEffect(() => {
-    if (!active) return;
-    setNow(Date.now());
-    const id = setInterval(() => setNow(Date.now()), 1000);
-    return () => clearInterval(id);
-  }, [active]);
-  return now;
+const GAME_MARK: Record<GameId, string> = { poe1: 'PoE', poe2: 'PoE 2' };
+
+function Picture({ imageKey, game, small }: { imageKey: string; game: GameId; small?: boolean }) {
+  if (imageKey === PRESENCE_APP_IMAGE) {
+    return <Hexagon className={small ? 'size-3' : 'size-8'} aria-hidden />;
+  }
+  return small ? (
+    <span className="font-title text-[7px] font-semibold">{GAME_MARK[game]}</span>
+  ) : (
+    <span className="font-title text-lg font-semibold">{GAME_MARK[game]}</span>
+  );
 }
 
 export function PresencePreview({
   activity,
   appName,
+  game,
 }: {
   activity: PresenceActivity;
   appName: string;
+  game: GameId;
 }) {
-  const now = useTick(activity.startMs !== null);
-  const icon = (key: string) => (key === PRESENCE_APP_IMAGE ? Hexagon : Gamepad2);
-  const LargeIcon = icon(activity.largeImageKey);
-  const SmallIcon = activity.smallImageKey ? icon(activity.smallImageKey) : null;
+  const now = useNow(1000, activity.startMs !== null);
   return (
-    <div className="rounded-md border border-border bg-bg p-3">
-      <p className="mb-2 text-[11px] font-semibold tracking-wide text-muted uppercase">
-        Playing a game
-      </p>
+    <div className="flex min-w-0 flex-col gap-3 rounded-lg border border-border bg-bg/70 p-3.5">
+      <p className="text-[11px] font-semibold tracking-wide text-soft uppercase">Playing a game</p>
       <div className="flex gap-3">
-        <div className="relative size-16 shrink-0">
+        <div className="relative size-18 shrink-0">
           <div
-            className="flex size-16 items-center justify-center rounded-lg bg-panel-2 text-accent"
+            className="flex size-18 items-center justify-center rounded-lg border border-accent/30 bg-linear-to-br from-panel-2 to-bg text-accent"
             title={activity.largeText}
           >
-            <LargeIcon className="size-8" aria-hidden />
+            <Picture imageKey={activity.largeImageKey} game={game} />
           </div>
-          {SmallIcon && (
+          {activity.smallImageKey && (
             <div
               className="absolute -right-1 -bottom-1 flex size-6 items-center justify-center rounded-full border-2 border-bg bg-panel text-accent"
               title={activity.smallText ?? undefined}
             >
-              <SmallIcon className="size-3.5" aria-hidden />
+              <Picture imageKey={activity.smallImageKey} game={game} small />
             </div>
           )}
         </div>
-        <div className="min-w-0 text-sm leading-snug">
+        <div className="min-w-0 text-[13px] leading-[1.4] text-soft">
           <p className="truncate font-semibold text-text">{appName}</p>
-          {activity.details && <p className="truncate text-text">{activity.details}</p>}
-          {activity.state && <p className="truncate text-muted">{activity.state}</p>}
+          {activity.details && <p className="truncate">{activity.details}</p>}
+          {activity.state && <p className="truncate">{activity.state}</p>}
           {activity.startMs !== null && (
-            <p className="text-muted tabular-nums">
-              {formatElapsed(now - activity.startMs)} elapsed
-            </p>
+            <p className="tabular-nums">{formatElapsed(now - activity.startMs)} elapsed</p>
           )}
         </div>
       </div>
-      {activity.buttons.map((b) => (
-        // Not a link: the preview only shows how the button looks in Discord.
-        <p
-          key={`${b.label}:${b.url}`}
-          title={b.url}
-          className="mt-2 rounded bg-panel-2 px-3 py-1.5 text-center text-sm font-medium text-text"
-        >
-          {b.label}
-        </p>
-      ))}
+      {activity.buttons.length > 0 && (
+        <div className="grid auto-cols-fr grid-flow-col gap-2">
+          {activity.buttons.map((b) => (
+            // Not a link: the preview only shows how the button looks in Discord.
+            <p
+              key={`${b.label}:${b.url}`}
+              title={b.url}
+              className="truncate rounded bg-panel-2 px-3 py-1.5 text-center text-[13px] font-medium text-text"
+            >
+              {b.label}
+            </p>
+          ))}
+        </div>
+      )}
     </div>
   );
 }

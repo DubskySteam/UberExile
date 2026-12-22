@@ -1,4 +1,4 @@
-// "Lines" card, bottom half: which picture is large, the corner picture, and the two buttons.
+// "Pictures and buttons" card: which picture is large, the corner picture, and the two buttons.
 import {
   isPresenceUrl,
   PRESENCE_BUTTON_LABEL_MAX,
@@ -9,7 +9,7 @@ import {
   type PresenceLinkSite,
   type PresenceOwnButton,
 } from '@uberexile/domain/presence';
-import { type ChangeEvent, type KeyboardEvent, useEffect, useState } from 'react';
+import { type ChangeEvent, type KeyboardEvent, useEffect, useId, useState } from 'react';
 import { Checkbox, Input, Segmented } from '@/shared/ui';
 
 const PICTURES: Record<PresenceImage, string> = { game: 'Game logo', app: 'UberExile mark' };
@@ -54,40 +54,48 @@ function OwnButtonFields({
   const url = useDraft(button.url, (text) => onChange({ ...button, url: text }));
   const urlBad = url.value.trim() !== '' && !isPresenceUrl(url.value.trim());
   const needsLabel = button.site === 'other' && label.value.trim() === '';
+  const helpId = useId();
   return (
-    <div className="flex flex-col gap-2 rounded-md border border-border bg-bg p-2.5">
-      <span className="flex items-center gap-2">
-        <span className="text-xs text-muted">Link to</span>
-        <Segmented<PresenceLinkSite>
-          aria-label="Link to"
-          value={button.site}
-          onChange={(s) => onChange({ ...button, site: s })}
-          options={SITES}
-        />
-      </span>
+    <div className="flex flex-col gap-2">
       <span className="flex gap-1.5">
         <Input
+          size="sm"
           aria-label="Button label"
-          width="w-32"
+          width="w-[38%]"
           maxLength={PRESENCE_BUTTON_LABEL_MAX}
           placeholder={site.label || 'Label'}
           invalid={needsLabel}
           {...label}
         />
         <Input
+          size="sm"
           aria-label="Button link"
-          className="min-w-0 flex-1"
+          className="min-w-0 flex-1 font-mono"
           maxLength={PRESENCE_BUTTON_URL_MAX}
           placeholder={site.example}
+          title={SITE_HELP[button.site]}
+          aria-describedby={helpId}
           invalid={urlBad}
           {...url}
         />
       </span>
-      <p className={urlBad ? 'text-xs text-danger' : 'text-xs text-muted'}>
-        {urlBad
-          ? 'Not shown: the link must start with https:// and have no spaces.'
-          : SITE_HELP[button.site]}
-      </p>
+      <span className="flex items-center justify-between gap-2">
+        <span className="text-xs text-muted">Link to</span>
+        <Segmented<PresenceLinkSite>
+          aria-label="Link to"
+          value={button.site}
+          onChange={(s) => onChange({ ...button, site: s })}
+          options={SITES.map((o) => ({ ...o, title: SITE_HELP[o.value] }))}
+        />
+      </span>
+      <span id={helpId} className="sr-only">
+        {SITE_HELP[button.site]}
+      </span>
+      {urlBad && (
+        <p className="text-xs text-danger">
+          Not shown: the link must start with https:// and have no spaces.
+        </p>
+      )}
     </div>
   );
 }
@@ -101,54 +109,52 @@ export function PicturesButtons({
 }) {
   const other: PresenceImage = show.largeImage === 'game' ? 'app' : 'game';
   return (
-    <div className="grid grid-cols-[4rem_minmax(0,1fr)] items-center gap-x-3 gap-y-2.5 text-sm">
-      <span className="text-muted">Big</span>
-      <Segmented<PresenceImage>
-        aria-label="Big picture"
-        className="w-max"
-        value={show.largeImage}
-        onChange={(largeImage) => onChange({ ...show, largeImage })}
-        options={[
-          { value: 'game', label: PICTURES.game },
-          { value: 'app', label: PICTURES.app },
-        ]}
+    <div className="flex flex-col gap-3 text-sm">
+      <span className="flex items-center justify-between gap-3">
+        <span className="text-soft">Big picture</span>
+        <Segmented<PresenceImage>
+          aria-label="Big picture"
+          value={show.largeImage}
+          onChange={(largeImage) => onChange({ ...show, largeImage })}
+          options={[
+            { value: 'game', label: PICTURES.game },
+            { value: 'app', label: PICTURES.app },
+          ]}
+        />
+      </span>
+      <span className="flex items-center justify-between gap-3">
+        <span className="text-soft">Corner</span>
+        <Segmented<'on' | 'off'>
+          aria-label="Corner picture"
+          value={show.cornerImage ? 'on' : 'off'}
+          onChange={(v) => onChange({ ...show, cornerImage: v === 'on' })}
+          options={[
+            { value: 'on', label: PICTURES[other] },
+            { value: 'off', label: 'None' },
+          ]}
+        />
+      </span>
+      <p className="mt-1 text-[11px] tracking-[0.1em] text-muted uppercase">Buttons</p>
+      <Checkbox
+        size="sm"
+        checked={show.websiteButton}
+        onChange={(e) => onChange({ ...show, websiteButton: e.target.checked })}
+        label="Visit website"
       />
-      <span className="text-muted">Corner</span>
-      <Segmented<'on' | 'off'>
-        aria-label="Corner picture"
-        className="w-max"
-        value={show.cornerImage ? 'on' : 'off'}
-        onChange={(v) => onChange({ ...show, cornerImage: v === 'on' })}
-        options={[
-          { value: 'on', label: PICTURES[other] },
-          { value: 'off', label: 'None' },
-        ]}
+      <Checkbox
+        size="sm"
+        checked={show.ownButton.enabled}
+        onChange={(e) =>
+          onChange({ ...show, ownButton: { ...show.ownButton, enabled: e.target.checked } })
+        }
+        label="Your own button"
       />
-      <span className="self-start pt-0.5 text-muted">Buttons</span>
-      <div className="flex min-w-0 flex-col gap-2">
-        <span className="flex flex-wrap gap-x-4 gap-y-1">
-          <Checkbox
-            size="sm"
-            checked={show.websiteButton}
-            onChange={(e) => onChange({ ...show, websiteButton: e.target.checked })}
-            label="Visit website"
-          />
-          <Checkbox
-            size="sm"
-            checked={show.ownButton.enabled}
-            onChange={(e) =>
-              onChange({ ...show, ownButton: { ...show.ownButton, enabled: e.target.checked } })
-            }
-            label="Your own button"
-          />
-        </span>
-        {show.ownButton.enabled && (
-          <OwnButtonFields
-            button={show.ownButton}
-            onChange={(ownButton) => onChange({ ...show, ownButton })}
-          />
-        )}
-      </div>
+      {show.ownButton.enabled && (
+        <OwnButtonFields
+          button={show.ownButton}
+          onChange={(ownButton) => onChange({ ...show, ownButton })}
+        />
+      )}
     </div>
   );
 }
