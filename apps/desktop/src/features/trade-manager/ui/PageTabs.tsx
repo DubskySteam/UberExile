@@ -1,11 +1,13 @@
-// Page header: Open (with the open trade count) | History, remembered; on History also the
-// search box and the All / Sold / Bought filter.
+// Page header: buyers in your hideout, Open (with the open trade count) | History, remembered;
+// on History also the search box and the All / Sold / Bought filter.
 import type { HistorySide } from '@uberexile/domain/whisper-trade';
 import { Search } from 'lucide-react';
+import { sessionStore } from '@/core/session/main';
 import { useFeatureSettings } from '@/core/settings';
-import { Input, Segmented } from '@/shared/ui';
+import { HeaderTabs, Input, PageChip, Segmented } from '@/shared/ui';
+import { buyersHere } from '../open-tab';
 import { type TradePageTab, tradeSettingsOwner } from '../settings';
-import { useOpenTradeCount } from '../store';
+import { tradeStore, useOpenTradeCount } from '../store';
 import { useHistoryQuery } from './history-query';
 
 export function PageTabs() {
@@ -13,17 +15,31 @@ export function PageTabs() {
   const open = useOpenTradeCount();
   return (
     <>
-      <Segmented<TradePageTab>
+      <BuyersChip />
+      <HeaderTabs<TradePageTab>
         aria-label="Trade Manager view"
         value={settings.pageTab}
         onChange={(pageTab) => update({ pageTab })}
-        options={[
+        tabs={[
           { value: 'open', label: open > 0 ? `Open · ${open}` : 'Open' },
           { value: 'history', label: 'History' },
         ]}
       />
       {settings.pageTab === 'history' && <HistoryControls />}
     </>
+  );
+}
+
+/** Only while someone who wants to buy is with you. */
+function BuyersChip() {
+  const here = tradeStore.useStore((s) => buyersHere(s.trades));
+  const inHideout = sessionStore.useStore((s) => s.zone?.kind === 'hideout');
+  if (here === 0) return null;
+  return (
+    <PageChip>
+      <span className="size-2 rounded-full bg-success" aria-hidden="true" />
+      {here} {here === 1 ? 'buyer' : 'buyers'} {inHideout ? 'in your hideout' : 'in your area'}
+    </PageChip>
   );
 }
 

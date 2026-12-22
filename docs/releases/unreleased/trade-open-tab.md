@@ -1,0 +1,1 @@
+- Trade Manager in the new look: open trades wait in a queue on the left, each marked selling or buying by its edge colour and showing where it stands, and the picked trade shows its whisper, its buttons, how often that player traded with you before and the item's cell in your stash tab.
