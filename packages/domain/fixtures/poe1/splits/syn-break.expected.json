@@ -1,0 +1,75 @@
+{
+  "live": {
+    "character": "Exile",
+    "characterClass": "Shadow",
+    "finished": false,
+    "activeMs": "0:32:00",
+    "splits": [
+      "0:32:00"
+    ],
+    "deaths": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "runs": [],
+  "compare": {
+    "best": null,
+    "sumOfBest": null,
+    "possibleSave": null,
+    "rows": [
+      {
+        "act": 1,
+        "split": "0:32:00",
+        "segment": "0:32:00",
+        "bestSegment": "0:32:00",
+        "mark": "best",
+        "deaths": 0
+      },
+      {
+        "act": 2,
+        "deaths": 0
+      },
+      {
+        "act": 3,
+        "deaths": 0
+      },
+      {
+        "act": 4,
+        "deaths": 0
+      },
+      {
+        "act": 5,
+        "deaths": 0
+      },
+      {
+        "act": 6,
+        "deaths": 0
+      },
+      {
+        "act": 7,
+        "deaths": 0
+      },
+      {
+        "act": 8,
+        "deaths": 0
+      },
+      {
+        "act": 9,
+        "deaths": 0
+      },
+      {
+        "act": 10,
+        "deaths": 0
+      }
+    ]
+  }
+}

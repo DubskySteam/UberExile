@@ -1,0 +1,82 @@
+{
+  "live": null,
+  "runs": [
+    {
+      "character": "Exile",
+      "characterClass": "Invoker",
+      "finished": true,
+      "activeMs": "4:33:00",
+      "splits": [
+        "0:40:00",
+        "1:25:00",
+        "2:15:00",
+        "3:10:00",
+        "3:58:00",
+        "4:33:00"
+      ],
+      "deaths": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    }
+  ],
+  "compare": {
+    "best": null,
+    "sumOfBest": "4:33:00",
+    "possibleSave": null,
+    "rows": [
+      {
+        "act": 1,
+        "split": "0:40:00",
+        "segment": "0:40:00",
+        "bestSegment": "0:40:00",
+        "mark": "best",
+        "deaths": 0
+      },
+      {
+        "act": 2,
+        "split": "1:25:00",
+        "segment": "0:45:00",
+        "bestSegment": "0:45:00",
+        "mark": "best",
+        "deaths": 0
+      },
+      {
+        "act": 3,
+        "split": "2:15:00",
+        "segment": "0:50:00",
+        "bestSegment": "0:50:00",
+        "mark": "best",
+        "deaths": 0
+      },
+      {
+        "act": 4,
+        "split": "3:10:00",
+        "segment": "0:55:00",
+        "bestSegment": "0:55:00",
+        "mark": "best",
+        "deaths": 0
+      },
+      {
+        "act": 5,
+        "split": "3:58:00",
+        "segment": "0:48:00",
+        "bestSegment": "0:48:00",
+        "mark": "best",
+        "deaths": 0
+      },
+      {
+        "act": 6,
+        "split": "4:33:00",
+        "segment": "0:35:00",
+        "bestSegment": "0:35:00",
+        "mark": "best",
+        "deaths": 0
+      }
+    ]
+  }
+}

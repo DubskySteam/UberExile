@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { listFixturePairs, readExpected, readFixture } from '../test-utils/fixtures';
-import { parseLine, parseLogEvent } from './index';
+import { logTimeMs, parseLine, parseLogEvent } from './index';
 import type { LogEvent } from './types';
 
 describe('parseLine', () => {
@@ -20,6 +20,19 @@ describe('parseLine', () => {
   it('returns null for lines without the standard prefix', () => {
     expect(parseLine('***** LOG FILE OPENING *****')).toBeNull();
     expect(parseLine('')).toBeNull();
+  });
+});
+
+describe('logTimeMs', () => {
+  it('reads the local time like Date does', () => {
+    expect(logTimeMs('2026/11/21 14:03:12')).toBe(new Date(2026, 10, 21, 14, 3, 12).getTime());
+  });
+
+  it('returns null for anything else', () => {
+    expect(logTimeMs('2026-11-21 14:03:12')).toBeNull();
+    expect(logTimeMs('2026/13/01 14:03:12')).toBeNull();
+    expect(logTimeMs('2026/02/30 14:03:12')).toBeNull();
+    expect(logTimeMs('')).toBeNull();
   });
 });
 

@@ -11,3 +11,15 @@ export function parseLine(raw: string): LogLine | null {
   const [, timestamp = '', uptime = '', hash = '', level = '', pid = '', message = ''] = m;
   return { timestamp, uptimeMs: Number(uptime), hash, level, pid: Number(pid), message };
 }
+
+const TIME_RE = /^(\d{4})\/(\d{2})\/(\d{2}) (\d{2}:\d{2}:\d{2})$/;
+
+/** A line's `YYYY/MM/DD HH:MM:SS` (local time) as ms since the epoch, like `Date.now()`. */
+export function logTimeMs(timestamp: string): number | null {
+  const m = TIME_RE.exec(timestamp);
+  if (!m) return null;
+  // An ISO time without an offset is local time.
+  const date = new Date(`${m[1]}-${m[2]}-${m[3]}T${m[4]}`);
+  // Date rolls 02/30 over into March; such a line is not a real time.
+  return date.getDate() === Number(m[3]) ? date.getTime() : null;
+}

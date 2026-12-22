@@ -1,0 +1,449 @@
+2026/01/05 11:20:32 5569468 1186a803 [DEBUG Client 2456] Generating level 1 area "1_1_1" with seed 1858470229
+2026/01/05 11:22:00 5656921 cffb06be [INFO Client 2456] : Exile (Witch) is now level 2
+2026/01/05 11:22:11 5668546 1186a803 [DEBUG Client 2456] Generating level 13 area "1_1_town" with seed 1
+2026/01/05 11:23:28 5745515 1186a803 [DEBUG Client 2456] Generating level 2 area "1_1_2" with seed 1366543628
+2026/01/05 11:38:35 6652609 1186a803 [DEBUG Client 2456] Generating level 3 area "1_1_2a" with seed 1036528400
+2026/01/05 11:39:09 6685984 cffb06be [INFO Client 2456] : Exile (Witch) is now level 3
+2026/01/05 11:40:38 6774921 1186a803 [DEBUG Client 2456] Generating level 2 area "1_1_2" with seed 1366543628
+2026/01/05 11:40:46 6783234 1186a803 [DEBUG Client 2456] Generating level 13 area "1_1_town" with seed 1
+2026/01/05 11:41:20 6817390 1186a803 [DEBUG Client 2456] Generating level 2 area "1_1_2" with seed 1366543628
+2026/01/05 11:41:26 6822796 1186a803 [DEBUG Client 2456] Generating level 4 area "1_1_3" with seed 302640303
+2026/01/05 11:41:42 6839218 cffb06be [INFO Client 2456] : Exile (Witch) is now level 4
+2026/01/05 11:43:02 6919109 cffb06be [INFO Client 2456] : Exile (Witch) is now level 5
+2026/01/05 11:43:50 6967640 1186a803 [DEBUG Client 2456] Generating level 5 area "1_1_4_1" with seed 3822791749
+2026/01/05 11:44:55 7032359 cffb06be [INFO Client 2456] : Exile (Witch) is now level 6
+2026/01/05 11:47:10 7167140 cffb06be [INFO Client 2456] : Exile (Witch) is now level 7
+2026/01/05 11:48:33 7250609 1186a803 [DEBUG Client 2456] Generating level 6 area "1_1_4_0" with seed 79166867
+2026/01/05 11:50:28 7365703 cffb06be [INFO Client 2456] : Exile (Witch) is now level 8
+2026/01/05 11:53:06 7523140 1186a803 [DEBUG Client 2456] Generating level 13 area "1_1_town" with seed 1
+2026/01/05 11:57:47 7803890 1186a803 [DEBUG Client 2456] Generating level 5 area "1_1_4_1" with seed 3822791749
+2026/01/05 11:58:28 7845218 1186a803 [DEBUG Client 2456] Generating level 6 area "1_1_5" with seed 2579265706
+2026/01/05 11:59:36 7913703 cffb06be [INFO Client 2456] : Exile (Witch) is now level 9
+2026/01/05 12:02:17 8074562 1186a803 [DEBUG Client 2456] Generating level 7 area "1_1_6" with seed 248912615
+2026/01/05 12:02:45 8102531 cffb06be [INFO Client 2456] : Exile (Witch) is now level 10
+2026/01/05 12:03:54 8171109 1186a803 [DEBUG Client 2456] Generating level 8 area "1_1_7_1" with seed 3060615080
+2026/01/05 12:06:01 8298546 cffb06be [INFO Client 2456] : Exile (Witch) is now level 11
+2026/01/05 12:06:42 8339421 1186a803 [DEBUG Client 2456] Generating level 9 area "1_1_7_2" with seed 2935361240
+2026/01/05 12:08:17 8434218 cffb06be [INFO Client 2456] : Exile (Witch) is now level 12
+2026/01/05 12:10:09 8546484 1186a803 [DEBUG Client 2456] Generating level 13 area "1_1_town" with seed 1
+2026/01/05 12:11:53 8650500 1186a803 [DEBUG Client 2456] Generating level 9 area "1_1_7_2" with seed 2935361240
+2026/01/05 12:12:59 8716687 1186a803 [DEBUG Client 2456] Generating level 10 area "1_1_8" with seed 716308960
+2026/01/05 12:13:06 8723375 1186a803 [DEBUG Client 2456] Generating level 13 area "1_1_town" with seed 1
+2026/01/05 12:18:43 9060140 1186a803 [DEBUG Client 2456] Generating level 10 area "1_1_8" with seed 716308960
+2026/01/05 12:19:32 9109078 cffb06be [INFO Client 2456] : Exile (Witch) is now level 13
+2026/01/05 12:22:07 9264203 cffb06be [INFO Client 2456] : Exile (Witch) is now level 14
+2026/01/05 12:23:22 9339125 1186a803 [DEBUG Client 2456] Generating level 11 area "1_1_9" with seed 3762707108
+2026/01/05 12:26:12 9508859 cffb06be [INFO Client 2456] : Exile (Witch) is now level 15
+2026/01/05 12:26:24 9520812 1186a803 [DEBUG Client 2456] Generating level 12 area "1_1_11_1" with seed 705889488
+2026/01/05 12:28:41 9657937 1186a803 [DEBUG Client 2456] Generating level 13 area "1_1_11_2" with seed 2252122556
+2026/01/05 12:28:52 9668859 1186a803 [DEBUG Client 2456] Generating level 12 area "1_1_11_1" with seed 705889488
+2026/01/05 12:29:34 9711218 cffb06be [INFO Client 2456] : Exile (Witch) is now level 16
+2026/01/05 12:29:46 9723703 1186a803 [DEBUG Client 2456] Generating level 11 area "1_1_9" with seed 3762707108
+2026/01/05 12:30:14 9751171 1186a803 [DEBUG Client 2456] Generating level 12 area "1_1_9a" with seed 2707057370
+2026/01/05 12:31:59 9855984 1186a803 [DEBUG Client 2456] Generating level 11 area "1_1_9" with seed 3762707108
+2026/01/05 12:32:47 9904640 1186a803 [DEBUG Client 2456] Generating level 13 area "1_1_town" with seed 1
+2026/01/05 12:35:13 10050390 1186a803 [DEBUG Client 2456] Generating level 12 area "1_1_11_1" with seed 705889488
+2026/01/05 12:35:54 10091406 1186a803 [DEBUG Client 2456] Generating level 13 area "1_1_11_2" with seed 2252122556
+2026/01/05 12:37:39 10196375 cffb06be [INFO Client 2456] : Exile (Witch) is now level 17
+2026/01/05 12:39:03 10279781 1186a803 [DEBUG Client 2456] Generating level 13 area "1_2_1" with seed 1680547141
+2026/01/05 12:40:38 10375234 1186a803 [DEBUG Client 2456] Generating level 23 area "1_2_town" with seed 1
+2026/01/05 12:41:01 10398546 1186a803 [DEBUG Client 2456] Generating level 14 area "1_2_2" with seed 634075239
+2026/01/05 12:42:10 10467734 cffb06be [INFO Client 2456] : Exile (Witch) is now level 18
+2026/01/05 12:42:11 10467843 1186a803 [DEBUG Client 2456] Generating level 15 area "1_2_2a" with seed 4261048126
+2026/01/05 12:45:07 10644171 1186a803 [DEBUG Client 2456] Generating level 14 area "1_2_2" with seed 634075239
+2026/01/05 12:45:11 10648625 cffb06be [INFO Client 2456] : Exile (Witch) is now level 19
+2026/01/05 12:45:49 10685890 1186a803 [DEBUG Client 2456] Generating level 15 area "1_2_3" with seed 3326193668
+2026/01/05 12:48:45 10861875 1186a803 [DEBUG Client 2456] Generating level 15 area "1_2_6_1" with seed 2351372187
+2026/01/05 12:50:37 10974656 1186a803 [DEBUG Client 2456] Generating level 16 area "1_2_6_2" with seed 584534112
+2026/01/05 12:50:49 10986609 cffb06be [INFO Client 2456] : Exile (Witch) is now level 20
+2026/01/05 12:53:53 11170500 1186a803 [DEBUG Client 2456] Generating level 23 area "1_2_town" with seed 1
+2026/01/05 12:59:20 11496875 1186a803 [DEBUG Client 2456] Generating level 15 area "1_2_3" with seed 3326193668
+2026/01/05 13:00:04 11541375 1186a803 [DEBUG Client 2456] Generating level 16 area "1_2_4" with seed 644095748
+2026/01/05 13:00:29 11566281 cffb06be [INFO Client 2456] : Exile (Witch) is now level 21
+2026/01/05 13:02:18 11675656 1186a803 [DEBUG Client 2456] Generating level 15 area "1_2_3" with seed 3326193668
+2026/01/05 13:02:33 11690203 1186a803 [DEBUG Client 2456] Generating level 16 area "1_2_15" with seed 1590196446
+2026/01/05 13:04:08 11785546 1186a803 [DEBUG Client 2456] Generating level 17 area "1_2_5_1" with seed 2877587273
+2026/01/05 13:05:53 11890546 cffb06be [INFO Client 2456] : Exile (Witch) is now level 22
+2026/01/05 13:06:23 11920406 1186a803 [DEBUG Client 2456] Generating level 18 area "1_2_5_2" with seed 4205611835
+2026/01/05 13:08:57 12074375 cffb06be [INFO Client 2456] : Exile (Witch) is now level 23
+2026/01/05 13:10:14 12150953 1186a803 [DEBUG Client 2456] Generating level 17 area "1_2_5_1" with seed 2877587273
+2026/01/05 13:12:06 12263250 1186a803 [DEBUG Client 2456] Generating level 23 area "1_2_town" with seed 1
+2026/01/05 13:13:17 12334156 1186a803 [DEBUG Client 2456] Generating level 15 area "1_2_6_1" with seed 1000260979
+2026/01/05 13:14:18 12395046 1186a803 [DEBUG Client 2456] Generating level 16 area "1_2_6_2" with seed 3935264738
+2026/01/05 13:17:27 12584125 1186a803 [DEBUG Client 2456] Generating level 23 area "1_2_town" with seed 1
+2026/01/05 13:19:47 12724453 1186a803 [DEBUG Client 2456] Generating level 13 area "1_1_town" with seed 1
+2026/01/05 13:22:36 12892953 1186a803 [DEBUG Client 2456] Generating level 23 area "1_2_town" with seed 1
+2026/01/05 13:25:51 13087859 1186a803 [DEBUG Client 2456] Generating level 15 area "1_2_7" with seed 1940664165
+2026/01/05 13:29:42 13318875 1186a803 [DEBUG Client 2456] Generating level 17 area "1_2_9" with seed 3966593530
+2026/01/05 13:31:00 13396796 cffb06be [INFO Client 2456] : Exile (Witch) is now level 24
+2026/01/05 13:31:35 13432500 1186a803 [DEBUG Client 2456] Generating level 18 area "1_2_10" with seed 3489729008
+2026/01/05 13:35:38 13675125 1186a803 [DEBUG Client 2456] Generating level 17 area "1_2_9" with seed 3966593530
+2026/01/05 13:36:41 13737812 1186a803 [DEBUG Client 2456] Generating level 23 area "1_2_town" with seed 1
+2026/01/05 13:38:37 13854203 1186a803 [DEBUG Client 2456] Generating level 15 area "1_2_7" with seed 1389425723
+2026/01/05 13:38:45 13862218 1186a803 [DEBUG Client 2456] Generating level 23 area "1_2_town" with seed 1
+2026/01/05 13:38:51 13868703 1186a803 [DEBUG Client 2456] Generating level 17 area "1_2_9" with seed 3966593530
+2026/01/05 13:39:31 13908250 1186a803 [DEBUG Client 2456] Generating level 23 area "1_2_town" with seed 1
+2026/01/05 13:39:39 13916093 1186a803 [DEBUG Client 2456] Generating level 13 area "1_1_town" with seed 1
+2026/01/05 13:39:57 13934390 1186a803 [DEBUG Client 2456] Generating level 23 area "1_2_town" with seed 1
+2026/01/05 13:48:42 14458796 1186a803 [DEBUG Client 2456] Generating level 15 area "1_2_7" with seed 915755294
+2026/01/05 13:50:58 14595515 1186a803 [DEBUG Client 2456] Generating level 19 area "1_2_12" with seed 2955189607
+2026/01/05 13:51:57 14654031 cffb06be [INFO Client 2456] : Exile (Witch) is now level 25
+2026/01/05 13:52:13 14669890 1186a803 [DEBUG Client 2456] Generating level 23 area "1_2_town" with seed 1
+2026/01/05 13:52:24 14681078 1186a803 [DEBUG Client 2456] Generating level 15 area "1_2_7" with seed 915755294
+2026/01/05 13:53:20 14737406 1186a803 [DEBUG Client 2456] Generating level 17 area "1_2_9" with seed 2963298571
+2026/01/05 13:55:22 14859062 1186a803 [DEBUG Client 2456] Generating level 23 area "1_2_town" with seed 1
+2026/01/05 13:56:20 14917750 1186a803 [DEBUG Client 2456] Generating level 19 area "1_2_12" with seed 2955189607
+2026/01/05 13:56:26 14923671 1186a803 [DEBUG Client 2456] Generating level 20 area "1_2_11" with seed 3490179672
+2026/01/05 13:59:16 15093593 cffb06be [INFO Client 2456] : Exile (Witch) is now level 26
+2026/01/05 14:00:10 15146953 1186a803 [DEBUG Client 2456] Generating level 21 area "1_2_8" with seed 1519066046
+2026/01/05 14:01:51 15247968 1186a803 [DEBUG Client 2456] Generating level 22 area "1_2_14_2" with seed 3001322509
+2026/01/05 14:03:18 15335062 cffb06be [INFO Client 2456] : Exile (Witch) is now level 27
+2026/01/05 14:03:43 15360609 1186a803 [DEBUG Client 2456] Generating level 23 area "1_2_14_3" with seed 3127219765
+2026/01/05 14:07:05 15561984 1186a803 [DEBUG Client 2456] Generating level 23 area "1_3_1" with seed 4039491106
+2026/01/05 14:08:30 15647015 1186a803 [DEBUG Client 2456] Generating level 33 area "1_3_town" with seed 1
+2026/01/05 14:25:28 16664843 1186a803 [DEBUG Client 2456] Generating level 24 area "1_3_2" with seed 779106120
+2026/01/05 14:27:54 16810812 cffb06be [INFO Client 2456] : Exile (Witch) is now level 28
+2026/01/05 14:29:17 16893765 1186a803 [DEBUG Client 2456] Generating level 25 area "1_3_3_1" with seed 4200161755
+2026/01/05 14:33:36 17153718 1186a803 [DEBUG Client 2456] Generating level 33 area "1_3_town" with seed 1
+2026/01/05 14:35:36 17274765 1186a803 [DEBUG Client 2456] Generating level 25 area "1_3_3_1" with seed 4200161755
+2026/01/05 14:35:39 17278156 1186a803 [DEBUG Client 2456] Generating level 24 area "1_3_2" with seed 779106120
+2026/01/05 14:36:34 17332921 cffb06be [INFO Client 2456] : Exile (Witch) is now level 29
+2026/01/05 14:38:43 17461203 1186a803 [DEBUG Client 2456] Generating level 26 area "1_3_10_1" with seed 579727252
+2026/01/05 14:43:43 17761406 1186a803 [DEBUG Client 2456] Generating level 26 area "1_3_5" with seed 37419636
+2026/01/05 14:45:00 17838796 cffb06be [INFO Client 2456] : Exile (Witch) is now level 30
+2026/01/05 14:45:40 17878859 1186a803 [DEBUG Client 2456] Generating level 27 area "1_3_6" with seed 4287032992
+2026/01/05 14:50:14 18152609 1186a803 [DEBUG Client 2456] Generating level 33 area "1_3_town" with seed 1
+2026/01/05 14:53:44 18362796 1186a803 [DEBUG Client 2456] Generating level 26 area "1_3_5" with seed 37419636
+2026/01/05 14:54:38 18416328 cffb06be [INFO Client 2456] : Exile (Witch) is now level 31
+2026/01/05 14:55:35 18473968 1186a803 [DEBUG Client 2456] Generating level 27 area "1_3_7" with seed 827677269
+2026/01/05 14:58:03 18622125 1186a803 [DEBUG Client 2456] Generating level 29 area "1_3_9" with seed 995532654
+2026/01/05 14:59:35 18713828 cffb06be [INFO Client 2456] : Exile (Witch) is now level 32
+2026/01/05 15:00:49 18787593 1186a803 [DEBUG Client 2456] Generating level 27 area "1_3_7" with seed 827677269
+2026/01/05 15:01:32 18830906 1186a803 [DEBUG Client 2456] Generating level 27 area "1_3_8_1" with seed 2349380404
+2026/01/05 15:03:37 18955796 1186a803 [DEBUG Client 2456] Generating level 28 area "1_3_8_2" with seed 141890120
+2026/01/05 15:05:35 19073187 1186a803 [DEBUG Client 2456] Generating level 26 area "1_3_10_1" with seed 3297276081
+2026/01/05 15:05:51 19089406 1186a803 [DEBUG Client 2456] Generating level 29 area "1_3_13" with seed 3821467233
+2026/01/05 15:06:01 19099703 cffb06be [INFO Client 2456] : Exile (Witch) is now level 33
+2026/01/05 15:06:15 19113718 1186a803 [DEBUG Client 2456] Generating level 30 area "1_3_15" with seed 1173545455
+2026/01/05 15:08:42 19260796 1186a803 [DEBUG Client 2456] Generating level 30 area "1_3_17_1" with seed 186952827
+2026/01/05 15:10:36 19374687 1186a803 [DEBUG Client 2456] Generating level 31 area "1_3_17_2" with seed 835912007
+2026/01/05 15:10:56 19394687 cffb06be [INFO Client 2456] : Exile (Witch) is now level 34
+2026/01/05 15:12:19 19477687 1186a803 [DEBUG Client 2456] Generating level 30 area "1_3_17_1" with seed 186952827
+2026/01/05 15:15:10 19648468 1186a803 [DEBUG Client 2456] Generating level 60 area "HideoutArenaMaven" with seed 1
+2026/01/05 15:16:24 19723015 1186a803 [DEBUG Client 2456] Generating level 30 area "1_3_17_1" with seed 186952827
+2026/01/05 15:18:26 19844375 1186a803 [DEBUG Client 2456] Generating level 60 area "HideoutArenaMaven" with seed 1
+2026/01/05 15:19:04 19882343 1186a803 [DEBUG Client 2456] Generating level 33 area "1_3_town" with seed 1
+2026/01/05 15:23:39 20157671 1186a803 [DEBUG Client 2456] Generating level 30 area "1_3_15" with seed 1173545455
+2026/01/05 16:08:42 ***** LOG FILE OPENING *****
+2026/01/05 16:09:17 22895468 1186a803 [DEBUG Client 9104] Generating level 33 area "1_3_town" with seed 1
+2026/01/05 16:10:33 22971265 1186a803 [DEBUG Client 9104] Generating level 33 area "Labyrinth_Airlock" with seed 2154587967
+2026/01/05 16:10:50 22988687 1186a803 [DEBUG Client 9104] Generating level 33 area "1_Labyrinth_OH_straight" with seed 4237891888
+2026/01/05 16:11:34 23032531 cffb06be [INFO Client 9104] : Exile (Witch) is now level 35
+2026/01/05 16:12:48 23106828 1186a803 [DEBUG Client 9104] Generating level 33 area "1_Labyrinth_boss_1" with seed 3956149371
+2026/01/05 16:13:45 23163687 1186a803 [DEBUG Client 9104] Generating level 33 area "1_Labyrinth_RT_branch_bottleneck_2" with seed 2184840192
+2026/01/05 16:15:44 23282796 1186a803 [DEBUG Client 9104] Generating level 33 area "1_Labyrinth_P_straight" with seed 2589873175
+2026/01/05 16:16:43 23342109 1186a803 [DEBUG Client 9104] Generating level 33 area "1_Labyrinth_boss_2" with seed 92918817
+2026/01/05 16:17:36 23395046 1186a803 [DEBUG Client 9104] Generating level 33 area "1_Labyrinth_EH_block_branch" with seed 1799029262
+2026/01/05 16:18:41 23459265 cffb06be [INFO Client 9104] : Exile (Witch) is now level 36
+2026/01/05 16:19:09 23487921 1186a803 [DEBUG Client 9104] Generating level 33 area "1_Labyrinth_EH_quad" with seed 3151962169
+2026/01/05 16:20:27 23565406 1186a803 [DEBUG Client 9104] Generating level 33 area "1_Labyrinth_boss_2_end" with seed 2105641217
+2026/01/05 16:23:22 23740203 1186a803 [DEBUG Client 9104] Generating level 33 area "1_3_town" with seed 1
+2026/01/05 16:29:28 24107078 1186a803 [DEBUG Client 9104] Generating level 16 area "1_2_4" with seed 3324861252
+2026/01/05 16:33:19 24337734 1186a803 [DEBUG Client 9104] Generating level 30 area "1_3_15" with seed 695655894
+2026/01/05 16:33:26 24344296 1186a803 [DEBUG Client 9104] Generating level 29 area "1_3_13" with seed 1904876528
+2026/01/05 16:37:12 24570265 1186a803 [DEBUG Client 9104] Generating level 29 area "1_3_14_1" with seed 2548598992
+2026/01/05 16:38:43 24661812 cffb06be [INFO Client 9104] : Exile (Necromancer) is now level 37
+2026/01/05 16:39:05 24684062 1186a803 [DEBUG Client 9104] Generating level 30 area "1_3_14_2" with seed 972491571
+2026/01/05 16:42:31 24889812 1186a803 [DEBUG Client 9104] Generating level 33 area "1_3_town" with seed 1
+2026/01/05 16:46:31 25129250 1186a803 [DEBUG Client 9104] Generating level 33 area "1_3_town" with seed 1
+2026/01/05 16:47:38 25196468 1186a803 [DEBUG Client 9104] Generating level 30 area "1_3_15" with seed 695655894
+2026/01/05 16:48:07 25225250 1186a803 [DEBUG Client 9104] Generating level 32 area "1_3_18_1" with seed 1611910175
+2026/01/05 16:51:21 25419375 1186a803 [DEBUG Client 9104] Generating level 33 area "1_3_18_2" with seed 244126636
+2026/01/05 16:52:07 25466078 cffb06be [INFO Client 9104] : Exile (Necromancer) is now level 38
+2026/01/05 16:58:20 25839031 1186a803 [DEBUG Client 9104] Generating level 33 area "1_4_1" with seed 1024727011
+2026/01/05 16:59:47 25925843 cffb06be [INFO Client 9104] : Exile (Necromancer) is now level 39
+2026/01/05 16:59:57 25936125 1186a803 [DEBUG Client 9104] Generating level 40 area "1_4_town" with seed 1
+2026/01/05 17:01:47 26045671 1186a803 [DEBUG Client 9104] Generating level 34 area "1_4_2" with seed 739785294
+2026/01/05 17:07:04 26362984 1186a803 [DEBUG Client 9104] Generating level 40 area "1_4_town" with seed 1
+2026/01/05 17:07:22 26380484 1186a803 [DEBUG Client 9104] Generating level 60 area "HideoutArenaMaven" with seed 1
+2026/01/05 17:08:10 26428375 1186a803 [DEBUG Client 9104] Generating level 30 area "1_3_17_1" with seed 2385339649
+2026/01/05 17:09:16 26494609 1186a803 [DEBUG Client 9104] Generating level 40 area "1_4_town" with seed 1
+2026/01/05 17:09:44 26522187 1186a803 [DEBUG Client 9104] Generating level 34 area "1_4_3_1" with seed 4091788125
+2026/01/05 17:10:07 26545703 1186a803 [DEBUG Client 9104] Generating level 40 area "1_4_town" with seed 1
+2026/01/05 17:10:18 26557156 1186a803 [DEBUG Client 9104] Generating level 16 area "1_2_4" with seed 2137943069
+2026/01/05 17:13:56 26775015 1186a803 [DEBUG Client 9104] Generating level 23 area "1_2_town" with seed 1
+2026/01/05 17:14:03 26781859 1186a803 [DEBUG Client 9104] Generating level 14 area "1_2_2" with seed 529991224
+2026/01/05 17:14:49 26827781 1186a803 [DEBUG Client 9104] Generating level 23 area "1_2_town" with seed 1
+2026/01/05 17:15:01 26839296 1186a803 [DEBUG Client 9104] Generating level 40 area "1_4_town" with seed 1
+2026/01/05 17:16:14 26912703 1186a803 [DEBUG Client 9104] Generating level 34 area "1_4_3_1" with seed 4091788125
+2026/01/05 17:16:37 26936140 cffb06be [INFO Client 9104] : Exile (Necromancer) is now level 40
+2026/01/05 17:17:25 26984109 1186a803 [DEBUG Client 9104] Generating level 35 area "1_4_3_2" with seed 2206308717
+2026/01/05 17:18:44 27062687 1186a803 [DEBUG Client 9104] Generating level 36 area "1_4_3_3" with seed 4281452865
+2026/01/05 17:20:11 27149218 1186a803 [DEBUG Client 9104] Generating level 37 area "1_4_5_1" with seed 3436991173
+2026/01/05 17:20:20 27159125 1186a803 [DEBUG Client 9104] Generating level 36 area "1_4_3_3" with seed 4281452865
+2026/01/05 17:20:32 27170765 1186a803 [DEBUG Client 9104] Generating level 37 area "1_4_5_1" with seed 3436991173
+2026/01/05 17:21:23 27221671 cffb06be [INFO Client 9104] : Exile (Necromancer) is now level 41
+2026/01/05 17:23:31 27349703 1186a803 [DEBUG Client 9104] Generating level 38 area "1_4_5_2" with seed 3380754516
+2026/01/05 22:10:29 ***** LOG FILE OPENING *****
+2026/01/05 22:10:49 44587265 1186a803 [DEBUG Client 5704] Generating level 40 area "1_4_town" with seed 1
+2026/01/05 22:11:10 44608687 1186a803 [DEBUG Client 5704] Generating level 36 area "1_4_3_3" with seed 84168998
+2026/01/05 22:12:12 44670312 1186a803 [DEBUG Client 5704] Generating level 37 area "1_4_4_1" with seed 3799205118
+2026/01/05 22:13:34 44752843 cffb06be [INFO Client 5704] : Exile (Necromancer) is now level 42
+2026/01/05 22:15:40 44878718 1186a803 [DEBUG Client 5704] Generating level 38 area "1_4_4_3" with seed 414384173
+2026/01/05 22:17:33 44991875 cffb06be [INFO Client 5704] : Exile (Necromancer) is now level 43
+2026/01/05 22:19:48 45126875 1186a803 [DEBUG Client 5704] Generating level 40 area "1_4_town" with seed 1
+2026/01/05 22:27:08 45566906 1186a803 [DEBUG Client 5704] Generating level 40 area "1_4_town" with seed 1
+2026/01/05 22:27:23 45581593 1186a803 [DEBUG Client 5704] Generating level 36 area "1_4_3_3" with seed 3978752664
+2026/01/05 22:28:34 45652734 1186a803 [DEBUG Client 5704] Generating level 40 area "1_4_town" with seed 1
+2026/01/05 22:28:42 45660187 1186a803 [DEBUG Client 5704] Generating level 36 area "1_4_3_3" with seed 3978752664
+2026/01/05 22:28:47 45665875 1186a803 [DEBUG Client 5704] Generating level 37 area "1_4_5_1" with seed 2483743392
+2026/01/05 22:32:05 45863281 1186a803 [DEBUG Client 5704] Generating level 38 area "1_4_5_2" with seed 3426456524
+2026/01/05 22:33:35 45954000 cffb06be [INFO Client 5704] : Exile (Necromancer) is now level 44
+2026/01/05 22:35:04 46043109 1186a803 [DEBUG Client 5704] Generating level 40 area "1_4_town" with seed 1
+2026/01/05 22:36:17 46115562 1186a803 [DEBUG Client 5704] Generating level 36 area "1_4_3_3" with seed 3978752664
+2026/01/05 22:36:37 46136062 1186a803 [DEBUG Client 5704] Generating level 38 area "1_4_6_1" with seed 4284053856
+2026/01/05 22:39:39 46317640 1186a803 [DEBUG Client 5704] Generating level 39 area "1_4_6_2" with seed 2253037358
+2026/01/05 22:41:38 46436468 1186a803 [DEBUG Client 5704] Generating level 40 area "1_4_6_3" with seed 3310437432
+2026/01/05 22:41:48 46446312 cffb06be [INFO Client 5704] : Exile (Necromancer) is now level 45
+2026/01/05 22:42:24 46483109 1186a803 [DEBUG Client 5704] Generating level 40 area "1_4_town" with seed 1
+2026/01/05 22:43:18 46536906 1186a803 [DEBUG Client 5704] Generating level 40 area "1_4_6_3" with seed 3310437432
+2026/01/05 22:47:09 46767484 1186a803 [DEBUG Client 5704] Generating level 40 area "1_4_town" with seed 1
+2026/01/05 22:51:05 47003953 1186a803 [DEBUG Client 5704] Generating level 40 area "1_4_7" with seed 3095242239
+2026/01/05 22:53:44 47162203 1186a803 [DEBUG Client 5704] Generating level 41 area "1_5_1" with seed 1809149192
+2026/01/05 22:54:36 47214265 cffb06be [INFO Client 5704] : Exile (Necromancer) is now level 46
+2026/01/05 22:57:10 47368875 1186a803 [DEBUG Client 5704] Generating level 45 area "1_5_town" with seed 1
+2026/01/05 22:58:34 47452734 1186a803 [DEBUG Client 5704] Generating level 41 area "1_5_2" with seed 3065391471
+2026/01/05 23:03:31 47749421 cffb06be [INFO Client 5704] : Exile (Necromancer) is now level 47
+2026/01/05 23:04:12 47791062 1186a803 [DEBUG Client 5704] Generating level 42 area "1_5_3" with seed 2581164283
+2026/01/05 23:06:17 47916000 1186a803 [DEBUG Client 5704] Generating level 42 area "1_5_4" with seed 2984040632
+2026/01/05 23:08:33 48051828 cffb06be [INFO Client 5704] : Exile (Necromancer) is now level 48
+2026/01/05 23:08:58 48076500 1186a803 [DEBUG Client 5704] Generating level 43 area "1_5_5" with seed 2799927957
+2026/01/05 23:13:52 48370421 1186a803 [DEBUG Client 5704] Generating level 44 area "1_5_4b" with seed 695700390
+2026/01/05 23:14:59 48437531 cffb06be [INFO Client 5704] : Exile (Necromancer) is now level 49
+2026/01/05 23:15:34 48472578 1186a803 [DEBUG Client 5704] Generating level 44 area "1_5_3b" with seed 2635964527
+2026/01/05 23:16:19 48518109 1186a803 [DEBUG Client 5704] Generating level 44 area "1_5_6" with seed 3182882519
+2026/01/05 23:18:42 48660453 1186a803 [DEBUG Client 5704] Generating level 44 area "1_5_3b" with seed 2635964527
+2026/01/05 23:18:50 48668593 1186a803 [DEBUG Client 5704] Generating level 45 area "1_5_town" with seed 1
+2026/01/05 23:22:02 48860796 1186a803 [DEBUG Client 5704] Generating level 44 area "1_5_3b" with seed 2635964527
+2026/01/05 23:24:20 48998781 cffb06be [INFO Client 5704] : Exile (Necromancer) is now level 50
+2026/01/05 23:25:06 49044656 1186a803 [DEBUG Client 5704] Generating level 44 area "1_5_7" with seed 3811988750
+2026/01/05 23:32:28 49486828 cffb06be [INFO Client 5704] : Exile (Necromancer) is now level 51
+2026/01/05 23:33:13 49531218 1186a803 [DEBUG Client 5704] Generating level 44 area "1_5_3b" with seed 1909788104
+2026/01/05 23:34:27 49605531 1186a803 [DEBUG Client 5704] Generating level 45 area "1_5_8" with seed 2809256351
+2026/01/05 23:38:09 49827250 1186a803 [DEBUG Client 5704] Generating level 50 area "2_6_town" with seed 1
+2026/01/05 23:41:24 50022281 1186a803 [DEBUG Client 5704] Generating level 45 area "1_5_town" with seed 1
+2026/01/05 23:42:09 50067218 1186a803 [DEBUG Client 5704] Generating level 50 area "2_6_town" with seed 1
+2026/01/05 23:47:07 50366078 1186a803 [DEBUG Client 5704] Generating level 60 area "HideoutArenaMaven" with seed 1
+2026/01/05 23:50:24 50562828 1186a803 [DEBUG Client 5704] Generating level 50 area "2_6_town" with seed 1
+2026/01/05 23:54:46 50824593 1186a803 [DEBUG Client 5704] Generating level 45 area "2_6_1" with seed 2596098760
+2026/01/05 23:57:49 51007875 1186a803 [DEBUG Client 5704] Generating level 50 area "2_6_town" with seed 1
+2026/01/05 23:58:28 51046843 1186a803 [DEBUG Client 5704] Generating level 45 area "2_6_2" with seed 2815264598
+2026/01/06 01:00:05 54743984 1186a803 [DEBUG Client 5704] Generating level 50 area "2_6_town" with seed 1
+2026/01/06 01:00:31 54769890 1186a803 [DEBUG Client 5704] Generating level 45 area "2_6_2" with seed 3012948896
+2026/01/06 01:03:34 54952187 1186a803 [DEBUG Client 5704] Generating level 45 area "2_6_3" with seed 2194313118
+2026/01/06 01:03:49 54967828 cffb06be [INFO Client 5704] : Exile (Necromancer) is now level 52
+2026/01/06 01:05:07 55045984 1186a803 [DEBUG Client 5704] Generating level 45 area "2_6_2" with seed 3012948896
+2026/01/06 01:05:15 55053453 1186a803 [DEBUG Client 5704] Generating level 46 area "2_6_4" with seed 3226140466
+2026/01/06 01:07:12 55170359 1186a803 [DEBUG Client 5704] Generating level 1 area "ChayulaLeague" with seed 235404835
+2026/01/06 01:09:24 55302390 1186a803 [DEBUG Client 5704] Generating level 46 area "2_6_4" with seed 3226140466
+2026/01/06 01:11:11 55409312 1186a803 [DEBUG Client 5704] Generating level 46 area "2_6_5" with seed 3281913219
+2026/01/06 01:12:58 55516765 1186a803 [DEBUG Client 5704] Generating level 46 area "2_6_6" with seed 1763347666
+2026/01/06 01:13:17 55535843 cffb06be [INFO Client 5704] : Exile (Necromancer) is now level 53
+2026/01/06 01:17:16 55774968 1186a803 [DEBUG Client 5704] Generating level 47 area "2_6_7_1" with seed 1228411111
+2026/01/06 01:21:23 56021812 cffb06be [INFO Client 5704] : Exile (Necromancer) is now level 54
+2026/01/06 01:21:58 56056953 1186a803 [DEBUG Client 5704] Generating level 47 area "2_6_7_2" with seed 2327083836
+2026/01/06 01:25:48 56286828 1186a803 [DEBUG Client 5704] Generating level 47 area "2_6_8" with seed 103614796
+2026/01/06 01:25:56 56294375 1186a803 [DEBUG Client 5704] Generating level 50 area "2_6_town" with seed 1
+2026/01/06 01:32:01 56659375 1186a803 [DEBUG Client 5704] Generating level 47 area "2_6_8" with seed 103614796
+2026/01/06 01:37:37 56996140 1186a803 [DEBUG Client 5704] Generating level 48 area "2_6_9" with seed 4160374777
+2026/01/06 01:38:37 57056000 cffb06be [INFO Client 5704] : Exile (Necromancer) is now level 55
+2026/01/06 01:40:39 57177953 1186a803 [DEBUG Client 5704] Generating level 48 area "2_6_10" with seed 3645158950
+2026/01/06 01:40:54 57192234 1186a803 [DEBUG Client 5704] Generating level 50 area "2_6_town" with seed 1
+2026/01/06 01:47:29 57587218 1186a803 [DEBUG Client 5704] Generating level 48 area "2_6_10" with seed 3645158950
+2026/01/06 01:50:59 57797484 1186a803 [DEBUG Client 5704] Generating level 49 area "2_6_12" with seed 2442728120
+2026/01/06 01:53:11 57929687 cffb06be [INFO Client 5704] : Exile (Necromancer) is now level 56
+2026/01/06 01:54:06 57984843 1186a803 [DEBUG Client 5704] Generating level 49 area "2_6_13" with seed 2379870201
+2026/01/06 01:57:08 58166750 1186a803 [DEBUG Client 5704] Generating level 49 area "2_6_14" with seed 2408842660
+2026/01/06 02:01:49 58447375 cffb06be [INFO Client 5704] : Exile (Necromancer) is now level 57
+2026/01/06 02:02:37 58495515 1186a803 [DEBUG Client 5704] Generating level 50 area "2_6_15" with seed 2745867506
+2026/01/06 02:02:57 58515750 1186a803 [DEBUG Client 5704] Generating level 33 area "Labyrinth_Airlock" with seed 3742827218
+2026/01/06 02:22:33 59692062 1186a803 [DEBUG Client 5704] Generating level 50 area "2_6_town" with seed 1
+2026/01/06 02:22:44 59702546 1186a803 [DEBUG Client 5704] Generating level 50 area "2_6_15" with seed 1248130635
+2026/01/06 02:22:57 59715187 1186a803 [DEBUG Client 5704] Generating level 48 area "2_6_10" with seed 3094086237
+2026/01/06 02:23:24 59742703 1186a803 [DEBUG Client 5704] Generating level 48 area "2_6_11" with seed 781235930
+2026/01/06 02:25:30 59868812 1186a803 [DEBUG Client 5704] Generating level 50 area "2_6_town" with seed 1
+2026/01/06 02:28:52 60070390 1186a803 [DEBUG Client 5704] Generating level 50 area "2_6_15" with seed 1248130635
+2026/01/06 02:33:51 60369546 1186a803 [DEBUG Client 5704] Generating level 55 area "2_7_town" with seed 1
+2026/01/06 02:36:14 60513093 1186a803 [DEBUG Client 5704] Generating level 50 area "2_7_1" with seed 2880469555
+2026/01/06 02:38:39 60657562 1186a803 [DEBUG Client 5704] Generating level 51 area "2_7_2" with seed 665672921
+2026/01/06 02:39:07 60685421 cffb06be [INFO Client 5704] : Exile (Necromancer) is now level 58
+2026/01/06 02:39:20 60698390 1186a803 [DEBUG Client 5704] Generating level 51 area "2_7_3" with seed 2472253566
+2026/01/06 02:41:27 60825281 1186a803 [DEBUG Client 5704] Generating level 51 area "2_7_4" with seed 3044664429
+2026/01/06 02:45:31 61069984 1186a803 [DEBUG Client 5704] Generating level 55 area "2_7_town" with seed 1
+2026/01/06 02:45:41 61079828 1186a803 [DEBUG Client 5704] Generating level 50 area "2_7_1" with seed 2880469555
+2026/01/06 02:47:50 61209031 1186a803 [DEBUG Client 5704] Generating level 51 area "2_7_2" with seed 2256789525
+2026/01/06 02:49:01 61279609 1186a803 [DEBUG Client 5704] Generating level 52 area "2_7_5_1" with seed 3076313009
+2026/01/06 02:49:01 61279890 cffb06be [INFO Client 5704] : Exile (Necromancer) is now level 59
+2026/01/06 02:50:22 61360406 1186a803 [DEBUG Client 5704] Generating level 52 area "2_7_5_map" with seed 3711776199
+2026/01/06 03:11:56 ***** LOG FILE OPENING *****
+2026/01/06 03:12:24 62682562 1186a803 [DEBUG Client 21024] Generating level 55 area "2_7_town" with seed 1
+2026/01/06 03:12:56 62714265 1186a803 [DEBUG Client 21024] Generating level 52 area "2_7_5_1" with seed 1931769861
+2026/01/06 03:13:23 62741718 1186a803 [DEBUG Client 21024] Generating level 52 area "2_7_5_2" with seed 3989377540
+2026/01/06 03:15:45 62883937 1186a803 [DEBUG Client 21024] Generating level 53 area "2_7_6" with seed 2582807235
+2026/01/06 03:17:39 62997921 cffb06be [INFO Client 21024] : Exile (Necromancer) is now level 60
+2026/01/06 03:18:16 63034578 1186a803 [DEBUG Client 21024] Generating level 53 area "2_7_7" with seed 3105337706
+2026/01/06 03:21:19 63217968 1186a803 [DEBUG Client 21024] Generating level 53 area "2_7_8" with seed 1443391895
+2026/01/06 03:23:22 63340906 1186a803 [DEBUG Client 21024] Generating level 53 area "2_7_9" with seed 2838501011
+2026/01/06 03:25:06 63444953 cffb06be [INFO Client 21024] : Exile (Necromancer) is now level 61
+2026/01/06 03:26:00 63498718 1186a803 [DEBUG Client 21024] Generating level 55 area "2_7_town" with seed 1
+2026/01/06 03:27:25 63583265 1186a803 [DEBUG Client 21024] Generating level 53 area "2_7_8" with seed 1443391895
+2026/01/06 03:28:23 63641531 1186a803 [DEBUG Client 21024] Generating level 54 area "2_7_10" with seed 836835236
+2026/01/06 03:30:44 63782843 1186a803 [DEBUG Client 21024] Generating level 54 area "2_7_11" with seed 2978114317
+2026/01/06 03:33:28 63946953 1186a803 [DEBUG Client 21024] Generating level 54 area "2_7_12_1" with seed 526216272
+2026/01/06 03:36:19 64117906 cffb06be [INFO Client 21024] : Exile (Necromancer) is now level 62
+2026/01/06 03:36:32 64130750 1186a803 [DEBUG Client 21024] Generating level 55 area "2_7_12_2" with seed 811205303
+2026/01/06 03:42:45 64503937 1186a803 [DEBUG Client 21024] Generating level 55 area "2_8_1" with seed 1866843553
+2026/01/06 03:44:33 64611421 1186a803 [DEBUG Client 21024] Generating level 60 area "2_8_town" with seed 1
+2026/01/06 03:47:05 64763625 1186a803 [DEBUG Client 21024] Generating level 60 area "HideoutArenaMaven" with seed 1
+2026/01/06 03:47:52 64810484 1186a803 [DEBUG Client 21024] Generating level 1 area "ChayulaLeague" with seed 3463217059
+2026/01/06 03:50:19 64957828 1186a803 [DEBUG Client 21024] Generating level 55 area "2_7_town" with seed 1
+2026/01/06 03:51:38 65036625 1186a803 [DEBUG Client 21024] Generating level 60 area "HideoutArenaMaven" with seed 1
+2026/01/06 03:52:50 65108328 1186a803 [DEBUG Client 21024] Generating level 60 area "2_8_town" with seed 1
+2026/01/06 03:53:08 65126187 1186a803 [DEBUG Client 21024] Generating level 56 area "2_8_2_1" with seed 426065237
+2026/01/06 03:54:44 65222546 cffb06be [INFO Client 21024] : Exile (Necromancer) is now level 63
+2026/01/06 03:55:11 65249734 1186a803 [DEBUG Client 21024] Generating level 56 area "2_8_2_2" with seed 492930970
+2026/01/06 03:58:52 65470625 1186a803 [DEBUG Client 21024] Generating level 57 area "2_8_8" with seed 2811626336
+2026/01/06 04:02:50 65708593 1186a803 [DEBUG Client 21024] Generating level 57 area "2_8_9" with seed 3527701077
+2026/01/06 04:02:57 65715437 1186a803 [DEBUG Client 21024] Generating level 60 area "2_8_town" with seed 1
+2026/01/06 04:05:26 65864687 1186a803 [DEBUG Client 21024] Generating level 56 area "2_8_2_2" with seed 492930970
+2026/01/06 04:05:40 65878875 1186a803 [DEBUG Client 21024] Generating level 56 area "2_8_3" with seed 2471001135
+2026/01/06 04:05:55 65893234 cffb06be [INFO Client 21024] : Exile (Necromancer) is now level 64
+2026/01/06 04:07:50 66008546 1186a803 [DEBUG Client 21024] Generating level 57 area "2_8_5" with seed 3317297782
+2026/01/06 04:09:06 66084703 1186a803 [DEBUG Client 21024] Generating level 58 area "2_8_4" with seed 2774598633
+2026/01/06 04:12:08 66266500 1186a803 [DEBUG Client 21024] Generating level 60 area "2_8_town" with seed 1
+2026/01/06 04:12:13 66271484 1186a803 [DEBUG Client 21024] Generating level 57 area "2_8_5" with seed 3317297782
+2026/01/06 04:14:27 66405343 1186a803 [DEBUG Client 21024] Generating level 60 area "2_8_town" with seed 1
+2026/01/06 04:14:36 66414968 1186a803 [DEBUG Client 21024] Generating level 33 area "Labyrinth_Airlock" with seed 793875816
+2026/01/06 04:14:58 66436859 1186a803 [DEBUG Client 21024] Generating level 55 area "2_Labyrinth_OH_branch" with seed 3400075160
+2026/01/06 04:15:31 66469921 1186a803 [DEBUG Client 21024] Generating level 55 area "2_Labyrinth_RT_straight_bottleneck" with seed 1877267785
+2026/01/06 04:16:26 66524453 1186a803 [DEBUG Client 21024] Generating level 55 area "2_Labyrinth_boss_2" with seed 2321785990
+2026/01/06 04:17:06 66564453 1186a803 [DEBUG Client 21024] Generating level 55 area "2_Labyrinth_OH_branch_bottleneck_1" with seed 2504421920
+2026/01/06 04:18:21 66639843 1186a803 [DEBUG Client 21024] Generating level 55 area "2_Labyrinth_P_branch_bottleneck_1" with seed 3137414671
+2026/01/06 04:18:55 66673312 1186a803 [DEBUG Client 21024] Generating level 55 area "2_Labyrinth_P_straight" with seed 2922664180
+2026/01/06 04:18:59 66677437 1186a803 [DEBUG Client 21024] Generating level 55 area "2_Labyrinth_P_branch_bottleneck_1" with seed 3137414671
+2026/01/06 04:19:09 66687859 1186a803 [DEBUG Client 21024] Generating level 55 area "2_Labyrinth_boss_1" with seed 4157057157
+2026/01/06 04:19:48 66726765 1186a803 [DEBUG Client 21024] Generating level 55 area "2_Labyrinth_OH_branch_bottleneck_1" with seed 2663982782
+2026/01/06 04:20:23 66761296 cffb06be [INFO Client 21024] : Exile (Necromancer) is now level 65
+2026/01/06 04:21:07 66806046 1186a803 [DEBUG Client 21024] Generating level 55 area "2_Labyrinth_P_branch_bottleneck_2" with seed 816580287
+2026/01/06 04:21:51 66849171 1186a803 [DEBUG Client 21024] Generating level 55 area "2_Labyrinth_boss_2_end" with seed 2742985547
+2026/01/06 04:23:25 66944093 1186a803 [DEBUG Client 21024] Generating level 60 area "2_8_town" with seed 1
+2026/01/06 19:51:10 ***** LOG FILE OPENING *****
+2026/01/06 19:52:05 7498812 1186a803 [DEBUG Client 3060] Generating level 60 area "2_8_town" with seed 1
+2026/01/06 19:58:55 7909296 1186a803 [DEBUG Client 3060] Generating level 57 area "2_8_9" with seed 1344121510
+2026/01/06 20:02:15 8109125 1186a803 [DEBUG Client 3060] Generating level 58 area "2_8_10" with seed 4159985591
+2026/01/06 20:05:38 8312750 1186a803 [DEBUG Client 3060] Generating level 60 area "2_8_town" with seed 1
+2026/01/06 20:09:01 8515562 1186a803 [DEBUG Client 3060] Generating level 58 area "2_8_10" with seed 4159985591
+2026/01/06 20:09:47 8561593 1186a803 [DEBUG Client 3060] Generating level 59 area "2_8_12_1" with seed 1439765050
+2026/01/06 20:10:49 8623156 1186a803 [DEBUG Client 3060] Generating level 58 area "2_8_11" with seed 3909810500
+2026/01/06 20:11:00 8634703 1186a803 [DEBUG Client 3060] Generating level 60 area "2_8_town" with seed 1
+2026/01/06 20:11:07 8641031 1186a803 [DEBUG Client 3060] Generating level 60 area "HideoutArenaMaven" with seed 1
+2026/01/06 20:11:25 8659703 1186a803 [DEBUG Client 3060] Generating level 23 area "1_2_town" with seed 1
+2026/01/06 20:11:35 8669187 1186a803 [DEBUG Client 3060] Generating level 14 area "1_2_2" with seed 2850329023
+2026/01/06 20:12:01 8694843 1186a803 [DEBUG Client 3060] Generating level 23 area "1_2_town" with seed 1
+2026/01/06 20:12:11 8705625 1186a803 [DEBUG Client 3060] Generating level 60 area "2_8_town" with seed 1
+2026/01/06 20:12:37 8731093 1186a803 [DEBUG Client 3060] Generating level 58 area "2_8_10" with seed 4159985591
+2026/01/06 20:13:21 8775093 cffb06be [INFO Client 3060] : Exile (Necromancer) is now level 66
+2026/01/06 20:13:28 8782562 1186a803 [DEBUG Client 3060] Generating level 59 area "2_8_12_1" with seed 1439765050
+2026/01/06 20:15:17 8891187 1186a803 [DEBUG Client 3060] Generating level 58 area "2_8_11" with seed 3909810500
+2026/01/06 20:16:30 8964390 1186a803 [DEBUG Client 3060] Generating level 60 area "2_8_13" with seed 4217102913
+2026/01/06 20:16:39 8973031 1186a803 [DEBUG Client 3060] Generating level 58 area "2_8_11" with seed 3909810500
+2026/01/06 20:17:06 9000046 1186a803 [DEBUG Client 3060] Generating level 59 area "2_8_12_1" with seed 1439765050
+2026/01/06 20:17:52 9046453 1186a803 [DEBUG Client 3060] Generating level 59 area "2_8_12_2" with seed 280593942
+2026/01/06 20:19:11 9125453 1186a803 [DEBUG Client 3060] Generating level 60 area "2_8_town" with seed 1
+2026/01/06 20:20:28 9202031 1186a803 [DEBUG Client 3060] Generating level 58 area "2_8_11" with seed 3909810500
+2026/01/06 20:20:45 9218890 1186a803 [DEBUG Client 3060] Generating level 60 area "2_8_13" with seed 4217102913
+2026/01/06 20:22:35 9329281 1186a803 [DEBUG Client 3060] Generating level 58 area "2_8_6" with seed 2107248280
+2026/01/06 20:25:15 9488859 1186a803 [DEBUG Client 3060] Generating level 59 area "2_8_7_1_" with seed 1713287553
+2026/01/06 20:26:02 9535859 cffb06be [INFO Client 3060] : Exile (Necromancer) is now level 67
+2026/01/06 20:36:53 10186906 1186a803 [DEBUG Client 3060] Generating level 59 area "2_8_7_2" with seed 3110248184
+2026/01/06 20:41:18 10451812 1186a803 [DEBUG Client 3060] Generating level 60 area "2_8_town" with seed 1
+2026/01/06 20:41:24 10458328 1186a803 [DEBUG Client 3060] Generating level 58 area "2_8_6" with seed 3256973592
+2026/01/06 20:42:00 10493890 1186a803 [DEBUG Client 3060] Generating level 60 area "2_8_13" with seed 1695222901
+2026/01/06 20:43:26 10580125 1186a803 [DEBUG Client 3060] Generating level 61 area "2_9_1" with seed 3041356082
+2026/01/06 20:46:23 10757750 1186a803 [DEBUG Client 3060] Generating level 67 area "2_9_town" with seed 1
+2026/01/06 20:50:17 10991000 1186a803 [DEBUG Client 3060] Generating level 61 area "2_9_2" with seed 1211725745
+2026/01/06 20:50:35 11009687 cffb06be [INFO Client 3060] : Exile (Necromancer) is now level 68
+2026/01/06 20:53:08 11161937 1186a803 [DEBUG Client 3060] Generating level 61 area "2_9_3" with seed 1675968468
+2026/01/06 20:56:16 11350000 1186a803 [DEBUG Client 3060] Generating level 67 area "2_9_town" with seed 1
+2026/01/06 20:56:46 11380000 1186a803 [DEBUG Client 3060] Generating level 61 area "2_9_3" with seed 1675968468
+2026/01/06 20:57:36 11429796 1186a803 [DEBUG Client 3060] Generating level 67 area "2_9_town" with seed 1
+2026/01/06 20:57:52 11446546 1186a803 [DEBUG Client 3060] Generating level 61 area "2_9_3" with seed 1675968468
+2026/01/06 20:58:06 11460656 1186a803 [DEBUG Client 3060] Generating level 61 area "2_9_4" with seed 4230657530
+2026/01/06 20:59:34 11547984 cffb06be [INFO Client 3060] : Exile (Necromancer) is now level 69
+2026/01/06 21:03:19 11773265 1186a803 [DEBUG Client 3060] Generating level 67 area "2_9_town" with seed 1
+2026/01/06 21:36:14 13747953 1186a803 [DEBUG Client 3060] Generating level 61 area "2_9_3" with seed 609649892
+2026/01/06 21:36:52 13786734 1186a803 [DEBUG Client 3060] Generating level 62 area "2_9_5" with seed 1991079787
+2026/01/06 21:39:40 13954046 1186a803 [DEBUG Client 3060] Generating level 62 area "2_9_6" with seed 3156255514
+2026/01/06 21:42:23 14117453 1186a803 [DEBUG Client 3060] Generating level 67 area "2_9_town" with seed 1
+2026/01/06 21:48:48 14502578 1186a803 [DEBUG Client 3060] Generating level 60 area "HideoutArenaMaven" with seed 1
+2026/01/06 21:53:29 14783000 1186a803 [DEBUG Client 3060] Generating level 62 area "2_9_5" with seed 455787361
+2026/01/06 21:55:25 14899156 cffb06be [INFO Client 3060] : Exile (Necromancer) is now level 70
+2026/01/06 21:56:00 14934171 1186a803 [DEBUG Client 3060] Generating level 62 area "2_9_7" with seed 2228853094
+2026/01/06 21:59:15 15129078 1186a803 [DEBUG Client 3060] Generating level 63 area "2_9_8" with seed 2952954206
+2026/01/06 22:04:03 15416875 1186a803 [DEBUG Client 3060] Generating level 63 area "2_9_9" with seed 1278943112
+2026/01/06 22:08:54 15707843 cffb06be [INFO Client 3060] : Exile (Necromancer) is now level 71
+2026/01/06 22:09:24 15738140 1186a803 [DEBUG Client 3060] Generating level 67 area "2_9_town" with seed 1
+2026/01/06 22:11:20 15854718 1186a803 [DEBUG Client 3060] Generating level 63 area "2_9_8" with seed 2952954206
+2026/01/06 22:11:31 15865656 1186a803 [DEBUG Client 3060] Generating level 63 area "2_9_10_1" with seed 76123599
+2026/01/06 22:14:25 16039062 1186a803 [DEBUG Client 3060] Generating level 64 area "2_9_10_2" with seed 3873123306
+2026/01/06 22:20:16 16390437 1186a803 [DEBUG Client 3060] Generating level 69 area "2_10_town" with seed 1
+2026/01/06 22:21:00 16434265 1186a803 [DEBUG Client 3060] Generating level 64 area "2_10_1" with seed 1409147500
+2026/01/06 22:24:40 16654421 1186a803 [DEBUG Client 3060] Generating level 69 area "2_10_town" with seed 1
+2026/01/06 22:26:08 16742718 1186a803 [DEBUG Client 3060] Generating level 64 area "2_10_1" with seed 1409147500
+2026/01/06 22:26:21 16755093 1186a803 [DEBUG Client 3060] Generating level 64 area "2_10_2" with seed 3341735854
+2026/01/06 22:28:03 16857187 1186a803 [DEBUG Client 3060] Generating level 67 area "2_10_9" with seed 820836756
+2026/01/06 22:28:11 16865234 cffb06be [INFO Client 3060] : Exile (Necromancer) is now level 72
+2026/01/06 22:30:31 17005109 1186a803 [DEBUG Client 3060] Generating level 69 area "2_10_town" with seed 1
+2026/01/06 22:31:12 17046531 1186a803 [DEBUG Client 3060] Generating level 64 area "2_10_2" with seed 3341735854
+2026/01/06 22:32:14 17108187 1186a803 [DEBUG Client 3060] Generating level 65 area "2_10_3" with seed 3307831461
+2026/01/06 22:35:31 17305656 1186a803 [DEBUG Client 3060] Generating level 65 area "2_10_4" with seed 1772948320
+2026/01/06 22:39:17 17531109 1186a803 [DEBUG Client 3060] Generating level 69 area "2_10_town" with seed 1
+2026/01/06 22:43:11 17765359 1186a803 [DEBUG Client 3060] Generating level 64 area "2_10_2" with seed 3029873240
+2026/01/06 22:43:40 17794109 cffb06be [INFO Client 3060] : Exile (Necromancer) is now level 73
+2026/01/06 22:44:09 17823343 1186a803 [DEBUG Client 3060] Generating level 65 area "2_10_3" with seed 2179693538
+2026/01/06 22:44:12 17826625 1186a803 [DEBUG Client 3060] Generating level 64 area "2_10_2" with seed 3029873240
+2026/01/06 22:46:31 17965593 1186a803 [DEBUG Client 3060] Generating level 64 area "2_10_1" with seed 3925384912
+2026/01/06 22:46:37 17971062 1186a803 [DEBUG Client 3060] Generating level 64 area "2_10_2" with seed 3029873240
+2026/01/06 22:47:44 18038703 1186a803 [DEBUG Client 3060] Generating level 66 area "2_10_7" with seed 4058431761
+2026/01/06 22:52:05 18299265 1186a803 [DEBUG Client 3060] Generating level 69 area "2_10_town" with seed 1
+2026/01/06 22:53:34 18388359 1186a803 [DEBUG Client 3060] Generating level 64 area "2_10_2" with seed 3029873240
+2026/01/06 22:55:04 18478687 1186a803 [DEBUG Client 3060] Generating level 67 area "2_10_8" with seed 2017007159
+2026/01/06 22:57:43 18636921 1186a803 [DEBUG Client 3060] Generating level 33 area "Labyrinth_Airlock" with seed 121315038
+2026/01/06 22:58:01 18654781 1186a803 [DEBUG Client 3060] Generating level 68 area "3_Labyrinth_OH_branch_door" with seed 3289214068
+2026/01/06 23:00:48 18821796 1186a803 [DEBUG Client 3060] Generating level 68 area "3_Labyrinth_DG_straight" with seed 554142592
+2026/01/06 23:02:51 18945500 1186a803 [DEBUG Client 3060] Generating level 68 area "3_Labyrinth_boss_2" with seed 2577373103
+2026/01/06 23:03:32 18986250 1186a803 [DEBUG Client 3060] Generating level 68 area "3_Labyrinth_C_straight_bottleneck" with seed 3507228127
+2026/01/06 23:04:03 19017046 cffb06be [INFO Client 3060] : Exile (Necromancer) is now level 74
+2026/01/06 23:04:32 19045890 1186a803 [DEBUG Client 3060] Generating level 68 area "3_Labyrinth_RT_branch_bottleneck_2" with seed 1684455090
+2026/01/06 23:06:07 19140781 1186a803 [DEBUG Client 3060] Generating level 68 area "3_Labyrinth_C_straight" with seed 2861041706
+2026/01/06 23:10:48 19422140 1186a803 [DEBUG Client 3060] Generating level 68 area "3_Labyrinth_boss_2" with seed 4265736396
+2026/01/06 23:11:23 19457687 1186a803 [DEBUG Client 3060] Generating level 68 area "3_Labyrinth_DG_branch_bottleneck_2" with seed 4255933294
+2026/01/06 23:17:01 19795640 1186a803 [DEBUG Client 3060] Generating level 68 area "3_Labyrinth_EH_branch" with seed 2295369124
+2026/01/06 23:22:18 20112250 1186a803 [DEBUG Client 3060] Generating level 68 area "3_Labyrinth_C_straight" with seed 1911909628
+2026/01/06 23:22:26 20120515 1186a803 [DEBUG Client 3060] Generating level 68 area "3_Labyrinth_EH_branch" with seed 2295369124
+2026/01/06 23:22:32 20126687 1186a803 [DEBUG Client 3060] Generating level 68 area "3_Labyrinth_C_straight" with seed 1911909628
+2026/01/06 23:24:34 20248109 1186a803 [DEBUG Client 3060] Generating level 68 area "3_Labyrinth_EH_branch" with seed 2295369124
+2026/01/06 23:26:16 20349843 1186a803 [DEBUG Client 3060] Generating level 68 area "3_Labyrinth_boss_2_end_#" with seed 4282251931
+2026/01/06 23:34:15 20829703 1186a803 [DEBUG Client 3060] Generating level 69 area "2_10_town" with seed 1
+2026/01/06 23:34:45 20858937 1186a803 [DEBUG Client 3060] Generating level 64 area "2_10_2" with seed 3571564885
+2026/01/06 23:34:57 20870968 1186a803 [DEBUG Client 3060] Generating level 66 area "2_10_5" with seed 176356322
+2026/01/06 23:40:47 21221656 1186a803 [DEBUG Client 3060] Generating level 67 area "2_10_6" with seed 1973861769
+2026/01/06 23:42:58 21352125 cffb06be [INFO Client 3060] : Exile (Necromancer) is now level 75
+2026/01/06 23:43:19 21372781 1186a803 [DEBUG Client 3060] Generating level 69 area "2_10_town" with seed 1
+2026/01/06 23:44:06 21420250 1186a803 [DEBUG Client 3060] Generating level 12 area "1_1_11_1" with seed 1112186607
+2026/01/06 23:46:13 21546906 1186a803 [DEBUG Client 3060] Generating level 13 area "1_1_11_2" with seed 2082462808
+2026/01/06 23:47:48 21642125 1186a803 [DEBUG Client 3060] Generating level 13 area "1_2_1" with seed 336853256
+2026/01/06 23:47:54 21647765 1186a803 [DEBUG Client 3060] Generating level 69 area "2_10_town" with seed 1
+2026/01/06 23:48:03 21656781 1186a803 [DEBUG Client 3060] Generating level 67 area "2_10_6" with seed 1973861769
+2026/01/06 23:50:30 21804218 1186a803 [DEBUG Client 3060] Generating level 69 area "2_10_town" with seed 1
+2026/01/06 23:50:52 21826156 1186a803 [DEBUG Client 3060] Generating level 69 area "2_11_endgame_town" with seed 1

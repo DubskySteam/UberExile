@@ -1,0 +1,122 @@
+{
+  "live": null,
+  "runs": [
+    {
+      "character": "Exile",
+      "characterClass": "Necromancer",
+      "finished": true,
+      "activeMs": "5:48:00",
+      "splits": [
+        "0:21:00",
+        "0:49:00",
+        "1:25:00",
+        "1:55:00",
+        "2:29:00",
+        "2:59:00",
+        "3:37:00",
+        "4:20:00",
+        "5:06:00",
+        "5:48:00"
+      ],
+      "deaths": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    }
+  ],
+  "compare": {
+    "best": null,
+    "sumOfBest": "5:48:00",
+    "possibleSave": null,
+    "rows": [
+      {
+        "act": 1,
+        "split": "0:21:00",
+        "segment": "0:21:00",
+        "bestSegment": "0:21:00",
+        "mark": "best",
+        "deaths": 0
+      },
+      {
+        "act": 2,
+        "split": "0:49:00",
+        "segment": "0:28:00",
+        "bestSegment": "0:28:00",
+        "mark": "best",
+        "deaths": 0
+      },
+      {
+        "act": 3,
+        "split": "1:25:00",
+        "segment": "0:36:00",
+        "bestSegment": "0:36:00",
+        "mark": "best",
+        "deaths": 0
+      },
+      {
+        "act": 4,
+        "split": "1:55:00",
+        "segment": "0:30:00",
+        "bestSegment": "0:30:00",
+        "mark": "best",
+        "deaths": 0
+      },
+      {
+        "act": 5,
+        "split": "2:29:00",
+        "segment": "0:34:00",
+        "bestSegment": "0:34:00",
+        "mark": "best",
+        "deaths": 0
+      },
+      {
+        "act": 6,
+        "split": "2:59:00",
+        "segment": "0:30:00",
+        "bestSegment": "0:30:00",
+        "mark": "best",
+        "deaths": 0
+      },
+      {
+        "act": 7,
+        "split": "3:37:00",
+        "segment": "0:38:00",
+        "bestSegment": "0:38:00",
+        "mark": "best",
+        "deaths": 0
+      },
+      {
+        "act": 8,
+        "split": "4:20:00",
+        "segment": "0:43:00",
+        "bestSegment": "0:43:00",
+        "mark": "best",
+        "deaths": 0
+      },
+      {
+        "act": 9,
+        "split": "5:06:00",
+        "segment": "0:46:00",
+        "bestSegment": "0:46:00",
+        "mark": "best",
+        "deaths": 0
+      },
+      {
+        "act": 10,
+        "split": "5:48:00",
+        "segment": "0:42:00",
+        "bestSegment": "0:42:00",
+        "mark": "best",
+        "deaths": 0
+      }
+    ]
+  }
+}

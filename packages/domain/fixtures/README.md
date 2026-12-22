@@ -8,6 +8,7 @@ Files live at `<game>/<kind>/<name>`:
 |---|---|
 | `items` | item text copied from the game with Ctrl+C |
 | `logs` | excerpts from `Client.txt` |
+| `splits` | `Client.txt` lines for the campaign timer, with the runs and splits they should give |
 | `whispers` | trade whispers, one per line |
 | `trade` | responses from the official trade API |
 | `market` | responses from poe.ninja |
@@ -23,7 +24,7 @@ A `<name>.txt` with a matching `<name>.expected.json` is picked up by the tests 
 The prefix says how far you can trust a file:
 
 - `real-` is copied from the game or an API byte for byte.
-- `rec-` is a real response with entries cut out to keep it small. What's left is unchanged, but the file was re-saved, so it isn't byte-identical to what the server sent. Account, character and stash names in `trade/rec-fetch-*` are replaced with `Seller1`, `SellerChar1` and `Stash1`.
+- `rec-` is a real response with entries cut out to keep it small. What's left is unchanged, but the file was re-saved, so it isn't byte-identical to what the server sent. Account, character and stash names in `trade/rec-fetch-*` are replaced with `Seller1`, `SellerChar1` and `Stash1`. `splits/rec-*` are real campaign runs cut down to their area lines, game starts and the character's own level-ups and deaths; the character is renamed `Exile` and the dates are moved to January 2026.
 - `syn-` is written by hand. Useful to get started, but it doesn't prove the real format.
 
 Never rename a `syn-` file to `real-`. If a real sample disagrees with a synthetic one, the real one is right: fix the parser and correct or delete the synthetic file.

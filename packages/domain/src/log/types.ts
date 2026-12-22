@@ -25,7 +25,7 @@ export type LogEvent =
   | { type: 'area.entered'; area: string }
   /** DEBUG line right before `area.entered`: internal area id + area (monster) level. */
   | { type: 'area.generated'; level: number; areaId: string; seed: number }
-  /** Any character in the area; `characterClass` is the ascendancy once ascended (believed). */
+  /** Any character in the area, party members too; `characterClass` is the ascendancy once ascended. */
   | { type: 'character.level-up'; character: string; characterClass: string; level: number }
   /** Any character in the area, not only the player's own. */
   | { type: 'character.died'; character: string }
