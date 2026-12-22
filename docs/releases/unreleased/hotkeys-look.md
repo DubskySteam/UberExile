@@ -1,1 +1,0 @@
-- Hotkeys has a new look: every tool on the left with its keys and a search over actions and keys, the picked tool's keys lit on a keyboard next to the ones other tools use, with the F-keys still free, and the chat commands as a table of label, command and key. Reset to defaults sits at the top.

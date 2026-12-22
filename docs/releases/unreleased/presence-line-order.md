@@ -1,1 +1,0 @@
-- Discord Presence shows the parts of a line in the order you put them, each on its own ("Dunes · Area level 83", "Deadeye · Level 94 · Standard"). Lines you set up before keep the order they had.

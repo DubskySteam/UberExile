@@ -1,1 +1,0 @@
-- Dashboard in the new look: the map you are in is timed against your best and average for the chosen period, with the time left to beat them, and every run in the list shows how it compares with that map's average. The runs, with the fastest and slowest, now run down the right side.

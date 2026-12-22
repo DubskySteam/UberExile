@@ -1,1 +1,0 @@
-- Card titles are set in small gold capitals and page headers have a little more room, the first step of a new look for every page.

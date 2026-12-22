@@ -1,1 +1,0 @@
-- Trade history in the new look: what you sold in the last 7 days sits at the top with today, this session and your best day, a chart shows the sales of each day with what they earned, and one click turns it into an image. Search and the sold or bought filter now sit above the list.

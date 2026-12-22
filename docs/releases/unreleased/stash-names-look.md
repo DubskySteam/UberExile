@@ -1,1 +1,0 @@
-- Stash Names has a new look: your tabs as they will look in the game sit on top with Copy next and how long the longest name is, the tabs below as a table with each name's length, and the themes, marks and letter styles beside it. Start over sits at the top.

@@ -1,1 +1,0 @@
-- The sidebar sits on the page's background with tighter rows, the open tool is marked in brighter gold, and the game and log status in the title bar is easier to read.

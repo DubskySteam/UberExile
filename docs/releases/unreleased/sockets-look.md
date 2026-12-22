@@ -1,1 +1,0 @@
-- Socket Helper has a new look: the item with its sockets drawn and steppers for the colours you want, your recent items, the cheapest way as the answer with what is enough half the time, 9 in 10 and 99 in 100 times, and every way below.
