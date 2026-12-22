@@ -1,0 +1,172 @@
+/* FAQ columns two and three (faq.js fills them): the questions, each with the start of its answer,
+   and the answer card, framed like a unique's tooltip, with the other questions of its topic. */
+
+.fq-qs {
+  display: grid;
+  margin: 0;
+  padding: 0.5rem;
+  border: 1px solid var(--border);
+  background: linear-gradient(180deg, #15120e, var(--bg));
+  list-style: none;
+}
+
+.fq-qs[hidden] {
+  display: none;
+}
+
+.fq-qs a {
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+  min-height: 3.375rem;
+  padding: 0.75rem 1rem;
+  border: 1px solid transparent;
+  color: var(--text);
+  font-weight: 600;
+  line-height: 1.35;
+  text-decoration: none;
+}
+
+.fq-qs a:hover {
+  background: #c8a45a0f;
+}
+
+.fq-qs a:focus-visible {
+  outline-offset: -2px;
+}
+
+.fq-qs a[aria-current="true"] {
+  border-color: #6b5636;
+  background: linear-gradient(90deg, #c8a45a29, transparent);
+}
+
+/* A socket before each question, lit for the one being read; a chevron after it. */
+.fq-qs a::before,
+.fq-qs a::after {
+  content: "";
+  flex: none;
+  rotate: 45deg;
+}
+
+.fq-qs a::before {
+  width: 8px;
+  height: 8px;
+  background: #6b5636;
+}
+
+.fq-qs a::after {
+  width: 7px;
+  height: 7px;
+  border-top: 2px solid #6b5636;
+  border-right: 2px solid #6b5636;
+}
+
+.fq-qs a[aria-current="true"]::before {
+  background: var(--accent-strong);
+}
+
+.fq-qs a[aria-current="true"]::after {
+  border-color: var(--accent-strong);
+}
+
+.fq-q {
+  flex: 1;
+  display: grid;
+  gap: 0.2rem;
+  min-width: 0;
+}
+
+.fq-pv {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  color: #8a7d6b;
+  font-size: 0.875rem;
+  font-weight: 400;
+  line-height: 1.45;
+}
+
+.fq-topic {
+  color: var(--unique);
+  font-size: 0.8rem;
+  font-weight: 400;
+}
+
+.fq-empty {
+  margin: 0;
+  padding: 1rem 1.25rem;
+  border: 1px solid var(--border);
+  color: var(--muted);
+}
+
+.answer {
+  border: 1px solid #6b5636;
+  background: #080605f2;
+  box-shadow: 0 30px 70px #0000008c;
+}
+
+.answer-head {
+  padding: 1.375rem 1.75rem 1.125rem;
+  border-bottom: 1px solid #6b5636;
+  background: linear-gradient(180deg, #3b2413, #1c120a);
+  text-align: center;
+}
+
+.answer-head p {
+  margin: 0;
+  color: var(--unique);
+  font-size: 1.06rem;
+  font-variant: small-caps;
+  letter-spacing: 0.04em;
+}
+
+.answer-head h2 {
+  outline: 0;
+  margin-top: 0.125rem;
+  color: #e09a58;
+  font-size: 1.625rem;
+  line-height: 1.2;
+}
+
+.answer-body {
+  padding: 1.375rem 1.875rem 1.5rem;
+  color: #cfc4b2;
+  font-size: 1.06rem;
+  line-height: 1.65;
+}
+
+.answer-body > p,
+.answer-body > ul {
+  margin: 1rem 0 0;
+}
+
+.answer-body > :first-child {
+  margin-top: 0;
+}
+
+.answer-body b {
+  color: var(--text);
+}
+
+.answer-also {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.5rem 1.125rem;
+  margin-top: 1.25rem;
+  padding-top: 1.125rem;
+  border-top: 1px solid #6b563666;
+  font-size: 0.94rem;
+  line-height: 1.5;
+}
+
+.answer-also span {
+  color: var(--muted);
+  font-variant: small-caps;
+  letter-spacing: 0.04em;
+}
+
+.answer-also a[href] {
+  text-decoration-color: #e2bf7059;
+}

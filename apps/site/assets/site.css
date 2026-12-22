@@ -77,6 +77,27 @@ code {
   margin-inline: auto;
 }
 
+/* The FAQ, roadmap and credits use the width of a large screen. */
+.wide .wrap {
+  width: min(96rem, 100% - 2.5rem);
+}
+
+@media (min-width: 48rem) {
+  .wide .wrap {
+    width: min(96rem, 100% - 4rem);
+  }
+}
+
+/* Read out by screen readers, not shown. */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
 .skip {
   position: absolute;
   left: -999px;
@@ -112,6 +133,16 @@ h2 {
 
 h3 {
   font-size: 1.2rem;
+}
+
+/* A small-caps line over a page or section heading, in the unique colour. */
+.kicker {
+  position: relative;
+  margin: 0;
+  color: var(--unique);
+  font-size: 1.2rem;
+  font-variant: small-caps;
+  letter-spacing: 0.04em;
 }
 
 .page-head {
