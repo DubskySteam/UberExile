@@ -1,0 +1,1 @@
+- Export has a new look: the images on the left with the picked one's options under them, the image itself as the answer with Copy image, Save as PNG and one line about your numbers (your best trading day, your most run map), and size, theme and what it shows in a bar below.

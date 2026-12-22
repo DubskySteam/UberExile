@@ -1,57 +1,25 @@
-import {
-  ArrowLeftRight,
-  Clock,
-  Copy,
-  FolderOpen,
-  ImageDown,
-  Keyboard,
-  Map as MapIcon,
-  Trophy,
-} from 'lucide-react';
+// Export: the images on the left with the picked one's options under them; the image itself as the
+// page's answer with Copy image and Save as PNG, and the options every image shares in a bar below.
 import { useEffect, useState } from 'react';
 import { copyImage, exportFileName, revealImage, saveImage, svgToPng } from '@/core/export/main';
 import { errorMessage } from '@/core/ipc';
 import { useNav } from '@/core/nav';
 import { useFeatureSettings } from '@/core/settings';
-import { Button, Card, cn } from '@/shared/ui';
+import { Card, ListItem, ListRail, RailLayout } from '@/shared/ui';
 import { FILE_PREFIX } from '../exports/build';
 import { ID } from '../id';
 import { IMAGE_DIMENSIONS } from '../image/spec';
-import { EXPORT_IDS, type ExportId, exportOwner } from '../settings';
+import { EXPORT_IDS, exportOwner } from '../settings';
 import { ExportOptions } from './ExportOptions';
 import { ImageOptions } from './ImageOptions';
+import { IMAGE_INFO, IMAGES } from './images';
+import { PreviewCard, type Status } from './PreviewCard';
 import { useExportContext, useExportImage } from './use-export-image';
-
-const EXPORTS: { id: ExportId; title: string; hint: string; icon: typeof Clock }[] = [
-  { id: 'trade', title: 'Trade history', hint: 'Sales, earnings, top items', icon: ArrowLeftRight },
-  { id: 'session', title: 'Session summary', hint: 'Time, runs, deaths, loot sold', icon: Clock },
-  { id: 'maps', title: 'Map runs', hint: 'Runs, times, favourite maps', icon: MapIcon },
-  { id: 'hotkeys', title: 'Hotkeys', hint: 'A cheat sheet of your keys', icon: Keyboard },
-  { id: 'league', title: 'League recap', hint: 'A whole league in one image', icon: Trophy },
-];
-
-type Status =
-  | { kind: 'idle' }
-  | { kind: 'busy' }
-  | { kind: 'done'; text: string; path?: string }
-  | { kind: 'error'; text: string };
-
-/** A blob URL for the SVG; made and revoked in one effect, so a remount never shows a dead URL. */
-function useSvgUrl(svg: string): string | null {
-  const [url, setUrl] = useState<string | null>(null);
-  useEffect(() => {
-    const next = URL.createObjectURL(new Blob([svg], { type: 'image/svg+xml' }));
-    setUrl(next);
-    return () => URL.revokeObjectURL(next);
-  }, [svg]);
-  return url;
-}
 
 export function ExportPage() {
   const [settings, updateSettings] = useFeatureSettings(exportOwner);
   const ctx = useExportContext(settings.show);
   const image = useExportImage(settings, ctx);
-  const url = useSvgUrl(image.svg);
   const [status, setStatus] = useState<Status>({ kind: 'idle' });
   // Another page asked for one image ("Make an image" in the trade history): pick it once.
   const request = useNav((s) => s.request);
@@ -67,6 +35,7 @@ export function ExportPage() {
     updateSettings(patch);
   };
   const { width, height } = IMAGE_DIMENSIONS[settings.size];
+  const picked = IMAGE_INFO[settings.pick];
 
   const run = async (action: 'copy' | 'save') => {
     setStatus({ kind: 'busy' });
@@ -84,103 +53,50 @@ export function ExportPage() {
       setStatus({ kind: 'error', text: errorMessage(e) });
     }
   };
+  const reveal = (path: string) =>
+    void revealImage(path).catch((e: unknown) => {
+      console.error('export: show in folder failed', e);
+      setStatus({ kind: 'error', text: errorMessage(e) });
+    });
+
+  const rail = (
+    <div className="flex min-h-0 flex-col gap-4">
+      <ListRail aria-label="Images" title="Images" className="shrink-0 text-sm">
+        {IMAGES.map((i) => (
+          <ListItem
+            key={i.id}
+            picked={i.id === settings.pick}
+            onPick={() => update({ pick: i.id })}
+            leading={<i.icon size={16} className="shrink-0 text-muted" />}
+            label={i.title}
+            title={i.hint}
+          />
+        ))}
+      </ListRail>
+      <Card fill title="Options" className="min-h-0 flex-1">
+        <div className="flex flex-col gap-3.5 text-[13px]">
+          <ExportOptions settings={settings} update={update} ctx={ctx} />
+        </div>
+      </Card>
+    </div>
+  );
 
   return (
-    <div className="@container flex min-h-0 flex-1 flex-col">
-      <div className="grid min-h-0 flex-1 grid-cols-[19%_1fr_26%] gap-4">
-        <Card fill title="Exports" className="overflow-y-auto">
-          <nav className="flex flex-col gap-2">
-            {EXPORTS.map((e) => {
-              const active = e.id === settings.pick;
-              return (
-                <button
-                  key={e.id}
-                  type="button"
-                  aria-pressed={active}
-                  onClick={() => update({ pick: e.id })}
-                  className={cn(
-                    'flex items-start gap-3 rounded-md border px-3 py-2.5 text-left transition',
-                    active ? 'border-accent bg-panel-2' : 'border-border hover:bg-panel-2',
-                  )}
-                >
-                  <e.icon
-                    size={18}
-                    className={cn('mt-0.5 shrink-0', active ? 'text-accent' : 'text-muted')}
-                  />
-                  <span className="min-w-0">
-                    <span className="block text-sm font-medium">{e.title}</span>
-                    <span className="block text-xs text-muted">{e.hint}</span>
-                  </span>
-                </button>
-              );
-            })}
-          </nav>
-        </Card>
-
-        <Card
-          fill
-          title="Preview"
-          actions={
-            <span className="text-xs text-muted">
-              {width} × {height}
-            </span>
-          }
-        >
-          <div className="flex h-full flex-col">
-            <div className="flex min-h-0 flex-1 items-center justify-center overflow-hidden rounded-md bg-bg/60 p-3">
-              {url && (
-                <img
-                  src={url}
-                  alt={`${image.spec.title} export preview`}
-                  className="max-h-full max-w-full rounded-md shadow-lg"
-                  style={{ aspectRatio: `${width} / ${height}` }}
-                />
-              )}
-            </div>
-            <div className="mt-3 flex shrink-0 flex-wrap items-center gap-2">
-              <Button
-                variant="primary"
-                disabled={status.kind === 'busy'}
-                onClick={() => void run('copy')}
-              >
-                <Copy size={16} /> Copy image
-              </Button>
-              <Button disabled={status.kind === 'busy'} onClick={() => void run('save')}>
-                <ImageDown size={16} /> Save PNG
-              </Button>
-              {status.kind === 'done' && status.path && (
-                <Button
-                  onClick={() =>
-                    status.path &&
-                    void revealImage(status.path).catch((e: unknown) =>
-                      setStatus({ kind: 'error', text: errorMessage(e) }),
-                    )
-                  }
-                >
-                  <FolderOpen size={16} /> Show in folder
-                </Button>
-              )}
-              <span
-                role="status"
-                className={cn(
-                  'min-w-0 truncate text-xs',
-                  status.kind === 'error' ? 'text-danger' : 'text-muted',
-                )}
-              >
-                {status.kind === 'done' || status.kind === 'error' ? status.text : ''}
-              </span>
-            </div>
-          </div>
-        </Card>
-
-        <Card fill title="Options" className="overflow-y-auto">
-          <div className="flex flex-col gap-4">
-            <ExportOptions settings={settings} update={update} ctx={ctx} />
-            <hr className="border-border" />
-            <ImageOptions settings={settings} update={update} />
-          </div>
-        </Card>
-      </div>
-    </div>
+    <RailLayout rail={rail}>
+      <PreviewCard
+        image={image}
+        title={picked.title}
+        hint={picked.hint}
+        width={width}
+        height={height}
+        status={status}
+        onCopy={() => void run('copy')}
+        onSave={() => void run('save')}
+        onReveal={reveal}
+      />
+      <Card className="shrink-0 py-3.5">
+        <ImageOptions settings={settings} update={update} />
+      </Card>
+    </RailLayout>
   );
 }

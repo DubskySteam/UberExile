@@ -1,4 +1,4 @@
-// The options of each export (right column, top part).
+// The options of each export, in the card under the images list.
 import { Select } from '@/shared/ui';
 import type { ExportContext } from '../exports/context';
 import { dayKey, MAP_WORDS, timeOfDay, weekdayDate } from '../exports/format';
@@ -28,6 +28,7 @@ function TradeOptions({ settings, update, ctx }: Props) {
     <>
       <Choice
         label="Time range"
+        menu
         value={o.range}
         onChange={(range) =>
           set(range === 'custom' ? { range, ...customDefaults(o, ctx.now) } : { range })
@@ -137,6 +138,7 @@ function MapsOptions({ settings, update, ctx }: Props) {
     <>
       <Choice
         label="Time range"
+        menu
         value={o.range}
         onChange={(range) =>
           set(range === 'custom' ? { range, ...customDefaults(o, ctx.now) } : { range })
