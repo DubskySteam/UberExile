@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { type ChromaticInput, compareMethods, POE1_BENCH_RECIPES } from './index';
+import { type ChromaticInput, compareMethods, costWithin, POE1_BENCH_RECIPES } from './index';
 
 const input = (
   req: [number, number, number],
@@ -78,5 +78,23 @@ describe('compareMethods', () => {
     expect(ids(rows)).toEqual(['chromatic']);
     expect(rows[0]?.expectedCost).toBe(Infinity);
     expect(rows[0]?.best).toBe(false);
+  });
+});
+
+describe('costWithin', () => {
+  it('gives the cost by which the first success comes with the asked probability', () => {
+    // 11.1% a try: 6 tries for half the time (1 - 0.889^6 = 0.506), 20 for 9 in 10, 40 for 99 in 100.
+    const chroma = { chance: 0.111, costPerTry: 1 };
+    expect(costWithin(chroma, 0.5)).toBe(6);
+    expect(costWithin(chroma, 0.9)).toBe(20);
+    expect(costWithin(chroma, 0.99)).toBe(40);
+    // A bench recipe costs per try.
+    expect(costWithin({ chance: 0.5, costPerTry: 4 }, 0.5)).toBe(4);
+    expect(costWithin({ chance: 0.5, costPerTry: 4 }, 0.9)).toBe(16);
+  });
+
+  it('is one try when it always works, and endless when it never does', () => {
+    expect(costWithin({ chance: 1, costPerTry: 15 }, 0.99)).toBe(15);
+    expect(costWithin({ chance: 0, costPerTry: 1 }, 0.5)).toBe(Infinity);
   });
 });
