@@ -13,9 +13,9 @@ const TONE: Record<HttpLevel, string> = {
 };
 
 function LevelIcon({ level }: { level: HttpLevel }) {
-  if (level === 'cooldown') return <Hourglass size={16} />;
-  if (level === 'busy') return <Loader2 size={16} className="animate-spin" />;
-  return <Gauge size={16} />;
+  if (level === 'cooldown') return <Hourglass size={17} />;
+  if (level === 'busy') return <Loader2 size={17} className="animate-spin" />;
+  return <Gauge size={17} />;
 }
 
 export function RequestIndicator() {
@@ -29,7 +29,7 @@ export function RequestIndicator() {
         aria-expanded={open}
         title="Requests to GGG and poe.ninja and their rate limits"
         className={cn(
-          'flex w-full items-center gap-3 rounded-md px-3 py-2 text-left text-sm transition hover:bg-panel-2',
+          'flex min-h-8 w-full items-center gap-3 rounded-[7px] px-3 py-1 text-left text-sm transition hover:bg-panel-2',
           TONE[status.level],
         )}
       >

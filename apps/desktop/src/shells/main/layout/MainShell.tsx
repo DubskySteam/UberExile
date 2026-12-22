@@ -83,7 +83,7 @@ export function MainShell() {
               <Sidebar />
               {/* Pages fit without scrolling (page-fit rule); the scroll is a small-window fallback.
               min-w-0 keeps a wide page from pushing <main> past the window, where it would be cut. */}
-              <main className="min-w-0 flex-1 overflow-y-auto p-6">
+              <main className="min-w-0 flex-1 overflow-y-auto px-6 pt-[18px] pb-5">
                 <GuardedPage />
               </main>
             </>
