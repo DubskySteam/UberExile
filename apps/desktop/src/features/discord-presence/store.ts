@@ -29,12 +29,16 @@ interface PresenceState {
   rpc: DiscordRpcStatus;
   /** Set when the command itself failed (e.g. invalid id); cleared by the next send. */
   sendError: string | null;
+  /** When the presence was last sent without an error; null once cleared or before the first. */
+  sentAt: number | null;
 }
 
-export const usePresenceStore = create<PresenceState>(() => ({ rpc: RPC_OFF, sendError: null }));
+const IDLE: PresenceState = { rpc: RPC_OFF, sendError: null, sentAt: null };
+
+export const usePresenceStore = create<PresenceState>(() => IDLE);
 
 export function activateDiscordPresence(ctx: FeatureContext, deps: PresenceDeps): () => void {
-  usePresenceStore.setState({ rpc: RPC_OFF, sendError: null });
+  usePresenceStore.setState(IDLE);
   /** JSON of the last target sent; null = cleared (or nothing sent yet). */
   let lastKey: string | null = null;
 
@@ -47,10 +51,13 @@ export function activateDiscordPresence(ctx: FeatureContext, deps: PresenceDeps)
     lastKey = key;
     if (target) {
       void deps.setActivity(target.clientId, target.activity).then((error) => {
-        if (key === lastKey) usePresenceStore.setState({ sendError: error });
+        if (key !== lastKey) return;
+        usePresenceStore.setState(
+          error === null ? { sendError: null, sentAt: Date.now() } : { sendError: error },
+        );
       });
     } else {
-      usePresenceStore.setState({ sendError: null });
+      usePresenceStore.setState({ sendError: null, sentAt: null });
       void deps.clear();
     }
   };

@@ -15,12 +15,14 @@ import { type ExportContext, leaguePart, timeWindow } from './context';
 import {
   daysBetween,
   money,
+  moneyWords,
   monthDay,
   parseDay,
   plural,
   topCurrencies,
   weekday,
   weekdayDate,
+  weekdayLong,
 } from './format';
 
 const axisDay = (day: string | undefined): string => {
@@ -47,6 +49,23 @@ function topRow(e: HistoryEntry, ctx: ExportContext): ListRow {
   };
 }
 
+/** "Monday was your best day: 5 sales, 1 divine and 20 chaos." Only for ranges of several days. */
+function bestDayLine(
+  days: ReturnType<typeof rangeDays>,
+  noun: string,
+  side: TradeOptions['side'],
+): string | undefined {
+  const best = busiestDay(days);
+  const at = best && days.length > 1 ? parseDay(best.day) : null;
+  if (!best || at === null) return undefined;
+  const day = weekdayLong(at);
+  const count = plural(best.trades, noun);
+  if (side === 'sold' && best.earned.length > 0) {
+    return `${day} was your best day: ${count}, ${moneyWords(best.earned)}.`;
+  }
+  return `${day} was your busiest day: ${count}.`;
+}
+
 export function buildTrade(ctx: ExportContext, o: TradeOptions): ImageSpec {
   const w = timeWindow(ctx, o.range, o);
   const range: TradeRange = {
@@ -67,6 +86,7 @@ export function buildTrade(ctx: ExportContext, o: TradeOptions): ImageSpec {
 
   const days = rangeDays(ctx.trades, range);
   const noun = o.side === 'bought' ? 'purchase' : o.side === 'sold' ? 'sale' : 'trade';
+  spec.insight = bestDayLine(days, noun, o.side);
   if (o.sections.includes('totals')) {
     const totals = rangeTotals(ctx.trades, range);
     const busiest = busiestDay(days);

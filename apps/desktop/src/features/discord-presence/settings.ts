@@ -1,5 +1,6 @@
 import {
   DEFAULT_PRESENCE_FIELDS,
+  orderParts,
   PRESENCE_PARTS,
   type PresenceFields,
   type PresencePart,
@@ -49,7 +50,7 @@ const fieldsSchema: z.ZodType<PresenceFields> = z.object({
     .catch(D.ownButton),
 });
 
-/** Version 1 stored on/off flags; version 2 the parts of each line. */
+/** Version 1 stored on/off flags; version 2 on the parts of each line. */
 function linesFromFlags(show: Record<string, unknown>) {
   const on = (key: string, fallback: boolean) =>
     typeof show[key] === 'boolean' ? (show[key] as boolean) : fallback;
@@ -68,10 +69,20 @@ function linesFromFlags(show: Record<string, unknown>) {
 const isRecord = (v: unknown): v is Record<string, unknown> =>
   typeof v === 'object' && v !== null && !Array.isArray(v);
 
+/**
+ * Up to version 2 a line showed its parts in one fixed order, whatever order they were added in;
+ * from version 3 it keeps the player's order. Sorting the saved lines once keeps how they read.
+ */
+function sortedLines(show: Record<string, unknown>) {
+  const sorted = (v: unknown) => (Array.isArray(v) ? orderParts(v as PresencePart[]) : v);
+  return { ...show, details: sorted(show.details), state: sorted(show.state) };
+}
+
 export function migratePresenceSettings(old: unknown, fromVersion: number): unknown {
-  if (fromVersion >= 2 || !isRecord(old)) return old;
+  if (fromVersion >= 3 || !isRecord(old)) return old;
   const show = isRecord(old.show) ? old.show : {};
-  return { ...old, show: { ...show, ...linesFromFlags(show) } };
+  const lines = fromVersion < 2 ? { ...show, ...linesFromFlags(show) } : show;
+  return { ...old, show: sortedLines(lines) };
 }
 
 // Persisted under `features.discord-presence`.
@@ -97,7 +108,7 @@ export const discordPresenceSettings: FeatureSettingsDefinition<DiscordPresenceS
     clientId: '',
     show: DEFAULT_PRESENCE_FIELDS,
   },
-  version: 2,
+  version: 3,
   migrate: migratePresenceSettings,
 };
 

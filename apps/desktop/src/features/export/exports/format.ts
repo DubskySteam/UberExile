@@ -30,6 +30,7 @@ const fmt = (opts: Intl.DateTimeFormatOptions) => new Intl.DateTimeFormat('en-US
 const MONTH_DAY = fmt({ month: 'short', day: 'numeric' });
 const WEEKDAY_DATE = fmt({ weekday: 'short', month: 'short', day: 'numeric' });
 const WEEKDAY = fmt({ weekday: 'short' });
+const WEEKDAY_LONG = fmt({ weekday: 'long' });
 const TIME = fmt({ hour: '2-digit', minute: '2-digit', hourCycle: 'h23' });
 
 /** `Dec 12`. */
@@ -38,6 +39,8 @@ export const monthDay = (ms: number): string => MONTH_DAY.format(ms);
 export const weekdayDate = (ms: number): string => WEEKDAY_DATE.format(ms);
 /** `Sun`. */
 export const weekday = (ms: number): string => WEEKDAY.format(ms);
+/** 'Sunday'. */
+export const weekdayLong = (ms: number): string => WEEKDAY_LONG.format(ms);
 /** `14:12`. */
 export const timeOfDay = (ms: number): string => TIME.format(ms);
 
@@ -99,6 +102,12 @@ export function topCurrencies(list: readonly CurrencyAmount[], limit = 2): Curre
     .sort((a, b) => rank(a.currency) - rank(b.currency) || b.amount - a.amount)
     .slice(0, limit);
 }
+
+/** `1 divine and 20 chaos`: the most valuable two, in words. */
+export const moneyWords = (list: readonly CurrencyAmount[]): string =>
+  topCurrencies(list)
+    .map((c) => money(c).text)
+    .join(' and ');
 
 /** What a map run is called: PoE 2 players run waystones. */
 export const MAP_WORDS: Record<GameId, { one: string; many: string; title: string }> = {

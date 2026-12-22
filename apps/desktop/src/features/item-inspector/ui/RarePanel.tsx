@@ -1,23 +1,20 @@
-// Rare / magic on the page: the item and its trade filters in one list (each mod row is its
-// filter: tick, tier, minimum), the search scope and Search, next to the listings it found.
-// The overlay is click-through, so editing minimums and scope lives here.
+// Rare / magic on the page, under the answer card: the search filters (each mod row is its filter:
+// tick, tier, minimum; the search scope; Search again) next to the first listings it found, old
+// ones greyed. The overlay is click-through, so editing minimums and scope lives here.
 import { listingChaos, type TradeFilterRow } from '@uberexile/domain/market';
 import { Loader2, Search } from 'lucide-react';
 import { useState } from 'react';
 import { TRADE_LANES } from '@/core/net';
 import { formatAge } from '@/shared/lib/time';
-import { Button, Checkbox, cn, Input } from '@/shared/ui';
+import { Button, Card, Checkbox, cn, Input } from '@/shared/ui';
+import { isStale, STALE_DAYS } from '../detail-insight';
 import { formatChaos } from '../format';
 import { modTag, tierFor } from '../popup-mods';
 import type { InspectedItem } from '../recent-items';
 import type { PopupTrade } from '../state';
 import { searchRare } from '../store';
-import { LinkButton } from './LinkButton';
 import { TradeScope } from './TradeScope';
 import { WaitingNote } from './WaitingNote';
-import { ListingStrip } from './widgets/ListingStrip';
-
-const CAPTION = 'font-semibold text-[11px] tracking-widest text-muted uppercase';
 
 const PRICE_TONE: Record<string, string> = { chaos: 'text-chaos', divine: 'text-divine' };
 
@@ -100,50 +97,52 @@ function Listings({ trade }: { trade: PopupTrade }) {
     return <p className="py-8 text-center text-sm text-muted">No listings to show.</p>;
   const now = Date.now();
   return (
-    <div className="flex min-h-0 flex-col gap-3">
-      <div>
-        <p className={cn(CAPTION, 'mb-2')}>First {trade.listings.length} listings</p>
-        <ListingStrip
-          listings={trade.listings}
-          medianChaos={trade.summary.medianChaos}
-          rates={trade.rates}
-        />
-      </div>
-      {/* table-fixed so long seller names truncate instead of widening the column. */}
-      <table className="w-full table-fixed text-sm">
-        <thead className="text-left text-[11px] text-muted uppercase tracking-wide">
-          <tr>
-            <th className="w-[45%] pb-1.5 font-semibold">Price</th>
-            <th className="pb-1.5 font-semibold">Seller</th>
-            <th className="w-16 pb-1.5 text-right font-semibold">Listed</th>
-          </tr>
-        </thead>
-        <tbody>
-          {trade.listings.map((l) => {
-            const chaos = listingChaos(l.price, trade.rates ?? { divine: trade.divineChaos ?? 0 });
-            const price = l.price ? `${l.price.amount} ${l.price.currency}` : '–';
-            const approx =
-              chaos !== null && l.price?.currency !== 'chaos' ? ` ≈ ${formatChaos(chaos)} c` : '';
-            const seller = l.character ?? l.account;
-            return (
-              <tr key={l.id} className="border-border/60 border-t">
-                <td
-                  className={cn('truncate py-1.5 font-mono', PRICE_TONE[l.price?.currency ?? ''])}
-                  title={`${price}${approx}`}
-                >
-                  {price}
-                  {approx && <span className="font-sans text-xs text-muted">{approx}</span>}
-                </td>
-                <td className="truncate" title={seller ?? undefined}>
-                  {seller}
-                </td>
-                <td className="text-right text-muted">{formatAge(l.indexed, now)}</td>
-              </tr>
-            );
-          })}
-        </tbody>
-      </table>
-    </div>
+    // table-fixed so long seller names truncate instead of widening the column.
+    <table className="w-full table-fixed border-separate border-spacing-0 text-[13px]">
+      <thead className="text-left text-[11px] tracking-[0.08em] text-muted uppercase">
+        <tr>
+          <th className="sticky top-0 w-[38%] bg-panel pb-1.5 font-normal">Price</th>
+          <th className="sticky top-0 w-[26%] bg-panel pb-1.5 font-normal">Listed</th>
+          <th className="sticky top-0 bg-panel pb-1.5 text-right font-normal">Seller</th>
+        </tr>
+      </thead>
+      <tbody>
+        {trade.listings.map((l) => {
+          const chaos = listingChaos(l.price, trade.rates ?? { divine: trade.divineChaos ?? 0 });
+          const price = l.price ? `${l.price.amount} ${l.price.currency}` : '–';
+          const approx =
+            chaos !== null && l.price?.currency !== 'chaos' ? ` ≈ ${formatChaos(chaos)} c` : '';
+          const seller = l.character ?? l.account;
+          const old = isStale(l.indexed, now);
+          return (
+            <tr
+              key={l.id}
+              className={cn(
+                'h-[30px] [&>td]:border-t [&>td]:border-border/60',
+                old && 'text-muted/80',
+              )}
+            >
+              <td
+                className={cn(
+                  'truncate font-mono font-semibold',
+                  !old && PRICE_TONE[l.price?.currency ?? ''],
+                )}
+                title={`${price}${approx}`}
+              >
+                {price}
+                {approx && (
+                  <span className="font-sans text-xs font-normal text-muted">{approx}</span>
+                )}
+              </td>
+              <td className={cn(!old && 'text-soft')}>{formatAge(l.indexed, now)}</td>
+              <td className="truncate text-right" title={seller ?? undefined}>
+                {seller}
+              </td>
+            </tr>
+          );
+        })}
+      </tbody>
+    </table>
   );
 }
 
@@ -155,37 +154,39 @@ export function RarePanel({ entry }: { entry: InspectedItem & { trade: PopupTrad
   const loading = entry.status === 'loading';
   const count = rows.filter((r) => r.enabled).length;
   return (
-    <div className="grid min-h-0 flex-1 gap-6 @2xl:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] @2xl:grid-rows-[minmax(0,1fr)]">
-      <section aria-label="Item and search filters" className="flex min-h-0 flex-col gap-2">
-        <div className="flex items-baseline justify-between gap-2">
-          <p className={CAPTION}>Item &amp; search filters</p>
-          <p className="text-xs text-muted">min = 80% of the roll</p>
-        </div>
+    <div className="grid min-h-0 flex-1 grid-cols-[minmax(0,1fr)_minmax(0,1fr)] grid-rows-[minmax(0,1fr)] gap-4">
+      <Card
+        title="Search filters"
+        actions={
+          <span className="text-xs text-muted" title="Each minimum starts at 80% of the roll">
+            at least
+          </span>
+        }
+        aria-label="Search filters"
+        className="flex min-h-0 flex-col"
+      >
         {entry.message && (
-          <p className={cn('text-sm', entry.status === 'unpriced' ? 'text-muted' : 'text-danger')}>
+          <p
+            className={cn(
+              'mb-2 text-sm',
+              entry.status === 'unpriced' ? 'text-muted' : 'text-danger',
+            )}
+          >
             {entry.message}
           </p>
         )}
         <TradeScope item={entry.item} options={options} onChange={setOptions} />
-        <div className="min-h-0 flex-1 overflow-y-auto">
+        <div className="mt-2 min-h-0 flex-1 overflow-y-auto">
           <ModRows entry={entry} rows={rows} onChange={setRows} />
         </div>
         {loading && <WaitingNote labels={TRADE_LANES} />}
-        <div className="flex shrink-0 items-center gap-2 border-t border-border pt-3">
+        <div className="flex shrink-0 items-center gap-3 border-t border-border pt-3">
           <p className="min-w-0 flex-1 text-xs text-muted">
             {count} of {rows.length} mods · one search per click
           </p>
-          {trade.tradeUrl && (
-            <LinkButton
-              compact
-              url={trade.tradeUrl}
-              label="Open on trade"
-              title="The last search on trade"
-            />
-          )}
           <Button
-            variant="primary"
             disabled={loading}
+            className="h-[34px] rounded-[7px] px-3.5 text-[13px] font-semibold"
             // One trade search + one fetch per click; ignored while a search is running.
             onClick={() => void searchRare(entry.id, { rows, options })}
           >
@@ -193,10 +194,15 @@ export function RarePanel({ entry }: { entry: InspectedItem & { trade: PopupTrad
             Search again
           </Button>
         </div>
-      </section>
-      <section aria-label="Listings" className="min-h-0 overflow-y-auto">
+      </Card>
+      <Card
+        fill
+        title={`First ${trade.listings.length} listings`}
+        actions={<span className="text-xs text-muted">grey: {STALE_DAYS} days+</span>}
+        aria-label="First listings"
+      >
         <Listings trade={trade} />
-      </section>
+      </Card>
     </div>
   );
 }

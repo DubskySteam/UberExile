@@ -1,24 +1,48 @@
-// Page header, right side: how long this session runs, and starting a new one.
-import { RotateCcw } from 'lucide-react';
+// Page header after the title: the session clock and league as the live chip, then the period
+// the page compares against and starting a new session.
+import { useLeague } from '@/core/game/main';
 import { sessionStore } from '@/core/session/main';
-import { formatDuration } from '@/shared/lib/time';
+import { useFeatureSettings, useSettings } from '@/core/settings';
+import { formatClock } from '@/shared/lib/time';
 import { useNow } from '@/shared/lib/use-now';
-import { Button } from '@/shared/ui';
+import { Button, PageActions, PageChip, Segmented } from '@/shared/ui';
+import { dashboardSettingsOwner } from '../settings';
+import type { TrackerPeriod } from '../tracker';
+
+const PERIODS: { value: TrackerPeriod; label: string }[] = [
+  { value: 'session', label: 'Session' },
+  { value: 'week', label: '7 days' },
+  { value: 'league', label: 'League' },
+];
 
 export function SessionActions() {
   const startedAt = sessionStore.useStore((s) => s.startedAt);
+  const game = useSettings((s) => s.settings.game);
+  const league = useLeague(game);
+  const [settings, update] = useFeatureSettings(dashboardSettingsOwner);
   const now = useNow();
   return (
     <>
-      <span className="ml-auto text-muted text-xs uppercase tracking-wide">Session</span>
-      <span className="font-mono text-lg">{formatDuration(now - startedAt)}</span>
-      <Button
-        className="px-2 py-1 text-xs"
-        title="Start a new session: clears this session's numbers and runs"
-        onClick={() => sessionStore.dispatch('reset', Date.now())}
+      <PageChip>
+        Session <b className="font-mono">{formatClock(now - startedAt)}</b> · {league}
+      </PageChip>
+      <PageActions
+        primary={
+          <Button
+            title="Start a new session: clears this session's numbers and runs"
+            onClick={() => sessionStore.dispatch('reset', Date.now())}
+          >
+            New session
+          </Button>
+        }
       >
-        <RotateCcw className="size-3.5" /> New session
-      </Button>
+        <Segmented<TrackerPeriod>
+          aria-label="Compare with"
+          value={settings.trackerPeriod}
+          onChange={(trackerPeriod) => update({ trackerPeriod })}
+          options={PERIODS}
+        />
+      </PageActions>
     </>
   );
 }

@@ -1,0 +1,1 @@
+- Settings has a new look: the categories are tabs at the top, and General opens on your setup at a glance (Client.txt, the game, the version, the overlay key, crash reports and the data on this PC) with what to fix first, or when the last log line arrived.

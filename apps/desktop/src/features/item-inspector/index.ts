@@ -12,6 +12,7 @@ import { startSearchRequests } from './popup-search';
 import { startPopupView } from './popup-view';
 import { type InspectorSettings, inspectorSettings } from './settings';
 import { startDashboardRequests, startPopupLifecycle, startPriceRequests } from './store';
+import { CheckedToday } from './ui/CheckedToday';
 import { ItemInspectorPage } from './ui/Page';
 import { InspectorSettingsPanel } from './ui/SettingsPanel';
 
@@ -23,6 +24,7 @@ export const itemInspector: FeatureDefinition<InspectorSettings> = {
   status: 'beta',
   group: 'in-game',
   Page: ItemInspectorPage,
+  HeaderActions: CheckedToday,
   settings: inspectorSettings,
   SettingsPanel: InspectorSettingsPanel,
   overlayWidgets: overlay.overlayWidgets,

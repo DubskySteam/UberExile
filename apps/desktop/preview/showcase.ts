@@ -8,17 +8,45 @@ import { discordPresenceOwner } from '@/features/discord-presence/settings';
 import { hotkeysSettingsOwner } from '@/features/hotkeys/settings';
 import { PINS_FILE, PINS_KEY } from '@/features/item-inspector/pins';
 import { inspectorSettingsOwner } from '@/features/item-inspector/settings';
-import { regexSettingsOwner } from '@/features/regex-generator/settings';
+import { type MapsState, regexSettingsOwner } from '@/features/regex-generator/settings';
 import { socketSettingsOwner } from '@/features/socket-helper/settings';
 import { stashNamesOwner } from '@/features/stash-names/settings';
 import { LEDGER_FILE, LEDGER_KEY } from '@/features/trade-manager/ledger-store';
+import divine from '../../../packages/domain/fixtures/poe1/items/syn-currency-divine.txt?raw';
+import arc from '../../../packages/domain/fixtures/poe1/items/syn-gem-arc.txt?raw';
 import bodyArmour from '../../../packages/domain/fixtures/poe1/items/syn-rare-body-armour.txt?raw';
+import map from '../../../packages/domain/fixtures/poe1/items/syn-rare-map.txt?raw';
 import ring from '../../../packages/domain/fixtures/poe1/items/syn-rare-ring-advanced.txt?raw';
 import goldrim from '../../../packages/domain/fixtures/poe1/items/syn-unique-goldrim.txt?raw';
 import tabula from '../../../packages/domain/fixtures/poe1/items/syn-unique-tabula-rasa.txt?raw';
 import whispers from '../../../packages/domain/fixtures/poe1/whispers/syn-trade-site.txt?raw';
 import { fakeClipboard, seedStore } from './plugins';
 import { SHOWCASE_MS } from './scenarios';
+
+/** The Socket Helper's input: a Dex and Int base with five sockets. */
+const SOCKET_INPUT = {
+  requirements: { str: 0, dex: 155, int: 62 },
+  socketCount: 5,
+  desired: { red: 1, green: 3, blue: 1 },
+};
+
+/** The Regex Generator's map search: reflect, no regen and a curse avoided, plus ground and
+ * hexproof near the top of the mod list so coloured rows show; more life or speed, 70% quantity. */
+const JUICY_MAPS: MapsState = {
+  set: 'map',
+  avoid: [
+    'MapBurningGroundMapWorlds',
+    'MapHexproofMapWorlds',
+    'MapMonsterPhysicalReflectionMapWorlds',
+    'MapMonsterElementalReflectionMapWorlds',
+    'MapPlayerNoLifeESRegenMapWorlds',
+    'MapPlayerReducedRegenMapWorlds',
+    'MapPlayerCurseElementalWeaknessMapWorlds',
+  ],
+  want: ['MapMonsterLifeMapWorlds', 'MapMonsterFastMapWorlds'],
+  wantMode: 'any',
+  minQuantity: 70,
+};
 
 const MIN = 60_000;
 const HOUR = 60 * MIN;
@@ -40,28 +68,70 @@ export const showcaseFeatures = {
     watchAction: 'price',
     display: 'page',
   }),
+  // The current map search is the first saved one, so the answer card carries its name.
   ...stored(regexSettingsOwner, {
     tab: 'maps',
-    maps: {
-      set: 'map',
-      avoid: [
-        'MapMonsterPhysicalReflectionMapWorlds',
-        'MapMonsterElementalReflectionMapWorlds',
-        'MapPlayerNoLifeESRegenMapWorlds',
-        'MapPlayerReducedRegenMapWorlds',
-        'MapPlayerCurseElementalWeaknessMapWorlds',
-      ],
-      want: ['MapMonsterLifeMapWorlds', 'MapMonsterFastMapWorlds'],
-      wantMode: 'any',
-      minQuantity: 70,
-    },
+    maps: JUICY_MAPS,
+    presets: [
+      { id: 'showcase-juicy', name: 'T16 juicy', tab: 'maps', state: JUICY_MAPS },
+      {
+        id: 'showcase-speed',
+        name: 'Speed farm',
+        tab: 'maps',
+        state: {
+          ...JUICY_MAPS,
+          avoid: JUICY_MAPS.avoid.slice(0, 4),
+          want: [],
+          minQuantity: 0,
+        },
+      },
+      {
+        id: 'showcase-boss',
+        name: 'Boss rush',
+        tab: 'maps',
+        state: {
+          ...JUICY_MAPS,
+          avoid: [
+            'MapDangerousBossMapWorlds',
+            'MapPlayerNoLifeESRegenMapWorlds',
+            'MapHexproofMapWorlds',
+          ],
+          want: ['MapMassiveBossMapWorlds'],
+          minQuantity: 0,
+        },
+      },
+      {
+        id: 'showcase-rgb',
+        name: 'Linked R-G-B',
+        tab: 'vendor',
+        state: { links: 0, colours: 'rgb', movementSpeed: 0, gemLevel: 0 },
+      },
+    ],
   }),
+  // The page shows the first recent item; the names are bases, the numbers made up.
   ...stored(socketSettingsOwner, {
-    lastInput: {
-      requirements: { str: 0, dex: 155, int: 62 },
-      socketCount: 5,
-      desired: { red: 1, green: 3, blue: 1 },
-    },
+    lastInput: SOCKET_INPUT,
+    recent: [
+      { id: 'showcase-coat', name: 'Varnished Coat', input: SOCKET_INPUT },
+      {
+        id: 'showcase-pelt',
+        name: 'Lion Pelt',
+        input: {
+          requirements: { str: 0, dex: 150, int: 0 },
+          socketCount: 6,
+          desired: { red: 0, green: 2, blue: 2 },
+        },
+      },
+      {
+        id: 'showcase-bow',
+        name: 'Thicket Bow',
+        input: {
+          requirements: { str: 0, dex: 124, int: 0 },
+          socketCount: 6,
+          desired: { red: 2, green: 4, blue: 0 },
+        },
+      },
+    ],
   }),
   ...stored(stashNamesOwner, {
     tabs: ['Currency', 'Maps', 'Scarabs', 'Essences', 'Uniques', 'Gems', 'Divination', 'Dump'],
@@ -203,7 +273,13 @@ const WHISPER_TABULA =
   'Hi, I would like to buy your Tabula Rasa Simple Robe listed for 12 chaos in Standard (stash tab "Sale"; position: left 1, top 2)';
 
 function pins(now: number) {
-  const pin = (id: string, title: string, subtitle: string, itemText: string, ago: number) => ({
+  const pin = (
+    id: string,
+    title: string,
+    subtitle: string | null,
+    itemText: string,
+    ago: number,
+  ) => ({
     id,
     game: 'poe1',
     league: 'Standard',
@@ -213,6 +289,18 @@ function pins(now: number) {
     at: now - ago,
     pricedAt: now - ago,
     pinnedAt: now - ago,
+  });
+  /** A poe.ninja-style quote over the last week, ending at `chaos`. */
+  const ninja = (chaos: number, listings: number, drift: number[]) => ({
+    chaos,
+    divine: chaos / 180,
+    listings,
+    confidence: 'high',
+    quantity: 1,
+    points: drift.map((d, i) => ({
+      date: new Date(now - (drift.length - 1 - i) * DAY).toISOString().slice(0, 10),
+      chaos: Math.round(chaos * d * 10) / 10,
+    })),
   });
   return [
     {
@@ -235,6 +323,26 @@ function pins(now: number) {
       ...pin('syn-pin-plate', 'Doom Shell', 'Astral Plate', bodyArmour, 25 * MIN),
       quote: null,
       minChaos: 65,
+    },
+    {
+      ...pin('syn-pin-divine', 'Divine Orb', null, divine, 3 * HOUR),
+      quote: ninja(180, 2400, [0.97, 0.98, 1, 0.99, 1.01, 1, 1]),
+      minChaos: null,
+    },
+    {
+      ...pin('syn-pin-goldrim', 'Goldrim', 'Leather Cap', goldrim, 5 * HOUR),
+      quote: ninja(1, 640, [1, 1, 1.1, 1, 0.9, 1, 1]),
+      minChaos: null,
+    },
+    {
+      ...pin('syn-pin-arc', 'Arc', null, arc, 8 * HOUR),
+      quote: ninja(2, 310, [1.2, 1.1, 1, 1, 0.9, 1, 1]),
+      minChaos: null,
+    },
+    {
+      ...pin('syn-pin-map', 'Grim Haven', 'Strand Map', map, 26 * HOUR),
+      quote: null,
+      minChaos: 3,
     },
   ];
 }

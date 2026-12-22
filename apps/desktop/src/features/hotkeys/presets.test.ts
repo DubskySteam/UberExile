@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { withPresets } from './presets';
+import { defaultBindings, withPresets } from './presets';
 
 const hideout = { id: 'hideout', label: 'Hideout', command: '/hideout' };
 const exit = { id: 'exit', label: 'Exit to character select', command: '/exit' };
@@ -26,5 +26,14 @@ describe('withPresets', () => {
   it('leaves a preset unbound when its key is taken', () => {
     const out = withPresets([], { 'overlays.edit-mode': 'f7' });
     expect(out?.bindings).toEqual({ 'overlays.edit-mode': 'f7', 'hotkeys.cmd.hideout': 'F6' });
+  });
+});
+
+describe('defaultBindings', () => {
+  it('keeps the preset commands the player still has on their keys, nothing else', () => {
+    expect(defaultBindings([hideout, { id: 'x1', label: 'Trade', command: '/trade' }])).toEqual({
+      'hotkeys.cmd.hideout': 'F6',
+    });
+    expect(defaultBindings([])).toEqual({});
   });
 });

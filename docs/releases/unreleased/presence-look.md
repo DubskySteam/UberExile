@@ -1,0 +1,1 @@
+- Discord Presence has a new look: the card your friends see sits on top with how it is shown, and under it the two lines as parts you drag into order or move with the arrows, with how each line reads, the parts not shown, and the pictures and buttons beside them.

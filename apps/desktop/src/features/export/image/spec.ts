@@ -64,6 +64,8 @@ export interface ImageSpec {
   panels: Panel[];
   /** Shown instead of the panels when there is nothing to draw. */
   empty?: string;
+  /** One line about the data for the page, next to Copy image. Never drawn on the image. */
+  insight?: string;
 }
 
 export const IMAGE_DIMENSIONS: Record<ImageSize, { width: number; height: number }> = {

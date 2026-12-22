@@ -38,9 +38,9 @@
 <div align="center">
   <img src=".github/assets/readme/inspector.svg" alt="" width="48">
   <h3>Item Inspector</h3>
-  <p>Hover an item and press <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>D</kbd>. See what it is worth in chaos and divine, with a 7-day trend and the full price history. For rares, untick the mods you don't care about and search again right in the popup.</p>
+  <p>Hover an item and press <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>F</kbd>. See what it is worth in chaos and divine, with a 7-day trend and the full price history. For rares, untick the mods you don't care about and search again right in the popup.</p>
   <img src="apps/site/assets/shots/inspector.webp" alt="Item Inspector pricing a rare ring: its price on top, the mods as trade filters next to the first listings, and pinned items" width="100%">
-  <p><sub>Uniques, gems, currency, cards, scarabs and maps<br>Live trade listings for rares, with mod filters you can tweak<br>Pinned items survive restarts</sub></p>
+  <p><sub>Uniques, gems, currency, cards, scarabs and maps<br>Live trade listings for rares, with mod filters you can tweak<br>Pinned items survive restarts and can be shared as text</sub></p>
 </div>
 
 <br>
@@ -49,8 +49,8 @@
   <img src=".github/assets/readme/trade.svg" alt="" width="48">
   <h3>Trade Manager</h3>
   <p>Trade whispers turn into cards: buyer, item, price and stash position at a glance.</p>
-  <img src="apps/site/assets/shots/trade.webp" alt="Trade Manager with incoming whisper cards and trade history" width="100%">
-  <p><sub>Invite, trade, kick and reply with one click each<br>Highlights the stash cell the buyer asked for<br>History and daily totals</sub></p>
+  <img src="apps/site/assets/shots/trade.webp" alt="Trade Manager with the queue of open trades and the picked trade, its whisper, buttons and stash cell" width="100%">
+  <p><sub>Invite, trade, kick and reply with one click each<br>Highlights the stash cell the buyer asked for<br>How often a player traded with you before<br>History and daily totals</sub></p>
 </div>
 
 <br>
@@ -59,8 +59,8 @@
   <img src=".github/assets/readme/regex.svg" alt="" width="48">
   <h3>Regex Generator</h3>
   <p>Search strings for your stash, vendors and the map device, short enough for the search box.</p>
-  <img src="apps/site/assets/shots/regex.webp" alt="Regex Generator building a map search string from wanted and unwanted mods" width="100%">
-  <p><sub>Maps: tick the mods you want and the ones to avoid<br>Vendors: links, colours, movement speed, gem levels<br>Live length meter and one-click presets</sub></p>
+  <img src="apps/site/assets/shots/regex.webp" alt="Regex Generator with saved searches, the map search string coloured by what it avoids and wants, and a switch on every map mod" width="100%">
+  <p><sub>Maps: switch each mod to avoid, either or want<br>Vendors: links, colours, movement speed, gem levels<br>Live length meter and saved searches, copied in one click</sub></p>
 </div>
 
 <br>
@@ -69,8 +69,8 @@
   <img src=".github/assets/readme/sockets.svg" alt="" width="48">
   <h3>Socket Helper</h3>
   <p>Know what your colours will cost before you spend a single chromatic.</p>
-  <img src="apps/site/assets/shots/sockets.webp" alt="Socket Helper comparing chromatic and bench recipe costs" width="100%">
-  <p><sub>Odds per Chromatic Orb from the item's requirements<br>Expected cost against every bench recipe<br>The cheapest method, highlighted</sub></p>
+  <img src="apps/site/assets/shots/sockets.webp" alt="Socket Helper with the item and its wanted colours, the cheapest way to them and every bench recipe below" width="100%">
+  <p><sub>Odds per Chromatic Orb from the item's requirements<br>Expected cost against every bench recipe<br>What is enough half the time, 9 in 10 and 99 in 100 times</sub></p>
 </div>
 
 <br>
@@ -89,8 +89,8 @@
   <img src=".github/assets/readme/dashboard.svg" alt="" width="48">
   <h3>Dashboard</h3>
   <p>Your session at a glance, straight from the game log. No account needed.</p>
-  <img src="apps/site/assets/shots/dashboard.webp" alt="Dashboard with zone, deaths, maps per hour, the week's maps per day and this session's map runs" width="100%">
-  <p><sub>Character, zone, area level, session time and deaths<br>Map runs for the session, the week and the league<br>A compact widget for over the game</sub></p>
+  <img src="apps/site/assets/shots/dashboard.webp" alt="Dashboard with the current map timed against your best and average, the session numbers, the week's maps per day and the map runs" width="100%">
+  <p><sub>Character, zone, area level, session time and deaths<br>The map you are in against your best and average<br>Map runs for the session, the week and the league<br>A compact widget for over the game</sub></p>
 </div>
 
 <br>
@@ -99,8 +99,8 @@
   <img src=".github/assets/readme/presence.svg" alt="" width="48">
   <h3>Discord Presence</h3>
   <p>Show friends where you are, and only what you choose to share.</p>
-  <img src="apps/site/assets/shots/presence.webp" alt="Discord Presence settings with a live preview of the profile card" width="100%">
-  <p><sub>Zone, class, level and league (SSF too), on the line you pick<br>A button to your build on pobb.in or poe.ninja<br>Live preview before anything goes out</sub></p>
+  <img src="apps/site/assets/shots/presence.webp" alt="Discord Presence: the profile card as friends see it, above the two lines built from parts you put in order" width="100%">
+  <p><sub>Zone, class, level and league (SSF too), on the line and in the order you pick<br>A button to your build on pobb.in or poe.ninja<br>Live preview before anything goes out</sub></p>
 </div>
 
 <br>
@@ -109,8 +109,8 @@
   <img src=".github/assets/readme/hotkeys.svg" alt="" width="48">
   <h3>Hotkeys</h3>
   <p>Stop typing <code>/hideout</code> a hundred times a day.</p>
-  <img src="apps/site/assets/shots/hotkeys.webp" alt="Hotkeys page with chat commands bound to F5, F6 and F9" width="100%">
-  <p><sub>Any app action, or one chat command, on a key<br>Chat to global, party, trade or guild<br>Only while the game has focus; import and export</sub></p>
+  <img src="apps/site/assets/shots/hotkeys.webp" alt="Hotkeys page with chat commands bound to F5, F6 and F9, lit on a keyboard" width="100%">
+  <p><sub>Any app action, or one chat command, on a key<br>Chat to global, party, trade or guild<br>Your keys on a keyboard; only while the game has focus</sub></p>
 </div>
 
 <br>
@@ -129,7 +129,7 @@
   <img src=".github/assets/readme/export.svg" alt="" width="48">
   <h3>Export</h3>
   <p>Turn your trades, maps and league into one image for Discord.</p>
-  <img src="apps/site/assets/shots/export.webp" alt="Export page with the last seven days of trades as a tall image, next to its options" width="100%">
+  <img src="apps/site/assets/shots/export.webp" alt="Export page: the last seven days of trades at Discord size, the list and its options on the left, size, theme and names below" width="100%">
   <p><sub>Trade history, a session, map runs, a league recap or your hotkeys<br>Copy it straight into Discord, or save a PNG<br>Other players' names hidden unless you show them</sub></p>
 </div>
 

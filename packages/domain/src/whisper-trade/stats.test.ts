@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
+  byCurrencyRank,
   type HistoryEntry,
   parseTradeWhisper,
   recentDays,
@@ -31,6 +32,17 @@ const entry = (
 
 // Local times, so the day boundaries match the machine's time zone.
 const at = (day: number, hour: number) => new Date(2026, 10, day, hour).getTime();
+
+describe('byCurrencyRank', () => {
+  it('puts the most valuable currency first and the rest by name', () => {
+    const list = [
+      { currency: 'chaos', amount: 41 },
+      { currency: 'alch', amount: 3 },
+      { currency: 'divine', amount: 2 },
+    ];
+    expect(byCurrencyRank(list).map((a) => a.currency)).toEqual(['divine', 'chaos', 'alch']);
+  });
+});
 
 describe('totalsSince', () => {
   const history = [

@@ -16,6 +16,8 @@
   --color-danger: #d0573f;
   --color-chaos: #d9b24c;
   --color-divine: #bcd3ea;
+  /* The buying side of a trade (selling is the accent). */
+  --color-buy: #7fa8e0;
   /* Item socket colours (R/G/B/W), e.g. bg-socket-r. */
   --color-socket-r: #c9493c;
   --color-socket-g: #6aad48;

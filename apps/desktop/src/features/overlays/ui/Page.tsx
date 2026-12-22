@@ -1,28 +1,37 @@
-// Widget manager: the widgets grouped by tool on the left; on the right a map of where each one
-// sits over the game, and under it everything about the picked widget (on/off, its own
-// options, opacity, position, preview). Boxes on the map can be dragged to move their widget,
-// also while the game isn't running. Prefs live in app settings (`overlayWidgets`) and reach
-// the overlay live through the synced layout store.
+// Widget manager: every widget on the left; on the right a map of where each one sits
+// over the game (drag a box to move its widget, also while the game isn't running) with what to
+// do about it, and under it everything about the picked widget. Prefs live in app settings
+// (`overlayWidgets`) and reach the overlay live through the synced layout store.
 import { useCallback, useMemo, useState } from 'react';
 import { useGameWindow } from '@/core/game';
-import { formatAccelerator } from '@/core/hotkeys';
 import { useSettings } from '@/core/settings';
 import { patchWidgetPrefs, useOverlayWidgetCatalog, type WidgetPrefs } from '@/core/widgets';
-import { overlayLayout, setOverlayEditing } from '@/core/widgets/main';
-import { Button, Card, EmptyState } from '@/shared/ui';
-import { ID } from '../id';
-import { mapBoxes, mapResolution, placeFromMap } from '../screen-map';
-import { MapKey, ScreenMap } from './ScreenMap';
+import { overlayLayout } from '@/core/widgets/main';
+import { AnswerCard, Button, CardTitle, EmptyState, Insight, RailLayout } from '@/shared/ui';
+import {
+  asideSpot,
+  firstOverlap,
+  type MapResolution,
+  mapBoxes,
+  mapResolution,
+  placeFromMap,
+  resetPositions,
+} from '../screen-map';
+import { ScreenMap } from './ScreenMap';
 import { WidgetDetail } from './WidgetDetail';
 import { type Patch, WidgetList } from './WidgetList';
 
-const EDIT_HOTKEY = `${ID}.edit-mode`;
 const NO_GATED: string[] = [];
-const EDIT_HINT =
-  'Edit layout lets you drag and resize the widgets on top of the game. Press Esc or Done to save.';
-// The overlay only shows while the game is in front, so edit mode waits there.
-const EDIT_AWAY_HINT = 'Edit mode is on: switch to the game to drag and resize the widgets.';
-const EDIT_NO_GAME_HINT = 'Edit mode is on and shows over the game once it runs.';
+// The overlay only shows while the game is in front, so moving widgets waits there.
+const EDIT_AWAY_HINT = 'Switch to the game to drag and resize the widgets.';
+const EDIT_NO_GAME_HINT = 'The widgets show for moving once the game runs.';
+
+/** "1920 × 1080 · your game window", or what the map shows while the game isn't running. */
+function whereLine(resolution: MapResolution): string {
+  const where = resolution.key?.replace('x', ' × ');
+  if (resolution.live) return `${where} · your game window`;
+  return where ? `${where} · your last layout, the game isn't running` : 'Default positions';
+}
 
 export function OverlaysPage() {
   const widgets = useOverlayWidgetCatalog((s) => s.widgets);
@@ -33,6 +42,7 @@ export function OverlaysPage() {
   const gated = overlayLayout.useStore((s) => s.gated) ?? NO_GATED;
   const prefs = useSettings((s) => s.settings.overlayWidgets);
   const clientRect = useGameWindow((s) => s.clientRect);
+  const gameState = useGameWindow((s) => s.state);
   const [picked, setPicked] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
 
@@ -41,6 +51,8 @@ export function OverlaysPage() {
     () => mapBoxes(widgets, prefs, resolution.key, gated),
     [widgets, prefs, resolution.key, gated],
   );
+  const overlap = firstOverlap(boxes);
+  const aside = overlap ? asideSpot(boxes, overlap[1], overlap[0]) : null;
 
   const save = useCallback(
     (next: (prefs: Record<string, WidgetPrefs>) => Record<string, WidgetPrefs>) => {
@@ -62,6 +74,7 @@ export function OverlaysPage() {
       save((prefs) => placeFromMap(prefs, key, resolution.key, left, top)),
     [save, resolution.key],
   );
+  const resetAll = () => save((prefs) => resetPositions(prefs, widgets));
 
   // One widget is always picked: the first until the user picks another.
   const widget = widgets.find((w) => w.key === picked) ?? widgets[0];
@@ -71,98 +84,76 @@ export function OverlaysPage() {
     );
   }
   const feature = widget.key.slice(0, widget.key.indexOf('.'));
-
-  const where = resolution.key?.replace('x', '×');
-  const note = resolution.live
-    ? `Your game window, ${where}.`
-    : where
-      ? `Game not running. Showing your layout for ${where}.`
-      : 'Game not running. Showing the default positions.';
+  const moved = resetPositions(prefs, widgets) !== prefs;
 
   return (
-    <div className="@container flex min-h-0 flex-1 flex-col gap-4">
-      <p className="shrink-0 text-sm text-muted">
-        Pick a widget to set what it shows and where it sits over the game. Changes apply right
-        away.
-      </p>
-      {error && <p className="shrink-0 text-sm text-danger">{error}</p>}
-      <div className="grid min-h-0 flex-1 grid-cols-[minmax(0,1fr)_minmax(0,2.6fr)] gap-4">
-        <Card fill title="Widgets" className="px-2 py-3 [&>header]:px-2">
-          <WidgetList
-            widgets={widgets}
-            groups={groups}
-            icons={icons}
-            settings={options}
-            gated={gated}
-            selected={widget.key}
-            onSelect={setPicked}
-            onChange={change}
-          />
-        </Card>
-        <div className="flex min-h-0 flex-col gap-4">
-          <Card className="grid shrink-0 grid-cols-[minmax(0,3fr)_minmax(0,2fr)] gap-4 py-3">
-            <ScreenMap
-              boxes={boxes}
-              icons={icons}
-              selected={widget.key}
-              onSelect={setPicked}
-              onMove={moveOnMap}
-            />
-            <div className="flex min-w-0 flex-col gap-2 text-xs">
-              <h2 className="text-sm font-semibold tracking-wide text-accent uppercase">
-                Over the game
-              </h2>
-              <p className="text-muted">{note} Drag a box to move its widget.</p>
-              <MapKey className="flex-col" />
-              <EditLayout editing={editing} />
-            </div>
-          </Card>
-          <WidgetDetail
-            widget={widget}
-            tool={groups[feature] ?? feature}
-            settings={options[widget.key]}
-            gated={gated.includes(feature)}
-            onChange={change}
-          />
-        </div>
-      </div>
-    </div>
-  );
-}
-
-/** The edit-mode button and its hotkey, at the bottom of the map's side column. */
-function EditLayout({ editing }: { editing: boolean }) {
-  const hotkey = useSettings((s) => s.settings.hotkeys[EDIT_HOTKEY]);
-  const gameState = useGameWindow((s) => s.state);
-  return (
-    <div className="mt-auto flex flex-col gap-2">
-      {editing && gameState !== 'focused' && (
-        <p className="leading-snug text-accent">
-          {gameState === 'notRunning' ? EDIT_NO_GAME_HINT : EDIT_AWAY_HINT}
-        </p>
-      )}
-      <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
-        <span className="text-muted">
-          {hotkey ? (
-            <>
-              Hotkey{' '}
-              <kbd className="rounded border border-border bg-panel-2 px-1.5 py-0.5 font-sans text-text">
-                {formatAccelerator(hotkey)}
-              </kbd>
-            </>
-          ) : (
-            'No hotkey yet (Hotkeys page)'
+    <RailLayout
+      rail={
+        <WidgetList
+          widgets={widgets}
+          groups={groups}
+          settings={options}
+          gated={gated}
+          selected={widget.key}
+          onSelect={setPicked}
+          onChange={change}
+        />
+      }
+    >
+      <AnswerCard
+        aria-label="Over the game"
+        className="grid shrink-0 grid-cols-[minmax(0,3fr)_minmax(0,2fr)] gap-5"
+      >
+        <ScreenMap
+          boxes={boxes}
+          icons={icons}
+          selected={widget.key}
+          onSelect={setPicked}
+          onMove={moveOnMap}
+        />
+        <div className="flex min-w-0 flex-col gap-2 text-[13px]">
+          <CardTitle as="h2">Over the game</CardTitle>
+          <p className="text-xs text-muted">{whereLine(resolution)}</p>
+          {overlap && (
+            <Insight>
+              {overlap[0].title} and {overlap[1].title} overlap when both are open.{' '}
+              {aside ? 'Move one of them aside.' : 'Drag one of them aside on the map.'}
+            </Insight>
           )}
-        </span>
-        <Button
-          className="whitespace-nowrap"
-          title={EDIT_HINT}
-          variant={editing ? 'primary' : 'ghost'}
-          onClick={() => setOverlayEditing(!editing)}
-        >
-          {editing ? 'Done editing' : 'Edit layout'}
-        </Button>
-      </div>
-    </div>
+          {editing && gameState !== 'focused' && (
+            <p className="text-xs leading-snug text-accent">
+              {gameState === 'notRunning' ? EDIT_NO_GAME_HINT : EDIT_AWAY_HINT}
+            </p>
+          )}
+          {error && <p className="text-xs text-danger">{error}</p>}
+          <div className="mt-auto flex flex-col gap-2">
+            {overlap && aside && (
+              <Button
+                variant="primary"
+                className="h-9 justify-center"
+                onClick={() => moveOnMap(overlap[1].key, aside.left, aside.top)}
+              >
+                Move {overlap[1].title}
+              </Button>
+            )}
+            <Button
+              className="h-9 justify-center"
+              disabled={!moved}
+              title="Every widget back to where it starts, in every resolution. Sizes stay."
+              onClick={resetAll}
+            >
+              Reset positions
+            </Button>
+          </div>
+        </div>
+      </AnswerCard>
+      <WidgetDetail
+        widget={widget}
+        tool={groups[feature] ?? feature}
+        settings={options[widget.key]}
+        gated={gated.includes(feature)}
+        onChange={change}
+      />
+    </RailLayout>
   );
 }

@@ -4,6 +4,7 @@ import { ID } from './id';
 import { overlay } from './overlay';
 import { type SocketSettings, socketSettings } from './settings';
 import { quickView, startQuickViewLifecycle } from './store';
+import { HeaderBar } from './ui/HeaderBar';
 import { SocketHelperPage } from './ui/Page';
 
 export const socketHelper: FeatureDefinition<SocketSettings> = {
@@ -15,6 +16,7 @@ export const socketHelper: FeatureDefinition<SocketSettings> = {
   status: 'beta',
   group: 'crafting',
   Page: SocketHelperPage,
+  HeaderActions: HeaderBar,
   settings: socketSettings,
   overlayWidgets: overlay.overlayWidgets,
   hotkeyActions: [

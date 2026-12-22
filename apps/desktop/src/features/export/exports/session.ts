@@ -14,6 +14,7 @@ import {
   hoursMinutes,
   MAP_WORDS,
   money,
+  plural,
   rate,
   timeOfDay,
   topCurrencies,
@@ -149,6 +150,9 @@ export function buildSession(ctx: ExportContext, o: SessionOptions): ImageSpec {
     }
   }
   if (chips.length > 0) spec.chips = chips;
+  if (v.runs.length > 0 && v.deaths === 0) {
+    spec.insight = `No deaths in ${plural(v.runs.length, words.one, words.many)}.`;
+  }
   const panels: Panel[] = [];
   if (has('runs') && v.runs.length > 0) panels.push(runStrip('Runs this session', v.runs, v.to));
   else if (has('runs')) spec.empty = `No ${words.many} run in this session`;

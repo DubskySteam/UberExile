@@ -77,7 +77,7 @@ describe('discord presence store', () => {
     changed();
     changed();
     expect(sent).toHaveLength(2);
-    expect(sent[1]?.activity.details).toBe('Strand (Lvl 83)');
+    expect(sent[1]?.activity.details).toBe('Strand · Area level 83');
     off();
   });
 
@@ -124,6 +124,17 @@ describe('discord presence store', () => {
     world.settings = { ...world.settings, show: { ...world.settings.show, state: [] } };
     changed();
     expect(sent[2]?.activity.state).toBeNull();
+    off();
+  });
+
+  it('notes when the presence was last sent, and forgets it once cleared', async () => {
+    const { ctx } = fakeContext();
+    const { deps, world, changed } = fakeDeps();
+    const off = activateDiscordPresence(ctx, deps);
+    await vi.waitFor(() => expect(usePresenceStore.getState().sentAt).toBeTypeOf('number'));
+    world.running = false;
+    changed();
+    expect(usePresenceStore.getState().sentAt).toBeNull();
     off();
   });
 

@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import type { AreaKind, SessionState, ZoneVisit } from '../session';
 import { createSession } from '../session';
 import type { PresencePart } from './fields';
-import { formatLeague, orderParts, presenceLine } from './lines';
+import { formatLeague, orderParts, presenceLine, uniqueParts } from './lines';
 
 // Synthetic sessions (no real log data needed: input is reducer state).
 const zone = (name: string, kind: AreaKind, areaLevel: number | null = 83): ZoneVisit => ({
@@ -30,23 +30,33 @@ const line = (parts: PresencePart[], s = session(), league: string | null = 'Sta
 
 describe('presenceLine', () => {
   it.each<[string, PresencePart[], string]>([
-    ['zone + area level', ['zone', 'areaLevel'], 'Strand (Lvl 83)'],
+    ['zone + area level', ['zone', 'areaLevel'], 'Strand · Area level 83'],
     ['zone alone', ['zone'], 'Strand'],
     ['area level alone', ['areaLevel'], 'Area level 83'],
-    ['class + level', ['class', 'level'], 'Witch Lv 92'],
-    ['level alone', ['level'], 'Lv 92'],
-    ['name + class + level', ['characterName', 'class', 'level'], 'Exile (Witch Lv 92)'],
+    ['class + level', ['class', 'level'], 'Witch · Level 92'],
+    ['level alone', ['level'], 'Level 92'],
+    ['name + class + level', ['characterName', 'class', 'level'], 'Exile · Witch · Level 92'],
     ['name alone', ['characterName'], 'Exile'],
     ['league', ['league'], 'Standard'],
     ['deaths', ['deaths'], '2 deaths'],
-    [
-      'everything, any order',
-      ['deaths', 'league', 'level', 'zone', 'class', 'areaLevel', 'characterName'],
-      'Strand (Lvl 83) · Exile (Witch Lv 92) · Standard · 2 deaths',
-    ],
     ['nothing', [], ''],
   ])('%s', (_name, parts, text) => {
     expect(line(parts)).toBe(text);
+  });
+
+  it("keeps the player's order, each part once", () => {
+    expect(line(['league', 'level', 'class'])).toBe('Standard · Level 92 · Witch');
+    expect(line(['areaLevel', 'zone', 'deaths', 'areaLevel'])).toBe(
+      'Area level 83 · Strand · 2 deaths',
+    );
+  });
+
+  it('a line saved before the order was kept reads in the order it had then', () => {
+    // Older versions showed the parts in a fixed order, whatever order they were added in.
+    const saved: PresencePart[] = ['deaths', 'league', 'level', 'zone', 'class', 'areaLevel'];
+    expect(line(orderParts(saved))).toBe(
+      'Strand · Area level 83 · Witch · Level 92 · Standard · 2 deaths',
+    );
   });
 
   it('towns and hideouts show no area level', () => {
@@ -57,7 +67,9 @@ describe('presenceLine', () => {
     expect(line(parts, session({ zone: zone('Celestial Hideout', 'hideout', 1) }))).toBe(
       'Celestial Hideout',
     );
-    expect(line(parts, session({ zone: zone('The Coast', 'other', 2) }))).toBe('The Coast (Lvl 2)');
+    expect(line(parts, session({ zone: zone('The Coast', 'other', 2) }))).toBe(
+      'The Coast · Area level 2',
+    );
     expect(line(parts, session({ zone: zone('The Coast', 'other', null) }))).toBe('The Coast');
     expect(line(['areaLevel'], session({ zone: zone('Hideout', 'hideout', 1) }))).toBe('');
   });
@@ -66,7 +78,9 @@ describe('presenceLine', () => {
     const all: PresencePart[] = ['zone', 'class', 'level', 'league'];
     expect(line(all, session({ zone: null, character: null }), null)).toBe('');
     const c = { name: 'Exile', characterClass: null, level: 3 };
-    expect(line(['class', 'level', 'league'], session({ character: c }))).toBe('Lv 3 · Standard');
+    expect(line(['class', 'level', 'league'], session({ character: c }))).toBe(
+      'Level 3 · Standard',
+    );
   });
 
   it('singular death', () => {
@@ -80,10 +94,15 @@ describe('presenceLine', () => {
   });
 });
 
-describe('orderParts', () => {
-  it('display order, each once, unknown dropped', () => {
-    const parts = ['league', 'zone', 'league', 'nope'] as PresencePart[];
+describe('orderParts and uniqueParts', () => {
+  const parts = ['league', 'zone', 'league', 'nope'] as PresencePart[];
+
+  it('orderParts: the default order, each once, unknown dropped', () => {
     expect(orderParts(parts)).toEqual(['zone', 'league']);
+  });
+
+  it('uniqueParts: the order given, each once, unknown dropped', () => {
+    expect(uniqueParts(parts)).toEqual(['league', 'zone']);
   });
 });
 

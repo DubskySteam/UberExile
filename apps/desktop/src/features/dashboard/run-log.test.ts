@@ -52,6 +52,23 @@ describe('runLog', () => {
     expect(log.mostRun).toEqual([{ name: 'Strand', count: 3, avgMs: 1.5 * MIN }]);
   });
 
+  it('sets each finished run against its map average and gives the live map its pace', () => {
+    const log = runLog(session(), empty, { ...scope, period: 'session' }, 10 * MIN);
+    expect(log.rows.map((r) => r.vsAvgMs)).toEqual([null, -0.5 * MIN, 0.5 * MIN]);
+    expect(log.fastest).toEqual({ name: 'Strand', ms: MIN });
+    expect(log.slowest).toEqual({ name: 'Strand', ms: 2 * MIN });
+    expect(log.live).toEqual({
+      name: 'Strand',
+      ms: MIN,
+      pace: { bestMs: MIN, avgMs: 1.5 * MIN, count: 2 },
+    });
+  });
+
+  it('has no picks, pace or live run before a map is finished', () => {
+    const log = runLog(createSession(0), empty, { ...scope, period: 'session' }, MIN);
+    expect([log.fastest, log.slowest, log.live]).toEqual([null, null, null]);
+  });
+
   it('filters stored runs by week or league', () => {
     const r = (startedAt: number, league: string): MapHistoryRun => ({
       game: 'poe1',

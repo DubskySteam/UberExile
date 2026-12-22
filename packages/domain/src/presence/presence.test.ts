@@ -44,8 +44,8 @@ const build = (
 describe('buildPresence', () => {
   it('defaults: zone + level, class + level · league, zone timer, no name', () => {
     expect(build(session())).toEqual({
-      details: 'Strand (Lvl 83)',
-      state: 'Witch Lv 92 · Standard',
+      details: 'Strand · Area level 83',
+      state: 'Witch · Level 92 · Standard',
       startMs: 5_000,
       largeImageKey: 'poe_logo',
       largeText: 'Path of Exile',
@@ -56,9 +56,9 @@ describe('buildPresence', () => {
   });
 
   it('parts go on the line the player put them on', () => {
-    const p = build(session(), { details: ['class', 'level'], state: ['zone', 'deaths'] });
-    expect(p.details).toBe('Witch Lv 92');
-    expect(p.state).toBe('Strand · 2 deaths');
+    const p = build(session(), { details: ['level', 'class'], state: ['deaths', 'zone'] });
+    expect(p.details).toBe('Level 92 · Witch');
+    expect(p.state).toBe('2 deaths · Strand');
   });
 
   it('an empty first line shows the game; an empty second line none', () => {

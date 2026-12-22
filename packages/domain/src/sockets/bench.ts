@@ -84,3 +84,16 @@ export function compareMethods(
   for (const row of rows) row.best = Number.isFinite(bestCost) && row.expectedCost === bestCost;
   return rows;
 }
+
+/**
+ * Chromatic Orbs that are enough with probability `p` (0 < p < 1): the tries needed for the first
+ * success to come by then (geometric), times the cost per try. `half the time` is p = 0.5.
+ * Infinity when the method cannot succeed.
+ */
+export function costWithin(method: Pick<MethodResult, 'chance' | 'costPerTry'>, p: number): number {
+  const { chance, costPerTry } = method;
+  if (!(chance > 0)) return Infinity;
+  if (chance >= 1) return costPerTry;
+  const tries = Math.max(1, Math.ceil(Math.log(1 - p) / Math.log(1 - chance) - 1e-9));
+  return tries * costPerTry;
+}

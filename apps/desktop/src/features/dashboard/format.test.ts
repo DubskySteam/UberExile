@@ -1,6 +1,14 @@
 import type { ZoneVisit } from '@uberexile/domain/session';
 import { describe, expect, it } from 'vitest';
-import { formatRate, visibleZones } from './format';
+import { formatDelta, formatRate, visibleZones } from './format';
+
+describe('formatDelta', () => {
+  it('signs the clock difference with a true minus', () => {
+    expect(formatDelta(15_000)).toBe('+0:15');
+    expect(formatDelta(-78_000)).toBe('−1:18');
+    expect(formatDelta(400)).toBe('0:00');
+  });
+});
 
 describe('visibleZones', () => {
   const visit = (name: string, kind: ZoneVisit['kind']): ZoneVisit => ({

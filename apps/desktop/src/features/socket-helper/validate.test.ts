@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { formFromInput, type RawSocketForm, validateSocketForm } from './validate';
+import { formForSaved, formFromInput, type RawSocketForm, validateSocketForm } from './validate';
 
 const form = (over: Partial<RawSocketForm> = {}): RawSocketForm => ({
   str: '100',
@@ -41,5 +41,24 @@ describe('validateSocketForm', () => {
     const r = validateSocketForm(form());
     if (!r.ok) throw new Error('invalid');
     expect(validateSocketForm(formFromInput(r.input))).toEqual(r);
+  });
+});
+
+describe('formForSaved', () => {
+  const saved = {
+    requirements: { str: 0, dex: 155, int: 62 },
+    socketCount: 5,
+    desired: { red: 1, green: 3, blue: 1 },
+  };
+
+  it('leaves the form alone when it holds the saved input', () => {
+    expect(formForSaved(formFromInput(saved), saved)).toBeNull();
+  });
+
+  it('shows a pasted or picked input, also over a half-typed value', () => {
+    const typing = { ...formFromInput(saved), str: '1x' };
+    expect(formForSaved(typing, saved)).toEqual(formFromInput(saved));
+    const other = { ...saved, socketCount: 6 };
+    expect(formForSaved(formFromInput(saved), other)?.socketCount).toBe(6);
   });
 });

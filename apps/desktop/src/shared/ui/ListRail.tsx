@@ -36,17 +36,23 @@ export function RailLayout({
 }
 
 /**
- * The list column: title and actions on top, the list (`ListItem`s, group titles) scrolling in
- * the middle, an optional footer pinned to the bottom.
+ * The list column: title and actions on top, then optional tools (a search, a filter), the list
+ * (`ListItem`s, group titles) scrolling in the middle, an optional footer pinned to the bottom.
  */
 export function ListRail({
   title,
   actions,
+  tools,
   footer,
   className,
   children,
   ...props
-}: HTMLAttributes<HTMLElement> & { title?: ReactNode; actions?: ReactNode; footer?: ReactNode }) {
+}: Omit<HTMLAttributes<HTMLElement>, 'title'> & {
+  title?: ReactNode;
+  actions?: ReactNode;
+  tools?: ReactNode;
+  footer?: ReactNode;
+}) {
   return (
     <section
       className={cn(
@@ -56,6 +62,7 @@ export function ListRail({
       {...props}
     >
       <CardHeader title={title} actions={actions} className="min-h-[22px] shrink-0" />
+      {tools && <div className="flex shrink-0 flex-col items-start gap-2">{tools}</div>}
       <div className="flex min-h-0 flex-1 flex-col gap-1 overflow-y-auto">{children}</div>
       {footer && <div className="flex shrink-0 flex-wrap items-center gap-1.5">{footer}</div>}
     </section>
@@ -70,19 +77,25 @@ export function ListRail({
 export function ListItem({
   picked,
   onPick,
+  leading,
   label,
   trailing,
   detail,
   title,
   className,
+  children,
 }: {
   picked: boolean;
   onPick(): void;
+  /** Before the label, e.g. a toggle; stays clickable on its own. */
+  leading?: ReactNode;
   label: ReactNode;
   trailing?: ReactNode;
   detail?: ReactNode;
   title?: string;
   className?: string;
+  /** More lines under the detail. */
+  children?: ReactNode;
 }) {
   return (
     <div
@@ -93,6 +106,9 @@ export function ListItem({
       )}
     >
       <div className="flex min-w-0 items-baseline gap-2">
+        {leading !== undefined && (
+          <span className="relative flex shrink-0 self-center">{leading}</span>
+        )}
         {/* The button's ::after covers the row, so a click anywhere on it picks the row. */}
         <button
           type="button"
@@ -108,6 +124,7 @@ export function ListItem({
         )}
       </div>
       {detail && <span className="truncate text-xs text-muted">{detail}</span>}
+      {children}
     </div>
   );
 }

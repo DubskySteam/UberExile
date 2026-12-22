@@ -8,7 +8,7 @@ test('Settings → Help fits, copies the diagnostics and switches crash reports'
   await page.goto('/?scenario=live&page=settings');
   const main = page.locator('main');
   await expect(main.locator('h1')).toHaveText('Settings');
-  await main.getByRole('button', { name: 'Help' }).click();
+  await main.getByRole('tab', { name: 'Help' }).click();
 
   await expect(main.getByRole('button', { name: 'Report a bug' })).toBeVisible();
   await expect(main.getByRole('button', { name: 'Open log folder' })).toBeVisible();

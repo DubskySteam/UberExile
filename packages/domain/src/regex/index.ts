@@ -32,7 +32,9 @@ export {
   buildSearch,
   escapeTerm,
   SEARCH_MAX_LENGTH,
+  type SearchSegment,
   type SearchTerm,
+  searchSegments,
 } from './search';
 export {
   buildVendorSearch,

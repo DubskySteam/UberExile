@@ -45,6 +45,12 @@ export function capItems(items: readonly InspectedItem[]): InspectedItem[] {
 export const pinCount = (items: readonly InspectedItem[]): number =>
   items.reduce((n, i) => n + (i.pinned ? 1 : 0), 0);
 
+/** Entries inspected or priced since local midnight (the page header's count). */
+export function checkedToday(items: readonly InspectedItem[], now: number): number {
+  const midnight = new Date(now).setHours(0, 0, 0, 0);
+  return items.filter((i) => Math.max(i.at, i.pricedAt ?? 0) >= midnight).length;
+}
+
 /** Rail groups: pins newest-pinned first, then the recent checks in history order. */
 export function railGroups(items: readonly InspectedItem[]): {
   pinned: InspectedItem[];

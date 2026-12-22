@@ -1,3 +1,4 @@
+import { createSession } from '@uberexile/domain/session';
 import { describe, expect, it } from 'vitest';
 import { FALLBACK_THEME } from '@/core/export/main';
 import { type HotkeyAction, resolveHotkeys } from '@/core/hotkeys';
@@ -6,7 +7,7 @@ import { exportSettings, IMAGE_SIZES } from '../settings';
 import { buildExport } from './build';
 import { hotkeyGroups } from './hotkeys';
 import { buildSession } from './session';
-import { context, full, HOUR, history, NOW } from './test-context';
+import { context, full, HOUR, history, NOW, run } from './test-context';
 
 const settings = exportSettings.defaults;
 
@@ -110,5 +111,36 @@ describe('image snapshots', () => {
     expect(
       renderImage(buildExport('league', full(), settings), 'square', FALLBACK_THEME),
     ).toMatchSnapshot();
+  });
+});
+
+describe('the line next to Copy image', () => {
+  it('names the best day of a trade range', () => {
+    expect(buildExport('trade', full(), settings).insight).toBe(
+      'Thursday was your best day: 2 sales, 4 divine and 5 chaos.',
+    );
+    const today = { ...settings, trade: { ...settings.trade, range: 'today' as const } };
+    expect(buildExport('trade', full(), today).insight).toBeUndefined();
+    expect(buildExport('trade', context(), settings).insight).toBeUndefined();
+    const bought = { ...settings, trade: { ...settings.trade, side: 'all' as const } };
+    expect(buildExport('trade', full(), bought).insight).toBe(
+      'Thursday was your busiest day: 2 trades.',
+    );
+  });
+
+  it('names the most run map, and a session without deaths', () => {
+    expect(buildExport('maps', full(), settings).insight).toMatch(
+      /^(Strand|Crimson Temple) Map was your most run map: 4 times, 6:[0-9]{2} on average\.$/,
+    );
+    const session = {
+      ...createSession(NOW - 2 * HOUR),
+      maps: [run(8), run(9)].map((r) => ({ ...r, seed: 1 })),
+    };
+    expect(buildExport('session', context({ session }), settings).insight).toBe(
+      'No deaths in 2 maps.',
+    );
+    const poe2 = context({ game: 'poe2', session });
+    expect(buildExport('session', poe2, settings).insight).toBe('No deaths in 2 waystones.');
+    expect(buildExport('hotkeys', full(), settings).insight).toBeUndefined();
   });
 });

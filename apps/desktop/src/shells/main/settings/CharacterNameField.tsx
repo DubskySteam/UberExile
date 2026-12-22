@@ -7,17 +7,26 @@ import { useSettings } from '@/core/settings';
 import { Field, Input } from '@/shared/ui';
 import { characterNameError } from './character-name';
 
-export function CharacterNameField({ game }: { game: GameId }) {
+export function CharacterNameField({
+  game,
+  label = `${GAME_LABEL[game]} character`,
+  className,
+}: {
+  game: GameId;
+  label?: string;
+  className?: string;
+}) {
   const stored = useSettings((s) => s.settings.characterNames[game]);
   const names = useSettings((s) => s.settings.characterNames);
   const update = useSettings((s) => s.update);
   const [name, setName] = useState(stored);
   return (
-    <Field label={`${GAME_LABEL[game]} character`} error={characterNameError(name)}>
+    <Field label={label} error={characterNameError(name)} className={className}>
       {(id) => (
         <Input
           id={id}
           value={name}
+          placeholder="Not set"
           maxLength={40}
           onChange={(e) => {
             setName(e.target.value);

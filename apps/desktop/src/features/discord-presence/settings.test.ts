@@ -77,7 +77,7 @@ describe('discord presence settings', () => {
       details: ['zone', 'nope'],
       ownButton: { enabled: true },
     };
-    const s = resolve({ version: 2, value: { ...D, show } });
+    const s = resolve({ version: 3, value: { ...D, show } });
     expect(s.show.state).toEqual(['deaths']);
     expect(s.show.leagueStyle).toBe('full');
     expect(s.show.details).toEqual(D.show.details);
@@ -88,5 +88,19 @@ describe('discord presence settings', () => {
     const ownButton = { enabled: true, site: 'ninja', label: 'Me', url: 'https://poe.ninja/x' };
     const s = resolve({ version: 2, value: { ...D, show: { ...D.show, ownButton } } });
     expect(s.show.ownButton).toEqual(ownButton);
+  });
+
+  it('version 2 lines are sorted once into the order they were shown in', () => {
+    const show = { ...D.show, details: ['areaLevel', 'zone'], state: ['league', 'level', 'class'] };
+    const s = resolve({ version: 2, value: { ...D, show } });
+    expect(s.show.details).toEqual(['zone', 'areaLevel']);
+    expect(s.show.state).toEqual(['class', 'level', 'league']);
+  });
+
+  it("version 3 lines keep the player's order", () => {
+    const show = { ...D.show, details: ['areaLevel', 'zone'], state: ['league', 'class'] };
+    const s = resolve({ version: 3, value: { ...D, show } });
+    expect(s.show.details).toEqual(['areaLevel', 'zone']);
+    expect(s.show.state).toEqual(['league', 'class']);
   });
 });

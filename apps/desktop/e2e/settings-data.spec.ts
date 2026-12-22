@@ -12,7 +12,7 @@ for (const scenario of SCENARIOS) {
     // A first start shows the quick start over the page; skipping it keeps the page.
     if (await skip.isVisible()) await skip.click();
     await expect(main.locator('h1')).toHaveText('Settings');
-    await main.getByRole('button', { name: 'Data', exact: true }).click();
+    await main.getByRole('tab', { name: 'Data', exact: true }).click();
 
     await expect(main.getByText('Browser cache')).toBeVisible();
     await expect(main.getByText('59 MB')).toBeVisible();

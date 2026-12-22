@@ -1,6 +1,6 @@
-// Small building blocks of the options column.
+// Small building blocks of the options card.
 import type { ReactNode } from 'react';
-import { Checkbox, Input, Segmented, type SegmentedOption, Toggle } from '@/shared/ui';
+import { Checkbox, Input, Segmented, type SegmentedOption, Select } from '@/shared/ui';
 
 export function Option({ label, children }: { label: string; children: ReactNode }) {
   return (
@@ -11,17 +11,41 @@ export function Option({ label, children }: { label: string; children: ReactNode
   );
 }
 
+/** One of a few options: segmented, or a dropdown (`menu`) when there are too many for a row. */
 export function Choice<T extends string>({
   label,
   options,
   value,
   onChange,
+  menu = false,
 }: {
   label: string;
   options: readonly SegmentedOption<T>[];
   value: T;
   onChange: (v: T) => void;
+  menu?: boolean;
 }) {
+  if (menu) {
+    return (
+      <Option label={label}>
+        <Select
+          size="sm"
+          aria-label={label}
+          value={value}
+          onChange={(e) => {
+            const picked = options.find((o) => o.value === e.currentTarget.value);
+            if (picked) onChange(picked.value);
+          }}
+        >
+          {options.map((o) => (
+            <option key={o.value} value={o.value}>
+              {o.label}
+            </option>
+          ))}
+        </Select>
+      </Option>
+    );
+  }
   return (
     <Option label={label}>
       <Segmented
@@ -53,7 +77,7 @@ export function Sections<T extends string>({
   };
   return (
     <Option label={label}>
-      <div className="flex flex-wrap gap-x-4 gap-y-1.5">
+      <div className="flex flex-col gap-1.5">
         {options.map((o) => (
           <Checkbox
             key={o.value}
@@ -95,28 +119,6 @@ export function DayRange({
         value={to}
         onChange={(e) => onChange({ from, to: e.currentTarget.value })}
       />
-    </div>
-  );
-}
-
-/** A switch with its text on the left; clicking the text flips it too. */
-export function SwitchRow({
-  label,
-  checked,
-  onChange,
-}: {
-  label: string;
-  checked: boolean;
-  onChange: (checked: boolean) => void;
-}) {
-  return (
-    <div className="flex items-center justify-between gap-3 text-sm">
-      {/* biome-ignore lint/a11y/noStaticElementInteractions: the switch itself is the keyboard target. */}
-      {/* biome-ignore lint/a11y/useKeyWithClickEvents: the switch itself is the keyboard target. */}
-      <span className="min-w-0 cursor-pointer select-none" onClick={() => onChange(!checked)}>
-        {label}
-      </span>
-      <Toggle label={label} checked={checked} onChange={onChange} />
     </div>
   );
 }

@@ -50,8 +50,8 @@ const SHOTS: Shot[] = [
     file: 'hotkeys',
     prepare: (page) =>
       page
-        .getByRole('main')
-        .getByRole('button', { name: /^Hotkeys/ })
+        .getByRole('region', { name: 'Hotkey categories' })
+        .getByRole('button', { name: 'Chat commands' })
         .click(),
   },
 ];
@@ -62,6 +62,16 @@ async function open(page: Page, shot: Shot) {
   await expect(page.locator('main h1')).toBeVisible();
   await page.clock.runFor(SETTLE_MS);
   await shot.prepare?.(page);
+  // The fake clock doesn't drive CSS transitions: let the ones a click started finish, or the
+  // shot catches a tab or switch halfway between two states.
+  await page.evaluate(() =>
+    Promise.all(
+      document
+        .getAnimations()
+        .filter((a) => a instanceof CSSTransition)
+        .map((a) => a.finished.catch(() => undefined)),
+    ),
+  );
   // The Dev entry exists only in development builds; players never see it.
   await page.getByRole('button', { name: 'Dev', exact: true }).evaluate((el) => {
     el.style.display = 'none';

@@ -66,3 +66,50 @@ export function buildSearch(terms: readonly SearchTerm[], game: GameId): BuiltSe
   const query = parts.join(' ');
   return { query, length: query.length, fits: query.length <= SEARCH_MAX_LENGTH[game] };
 }
+
+/** A piece of a search string for display: `mark` = quotes, `!` and spaces between terms. */
+export interface SearchSegment {
+  text: string;
+  kind: 'mark' | 'exclude' | 'include';
+}
+
+/**
+ * Splits a search string into its terms, so a page can colour what is avoided (`!` terms) apart
+ * from what is wanted: `"!a|b" c` → `"!` · `a|b` (exclude) · `" ` · `c` (include). Display only.
+ */
+export function searchSegments(query: string): SearchSegment[] {
+  const out: SearchSegment[] = [];
+  const push = (text: string, kind: SearchSegment['kind']) => {
+    if (!text) return;
+    const last = out.at(-1);
+    if (last && last.kind === kind) last.text += text;
+    else out.push({ text, kind });
+  };
+  let i = 0;
+  while (i < query.length) {
+    const ch = query.charAt(i);
+    if (/\s/.test(ch)) {
+      push(ch, 'mark');
+      i++;
+      continue;
+    }
+    const quoted = ch === '"';
+    const start = quoted ? i + 1 : i;
+    const close = quoted ? query.indexOf('"', start) : -1;
+    const space = query.slice(start).search(/\s/);
+    const end = quoted
+      ? close === -1
+        ? query.length
+        : close
+      : space === -1
+        ? query.length
+        : start + space;
+    const body = query.slice(start, end);
+    const negated = body.startsWith('!');
+    push(`${quoted ? '"' : ''}${negated ? '!' : ''}`, 'mark');
+    push(negated ? body.slice(1) : body, negated ? 'exclude' : 'include');
+    if (quoted && close !== -1) push('"', 'mark');
+    i = quoted && close !== -1 ? close + 1 : end;
+  }
+  return out;
+}

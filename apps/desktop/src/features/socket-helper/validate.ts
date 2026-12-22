@@ -56,3 +56,13 @@ export function formFromInput(input: ChromaticInput): RawSocketForm {
     blue: s(input.desired.blue),
   };
 }
+
+/**
+ * The form to show once the saved input changed (Paste item, a picked recent item): null while
+ * the form already holds that input, so typing on the page is never overwritten.
+ */
+export function formForSaved(form: RawSocketForm, saved: ChromaticInput): RawSocketForm | null {
+  const checked = validateSocketForm(form);
+  if (checked.ok && JSON.stringify(checked.input) === JSON.stringify(saved)) return null;
+  return formFromInput(saved);
+}

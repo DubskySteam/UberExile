@@ -3,7 +3,7 @@ import { GAME_LABEL, type GameId } from '../game';
 import type { SessionState } from '../session';
 import { fitButtonLabel, ownPresenceButton, type PresenceButton } from './buttons';
 import type { PresenceFields, PresenceTimer } from './fields';
-import { orderParts, type PresenceInput, presenceLine } from './lines';
+import { type PresenceInput, presenceLine, uniqueParts } from './lines';
 
 /** The app's own parts of the presence. */
 export interface PresenceApp {
@@ -86,8 +86,8 @@ export function buildPresence(
   game: GameId,
   app: PresenceApp,
 ): PresenceActivity {
-  const details = orderParts(fields.details);
-  const state = orderParts(fields.state).filter((p) => !details.includes(p));
+  const details = uniqueParts(fields.details);
+  const state = uniqueParts(fields.state).filter((p) => !details.includes(p));
   return {
     details: fitPresenceText(presenceLine(details, input, fields)) ?? GAME_LABEL[game],
     state: fitPresenceText(presenceLine(state, input, fields)),

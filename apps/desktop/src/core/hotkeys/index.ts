@@ -32,10 +32,16 @@ export interface HotkeyCatalog {
   actions: HotkeyAction[];
   /** Group id (`app` or a feature id) → heading. */
   groups: Record<string, string>;
+  /** Group id → its tool's icon, where it has one. */
+  icons: Record<string, NonNullable<HotkeySource['icon']>>;
 }
 
 /** Read by the binding editor; features can't import the registry, so core publishes it. */
-export const useHotkeyCatalog = create<HotkeyCatalog>(() => ({ actions: [], groups: {} }));
+export const useHotkeyCatalog = create<HotkeyCatalog>(() => ({
+  actions: [],
+  groups: {},
+  icons: {},
+}));
 
 /** `item-inspector.price-check` → `item-inspector`. */
 export const actionGroup = (actionId: string) => actionId.slice(0, actionId.indexOf('.'));
@@ -86,9 +92,13 @@ export function startHotkeys(features: readonly HotkeySource[]): () => void {
     ];
     const actions = collectHotkeyActions(builtIns, active);
     const groups: Record<string, string> = { app: 'App' };
-    for (const f of active)
-      if (f.hotkeyActions || f.dynamicHotkeyActions) groups[f.id] = f.title ?? f.id;
-    useHotkeyCatalog.setState({ actions, groups });
+    const icons: HotkeyCatalog['icons'] = {};
+    for (const f of active) {
+      if (!f.hotkeyActions && !f.dynamicHotkeyActions) continue;
+      groups[f.id] = f.title ?? f.id;
+      if (f.icon) icons[f.id] = f.icon;
+    }
+    useHotkeyCatalog.setState({ actions, groups, icons });
     const { bindings, conflicts, invalid } = resolveHotkeys(actions, hotkeys);
     for (const c of conflicts) {
       console.warn(`hotkey "${c.key}" is bound to ${c.actionIds.join(', ')}; ${c.winner} wins`);

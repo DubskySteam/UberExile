@@ -1,6 +1,17 @@
 import { describe, expect, it } from 'vitest';
 import { type KeyedWidget, resolveWidgets } from '@/core/widgets';
-import { DEFAULT_PREVIEW_SIZE, dragBox, mapBoxes, mapResolution, placeFromMap } from './screen-map';
+import {
+  asideSpot,
+  DEFAULT_PREVIEW_SIZE,
+  dragBox,
+  firstOverlap,
+  type MapBox,
+  mapBoxes,
+  mapResolution,
+  placeFromMap,
+  resetPositions,
+  widgetsOn,
+} from './screen-map';
 
 const Noop = () => null;
 
@@ -152,5 +163,99 @@ describe('placeFromMap', () => {
     const next = placeFromMap({ [sockets.key]: other }, trades.key, '2560x1440', 0, 0);
     expect(next[sockets.key]).toBe(other);
     expect(next[trades.key]).toEqual({ at: { '2560x1440': { x: 0, y: 0 } } });
+  });
+});
+
+const box = (key: string, left: number, top: number, more: Partial<MapBox> = {}): MapBox => ({
+  key,
+  title: key,
+  feature: key,
+  enabled: true,
+  gated: false,
+  passThrough: false,
+  left,
+  top,
+  width: 0.2,
+  height: 0.2,
+  ...more,
+});
+
+describe('firstOverlap', () => {
+  it('finds two shown widgets that cover each other, the one to move second', () => {
+    const big = box('trades', 0.1, 0.1, { width: 0.3, height: 0.3 });
+    const small = box('check', 0.3, 0.3);
+    expect(firstOverlap([big, small])?.map((b) => b.key)).toEqual(['trades', 'check']);
+  });
+
+  it('ignores widgets that are off, not in this game, or only a highlight', () => {
+    const a = box('a', 0.1, 0.1);
+    expect(firstOverlap([a, box('b', 0.15, 0.15, { enabled: false })])).toBeNull();
+    expect(firstOverlap([a, box('b', 0.15, 0.15, { gated: true })])).toBeNull();
+    expect(firstOverlap([a, box('b', 0.15, 0.15, { passThrough: true })])).toBeNull();
+    // Edges that touch don't count.
+    expect(firstOverlap([a, box('b', 0.3, 0.1)])).toBeNull();
+  });
+});
+
+describe('asideSpot', () => {
+  it('puts the widget right next to the other, the shortest move that fits', () => {
+    const from = box('check', 0.4, 0.4);
+    const mover = box('sockets', 0.45, 0.45);
+    const spot = asideSpot([from, mover], mover, from);
+    expect(spot?.left).toBeCloseTo(0.61);
+    expect(spot?.top).toBeCloseTo(0.45);
+  });
+
+  it('skips spots outside the window or on another widget', () => {
+    const from = box('check', 0.75, 0.4);
+    const mover = box('sockets', 0.76, 0.42);
+    const below = box('trades', 0.76, 0.6);
+    // Right is outside, below is taken: left of it.
+    const spot = asideSpot([from, mover, below], mover, from);
+    expect(spot?.left).toBeCloseTo(0.54);
+    expect(spot?.top).toBeCloseTo(0.42);
+    const full = box('full', 0, 0, { width: 1, height: 1 });
+    expect(asideSpot([full, box('m', 0.1, 0.1)], box('m', 0.1, 0.1), full)).toBeNull();
+  });
+});
+
+describe('widgetsOn', () => {
+  it('counts the widgets this game shows and how many are on', () => {
+    expect(
+      widgetsOn([
+        box('a', 0, 0),
+        box('b', 0, 0, { enabled: false }),
+        box('c', 0, 0, { gated: true }),
+      ]),
+    ).toEqual({ on: 1, total: 2 });
+  });
+});
+
+describe('resetPositions', () => {
+  const widget = (key: string): KeyedWidget =>
+    ({ key, title: key, defaultEnabled: true, defaultPosition: { x: 0.1, y: 0.2 } }) as KeyedWidget;
+  const widgets = [widget('a.one'), widget('b.two')];
+
+  it('moves every widget back and keeps the sizes set in edit mode', () => {
+    const prefs = {
+      'a.one': { enabled: false, x: 0.5, y: 0.5, at: { '1920x1080': { x: 0.7, y: 0.7 } } },
+      'b.two': {
+        at: { '1920x1080': { x: 0.3, y: 0.4, scale: 1.5 }, '2560x1440': { x: 0.6, y: 0.1 } },
+      },
+    };
+    expect(resetPositions(prefs, widgets)).toEqual({
+      'a.one': { enabled: false },
+      'b.two': { at: { '1920x1080': { x: 0.1, y: 0.2, scale: 1.5 } } },
+    });
+  });
+
+  it('gives back the same prefs when nothing was moved', () => {
+    const prefs = {
+      'a.one': { opacity: 0.5 },
+      'b.two': { at: { '1920x1080': { x: 0.1, y: 0.2, scale: 1.5 } } },
+    };
+    expect(resetPositions(prefs, widgets)).toBe(prefs);
+    const moved = { 'a.one': { y: 0.4 } };
+    expect(resetPositions(moved, widgets)).toEqual({});
   });
 });

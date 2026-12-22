@@ -1,15 +1,24 @@
-// Open tab, right: the selected trade in full, with big action buttons and one-click replies.
+// Open tab, right: the picked trade as the answer card (who, the item and price, the whisper, the
+// buttons and replies, one insight from the history), and where the item is in the stash below.
 // A click only REQUESTS a send; the main window sends one command per request.
 import type { Trade, TradeAction } from '@uberexile/domain/whisper-trade';
-import { ArrowDownLeft, ArrowUpRight } from 'lucide-react';
+import { X } from 'lucide-react';
 import { stashTargetOf } from '@/core/stash-highlight';
 import { stashHighlight } from '@/core/stash-highlight/main';
-import { formatAgo } from '@/shared/lib/time';
-import { Button, cn } from '@/shared/ui';
-import { currencyTone, formatPrice, nextAction, requestPrice, requestTitle } from '../format';
+import { formatClock } from '@/shared/lib/time';
+import { AnswerCard, Button, Card, CardTitle, cn, Insight } from '@/shared/ui';
+import {
+  currencyTone,
+  formatStash,
+  nextAction,
+  requestPrice,
+  requestTitle,
+  shortCurrency,
+} from '../format';
+import { tradeStatus } from '../open-tab';
 import type { TradeStoreState } from '../state';
 import { tradeStore } from '../store';
-import { MiniStash } from './MiniStash';
+import { StashCard } from './StashCard';
 import { visibleActions } from './widgets/TradeActions';
 
 const LABEL: Record<TradeAction, string> = {
@@ -22,114 +31,146 @@ const LABEL: Record<TradeAction, string> = {
   leave: 'Leave',
 };
 
+const big = 'h-[34px] justify-center rounded-[7px] px-3.5 text-[13px] font-semibold';
+
 interface Props {
   trade: Trade;
   state: TradeStoreState;
   now: number;
+  inHideout: boolean;
+  insight: string;
 }
 
-export function TradeDetail({ trade, state, now }: Props) {
+export function TradeDetail({ trade, state, now, inHideout, insight }: Props) {
   const stash = stashHighlight.useStore();
   const { request, direction, player } = trade;
+  const selling = direction === 'incoming';
   const price = requestPrice(request);
   const target = stashTargetOf(trade);
   const actions = visibleActions(trade, state.thanked);
   const primary = nextAction(trade);
   const busy = state.pending !== null;
   const error = state.error?.tradeId === trade.id ? state.error.message : null;
+  const status = tradeStatus(trade, inHideout);
+  const where = formatStash(request);
   const send = (action: TradeAction, replyId?: string) =>
     tradeStore.dispatch('request', { tradeId: trade.id, action, ...(replyId ? { replyId } : {}) });
-  const Arrow = direction === 'incoming' ? ArrowDownLeft : ArrowUpRight;
 
   return (
-    <section className="flex min-h-0 min-w-0 flex-col overflow-y-auto rounded-lg border border-border bg-panel p-5">
-      <p className="flex items-center gap-2 text-muted text-sm">
-        <Arrow className="size-3.5" aria-hidden="true" />
-        {direction === 'incoming' ? 'Wants to buy from you' : 'You want to buy'} ·{' '}
-        {formatAgo(now - trade.createdAt)} · {request.league}
-      </p>
-      <p className="mt-1 truncate font-semibold text-2xl">{player}</p>
+    <>
+      <AnswerCard aria-label="The picked trade" className="flex flex-col gap-3">
+        <div className="flex min-w-0 items-center gap-2">
+          <CardTitle as="div" className="shrink-0">
+            {selling ? 'Selling to' : 'Buying from'}
+          </CardTitle>
+          <b className="truncate font-semibold">{player}</b>
+          <span
+            className={cn(
+              'flex shrink-0 items-center gap-1.5 text-xs',
+              status.here ? 'text-success' : 'text-muted',
+            )}
+          >
+            <span className="size-2 rounded-full bg-current" aria-hidden="true" />
+            {status.text}
+          </span>
+          <span className="ml-auto shrink-0 text-xs text-muted">
+            whispered {formatClock(now - trade.createdAt)} ago · {request.league}
+          </span>
+          <button
+            type="button"
+            title="Dismiss"
+            aria-label="Dismiss"
+            className="-mr-1.5 shrink-0 rounded-md p-1 text-muted hover:bg-panel-2 hover:text-text"
+            onClick={() =>
+              tradeStore.dispatch('input', { type: 'dismissed', id: trade.id, at: Date.now() })
+            }
+          >
+            <X className="size-4" aria-hidden="true" />
+          </button>
+        </div>
 
-      <div className="mt-4 flex gap-5 rounded-lg bg-panel-2/60 p-4">
-        <div className="min-w-0 flex-1">
-          <p className="font-title font-semibold text-lg" title={requestTitle(request)}>
-            {requestTitle(request)}
-          </p>
+        <div className="flex items-end gap-5">
+          <div className="min-w-0 flex-1">
+            <p
+              className="truncate font-title text-[28px] leading-[1.15] font-semibold"
+              title={requestTitle(request)}
+            >
+              {requestTitle(request)}
+            </p>
+            {where && <p className="truncate text-[13px] text-muted">{where}</p>}
+            {request.note && (
+              <p className="truncate text-[13px] text-muted italic">“{request.note}”</p>
+            )}
+          </div>
           {price ? (
-            <p className={cn('mt-3 font-mono text-3xl', currencyTone(price.currency))}>
-              {formatPrice(price)}
+            <p className={cn('flex shrink-0 items-baseline gap-2', currencyTone(price.currency))}>
+              <span className="font-mono text-[44px] leading-none font-bold">{price.amount}</span>
+              <span className="text-[15px] font-semibold">{shortCurrency(price.currency)}</span>
             </p>
           ) : (
-            <p className="mt-3 text-muted">no price in the whisper</p>
+            <p className="shrink-0 text-sm text-muted">no price in the whisper</p>
           )}
-          {request.note && <p className="mt-2 text-muted text-sm italic">“{request.note}”</p>}
         </div>
-        {target && (
-          <MiniStash
-            pos={target}
-            game={stash.game}
-            quadTabs={stash.quadTabs}
-            active={stash.target?.tradeId === trade.id}
-            onToggle={() => stashHighlight.dispatch('toggle', target)}
-          />
-        )}
-      </div>
 
-      <div className="mt-4 flex flex-wrap items-center gap-2">
-        {actions
-          .filter((a) => a !== 'reply')
-          .map((a) => (
-            <Button
-              key={a}
-              variant={a === primary ? 'primary' : 'ghost'}
-              className="h-10 px-4"
-              disabled={busy}
-              onClick={() => send(a)}
-            >
-              {LABEL[a]}
-            </Button>
-          ))}
-        <button
-          type="button"
-          className="ml-auto h-10 rounded-md px-3 text-muted text-sm hover:bg-panel-2 hover:text-text"
-          onClick={() =>
-            tradeStore.dispatch('input', { type: 'dismissed', id: trade.id, at: Date.now() })
-          }
-        >
-          Dismiss
-        </button>
-      </div>
-      {state.pending?.tradeId === trade.id && <p className="mt-1 text-muted text-xs">sending…</p>}
-      {error && <p className="mt-1 text-danger text-xs">{error}</p>}
-
-      {actions.includes('reply') && state.replies.length > 0 && (
-        <>
-          <p className="mt-5 mb-2 font-semibold text-muted text-xs uppercase tracking-widest">
-            Quick reply
-          </p>
-          <div className="flex flex-wrap gap-1.5">
-            {state.replies.map((r) => (
-              <button
-                key={r.id}
-                type="button"
-                disabled={busy}
-                onClick={() => send('reply', r.id)}
-                className="h-8 rounded-full border border-border bg-panel-2/60 px-3 text-sm hover:border-accent hover:text-accent disabled:opacity-50"
-              >
-                {r.label}
-              </button>
-            ))}
-          </div>
-        </>
-      )}
-
-      {trade.lastWhisper && (
-        <p className="mt-auto shrink-0 pt-4">
-          <span className="block rounded-md bg-bg px-3 py-2.5 font-mono text-muted text-xs leading-relaxed">
+        {trade.lastWhisper && (
+          <p className="line-clamp-3 rounded-lg border border-border/70 bg-bg px-3 py-[9px] font-mono text-xs leading-normal text-text/85">
             {trade.lastWhisper}
-          </span>
-        </p>
+          </p>
+        )}
+
+        <div className="flex flex-wrap items-center gap-2">
+          {actions
+            .filter((a) => a !== 'reply')
+            .map((a) => (
+              <Button
+                key={a}
+                variant={a === primary ? 'primary' : 'ghost'}
+                className={cn(big, a === primary ? 'min-w-[110px]' : 'min-w-[90px]')}
+                disabled={busy}
+                onClick={() => send(a)}
+              >
+                {LABEL[a]}
+              </Button>
+            ))}
+          {actions.includes('reply') && state.replies.length > 0 && (
+            <div className="ml-auto flex flex-wrap justify-end gap-2">
+              {state.replies.map((r) => (
+                <Button
+                  key={r.id}
+                  disabled={busy}
+                  onClick={() => send('reply', r.id)}
+                  className="h-7 rounded-[7px] px-2.5 text-xs font-semibold"
+                >
+                  {r.label}
+                </Button>
+              ))}
+            </div>
+          )}
+        </div>
+        {state.pending?.tradeId === trade.id && <p className="text-xs text-muted">sending…</p>}
+        {error && <p className="text-xs text-danger">{error}</p>}
+
+        <Insight>{insight}</Insight>
+      </AnswerCard>
+
+      {target ? (
+        <StashCard
+          pos={target}
+          item={requestTitle(request)}
+          game={stash.game}
+          quadTabs={stash.quadTabs}
+          active={stash.target?.tradeId === trade.id}
+          mine={selling}
+          onToggle={() => stashHighlight.dispatch('toggle', target)}
+        />
+      ) : (
+        <Card className="flex min-h-0 flex-1 flex-col">
+          <CardTitle as="h3" className="mb-2">
+            Where it is
+          </CardTitle>
+          <p className="text-sm text-muted">This whisper names no stash cell.</p>
+        </Card>
       )}
-    </section>
+    </>
   );
 }

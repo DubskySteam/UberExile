@@ -1,11 +1,11 @@
 import type { GameId } from '@uberexile/domain';
 import { NAME_MAX_LENGTH, nameLength } from '@uberexile/domain/stash-names';
-import { Check, Copy, Plus, X } from 'lucide-react';
-import type { ReactNode } from 'react';
+import { Check, Plus, X } from 'lucide-react';
 import { Button, Card, cn, Input } from '@/shared/ui';
 import { MAX_TAB_TEXT, MAX_TABS } from '../settings';
 
-const COLS = 'grid grid-cols-[1.5rem_minmax(0,8rem)_minmax(0,1fr)_3.5rem_auto] items-center gap-2';
+const COLS =
+  'grid grid-cols-[1.25rem_minmax(0,1fr)_minmax(0,1.2fr)_3.5rem_auto] items-center gap-2.5';
 
 /** At most MAX_TAB_TEXT UTF-16 units (what the settings store), never splitting a character. */
 function clip(text: string): string {
@@ -23,10 +23,7 @@ export function TabList({
   names,
   next,
   copied,
-  error,
   onCopy,
-  onReset,
-  extraActions,
   onTabsChange,
 }: {
   game: GameId;
@@ -34,15 +31,11 @@ export function TabList({
   names: readonly string[];
   /** Index of the tab "Copy next" copies; `tabs.length` when all are done. */
   next: number;
+  /** The tab copied a moment ago. */
   copied: number | null;
-  error: string | null;
   onCopy: (index: number) => void;
-  onReset: () => void;
-  /** Buttons before the progress text (the glyph test in development builds). */
-  extraActions?: ReactNode;
   onTabsChange: (tabs: string[]) => void;
 }) {
-  const done = next >= tabs.length;
   const max = NAME_MAX_LENGTH[game];
   const setTab = (i: number, text: string) =>
     onTabsChange(tabs.map((t, j) => (j === i ? clip(text) : t)));
@@ -50,23 +43,13 @@ export function TabList({
     <Card
       fill
       title="Tabs"
-      actions={
-        <div className="flex items-center gap-2">
-          {extraActions}
-          <span className="text-sm text-muted">
-            {done ? `All ${tabs.length} copied` : `Next: tab ${next + 1} of ${tabs.length}`}
-          </span>
-          <Button onClick={onReset}>Start over</Button>
-          <Button variant="primary" disabled={done} onClick={() => onCopy(next)}>
-            <Copy size={14} />
-            Copy next
-          </Button>
-        </div>
-      }
+      actions={<span className="text-xs text-muted">type a name, copy, paste it in the game</span>}
     >
-      {error && <p className="mb-2 text-xs text-danger">Copy failed: {error}</p>}
       <div
-        className={cn(COLS, 'px-2 pb-1 text-[11px] tracking-wide text-muted uppercase')}
+        className={cn(
+          COLS,
+          'border-b border-border px-2 pb-1.5 text-[11px] tracking-[0.1em] text-muted uppercase',
+        )}
         aria-hidden="true"
       >
         <span>#</span>
@@ -75,7 +58,7 @@ export function TabList({
         <span title="UTF-16 units, as the game most likely counts them">Len</span>
         <span />
       </div>
-      <ol className="flex flex-col gap-1">
+      <ol className="flex flex-col">
         {tabs.map((text, i) => {
           const name = names[i] ?? '';
           const len = nameLength(name);
@@ -84,16 +67,21 @@ export function TabList({
             <li
               // biome-ignore lint/suspicious/noArrayIndexKey: rows are positional, texts repeat
               key={i}
-              className={cn(COLS, 'rounded-md px-2 py-1', i === next && 'bg-panel-2')}
+              className={cn(
+                COLS,
+                'border-b border-border/60 px-2 py-1 last:border-b-0',
+                i === next && 'bg-panel-2',
+              )}
             >
               <span className="text-sm text-muted">{i + 1}</span>
               <Input
+                size="sm"
                 aria-label={`Text of tab ${i + 1}`}
                 value={text}
                 maxLength={MAX_TAB_TEXT}
                 onChange={(e) => setTab(i, e.target.value)}
               />
-              <span className="truncate text-base" title={name}>
+              <span className="truncate text-[13px]" title={name}>
                 {name || <span className="text-sm text-muted">(no text)</span>}
               </span>
               <span
@@ -109,12 +97,16 @@ export function TabList({
                       : `Characters used / the game's limit of ${max}`
                 }
               >
-                {max === null ? len : `${len} / ${max}`}
+                {max === null ? len : `${len}/${max}`}
               </span>
               <div className="flex items-center gap-1">
-                <Button className="px-2 py-1 text-xs" disabled={!name} onClick={() => onCopy(i)}>
+                <Button
+                  className={cn('h-7 px-2.5 text-xs', i < next && 'text-soft')}
+                  disabled={!name}
+                  onClick={() => onCopy(i)}
+                >
                   {copied === i ? <Check size={12} className="motion-safe:animate-pop" /> : null}
-                  {copied === i ? 'Copied' : 'Copy'}
+                  {i < next || copied === i ? 'Copied' : 'Copy'}
                 </Button>
                 <button
                   type="button"
@@ -134,10 +126,10 @@ export function TabList({
         <button
           type="button"
           onClick={() => onTabsChange([...tabs, ''])}
-          className="mt-2 inline-flex items-center gap-1 rounded-md border border-dashed border-border px-3 py-1 text-sm text-muted hover:text-text"
+          className="mt-3 inline-flex items-center gap-1 self-start rounded-md border border-dashed border-border px-3 py-1.5 text-sm text-soft hover:border-accent/60 hover:text-text"
         >
           <Plus size={14} />
-          Add tab
+          Add a tab · {tabs.length} of {MAX_TABS}
         </button>
       )}
     </Card>

@@ -10,6 +10,10 @@ import {
 
 export const formatPrice = (p: Price): string => `${p.amount} ${p.currency}`;
 
+/** Currency names as traders shorten them on the page (`div`, `c`); others as the whisper wrote them. */
+const SHORT_CURRENCY: Record<string, string> = { chaos: 'c', divine: 'div' };
+export const shortCurrency = (currency: string): string => SHORT_CURRENCY[currency] ?? currency;
+
 /** Token class for a currency id (only the two with a token today). */
 export function currencyTone(currency: string): string {
   if (currency === 'chaos') return 'text-chaos';
