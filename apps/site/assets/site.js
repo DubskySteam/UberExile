@@ -20,10 +20,6 @@ function formatSize(bytes) {
   return `${(bytes / 1024 / 1024).toFixed(1)} MB`;
 }
 
-function formatDate(iso) {
-  return new Date(iso).toLocaleDateString(undefined, { dateStyle: 'medium' });
-}
-
 async function fillDownload() {
   const buttons = document.querySelectorAll('[data-download]');
   const metas = document.querySelectorAll('[data-download-meta]');
@@ -42,7 +38,7 @@ async function fillDownload() {
     if (!setup) return;
     for (const b of buttons) b.href = setup.browser_download_url;
     setMeta(
-      `${release.tag_name}, ${formatSize(setup.size)}, released ${formatDate(release.published_at)}. Windows 10 and 11.`,
+      `Version ${release.tag_name.replace(/^v/, '')} · ${formatSize(setup.size)} · Windows 10 and 11 · No account needed`,
     );
   } catch {
     // Offline or rate limited: the button keeps pointing at the releases page.

@@ -1,0 +1,296 @@
+/* The hero's stage: placed by hand, like the board it copies, so it keeps one size. A rare ring's
+   tooltip under the pointer, Alt + F, and the price card; the Item Inspector dimmed behind. With
+   html.js the stage comes in after the copy, then the key press loops: Alt goes down, F goes down,
+   the card comes up and stays a few seconds. Reduced motion and no JS show the card at rest. */
+.hero-stage {
+  position: relative;
+  flex: 1 1 35rem;
+  min-width: 0;
+  height: 33.75rem;
+}
+
+.stage-shot {
+  position: absolute;
+  top: 0.6rem;
+  right: -5.5rem;
+  width: 40rem;
+  height: auto;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  opacity: 0.42;
+  box-shadow: 0 40px 80px #000000b3;
+  transform: perspective(1400px) rotateY(-20deg) rotateX(4deg);
+  translate: 0 calc(var(--p) * -2.5rem);
+}
+
+.item {
+  position: absolute;
+  top: 2.25rem;
+  left: 0;
+  width: 18.75rem;
+  translate: 0 calc(var(--p) * -5rem);
+}
+
+.pointer {
+  position: absolute;
+  top: 7.1rem;
+  left: 78.5%;
+  width: 26px;
+  height: 30px;
+  filter: drop-shadow(0 3px 4px #000000b3);
+}
+
+.pointer path {
+  fill: var(--text);
+  stroke: #17120c;
+  stroke-width: 1.6;
+  stroke-linejoin: round;
+}
+
+/* UberExile's price card, as the overlay popup shows it for a rare: the cheapest of the trade
+   matches, in chaos and divine, and the first listings as dots with the median dashed. */
+.price {
+  position: absolute;
+  top: 10.6rem;
+  right: 0;
+  width: 18.75rem;
+  padding: 1rem 1.125rem;
+  border: 1px solid var(--accent);
+  border-radius: 12px;
+  background: var(--panel);
+  box-shadow:
+    0 0 0 4px #c8a45a14,
+    0 30px 60px #000000a6;
+  translate: 0 calc(var(--p) * -5rem);
+}
+
+.price p {
+  margin: 0;
+}
+
+.price-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  color: var(--muted);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.price-head kbd {
+  font: 0.75rem var(--mono);
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.price .price-name {
+  margin-top: 0.375rem;
+  color: #f2e66f;
+  font: 600 1.2rem var(--serif);
+}
+
+.price-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-top: 0.25rem;
+}
+
+.price-big {
+  color: #d9b24c;
+  font: 700 2.75rem / 1 var(--mono);
+}
+
+.price-big small {
+  font-size: 1.375rem;
+  font-weight: 600;
+}
+
+.price-big span {
+  display: block;
+  margin-top: 0.25rem;
+  color: #bcd3ea;
+  font: 400 0.8rem var(--mono);
+}
+
+.price-strip {
+  width: 7.5rem;
+  height: 2.75rem;
+}
+
+.price-strip .axis {
+  stroke: #4a3c2e;
+}
+
+.price-strip .median {
+  stroke: var(--muted);
+  stroke-dasharray: 2 2;
+}
+
+.price-strip g {
+  fill: var(--accent);
+}
+
+.price-strip .cheapest {
+  fill: none;
+  stroke: var(--accent-strong);
+  stroke-width: 1.5;
+}
+
+.price .price-foot {
+  margin-top: 0.625rem;
+  padding-top: 0.625rem;
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+.combo {
+  position: absolute;
+  bottom: 1.6rem;
+  left: 2.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+}
+
+.key-alt {
+  width: 7.75rem;
+  height: 5.5rem;
+  justify-content: flex-start;
+  padding-left: 1.125rem;
+  font-size: 1.25rem;
+}
+
+.key-f {
+  width: 5.5rem;
+  height: 5.5rem;
+  font-size: 1.9rem;
+}
+
+.combo-plus {
+  color: #6b5c49;
+  font: 600 1.5rem var(--sans);
+}
+
+.combo-note {
+  max-width: 9rem;
+  margin-left: 0.625rem;
+  color: var(--muted);
+  font-size: 0.875rem;
+  line-height: 1.4;
+}
+
+/* Load sequence (after the copy in hero.css): the Inspector swings in dimmed, the tooltip
+   appears under the pointer (hero.js throws sparks from it), the keys come up, then the loop. */
+.js .stage-shot {
+  animation: shot-in 1300ms var(--ease-out) 250ms both;
+}
+
+.js .item {
+  animation: hover-in 560ms var(--ease-out) 700ms both;
+}
+
+.js .combo {
+  animation: rise 700ms var(--ease-out) 950ms both;
+}
+
+.js .key-alt {
+  animation: alt-held 4.2s 1.4s infinite;
+}
+
+.js .key-f {
+  animation: f-pressed 4.2s 1.4s infinite;
+}
+
+.js .price {
+  animation: card-up 4.2s 1.4s infinite backwards;
+}
+
+@keyframes shot-in {
+  from {
+    opacity: 0;
+    transform: perspective(1400px) rotateY(-36deg) rotateX(10deg) translate3d(3rem, 2rem, -6rem);
+  }
+}
+
+@keyframes hover-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.96);
+  }
+}
+
+@keyframes alt-held {
+  0%,
+  3%,
+  30%,
+  100% {
+    transform: none;
+    box-shadow: var(--key-up);
+  }
+  7%,
+  26% {
+    transform: translateY(5px);
+    box-shadow: var(--key-down);
+    color: var(--accent-strong);
+  }
+}
+
+@keyframes f-pressed {
+  0%,
+  8%,
+  27%,
+  100% {
+    transform: none;
+    box-shadow: var(--key-up);
+  }
+  12%,
+  22% {
+    transform: translateY(5px);
+    box-shadow: var(--key-down);
+    color: var(--accent-strong);
+  }
+}
+
+@keyframes card-up {
+  0%,
+  12% {
+    opacity: 0;
+    transform: translateY(14px) scale(0.97);
+  }
+  20%,
+  88% {
+    opacity: 1;
+    transform: none;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}
+
+/* Phones get the copy alone: the stage needs room to read. */
+@media (max-width: 47.5rem) {
+  .hero-stage {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stage-shot,
+  .item,
+  .price {
+    translate: none;
+  }
+
+  .js .stage-shot,
+  .js .item,
+  .js .combo,
+  .js .key-alt,
+  .js .key-f,
+  .js .price {
+    animation: none;
+  }
+}

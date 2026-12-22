@@ -1,0 +1,37 @@
+/* Key caps: a raised key with a dished face. --key-up and --key-down are its two shadows, resting
+   and held down, so an animation can step between them. The hero's Alt + F and the "Ten tools
+   below" key use them. */
+.key {
+  --key-up: 0 7px 0 #0a0807, 0 12px 26px #0000008c, inset 0 1px 0 #ffecc814;
+  --key-down: 0 2px 0 #0a0807, 0 0 34px #e2bf7073, inset 0 1px 0 #ffecc814;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #4a3c2e;
+  border-radius: 14px;
+  background: linear-gradient(180deg, #2d261f, #1b1713);
+  box-shadow: var(--key-up);
+  color: var(--text);
+  font: 600 1.4rem var(--sans);
+}
+
+/* The dish: lighter at the top, where a finger rests. */
+.key::after {
+  content: "";
+  position: absolute;
+  inset: 7px 8px 11px;
+  border-radius: 9px;
+  background: linear-gradient(180deg, #fff0d20d, #0000001f);
+  pointer-events: none;
+}
+
+.key svg {
+  width: 1.4rem;
+  height: 1.4rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
