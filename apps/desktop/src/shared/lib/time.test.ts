@@ -1,5 +1,19 @@
 import { describe, expect, it } from 'vitest';
-import { formatAge, formatAgo, formatDuration, formatElapsed } from './time';
+import { formatAge, formatAgo, formatClock, formatDuration, formatElapsed } from './time';
+
+describe('formatClock', () => {
+  it('writes minutes unpadded and hours only when there are some', () => {
+    expect(formatClock(45_000)).toBe('0:45');
+    expect(formatClock(252_000)).toBe('4:12');
+    expect(formatClock((3600 + 48 * 60 + 20) * 1000)).toBe('1:48:20');
+    expect(formatClock(3_600_000 + 5_000)).toBe('1:00:05');
+  });
+
+  it('turns negative or invalid input into 0:00', () => {
+    expect(formatClock(-5)).toBe('0:00');
+    expect(formatClock(Number.NaN)).toBe('0:00');
+  });
+});
 
 describe('formatDuration', () => {
   it('picks the two largest units', () => {

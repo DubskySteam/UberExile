@@ -46,7 +46,11 @@ export function ListRail({
   className,
   children,
   ...props
-}: HTMLAttributes<HTMLElement> & { title?: ReactNode; actions?: ReactNode; footer?: ReactNode }) {
+}: Omit<HTMLAttributes<HTMLElement>, 'title'> & {
+  title?: ReactNode;
+  actions?: ReactNode;
+  footer?: ReactNode;
+}) {
   return (
     <section
       className={cn(

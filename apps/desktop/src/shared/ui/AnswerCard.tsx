@@ -12,7 +12,7 @@ export function AnswerCard({
   className,
   children,
   ...props
-}: HTMLAttributes<HTMLElement> & { title?: ReactNode; actions?: ReactNode }) {
+}: Omit<HTMLAttributes<HTMLElement>, 'title'> & { title?: ReactNode; actions?: ReactNode }) {
   return (
     <section
       className={cn(

@@ -26,6 +26,15 @@ export function formatElapsed(ms: number): string {
   return h > 0 ? `${h}:${pad(m)}:${pad(s)}` : `${pad(m)}:${pad(s)}`;
 }
 
+/** Clock-style time, minutes unpadded: `0:45`, `4:12`, `1:48:20`. Negative or invalid → `0:00`. */
+export function formatClock(ms: number): string {
+  const total = wholeSeconds(ms);
+  const h = Math.floor(total / 3600);
+  const m = Math.floor((total % 3600) / 60);
+  const s = String(total % 60).padStart(2, '0');
+  return h > 0 ? `${h}:${String(m).padStart(2, '0')}:${s}` : `${m}:${s}`;
+}
+
 /** How long ago, for live lists: `now` (under a minute), `2m ago`, `3h ago`, `2d ago`. */
 export function formatAgo(ms: number): string {
   const s = Math.max(0, Math.floor(ms / 1000));

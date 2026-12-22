@@ -25,7 +25,7 @@ export function Segmented<T extends string | number>({
     <fieldset
       aria-label={ariaLabel}
       className={cn(
-        'm-0 inline-flex min-w-0 overflow-hidden rounded-md border border-border p-0',
+        'm-0 inline-flex min-w-0 overflow-hidden rounded-[7px] border border-border p-0',
         className,
       )}
     >
@@ -39,8 +39,8 @@ export function Segmented<T extends string | number>({
             title={o.title}
             onClick={() => onChange(o.value)}
             className={cn(
-              'flex items-center gap-1.5 border-l border-border px-3 py-1.5 text-sm transition duration-150 first:border-l-0 active:scale-95',
-              active ? 'bg-accent text-bg' : 'bg-bg text-text hover:bg-panel-2',
+              'flex items-center gap-1.5 px-[11px] py-[5px] text-xs transition duration-150 active:scale-95',
+              active ? 'bg-accent font-semibold text-bg' : 'text-soft hover:bg-panel-2',
             )}
           >
             {o.label}
