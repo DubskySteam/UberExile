@@ -21,9 +21,17 @@ export function formatLeague(league: string, style: LeagueStyle, ssf: boolean): 
   return [name, ...tags].join(' ');
 }
 
-/** Known parts in display order, each once. */
+/**
+ * Known parts in the default order, each once. Builds the default lines, and sorts a line saved
+ * before lines kept the player's order into the order it was shown in then.
+ */
 export function orderParts(parts: readonly PresencePart[]): PresencePart[] {
   return PRESENCE_PARTS.filter((p) => parts.includes(p));
+}
+
+/** Known parts in the order given, each once (the first time it appears). */
+export function uniqueParts(parts: readonly PresencePart[]): PresencePart[] {
+  return parts.filter((p, i) => PRESENCE_PARTS.includes(p) && parts.indexOf(p) === i);
 }
 
 /** The area level worth showing: none in towns and hideouts. */
@@ -33,44 +41,36 @@ function areaLevel(session: SessionState): number | null {
   return z.areaLevel;
 }
 
-function zoneText(session: SessionState, has: (p: PresencePart) => boolean): string {
-  const level = has('areaLevel') ? areaLevel(session) : null;
-  const zone = has('zone') ? session.zone : null;
-  if (zone) return level !== null ? `${zone.name} (Lvl ${level})` : zone.name;
-  return level !== null ? `Area level ${level}` : '';
-}
+type Style = Pick<PresenceFields, 'leagueStyle' | 'ssf'>;
 
-function characterText(session: SessionState, has: (p: PresencePart) => boolean): string {
-  const c = session.character;
-  if (!c) return '';
-  const stats = [
-    has('class') ? c.characterClass : null,
-    has('level') && c.level !== null ? `Lv ${c.level}` : null,
-  ]
-    .filter(Boolean)
-    .join(' ');
-  if (!has('characterName')) return stats;
-  return stats ? `${c.name} (${stats})` : c.name;
-}
+/** What each part reads as; empty when there is nothing to show (no zone yet, no character). */
+const PART_TEXT: Record<PresencePart, (input: PresenceInput, f: Style) => string> = {
+  zone: ({ session }) => session.zone?.name ?? '',
+  areaLevel: ({ session }) => {
+    const level = areaLevel(session);
+    return level === null ? '' : `Area level ${level}`;
+  },
+  characterName: ({ session }) => session.character?.name ?? '',
+  class: ({ session }) => session.character?.characterClass ?? '',
+  level: ({ session }) => {
+    const level = session.character?.level ?? null;
+    return level === null ? '' : `Level ${level}`;
+  },
+  league: ({ league }, f) => (league ? formatLeague(league, f.leagueStyle, f.ssf) : ''),
+  deaths: ({ session: { deaths } }) => `${deaths} ${deaths === 1 ? 'death' : 'deaths'}`,
+};
 
 /**
- * One line: the parts that have something to show, joined by " · ". The zone takes its area level
- * in brackets, and the character name its class and level.
+ * One line: the parts that have something to show, in the player's order, each its own piece,
+ * joined by " · " ("Dunes · Area level 83").
  */
 export function presenceLine(
   parts: readonly PresencePart[],
   input: PresenceInput,
-  f: Pick<PresenceFields, 'leagueStyle' | 'ssf'>,
+  f: Style,
 ): string {
-  const has = (p: PresencePart) => parts.includes(p);
-  const { session, league } = input;
-  const deaths = session.deaths;
-  return [
-    zoneText(session, has),
-    characterText(session, has),
-    has('league') && league ? formatLeague(league, f.leagueStyle, f.ssf) : '',
-    has('deaths') ? `${deaths} ${deaths === 1 ? 'death' : 'deaths'}` : '',
-  ]
+  return uniqueParts(parts)
+    .map((p) => PART_TEXT[p](input, f))
     .filter(Boolean)
     .join(' · ');
 }

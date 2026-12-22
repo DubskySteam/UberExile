@@ -77,7 +77,7 @@ describe('discord presence store', () => {
     changed();
     changed();
     expect(sent).toHaveLength(2);
-    expect(sent[1]?.activity.details).toBe('Strand (Lvl 83)');
+    expect(sent[1]?.activity.details).toBe('Strand · Area level 83');
     off();
   });
 

@@ -2,11 +2,11 @@
 import {
   formatLeague,
   type LeagueStyle,
-  orderParts,
   PRESENCE_PARTS,
   type PresenceFields,
   type PresencePart,
   type PresenceTimer,
+  uniqueParts,
 } from '@uberexile/domain/presence';
 import { X } from 'lucide-react';
 import type { ReactNode } from 'react';
@@ -94,7 +94,7 @@ export function LineBuilder({
         <div key={key} className="flex flex-col gap-1.5">
           <span className="text-xs text-muted">{label}</span>
           <div className="flex min-h-11 flex-wrap items-center gap-1.5 rounded-md border border-border bg-bg p-2">
-            {orderParts(show[key]).map((part) => (
+            {uniqueParts(show[key]).map((part) => (
               <Chip
                 key={part}
                 part={part}

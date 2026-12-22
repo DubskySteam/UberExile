@@ -19,7 +19,13 @@ export {
   type PresencePart,
   type PresenceTimer,
 } from './fields';
-export { formatLeague, orderParts, type PresenceInput, presenceLine } from './lines';
+export {
+  formatLeague,
+  orderParts,
+  type PresenceInput,
+  presenceLine,
+  uniqueParts,
+} from './lines';
 export {
   buildIdlePresence,
   buildPresence,

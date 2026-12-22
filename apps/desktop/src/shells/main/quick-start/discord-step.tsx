@@ -59,8 +59,8 @@ function PresenceExample() {
         </span>
         <div className="min-w-0 text-sm leading-6">
           <p className="truncate font-semibold text-text">UberExile</p>
-          <p className="truncate">The Coast (Lvl 2)</p>
-          <p className="truncate">Witch Lv 12 · Standard</p>
+          <p className="truncate">The Coast · Area level 2</p>
+          <p className="truncate">Witch · Level 12 · Standard</p>
           <p className="truncate text-muted">12:34 elapsed</p>
         </div>
       </div>
