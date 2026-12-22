@@ -168,6 +168,13 @@ const rankOf = (currency: string): number => {
   return i === -1 ? CURRENCY_RANK.length : i;
 };
 
+/** Amounts most valuable currency first (see CURRENCY_RANK), the rest by name. */
+export function byCurrencyRank(list: readonly CurrencyAmount[]): CurrencyAmount[] {
+  return [...list].sort(
+    (a, b) => rankOf(a.currency) - rankOf(b.currency) || a.currency.localeCompare(b.currency),
+  );
+}
+
 export type TopTradesBy = 'price' | 'newest';
 
 /** The first `limit` entries by price (see CURRENCY_RANK) or by finish time, newest first. */

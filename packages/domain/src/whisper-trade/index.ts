@@ -44,6 +44,7 @@ export { logEventToTradeInput } from './log-input';
 export { parseTradeWhisper } from './parse-whisper';
 export {
   busiestDay,
+  byCurrencyRank,
   type CurrencyAmount,
   type DayTotals,
   rangeDays,
