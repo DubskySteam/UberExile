@@ -32,7 +32,7 @@
 ## The tools
 
 <p align="center">
-  <img src=".github/assets/readme/tools.svg" alt="Item Inspector, Trade Manager, Regex Generator, Socket Helper, Stash Names, Dashboard, Hotkeys, Overlays, Discord Presence, Export" width="100%">
+  <img src=".github/assets/readme/tools.svg" alt="Item Inspector, Trade Manager, Regex Generator, Socket Helper, Stash Names, Dashboard, Campaign Splits, Hotkeys, Overlays, Discord Presence, Export" width="100%">
 </p>
 
 <div align="center">
@@ -96,11 +96,21 @@
 <br>
 
 <div align="center">
+  <img src=".github/assets/readme/splits.svg" alt="" width="48">
+  <h3>Campaign Splits</h3>
+  <p>A speedrun timer for the campaign, run from the game log.</p>
+  <img src="apps/site/assets/shots/splits.webp" alt="Campaign Splits: a run in act 7 against the best run, the splits with gold and red segments, the best run and every run of the league" width="100%">
+  <p><sub>Pick Softcore, Hardcore or SSF, and a new character starts the clock<br>Splits at each act's town; every act against your best run, with the sum of best and deaths<br>A Hardcore death ends the run, and Restart run drops one that went wrong<br>A widget over the game, a Campaign run image and a Discord Presence part<br>Path of Exile 1 and 2</sub></p>
+</div>
+
+<br>
+
+<div align="center">
   <img src=".github/assets/readme/presence.svg" alt="" width="48">
   <h3>Discord Presence</h3>
   <p>Show friends where you are, and only what you choose to share.</p>
   <img src="apps/site/assets/shots/presence.webp" alt="Discord Presence: the profile card as friends see it, above the two lines built from parts you put in order" width="100%">
-  <p><sub>Zone, class, level and league (SSF too), on the line and in the order you pick<br>A button to your build on pobb.in or poe.ninja<br>Live preview before anything goes out</sub></p>
+  <p><sub>Zone, class, level, league (SSF too) and your campaign run, on the line and in the order you pick<br>A button to your build on pobb.in or poe.ninja<br>Live preview before anything goes out</sub></p>
 </div>
 
 <br>
@@ -130,7 +140,7 @@
   <h3>Export</h3>
   <p>Turn your trades, maps and league into one image for Discord.</p>
   <img src="apps/site/assets/shots/export.webp" alt="Export page: the last seven days of trades at Discord size, the list and its options on the left, size, theme and names below" width="100%">
-  <p><sub>Trade history, a session, map runs, a league recap or your hotkeys<br>Copy it straight into Discord, or save a PNG<br>Other players' names hidden unless you show them</sub></p>
+  <p><sub>Trade history, a session, map runs, a campaign run, a league recap or your hotkeys<br>Copy it straight into Discord, or save a PNG<br>Other players' names hidden unless you show them</sub></p>
 </div>
 
 <p align="center"><img src=".github/assets/readme/divider.svg" alt="" width="100%"></p>
@@ -228,6 +238,7 @@ UberExile builds on years of work by the Path of Exile community. Most of the fe
 
 - [**poe.ninja**](https://poe.ninja) by rasmuskl. Every price and price history in the Item Inspector comes from there.
 - [**RePoE**](https://repoe-fork.github.io/). The map mods and map names in the Regex Generator's map search come from its game data export.
+- [**exiledata.dev**](https://data.exiledata.dev/) by juddisjudd. Campaign Splits knows where Path of Exile 2's acts 5 and 6 end from the area ids of their towns and the endgame town in its game data pack.
 - [**Siveran's Chromatic Calculator**](https://siveran.github.io/calc.html). The Socket Helper's odds are built on its colour formula, including the bit that handles a Chromatic Orb never giving you the same colours twice, and the bench costs come from it too.
 - [**poe.re**](https://github.com/veiset/poe.re) by veiset (it used to be called poe-vendor-string). The four linked-socket patterns in the vendor search are taken straight from it, under its AGPL-3.0 licence.
 - [**poe-stash-regex-search**](https://github.com/michaelschufi/poe-stash-regex-search) by michaelschufi. Its notes on how the stash search handles regex were really useful when I built the Regex Generator.
