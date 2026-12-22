@@ -11,11 +11,13 @@ import {
 import { useEffect, useState } from 'react';
 import { copyImage, exportFileName, revealImage, saveImage, svgToPng } from '@/core/export/main';
 import { errorMessage } from '@/core/ipc';
+import { useNav } from '@/core/nav';
 import { useFeatureSettings } from '@/core/settings';
 import { Button, Card, cn } from '@/shared/ui';
 import { FILE_PREFIX } from '../exports/build';
+import { ID } from '../id';
 import { IMAGE_DIMENSIONS } from '../image/spec';
-import { type ExportId, exportOwner } from '../settings';
+import { EXPORT_IDS, type ExportId, exportOwner } from '../settings';
 import { ExportOptions } from './ExportOptions';
 import { ImageOptions } from './ImageOptions';
 import { useExportContext, useExportImage } from './use-export-image';
@@ -51,6 +53,14 @@ export function ExportPage() {
   const image = useExportImage(settings, ctx);
   const url = useSvgUrl(image.svg);
   const [status, setStatus] = useState<Status>({ kind: 'idle' });
+  // Another page asked for one image ("Make an image" in the trade history): pick it once.
+  const request = useNav((s) => s.request);
+  useEffect(() => {
+    if (request?.page !== ID) return;
+    const pick = EXPORT_IDS.find((id) => id === request.section);
+    if (pick) updateSettings({ pick });
+    useNav.getState().clearRequest();
+  }, [request, updateSettings]);
   // A changed option makes a new image: the last "Copied" / "Saved" line no longer applies.
   const update = (patch: Partial<typeof settings>) => {
     setStatus({ kind: 'idle' });
