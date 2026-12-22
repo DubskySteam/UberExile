@@ -12,6 +12,7 @@ export {
 } from './compare';
 export {
   BREAK_AFTER_MS,
+  categoryLabel,
   createSplits,
   getReady,
   liveElapsedMs,

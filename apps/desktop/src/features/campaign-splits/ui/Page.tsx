@@ -3,18 +3,19 @@
 // window; the live clock ticks once a second while visible.
 import type { GameId } from '@uberexile/domain';
 import type { SplitsState } from '@uberexile/domain/splits';
+import { categoryLabel } from '@uberexile/domain/splits';
 import { sessionStore } from '@/core/session/main';
 import { useNow } from '@/shared/lib/use-now';
 import { EmptyState, ListItem, ListRail, RailLayout } from '@/shared/ui';
-import { categoryLabel, formatSplit } from '../format';
+import { formatSplit } from '../format';
 import { getReadyFor } from '../runs-store';
 import type { SplitsSettings } from '../settings';
-import { campaignZone, type RunEntry, readyView, runTime, runView } from '../view';
+import { campaignZone, END_ZONE, type RunEntry, readyView, runTime, runView } from '../view';
 import { ReadyCard } from './ReadyCard';
 import { RunAnswer } from './RunAnswer';
 import { BestRunCard, RunsCard } from './SideCards';
 import { SplitsTable } from './SplitsTable';
-import { END_ZONE, useLeagueRuns } from './use-runs';
+import { useLeagueRuns } from './use-runs';
 
 const DATE = new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric' });
 

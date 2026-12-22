@@ -9,7 +9,9 @@ const t = (clock: string) =>
 
 // Run 3 of the page's design, in act 7, its last log line a minute ago.
 const run: WidgetRun = {
+  status: 'live',
   number: 3,
+  category: 'SC',
   act: 7,
   zone: 'The Chamber of Sins',
   activeMs: t('3:11:47'),

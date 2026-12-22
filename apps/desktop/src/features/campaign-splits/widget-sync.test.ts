@@ -37,7 +37,9 @@ describe('widgetState', () => {
 
   it('sends the live run as plain numbers', () => {
     expect(w.run).toMatchObject({
+      status: 'live',
       number: 2,
+      category: 'SC',
       act: 5,
       zone: 'The Crossroads',
       activeMs: 120 * MIN,
@@ -60,8 +62,52 @@ describe('widgetState', () => {
     );
   });
 
-  it('sends no run when none is live', () => {
-    expect(widgetState({ ...state, live: null }, 'poe1', null, 'across').run).toBeNull();
+  it('sends the next run getting ready between runs, with its category', () => {
+    const between = { ...state, live: null };
+    expect(widgetState(between, 'poe1', "Lioneye's Watch", 'across').run).toMatchObject({
+      status: 'ready',
+      number: 2,
+      category: 'SC',
+      act: 1,
+      zone: 'The Twilight Strand',
+      activeMs: 0,
+      lastAt: null,
+      rows: [],
+      best: 340 * MIN,
+    });
+    const hc = { ...between, category: { hardcore: true, ssf: true } };
+    expect(widgetState(hc, 'poe2', null, 'across').run).toMatchObject({
+      category: 'HC SSF',
+      zone: 'The Riverbank',
+      best: null,
+    });
+  });
+
+  it('keeps a Hardcore run that died, its clock standing, until Get ready', () => {
+    const HC = { hardcore: true, ssf: false };
+    const died = { ...live, category: HC, diedAt: 9_000 };
+    const held: SplitsState = {
+      ...state,
+      live: null,
+      held: true,
+      category: HC,
+      runs: [{ ...best, category: HC }, died],
+    };
+    const r = widgetState(held, 'poe1', 'The Crossroads', 'stacked').run;
+    expect(r).toMatchObject({
+      status: 'died',
+      number: 2,
+      category: 'HC',
+      act: 5,
+      zone: null,
+      activeMs: 120 * MIN,
+      lastAt: null,
+      delta: -4 * MIN,
+    });
+    expect(r?.rows).toHaveLength(3);
+    expect(widgetState({ ...held, held: false }, 'poe1', null, 'stacked').run?.status).toBe(
+      'ready',
+    );
   });
 });
 

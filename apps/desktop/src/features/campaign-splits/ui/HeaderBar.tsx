@@ -1,9 +1,10 @@
 // Page header after the title: the shown run as the live chip, This run | Past runs, and the main
 // action: restarting the run in progress (a second click within a few seconds confirms it), or
 // Get ready after a Hardcore death.
+
+import { categoryLabel } from '@uberexile/domain/splits';
 import { useEffect, useState } from 'react';
 import { Button, HeaderTabs, PageActions, PageChip } from '@/shared/ui';
-import { categoryLabel } from '../format';
 import { getReadyFor, resetLiveRun } from '../runs-store';
 import type { SplitsView } from '../settings';
 import { useLeagueRuns } from './use-runs';

@@ -1,7 +1,7 @@
 // Main window only: hosts the widget's synced store and keeps it in step with the run in progress,
 // the zone and the widget's shape (the overlay can read none of them itself).
 import type { GameId } from '@uberexile/domain';
-import { BREAK_AFTER_MS, type SplitsState } from '@uberexile/domain/splits';
+import { BREAK_AFTER_MS, categoryLabel, type SplitsState } from '@uberexile/domain/splits';
 import type { FeatureContext } from '@/core/feature';
 import { createSyncedStore } from '@/core/sync';
 import { leagueSplits, type SplitsStore, splitsStore } from './runs-store';
@@ -13,7 +13,7 @@ import {
   type WidgetRun,
   widgetReducers,
 } from './state';
-import { listRuns, type RunView, runView } from './view';
+import { listRuns, type RunView, readyView, runView, START_ZONE } from './view';
 
 export const widgetStore = createSyncedStore<SplitsWidgetState, typeof widgetReducers>(
   WIDGET_STORE,
@@ -26,13 +26,13 @@ export type WidgetStore = Pick<typeof widgetStore, 'getState' | 'dispatch'>;
 /** How many of the acts done the stacked widget lists. */
 const ROWS = 3;
 
-/** The run in progress for the widget; null when no run is live. */
+/** The widget's run from the page's view of it. */
 export function widgetRun(
   s: SplitsState,
-  view: RunView | null,
+  view: RunView,
   zone: string | null,
-): WidgetRun | null {
-  if (!view?.entry.live || view.act === null) return null;
+  status: WidgetRun['status'],
+): WidgetRun {
   const { run } = view.entry;
   const done = run.splits.length;
   const rows = view.rows;
@@ -40,11 +40,13 @@ export function widgetRun(
   const bestEnd = rows[done]?.bestSplit ?? null;
   const best = view.comparison.best;
   return {
+    status,
     number: view.entry.number,
-    act: view.act,
+    category: categoryLabel(run.category),
+    act: view.act ?? 1,
     zone,
     activeMs: run.activeMs,
-    lastAt: s.lastAt,
+    lastAt: status === 'live' ? s.lastAt : null,
     actStart: run.splits.at(-1) ?? 0,
     bestSegment: rows[done]?.bestSegment ?? null,
     bestRunAct:
@@ -72,8 +74,15 @@ export function widgetState(
 ): SplitsWidgetState {
   const entries = listRuns(s);
   const live = entries.find((e) => e.live);
-  const view = live ? runView(s, live, entries, game, s.lastAt ?? 0) : null;
-  return { layout, pauseAfterMs: BREAK_AFTER_MS, run: widgetRun(s, view, zone) };
+  // As on the page: after a Hardcore death the run that died, until Get ready.
+  const died = s.held ? entries.find((e) => e.run.diedAt !== null) : undefined;
+  const at = s.lastAt ?? 0;
+  const run = live
+    ? widgetRun(s, runView(s, live, entries, game, at), zone, 'live')
+    : died
+      ? widgetRun(s, runView(s, died, entries, game, at), null, 'died')
+      : widgetRun(s, readyView(s, entries, game), START_ZONE[game], 'ready');
+  return { layout, pauseAfterMs: BREAK_AFTER_MS, run };
 }
 
 export interface WidgetSyncDeps {

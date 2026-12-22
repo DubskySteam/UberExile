@@ -3,7 +3,7 @@ import type { GameId } from '@uberexile/domain';
 import type { RunCategory } from '@uberexile/domain/splits';
 import { AnswerCard, CardTitle, Insight, Segmented } from '@/shared/ui';
 import { formatSplit } from '../format';
-import { START_ZONE } from './use-runs';
+import { START_ZONE } from '../view';
 
 const LIFE = [
   { value: 'sc', label: 'Softcore' },

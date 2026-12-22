@@ -16,6 +16,18 @@ import {
 } from '@uberexile/domain/splits';
 import { formatClock } from '@/shared/lib/time';
 
+/** Where a new character starts, and so a run. */
+export const START_ZONE: Record<GameId, string> = {
+  poe1: 'The Twilight Strand',
+  poe2: 'The Riverbank',
+};
+
+/** Where the campaign ends, and so a run. */
+export const END_ZONE: Record<GameId, string> = {
+  poe1: 'Karui Shores',
+  poe2: 'The Ziggurat Refuge',
+};
+
 /** The zone the character is in, for the act label: campaign zones and towns, not maps or hideouts. */
 export function campaignZone(s: Pick<SessionState, 'zone'>): string | null {
   return s.zone && (s.zone.kind === 'town' || s.zone.kind === 'other') ? s.zone.name : null;

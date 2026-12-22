@@ -9,7 +9,8 @@ export const overlay: FeatureOverlay = {
     {
       id: 'run',
       title: 'Campaign run',
-      description: 'The run in progress: its clock, the gap to your best run and the last acts.',
+      description:
+        'The run in progress, or the next one getting ready: its clock, the gap to your best run and the last acts.',
       Component: SplitsWidget,
       defaultEnabled: false,
       defaultPosition: { x: 0.01, y: 0.25 },

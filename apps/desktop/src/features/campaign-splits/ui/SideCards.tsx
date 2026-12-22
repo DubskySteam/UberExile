@@ -1,12 +1,12 @@
 // Right of the splits: the run being raced (its time, sum of best, what is left on the table) and
 // every run of the league, what Discord shows of the run and the way into Export.
-import { type RunCategory, sameCategory } from '@uberexile/domain/splits';
+import { categoryLabel, type RunCategory, sameCategory } from '@uberexile/domain/splits';
 import { ArrowRight } from 'lucide-react';
 import { useNav } from '@/core/nav';
 import { campaignShare } from '@/core/session/main';
 import { formatClock } from '@/shared/lib/time';
 import { Button, Card, cn } from '@/shared/ui';
-import { categoryLabel, formatSplit } from '../format';
+import { formatSplit } from '../format';
 import { type RunEntry, type RunView, runTime } from '../view';
 
 /** Export's page (its frozen feature id) and the image it opens with. */

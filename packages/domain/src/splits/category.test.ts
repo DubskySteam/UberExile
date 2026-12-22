@@ -2,6 +2,7 @@
 // the reducer's own state).
 import { describe, expect, it } from 'vitest';
 import {
+  categoryLabel,
   createSplits,
   getReady,
   MAX_RUNS,
@@ -104,5 +105,14 @@ describe('categories and Hardcore deaths', () => {
     expect(s.runs).toHaveLength(MAX_RUNS);
     expect(s.runs.some((r) => r.startedAt === 17)).toBe(false);
     expect(s.runs.filter((r) => r.diedAt !== null)).toHaveLength(MAX_RUNS - 1);
+  });
+});
+
+describe('categoryLabel', () => {
+  it('writes a category as players do', () => {
+    const all = [false, true].flatMap((hardcore) =>
+      [false, true].map((ssf) => ({ hardcore, ssf })),
+    );
+    expect(all.map(categoryLabel)).toEqual(['SC', 'SC SSF', 'HC', 'HC SSF']);
   });
 });

@@ -11,14 +11,22 @@ export interface WidgetRow {
   vsBest: number | null;
 }
 
-/** The run in progress, as of its last log line. */
+/**
+ * The run the widget shows, as of its last log line: the one in progress (`live`), the next one
+ * waiting for a new character (`ready`), or a Hardcore run that died, until Get ready (`died`).
+ */
 export interface WidgetRun {
+  status: 'live' | 'ready' | 'died';
   number: number;
+  /** `SC`, `HC SSF` and so on. */
+  category: string;
+  /** The act being played, the first while ready, or the one a Hardcore run died in. */
   act: number;
-  /** The campaign zone the character is in, when known. */
+  /** The campaign zone the character is in, when known; while ready, the zone that starts it. */
   zone: string | null;
   /** Play time at `lastAt`. */
   activeMs: number;
+  /** Null while the clock stands (ready, died). */
   lastAt: number | null;
   /** This run's last split: where the act being played started. */
   actStart: number;

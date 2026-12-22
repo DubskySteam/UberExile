@@ -7,18 +7,6 @@ import { leagueSplits, splitsStore } from '../runs-store';
 import { splitsSettingsOwner } from '../settings';
 import { listRuns, type RunEntry } from '../view';
 
-/** Where a new character starts, and so a run. */
-export const START_ZONE: Record<GameId, string> = {
-  poe1: 'The Twilight Strand',
-  poe2: 'The Riverbank',
-};
-
-/** Where the campaign ends, and so a run. */
-export const END_ZONE: Record<GameId, string> = {
-  poe1: 'Karui Shores',
-  poe2: 'The Ziggurat Refuge',
-};
-
 export function useLeagueRuns() {
   const game = useSettings((s) => s.settings.game);
   const league = useLeague(game);

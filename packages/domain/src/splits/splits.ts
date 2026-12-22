@@ -21,6 +21,11 @@ export function sameCategory(a: RunCategory, b: RunCategory): boolean {
   return a.hardcore === b.hardcore && a.ssf === b.ssf;
 }
 
+/** `SC`, `SC SSF`, `HC`, `HC SSF`, as players write them. */
+export function categoryLabel(c: RunCategory): string {
+  return `${c.hardcore ? 'HC' : 'SC'}${c.ssf ? ' SSF' : ''}`;
+}
+
 export interface SplitRun {
   /** When the first zone was entered (ms since the epoch). */
   startedAt: number;
