@@ -1,5 +1,6 @@
 // Pure: hotkey actions (built-in + features) + user overrides → bindings to register + problems.
 import type { GameId } from '@uberexile/domain';
+import type { ComponentType } from 'react';
 
 import { normalizeAccelerator } from './accelerator';
 import type { DynamicHotkeyActions, HotkeyActionDefinition } from './types';
@@ -13,6 +14,8 @@ export interface HotkeySource {
   id: string;
   /** Group heading in the binding editor. */
   title?: string;
+  /** Its icon next to that heading. */
+  icon?: ComponentType<{ size?: number; className?: string }>;
   hotkeyActions?: readonly HotkeyActionDefinition[];
   dynamicHotkeyActions?: DynamicHotkeyActions;
   /** Games whose hotkeys this source provides; missing = every game. */
