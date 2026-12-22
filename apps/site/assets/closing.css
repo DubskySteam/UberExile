@@ -1,5 +1,5 @@
-/* Home, the last sections: the roadmap teaser, the closing download and the footer row. Shared
-   section parts are in home.css. */
+/* Home, the last sections: the roadmap teaser and the closing download. Shared section parts are
+   in home.css. */
 
 /* Roadmap teaser: the stops on one line, solid where shipped and dashed ahead. */
 .next {
@@ -158,19 +158,4 @@
 .dl-help {
   margin: 0.375rem 0 0;
   color: var(--muted);
-}
-
-/* Footer: the notice on the left, the other pages on the right. */
-.foot-row {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: flex-end;
-  gap: 0.75rem 2rem;
-}
-
-.foot .foot-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem 1.5rem;
 }
