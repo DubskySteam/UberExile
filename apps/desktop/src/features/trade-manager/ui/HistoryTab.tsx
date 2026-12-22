@@ -1,143 +1,229 @@
-// History tab: finished trades by day (search + sold/bought from the header) on the left;
-// what was earned (today, this session, last 7 days) and a row per day on the right. Totals stay
-// per currency as traded: no conversion, no extra requests.
+// History tab: finished trades by day on the left, with the search and All / Sold / Bought on
+// top; on the right what was sold in the last 7 days (today and this session below it, the best
+// day, a way to make an image of it) and the sales per day. Totals stay per currency as traded:
+// no conversion, no extra requests.
 import {
+  busiestDay,
+  byCurrencyRank,
+  type DayTotals,
   filterHistory,
   type HistoryEntry,
+  type HistorySide,
   localDay,
+  rangeTotals,
   startOfDay,
-  type TradeTotals,
-  totalsByDay,
-  totalsSince,
 } from '@uberexile/domain/whisper-trade';
+import { ArrowRight, Search } from 'lucide-react';
 import { useMemo } from 'react';
+import { useNav } from '@/core/nav';
 import { sessionStore } from '@/core/session/main';
 import { useNow } from '@/shared/lib/use-now';
-import { Card, cn } from '@/shared/ui';
+import {
+  AnswerCard,
+  Button,
+  cn,
+  Input,
+  Insight,
+  ListRail,
+  RailLayout,
+  Segmented,
+} from '@/shared/ui';
+import { currencyTone, shortCurrency } from '../format';
 import { tradeLedger } from '../ledger-store';
-import { Amounts } from './Amounts';
 import { HistoryList } from './HistoryList';
-import { dayLabel } from './history-format';
+import {
+  bestDayInsight,
+  dayLabel,
+  formatAmount,
+  formatShort,
+  nextMidnight,
+  salesPerDay,
+  weekStart,
+} from './history-format';
 import { useHistoryQuery } from './history-query';
+import { PerDayCard } from './PerDayCard';
 
 /** Day labels and "today" only need to follow the clock to the minute. */
 const DAY_TICK_MS = 60_000;
-
-const trades = (n: number) => `${n} ${n === 1 ? 'trade' : 'trades'}`;
+/** Finished trades listed (the list scrolls); the rest are counted under it. */
+const RECENT = 200;
+/** Export's page (its frozen feature id): opened with the trade history image picked. */
+const EXPORT_PAGE = 'export';
 
 export function HistoryTab() {
   const entries = tradeLedger.useStore((s) => s.value);
-  const text = useHistoryQuery((s) => s.text);
-  const side = useHistoryQuery((s) => s.side);
+  const { text, side, set } = useHistoryQuery();
   const now = useNow(DAY_TICK_MS);
   const today = localDay(now);
-  const yesterday = localDay(new Date(now).setDate(new Date(now).getDate() - 1));
   const shown = useMemo(() => filterHistory(entries, { text, side }), [entries, text, side]);
+  const days = useMemo(() => salesPerDay(entries, now), [entries, now]);
+  const firstHidden = shown[RECENT];
 
   return (
-    <div className="@container flex min-h-0 flex-1 flex-col">
-      <div className="grid min-h-0 flex-1 grid-rows-[minmax(0,3fr)_minmax(0,2fr)] gap-4 @3xl:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] @3xl:grid-rows-[minmax(0,1fr)]">
-        <Card fill className="pt-2">
+    <RailLayout
+      rail={
+        <ListRail
+          aria-label="History"
+          tools={<HistoryTools text={text} side={side} set={set} />}
+          footer={
+            firstHidden && (
+              <span className="px-1.5 text-xs text-muted">
+                {shown.length - RECENT} more on {dayLabel(localDay(firstHidden.finishedAt), today)}{' '}
+                and earlier
+              </span>
+            )
+          }
+        >
           {entries.length === 0 ? (
-            <p className="pt-2 text-muted text-sm">
+            <p className="px-1.5 text-sm text-muted">
               Finished trades are listed here, with what you earned today and this session.
             </p>
           ) : shown.length === 0 ? (
-            <p className="pt-2 text-muted text-sm">No finished trade matches.</p>
+            <p className="px-1.5 text-sm text-muted">No finished trade matches.</p>
           ) : (
-            <HistoryList entries={shown} today={today} yesterday={yesterday} />
+            <HistoryList entries={shown.slice(0, RECENT)} today={today} side={side} />
           )}
-        </Card>
-        <div className="flex min-h-0 min-w-0 flex-col gap-4">
-          <EarnedCard entries={entries} now={now} />
-          <PerDayCard entries={entries} today={today} yesterday={yesterday} />
-        </div>
+        </ListRail>
+      }
+    >
+      <EarnedCard entries={entries} now={now} days={days} today={today} />
+      <PerDayCard days={days} today={today} best={busiestDay(days)?.day ?? null} />
+    </RailLayout>
+  );
+}
+
+function HistoryTools({
+  text,
+  side,
+  set,
+}: {
+  text: string;
+  side: HistorySide;
+  set(patch: { text?: string; side?: HistorySide }): void;
+}) {
+  return (
+    <>
+      <div className="relative w-full">
+        <Search
+          className="pointer-events-none absolute top-1/2 left-2.5 size-3.5 -translate-y-1/2 text-muted"
+          aria-hidden="true"
+        />
+        <Input
+          type="search"
+          aria-label="Search history"
+          placeholder="Search history"
+          width="w-full"
+          className="pl-8"
+          value={text}
+          onChange={(e) => set({ text: e.target.value })}
+        />
       </div>
-    </div>
+      <Segmented<HistorySide>
+        aria-label="Sold or bought"
+        value={side}
+        onChange={(v) => set({ side: v })}
+        options={[
+          { value: 'all', label: 'All' },
+          { value: 'sold', label: 'Sold' },
+          { value: 'bought', label: 'Bought' },
+        ]}
+      />
+    </>
   );
 }
 
-function EarnedCard({ entries, now }: { entries: readonly HistoryEntry[]; now: number }) {
-  const sessionStart = sessionStore.useStore((s) => s.startedAt);
-  const dayStart = startOfDay(now);
-  // Local midnight six calendar days back (setDate keeps DST days right), like the dashboard.
-  const week = new Date(dayStart);
-  week.setDate(week.getDate() - 6);
-  const weekStart = week.getTime();
-  const rows = useMemo(
-    () => [
-      { label: 'Today', t: totalsSince(entries, dayStart) },
-      { label: 'This session', t: totalsSince(entries, sessionStart) },
-      { label: 'Last 7 days', t: totalsSince(entries, weekStart) },
-    ],
-    [entries, dayStart, sessionStart, weekStart],
-  );
-  return (
-    <Card title="Earned" className="shrink-0">
-      <ul className="flex flex-col text-sm">
-        {rows.map(({ label, t }) => (
-          <EarnedRow key={label} label={label} t={t} />
-        ))}
-      </ul>
-    </Card>
-  );
-}
+const trades = (n: number) => `${n} ${n === 1 ? 'trade' : 'trades'}`;
 
-function EarnedRow({ label, t }: { label: string; t: TradeTotals }) {
-  return (
-    <li className="flex items-baseline gap-3 border-border/60 border-t py-1.5 first:border-t-0">
-      <span className="flex-1 text-muted">
-        {label} · {trades(t.trades)}
-      </span>
-      <span className="flex justify-end">
-        <Amounts list={t.earned} empty="–" className="justify-end" />
-      </span>
-    </li>
-  );
-}
-
-function PerDayCard({
+function EarnedCard({
   entries,
+  now,
+  days,
   today,
-  yesterday,
 }: {
   entries: readonly HistoryEntry[];
+  now: number;
+  days: DayTotals[];
   today: string;
-  yesterday: string;
 }) {
-  const days = useMemo(() => totalsByDay(entries), [entries]);
-  const max = Math.max(1, ...days.map((d) => d.trades));
+  const go = useNav((s) => s.go);
+  const sessionStart = sessionStore.useStore((s) => s.startedAt);
+  const to = nextMidnight(now);
+  const sold = (from: number) => rangeTotals(entries, { from, to, side: 'sold' });
+  const week = sold(weekStart(now));
+  const rows = [
+    { label: 'Today', t: sold(startOfDay(now)) },
+    { label: 'This session', t: sold(sessionStart) },
+  ];
+  const insight = bestDayInsight(busiestDay(days), today);
   return (
-    <Card fill title="Per day" className="flex-1">
-      {days.length === 0 ? (
-        <p className="text-muted text-sm">No trades yet.</p>
-      ) : (
-        <ul className="flex flex-col text-sm">
-          {days.map((d) => (
-            <li
-              key={d.day}
-              className="grid grid-cols-[5.5rem_minmax(0,1fr)_1.5rem_minmax(0,9rem)] items-center gap-2.5 py-1.5"
-            >
-              <span className={cn('truncate', d.day === today ? 'text-accent' : 'text-muted')}>
-                {dayLabel(d.day, today, yesterday)}
-              </span>
-              <span className="h-2 rounded-full bg-panel-2">
+    <AnswerCard
+      title="Earned · last 7 days"
+      actions={<span className="text-xs text-muted">sold only</span>}
+      aria-label="Earned in the last 7 days"
+      className="flex flex-col gap-2.5"
+    >
+      <div className="flex items-end gap-5.5">
+        {week.earned.length === 0 ? (
+          <p className="text-[15px] text-muted">Nothing sold in the last 7 days.</p>
+        ) : (
+          <p className="flex min-w-0 flex-wrap items-baseline gap-x-2">
+            {byCurrencyRank(week.earned).map((a, i) => (
+              <span
+                key={a.currency}
+                className={cn(
+                  'flex items-baseline gap-2',
+                  i > 0 && 'ml-2.5',
+                  currencyTone(a.currency),
+                )}
+              >
                 <span
                   className={cn(
-                    'block h-2 rounded-full',
-                    d.day === today ? 'bg-accent' : 'bg-accent/55',
+                    'font-mono leading-none font-bold',
+                    i === 0 ? 'text-[44px]' : 'text-[34px]',
                   )}
-                  style={{ width: `${(d.trades / max) * 100}%` }}
-                />
+                >
+                  {formatAmount(a.amount)}
+                </span>
+                <span className="text-[15px] font-semibold">{shortCurrency(a.currency)}</span>
               </span>
-              <span className="text-right font-mono text-muted text-xs">{d.trades}</span>
-              <span className="flex justify-end text-xs">
-                <Amounts list={d.earned} empty="–" className="justify-end" />
-              </span>
-            </li>
-          ))}
-        </ul>
-      )}
-    </Card>
+            ))}
+          </p>
+        )}
+        <p className="ml-auto shrink-0 text-right text-[13px] text-muted">
+          <b className="font-mono text-text">{week.trades}</b>{' '}
+          {week.trades === 1 ? 'item' : 'items'} sold
+          <br />
+          <b className="font-mono text-text">
+            {formatAmount(Math.round((week.trades / 7) * 10) / 10)}
+          </b>{' '}
+          a day
+        </p>
+      </div>
+      <ul>
+        {rows.map(({ label, t }) => (
+          <li
+            key={label}
+            className="flex h-[30px] items-baseline gap-3 border-t border-border pt-1.5 text-[13.5px]"
+          >
+            <span className="flex-1 text-muted">
+              {label} · {trades(t.trades)}
+            </span>
+            <b className="font-mono font-semibold">
+              {t.earned.length > 0 ? formatShort(t.earned) : '–'}
+            </b>
+          </li>
+        ))}
+      </ul>
+      <div className="flex items-center gap-3">
+        <div className="min-w-0 flex-1">{insight && <Insight>{insight}</Insight>}</div>
+        <Button
+          className="h-[34px] shrink-0 rounded-[7px] px-3.5 text-[13px] font-semibold"
+          onClick={() => go(EXPORT_PAGE, 'trade')}
+        >
+          Make an image
+          <ArrowRight className="size-3.5" aria-hidden="true" />
+        </Button>
+      </div>
+    </AnswerCard>
   );
 }

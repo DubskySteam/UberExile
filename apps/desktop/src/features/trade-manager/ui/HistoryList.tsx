@@ -1,72 +1,76 @@
-// History tab, left: finished trades under a header per day, newest first. One line per trade:
-// item, who, price, time.
-import { type HistoryEntry, localDay, pricePaid } from '@uberexile/domain/whisper-trade';
+// History rail: finished trades under a header per day (with the day's total), newest first. One
+// line per trade: time, item, price; who it was with in the row's tooltip.
+import {
+  type HistoryEntry,
+  type HistorySide,
+  localDay,
+  pricePaid,
+  totalsByDay,
+} from '@uberexile/domain/whisper-trade';
+import { ArrowUpRight } from 'lucide-react';
 import { useMemo } from 'react';
-import { cn } from '@/shared/ui';
 import { requestTitle } from '../format';
 import { Amount } from './Amounts';
-import { dayLabel, groupByDay } from './history-format';
-
-/** Recent finished trades listed (the list scrolls; the file keeps the last 500). */
-const RECENT = 200;
+import { dayLabel, formatShort, groupByDay } from './history-format';
 
 const time = (ms: number) =>
-  new Date(ms).toLocaleTimeString(undefined, { hour: '2-digit', minute: '2-digit' });
+  new Date(ms).toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit' });
 
 export function HistoryList({
   entries,
   today,
-  yesterday,
+  side,
 }: {
   entries: readonly HistoryEntry[];
   today: string;
-  yesterday: string;
+  side: HistorySide;
 }) {
-  const groups = useMemo(() => groupByDay(entries.slice(0, RECENT), localDay), [entries]);
-  return (
-    <div className="flex flex-col">
-      {groups.map((g) => (
-        <section key={g.day} aria-label={dayLabel(g.day, today, yesterday)}>
-          <h3 className="sticky top-0 z-10 bg-panel pt-2 pb-1 text-xs font-semibold tracking-wide text-muted uppercase">
-            {dayLabel(g.day, today, yesterday)}
-            <span className="font-normal"> · {g.entries.length}</span>
-          </h3>
-          <ul className="flex flex-col">
-            {g.entries.map((e) => (
-              <Row key={e.id} entry={e} />
-            ))}
-          </ul>
-        </section>
-      ))}
-      {entries.length > RECENT && (
-        <p className="py-2 text-xs text-muted">
-          Showing the latest {RECENT} of {entries.length}.
-        </p>
-      )}
-    </div>
-  );
+  const groups = useMemo(() => groupByDay(entries, localDay), [entries]);
+  return groups.map((g) => {
+    const label = dayLabel(g.day, today);
+    const totals = totalsByDay(g.entries)[0];
+    const total = totals ? formatShort(side === 'bought' ? totals.spent : totals.earned) : '';
+    return (
+      <section key={g.day} aria-label={label} className="shrink-0">
+        <h3 className="sticky top-0 z-10 flex justify-between gap-3 bg-panel px-1.5 pt-2 pb-1 text-[11px] font-normal tracking-[0.08em] text-muted uppercase">
+          <span>{label}</span>
+          <span className="font-mono">{total}</span>
+        </h3>
+        <ul>
+          {g.entries.map((e) => (
+            <Row key={e.id} entry={e} />
+          ))}
+        </ul>
+      </section>
+    );
+  });
 }
 
 function Row({ entry: e }: { entry: HistoryEntry }) {
   const price = pricePaid(e.request);
-  const sold = e.direction === 'incoming';
+  const bought = e.direction === 'outgoing';
+  const item = requestTitle(e.request);
   return (
-    <li className="grid grid-cols-[minmax(0,3fr)_minmax(0,2fr)_7.5rem_4.5rem] items-baseline gap-x-3 border-t border-border/60 py-1.5 text-sm first:border-t-0">
-      <span className="truncate" title={requestTitle(e.request)}>
-        {requestTitle(e.request)}
+    <li
+      title={`${item} · ${bought ? 'bought from' : 'sold to'} ${e.player}`}
+      className="grid h-[31px] grid-cols-[58px_minmax(0,1fr)_auto] items-center gap-2 rounded-md px-1.5 text-[13px] hover:bg-panel-2"
+    >
+      <span className="truncate font-mono text-[11.5px] text-muted">{time(e.finishedAt)}</span>
+      <span className="flex min-w-0 items-center gap-1">
+        {bought && (
+          <ArrowUpRight
+            className="size-3 shrink-0 text-buy"
+            strokeWidth={2.6}
+            aria-label="Bought"
+          />
+        )}
+        <span className="truncate">{item}</span>
       </span>
-      <span className="truncate text-muted">
-        <span className={cn(sold ? 'text-success' : 'text-text/80')}>
-          {sold ? 'Sold to' : 'Bought from'}
-        </span>{' '}
-        {e.player}
-      </span>
-      <span className="whitespace-nowrap text-right">
-        {price ? <Amount {...price} /> : <span className="text-muted">–</span>}
-      </span>
-      <span className="whitespace-nowrap text-right text-muted tabular-nums">
-        {time(e.finishedAt)}
-      </span>
+      {price ? (
+        <Amount {...price} className="max-w-36 font-mono font-semibold" />
+      ) : (
+        <span className="text-muted">–</span>
+      )}
     </li>
   );
 }

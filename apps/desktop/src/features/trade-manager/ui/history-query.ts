@@ -1,4 +1,4 @@
-// History tab search + sold/bought filter, shared by the page header and the list. Session only.
+// History tab search + sold/bought filter. Kept for the session, also while the Open tab shows.
 import type { HistoryQuery } from '@uberexile/domain/whisper-trade';
 import { create } from 'zustand';
 

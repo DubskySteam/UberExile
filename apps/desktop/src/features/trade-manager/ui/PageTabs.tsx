@@ -1,21 +1,22 @@
-// Page header: buyers in your hideout, Open (with the open trade count) | History, remembered;
-// on History also the search box and the All / Sold / Bought filter.
-import type { HistorySide } from '@uberexile/domain/whisper-trade';
-import { Search } from 'lucide-react';
+// Page header: a chip for the open tab (buyers with you, or sales in the last 7 days), then
+// Open (with the open trade count) | History, remembered.
+import { rangeTotals } from '@uberexile/domain/whisper-trade';
 import { sessionStore } from '@/core/session/main';
 import { useFeatureSettings } from '@/core/settings';
-import { HeaderTabs, Input, PageChip, Segmented } from '@/shared/ui';
+import { useNow } from '@/shared/lib/use-now';
+import { HeaderTabs, PageChip } from '@/shared/ui';
+import { tradeLedger } from '../ledger-store';
 import { buyersHere } from '../open-tab';
 import { type TradePageTab, tradeSettingsOwner } from '../settings';
 import { tradeStore, useOpenTradeCount } from '../store';
-import { useHistoryQuery } from './history-query';
+import { nextMidnight, weekStart } from './history-format';
 
 export function PageTabs() {
   const [settings, update] = useFeatureSettings(tradeSettingsOwner);
   const open = useOpenTradeCount();
   return (
     <>
-      <BuyersChip />
+      {settings.pageTab === 'history' ? <SoldChip /> : <BuyersChip />}
       <HeaderTabs<TradePageTab>
         aria-label="Trade Manager view"
         value={settings.pageTab}
@@ -25,7 +26,6 @@ export function PageTabs() {
           { value: 'history', label: 'History' },
         ]}
       />
-      {settings.pageTab === 'history' && <HistoryControls />}
     </>
   );
 }
@@ -43,35 +43,17 @@ function BuyersChip() {
   );
 }
 
-function HistoryControls() {
-  const { text, side, set } = useHistoryQuery();
+function SoldChip() {
+  const entries = tradeLedger.useStore((s) => s.value);
+  const now = useNow(60_000);
+  const sold = rangeTotals(entries, {
+    from: weekStart(now),
+    to: nextMidnight(now),
+    side: 'sold',
+  }).trades;
   return (
-    <div className="ml-auto flex items-center gap-2">
-      <div className="relative">
-        <Search
-          className="pointer-events-none absolute top-1/2 left-2.5 size-3.5 -translate-y-1/2 text-muted"
-          aria-hidden="true"
-        />
-        <Input
-          type="search"
-          aria-label="Search history"
-          placeholder="Item or player"
-          width="w-56"
-          className="pl-8"
-          value={text}
-          onChange={(e) => set({ text: e.target.value })}
-        />
-      </div>
-      <Segmented<HistorySide>
-        aria-label="Sold or bought"
-        value={side}
-        onChange={(v) => set({ side: v })}
-        options={[
-          { value: 'all', label: 'All' },
-          { value: 'sold', label: 'Sold' },
-          { value: 'bought', label: 'Bought' },
-        ]}
-      />
-    </div>
+    <PageChip>
+      <b className="font-mono">{sold}</b> sold in the last 7 days
+    </PageChip>
   );
 }

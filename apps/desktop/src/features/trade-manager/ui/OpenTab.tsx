@@ -15,6 +15,7 @@ import {
   openTradeCounts,
   requestPrice,
   requestTitle,
+  shortCurrency,
   type TradeFilter,
 } from '../format';
 import { ID } from '../id';
@@ -146,7 +147,7 @@ function TradeRow({
               className={cn('size-2 rounded-full bg-current', currencyTone(price.currency))}
               aria-hidden="true"
             />
-            {price.amount} {price.currency}
+            {price.amount} {shortCurrency(price.currency)}
           </span>
         )
       }

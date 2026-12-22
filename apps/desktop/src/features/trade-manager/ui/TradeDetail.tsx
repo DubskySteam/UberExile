@@ -7,7 +7,14 @@ import { stashTargetOf } from '@/core/stash-highlight';
 import { stashHighlight } from '@/core/stash-highlight/main';
 import { formatClock } from '@/shared/lib/time';
 import { AnswerCard, Button, Card, CardTitle, cn, Insight } from '@/shared/ui';
-import { currencyTone, formatStash, nextAction, requestPrice, requestTitle } from '../format';
+import {
+  currencyTone,
+  formatStash,
+  nextAction,
+  requestPrice,
+  requestTitle,
+  shortCurrency,
+} from '../format';
 import { tradeStatus } from '../open-tab';
 import type { TradeStoreState } from '../state';
 import { tradeStore } from '../store';
@@ -98,7 +105,7 @@ export function TradeDetail({ trade, state, now, inHideout, insight }: Props) {
           {price ? (
             <p className={cn('flex shrink-0 items-baseline gap-2', currencyTone(price.currency))}>
               <span className="font-mono text-[44px] leading-none font-bold">{price.amount}</span>
-              <span className="text-[15px] font-semibold">{price.currency}</span>
+              <span className="text-[15px] font-semibold">{shortCurrency(price.currency)}</span>
             </p>
           ) : (
             <p className="shrink-0 text-sm text-muted">no price in the whisper</p>
