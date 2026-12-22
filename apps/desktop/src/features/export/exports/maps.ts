@@ -122,6 +122,11 @@ export function buildMaps(ctx: ExportContext, o: MapsOptions): ImageSpec {
     { label: 'Average', value: clockOr(averageMs(runs)) },
     { label: 'Fastest', value: clockOr(quickest(runs)?.activeMs), tone: 'success' },
   ];
+  const most = mostRunMaps(runs, 1)[0];
+  if (most && most.count > 1) {
+    const avg = most.avgMs === null ? '' : `, ${clock(most.avgMs)} on average`;
+    spec.insight = `${most.name} was your most run ${words.one}: ${most.count} times${avg}.`;
+  }
   spec.panels = [
     o.chart === 'times'
       ? runStrip('Run times', runs, w.to - 1)
