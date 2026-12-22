@@ -1,7 +1,8 @@
 // Right of the splits: the run being raced (its time, sum of best, what is left on the table) and
-// every run of the league, with the way into Export.
+// every run of the league, what Discord shows of the run and the way into Export.
 import { ArrowRight } from 'lucide-react';
 import { useNav } from '@/core/nav';
+import { campaignShare } from '@/core/session/main';
 import { formatClock } from '@/shared/lib/time';
 import { Button, Card, cn } from '@/shared/ui';
 import { formatSplit } from '../format';
@@ -65,6 +66,8 @@ export function RunsCard({
   onOpen(entry: RunEntry): void;
 }) {
   const go = useNav((s) => s.go);
+  // Set by Discord Presence while one of its lines holds the run.
+  const shown = campaignShare((s) => s.shownInDiscord);
   return (
     <Card fill title="Runs" aria-label="Runs" className="flex-1">
       <div className="flex h-full flex-col">
@@ -89,6 +92,11 @@ export function RunsCard({
           ))}
         </ul>
         <div className="mt-auto border-t border-border/70 pt-2.5">
+          {shown && (
+            <p className="mb-2.5 text-[13px] text-muted">
+              Discord shows <b className="font-semibold text-text">{shown}</b>
+            </p>
+          )}
           <Button onClick={() => go(EXPORT_PAGE, EXPORT_PICK)}>
             Open in Export
             <ArrowRight size={14} aria-hidden="true" />

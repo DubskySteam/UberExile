@@ -16,6 +16,10 @@ export const PART_INFO: Record<PresencePart, { label: string; title?: string }> 
   level: { label: 'Level' },
   league: { label: 'League' },
   deaths: { label: 'Deaths', title: 'Deaths this session' },
+  campaign: {
+    label: 'Campaign run',
+    title: 'The act and the gap to your best run, from Campaign Splits',
+  },
 };
 
 /** Drag handlers that send the part and say when the drag ends; none while `onDrag` is null. */

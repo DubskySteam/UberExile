@@ -1,10 +1,13 @@
+import type { PresencePart } from '@uberexile/domain/presence';
 import { createSession } from '@uberexile/domain/session';
 import { describe, expect, it } from 'vitest';
 import {
   appDisplayName,
+  campaignShown,
   effectiveClientId,
   formatElapsed,
   PRESENCE_APP,
+  presenceCampaign,
   presenceInsight,
   presenceTarget,
   statusView,
@@ -46,6 +49,30 @@ describe('presenceTarget', () => {
     expect(effectiveClientId({ ...cute, clientId: '123456789012345678' })).toBe(
       '123456789012345678',
     );
+  });
+});
+
+describe('the campaign run', () => {
+  const run = { act: 7, vsBestMs: -246_000 };
+  const withRun = { ...input, campaign: run };
+  const show = { ...defaults.show, details: ['zone', 'campaign'] satisfies PresencePart[] };
+  const s = { ...defaults, show };
+
+  it('comes from Campaign Splits only for the game the presence is for', () => {
+    expect(presenceCampaign({ game: 'poe1', ...run }, 'poe1')).toEqual(run);
+    expect(presenceCampaign({ game: 'poe2', ...run }, 'poe1')).toBeNull();
+    expect(presenceCampaign(null, 'poe1')).toBeNull();
+  });
+
+  it('is what the line shows while a line holds the part and the game runs', () => {
+    expect(campaignShown(s, true, withRun)).toBe('Act 7 · −4:06 vs best');
+    expect(presenceTarget(s, true, withRun, 'poe1')?.activity.details).toBe(
+      'Act 7 · −4:06 vs best',
+    );
+    expect(campaignShown(defaults, true, withRun)).toBeNull();
+    expect(campaignShown(s, false, withRun)).toBeNull();
+    expect(campaignShown({ ...s, enabled: false }, true, withRun)).toBeNull();
+    expect(campaignShown(s, true, input)).toBeNull();
   });
 });
 

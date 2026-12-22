@@ -7,6 +7,7 @@ import { ID } from './id';
 import { overlay } from './overlay';
 import { activateSplits, splitsLeagueData, splitsStore } from './runs-store';
 import { type SplitsSettings, splitsSettings } from './settings';
+import { activateCampaignShare } from './share';
 import { HeaderBar } from './ui/HeaderBar';
 import { CampaignSplitsPage } from './ui/Page';
 import { splitsWidgetSettings } from './ui/WidgetSettings';
@@ -27,10 +28,12 @@ export const campaignSplits: FeatureDefinition<SplitsSettings> = {
   activate(ctx) {
     const stop = activateSplits(ctx, appDeps);
     const stopWidget = activateWidgetSync(ctx, widgetDeps);
+    const stopShare = activateCampaignShare(ctx);
     const stopExport = publishExportData('campaignRuns', splitsStore);
     const stopLeagueData = registerLeagueData(splitsLeagueData(splitsStore));
     return () => {
       stopLeagueData();
+      stopShare();
       stopWidget();
       stopExport();
       stop();
