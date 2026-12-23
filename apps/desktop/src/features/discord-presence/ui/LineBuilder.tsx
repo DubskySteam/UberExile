@@ -178,6 +178,13 @@ export function LineBuilder({
           onChange={(e) => onChange({ ...show, ssf: e.target.checked })}
           label="I play SSF"
         />
+        <Checkbox
+          size="sm"
+          title="While Campaign Splits times a run: its category, act, gap to your best run and clock"
+          checked={show.campaignRun}
+          onChange={(e) => onChange({ ...show, campaignRun: e.target.checked })}
+          label="A campaign run takes the whole presence"
+        />
       </div>
     </div>
   );

@@ -7,6 +7,7 @@ export {
   PRESENCE_BUTTON_URL_MAX,
   type PresenceButton,
 } from './buttons';
+export { type CampaignPresence, campaignPresence } from './campaign';
 export {
   DEFAULT_PRESENCE_FIELDS,
   type LeagueStyle,
@@ -26,7 +27,9 @@ export {
   type PresenceCampaign,
   type PresenceInput,
   presenceLine,
+  runClock,
   uniqueParts,
+  vsBestText,
 } from './lines';
 export {
   buildIdlePresence,

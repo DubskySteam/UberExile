@@ -2,6 +2,7 @@
 import { GAME_LABEL, type GameId } from '../game';
 import type { SessionState } from '../session';
 import { fitButtonLabel, ownPresenceButton, type PresenceButton } from './buttons';
+import { campaignPresence } from './campaign';
 import type { PresenceFields, PresenceTimer } from './fields';
 import { type PresenceInput, presenceLine, uniqueParts } from './lines';
 
@@ -79,13 +80,28 @@ function pictures(fields: PresenceFields, game: GameId, app: PresenceApp) {
   };
 }
 
-/** While the game runs: the player's lines, pictures, timer and buttons. */
+/**
+ * While the game runs: the player's lines, pictures, timer and buttons. A campaign run, when the
+ * player lets it, takes the lines and the timer, and the large picture's hover.
+ */
 export function buildPresence(
   input: PresenceInput,
   fields: PresenceFields,
   game: GameId,
   app: PresenceApp,
 ): PresenceActivity {
+  const run = fields.campaignRun && input.campaign ? campaignPresence(input.campaign) : null;
+  if (run) {
+    const art = pictures(fields, game, app);
+    return {
+      details: fitPresenceText(run.details) ?? GAME_LABEL[game],
+      state: fitPresenceText(run.state),
+      startMs: run.startMs,
+      ...art,
+      largeText: (run.largeText && fitPresenceText(run.largeText)) ?? art.largeText,
+      buttons: buttons(fields, app),
+    };
+  }
   const details = uniqueParts(fields.details);
   const state = uniqueParts(fields.state).filter((p) => !details.includes(p));
   return {

@@ -20,6 +20,16 @@ function fakeContext() {
   return { ctx };
 }
 
+const run = (act: number, vsBestMs: number | null): PresenceCampaign => ({
+  status: 'live',
+  category: 'SC',
+  act,
+  vsBestMs,
+  clockStartMs: null,
+  timeMs: null,
+  bestMs: null,
+});
+
 /** Mutable world + recorded calls. `changed()` = what core subscriptions would trigger. */
 function fakeDeps() {
   const world = {
@@ -165,7 +175,7 @@ describe('discord presence store', () => {
     const { deps, world, sent, changed, status } = fakeDeps();
     const show = world.settings.show;
     world.settings = { ...world.settings, show: { ...show, state: [...show.state, 'campaign'] } };
-    world.campaign = { act: 7, vsBestMs: -246_000 };
+    world.campaign = run(7, -246_000);
     const off = activateDiscordPresence(ctx, deps);
     await vi.waitFor(() => expect(usePresenceStore.getState().sentAt).not.toBeNull());
     expect(sent.at(-1)?.activity.state).toContain('Act 7 · −4:06 vs best');
@@ -179,7 +189,7 @@ describe('discord presence store', () => {
     expect(world.shown).toBeNull();
     expect(sent.at(-1)?.activity.state).not.toContain('Act');
 
-    world.campaign = { act: 8, vsBestMs: null };
+    world.campaign = run(8, null);
     world.running = false;
     changed();
     expect(world.shown).toBeNull();
@@ -192,7 +202,7 @@ describe('discord presence store', () => {
     const { deps, world, status } = fakeDeps();
     const show = world.settings.show;
     world.settings = { ...world.settings, show: { ...show, state: ['campaign'] } };
-    world.campaign = { act: 2, vsBestMs: -5_000 };
+    world.campaign = run(2, -5_000);
     world.error = 'invalid input: bad id';
     const off = activateDiscordPresence(ctx, deps);
     status({ state: 'connected', message: null });
@@ -204,7 +214,9 @@ describe('discord presence store', () => {
   it('says nothing to the Splits page while no line holds the run', () => {
     const { ctx } = fakeContext();
     const { deps, world, status } = fakeDeps();
-    world.campaign = { act: 3, vsBestMs: 12_000 };
+    const show = { ...world.settings.show, campaignRun: false };
+    world.settings = { ...world.settings, show };
+    world.campaign = run(3, 12_000);
     const off = activateDiscordPresence(ctx, deps);
     status({ state: 'connected', message: null });
     expect(world.shown).toBeNull();

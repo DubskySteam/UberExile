@@ -69,6 +69,8 @@ export interface PresenceFields {
   /** A button under the presence that opens the app's website. */
   websiteButton: boolean;
   ownButton: PresenceOwnButton;
+  /** While Campaign Splits has a run, the run takes the whole presence in place of the lines. */
+  campaignRun: boolean;
 }
 
 // The character name is not in a line by default: presence is public to everyone who can see the
@@ -83,4 +85,5 @@ export const DEFAULT_PRESENCE_FIELDS: PresenceFields = {
   cornerImage: true,
   websiteButton: true,
   ownButton: { enabled: false, site: 'pobb', label: '', url: '' },
+  campaignRun: true,
 };
