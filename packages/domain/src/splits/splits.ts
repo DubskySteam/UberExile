@@ -4,8 +4,6 @@ import { logTimeMs, parseLogEvent } from '../log';
 import type { LogEvent } from '../log/types';
 import { type Campaign, campaignFor } from './campaign';
 
-/** A log quiet for longer than this is a break, and the whole gap is left out. */
-export const BREAK_AFTER_MS = 10 * 60_000;
 /** Earlier runs kept; when full, runs left unfinished go first, then the oldest. */
 export const MAX_RUNS = 100;
 
@@ -41,7 +39,7 @@ export interface SplitRun {
   splits: number[];
   /** Own deaths per act, one entry per split of the campaign. */
   deaths: number[];
-  /** Play time so far, without breaks and game restarts. */
+  /** Play time so far: every moment the game ran, from the first zone after each start. */
   activeMs: number;
   /** When the last split was reached; null while unfinished. */
   finishedAt: number | null;
@@ -56,25 +54,46 @@ export interface SplitsState {
   live: SplitRun | null;
   /** Earlier runs, oldest first: finished ones and unfinished runs of other characters. */
   runs: SplitRun[];
-  /** Time of the last log line. */
+  /** Time of the last log line, or of the game closing. */
   lastAt: number | null;
-  /** The category picked last; a run that starts on its own gets it. */
+  /** The category picked last; the next run gets it. */
   category: RunCategory;
-  /** After a Hardcore death no run starts on its own until `getReady`. */
+  /**
+   * After Get ready: the next new character in the first zone starts a run. Nothing is timed
+   * without it, so an old character walking into the first zone is never a run. A run's end
+   * (finished, Hardcore death, Stop run) clears it.
+   */
+  armed: boolean;
+  /** A run just ended (finished, or a Hardcore death): it is shown until Get ready. */
   held: boolean;
+  /** The clock stands: the game closed or started, or the runs were loaded. The next zone resumes it. */
+  paused: boolean;
+  /** When the last area was entered: a run that finished then is the one just done. */
+  areaAt: number | null;
 }
 
 export type SplitsInput =
   /** Any log line; `event` when the line is one we understand. */
   | { type: 'line'; at: number; event: LogEvent | null }
-  /** `***** LOG FILE OPENING *****`: the game started, the time since the last line doesn't count. */
-  | { type: 'client-start'; at: number };
+  /** `***** LOG FILE OPENING *****`: the game started; the clock stands until the first zone. */
+  | { type: 'client-start'; at: number }
+  /** The game's window went away: the clock counts up to here, then stands until the next zone. */
+  | { type: 'game-closed'; at: number };
 
 const OPENING_RE = /^(\d{4}\/\d{2}\/\d{2} \d{2}:\d{2}:\d{2}) \*{5} LOG FILE OPENING \*{5}\s*$/;
 const TIME_PREFIX_RE = /^(\d{4}\/\d{2}\/\d{2} \d{2}:\d{2}:\d{2}) /;
 
 export function createSplits(category: RunCategory = SOFTCORE_TRADE): SplitsState {
-  return { live: null, runs: [], lastAt: null, category, held: false };
+  return {
+    live: null,
+    runs: [],
+    lastAt: null,
+    category,
+    armed: false,
+    held: false,
+    paused: false,
+    areaAt: null,
+  };
 }
 
 /** A raw Client.txt line as splits input, timed by the line itself; null without a timestamp. */
@@ -91,23 +110,33 @@ export function readSplitsInput(raw: string, game: GameId): SplitsInput | null {
   return { type: 'line', at, event: parseLogEvent(line, game)?.event ?? null };
 }
 
-/** The gap since the last line, or 0 when it is a break (or the clock went back). */
-function counted(lastAt: number | null, at: number): number {
-  if (lastAt === null) return 0;
-  const gap = at - lastAt;
-  return gap > 0 && gap <= BREAK_AFTER_MS ? gap : 0;
+/**
+ * The time since the last line, in full: AFK counts while the game runs. Nothing while the clock
+ * stands, or when the clock went back.
+ */
+function counted(s: Pick<SplitsState, 'lastAt' | 'paused'>, at: number): number {
+  if (s.lastAt === null || s.paused) return 0;
+  return Math.max(0, at - s.lastAt);
+}
+
+/** Adds the time up to `at` to the live run. */
+function tick(s: SplitsState, at: number): SplitsState {
+  const gap = counted(s, at);
+  const live = s.live && gap > 0 ? { ...s.live, activeMs: s.live.activeMs + gap } : s.live;
+  return { ...s, live, lastAt: at };
 }
 
 export function reduceSplits(s: SplitsState, input: SplitsInput, game: GameId): SplitsState {
-  const campaign = campaignFor(game);
-  const gap = input.type === 'line' ? counted(s.lastAt, input.at) : 0;
-  const live = s.live && gap > 0 ? { ...s.live, activeMs: s.live.activeMs + gap } : s.live;
-  const next: SplitsState = { ...s, live, lastAt: input.at };
-  if (input.type !== 'line' || !input.event) return next;
+  if (input.type === 'game-closed') return { ...tick(s, input.at), paused: true };
+  if (input.type === 'client-start') return { ...s, lastAt: input.at, paused: true };
+  const next = tick(s, input.at);
+  if (!input.event) return next;
   const event = input.event;
   switch (event.type) {
-    case 'area.generated':
-      return enterArea(next, event.areaId, event.seed, input.at, campaign);
+    case 'area.generated': {
+      const entered = { ...next, paused: false, areaAt: input.at };
+      return enterArea(entered, event.areaId, event.seed, input.at, campaignFor(game));
+    }
     case 'character.level-up':
       return levelUp(next, event.character, event.characterClass, event.level);
     case 'character.died':
@@ -117,22 +146,34 @@ export function reduceSplits(s: SplitsState, input: SplitsInput, game: GameId): 
   }
 }
 
-/** Drops the run in progress; the next new character starts a new one. */
-export function resetRun(s: SplitsState): SplitsState {
-  return { ...s, live: null };
+/** The category the next run counts in, without getting ready. */
+export function pickCategory(s: SplitsState, category: RunCategory): SplitsState {
+  return { ...s, category };
 }
 
-/**
- * The player is about to race: the next new character starts a run of `category`, also after a
- * Hardcore death. The run in progress is dropped, as on Reset.
- */
+/** Get ready: the next new character in the first zone starts a run of `category`. */
 export function getReady(s: SplitsState, category: RunCategory): SplitsState {
-  return { ...s, live: null, category, held: false };
+  return { ...s, live: null, category, armed: true, held: false };
 }
 
-/** The live run's play time at `now`: it stops counting once the log has been quiet too long. */
+/** Restart run: drops the run in progress; the next new character starts the clock again. */
+export function restartRun(s: SplitsState): SplitsState {
+  return { ...s, live: null, armed: true, held: false };
+}
+
+/** Stop run: drops the run in progress, or calls off Get ready; nothing is timed until the next. */
+export function stopRun(s: SplitsState): SplitsState {
+  return { ...s, live: null, armed: false, held: false };
+}
+
+/** The clock stands until the next zone: on loading the runs, since nobody saw what came after. */
+export function pauseSplits(s: SplitsState): SplitsState {
+  return s.paused ? s : { ...s, paused: true };
+}
+
+/** The live run's play time at `now`; it stands while paused. */
 export function liveElapsedMs(s: SplitsState, now: number): number | null {
-  return s.live ? s.live.activeMs + counted(s.lastAt, now) : null;
+  return s.live ? s.live.activeMs + counted(s, now) : null;
 }
 
 function enterArea(
@@ -142,9 +183,9 @@ function enterArea(
   at: number,
   c: Campaign,
 ): SplitsState {
-  // A new instance of the first zone is a new character. If it is an old one walking back,
-  // its next level-up picks its run up again.
-  if (areaId === c.startAreaId && s.live?.seed !== seed && !s.held) {
+  // After Get ready, a new instance of the first zone is a new character. If it is an old one
+  // walking back, its next level-up drops the run or picks its own up again.
+  if (areaId === c.startAreaId && s.live?.seed !== seed && s.armed) {
     const run: SplitRun = {
       startedAt: at,
       seed,
@@ -164,7 +205,8 @@ function enterArea(
   if (!live || c.splits[live.splits.length]?.areaId !== areaId) return s;
   const run = { ...live, splits: [...live.splits, live.activeMs] };
   if (run.splits.length < c.splits.length) return { ...s, live: run };
-  return { ...s, live: null, runs: shelve(s.runs, { ...run, finishedAt: at }) };
+  const runs = shelve(s.runs, { ...run, finishedAt: at });
+  return { ...s, live: null, runs, armed: false, held: true };
 }
 
 /** A character's first level-up: every new character starts at level 1. */
@@ -178,20 +220,18 @@ function levelUp(s: SplitsState, name: string, characterClass: string, level: nu
     return { ...s, live: { ...live, character: name, characterClass, level } };
   }
   // Back on a character with an unfinished run: that run goes on, the live one waits.
-  const i = s.runs.findLastIndex(
-    (r) => r.finishedAt === null && r.diedAt === null && r.character === name,
-  );
+  const i = s.armed
+    ? s.runs.findLastIndex(
+        (r) => r.finishedAt === null && r.diedAt === null && r.character === name,
+      )
+    : -1;
   if (i >= 0) {
     const resumed = { ...(s.runs[i] as SplitRun), characterClass, level };
     return { ...s, live: resumed, runs: shelve(s.runs.toSpliced(i, 1), live) };
   }
-  if (live && live.character === null) {
-    // A character that already finished a run walked back into the first zone: not a new run.
-    if (s.runs.some((r) => r.character === name)) return { ...s, live: null };
-    // The first level-up names the owner. Level 2 comes within a minute of the start, so a party
-    // member levelling first is the one case this gets wrong.
-    return { ...s, live: { ...live, character: name, characterClass, level } };
-  }
+  // Past level 2, an old character walked into the first zone: not a run. Level 2 comes within a
+  // minute of the start, so a party member levelling first is the one case this gets wrong.
+  if (live && live.character === null) return { ...s, live: null };
   return s; // a party member, or a character without a run
 }
 
@@ -205,7 +245,8 @@ function died(s: SplitsState, name: string, at: number): SplitsState {
   const run = { ...live, deaths: live.deaths.with(act, (live.deaths[act] ?? 0) + 1) };
   if (!live.category.hardcore) return { ...s, live: run };
   // Hardcore: the character is gone and the run with it. The next one waits for Get ready.
-  return { ...s, live: null, held: true, runs: shelve(s.runs, { ...run, diedAt: at }) };
+  const runs = shelve(s.runs, { ...run, diedAt: at });
+  return { ...s, live: null, runs, armed: false, held: true };
 }
 
 /** Adds a run to the earlier ones; a run nobody can resume (no character, no split) is dropped. */

@@ -1,7 +1,7 @@
 // Main window only: hosts the widget's synced store and keeps it in step with the run in progress,
 // the zone and the widget's shape (the overlay can read none of them itself).
 import type { GameId } from '@uberexile/domain';
-import { BREAK_AFTER_MS, categoryLabel, type SplitsState } from '@uberexile/domain/splits';
+import { categoryLabel, type SplitsState } from '@uberexile/domain/splits';
 import type { FeatureContext } from '@/core/feature';
 import { createSyncedStore } from '@/core/sync';
 import { leagueSplits, type SplitsStore, splitsStore } from './runs-store';
@@ -13,7 +13,7 @@ import {
   type WidgetRun,
   widgetReducers,
 } from './state';
-import { listRuns, type RunView, readyView, runView, START_ZONE } from './view';
+import { heldRun, listRuns, type RunView, readyView, runView, START_ZONE } from './view';
 
 export const widgetStore = createSyncedStore<SplitsWidgetState, typeof widgetReducers>(
   WIDGET_STORE,
@@ -43,10 +43,12 @@ export function widgetRun(
     status,
     number: view.entry.number,
     category: categoryLabel(run.category),
-    act: view.act ?? 1,
+    act: view.act ?? (status === 'finished' ? done : 1),
     zone,
     activeMs: run.activeMs,
     lastAt: status === 'live' ? s.lastAt : null,
+    paused: status === 'live' && s.paused,
+    endedHere: status === 'finished' && run.finishedAt === s.areaAt,
     actStart: run.splits.at(-1) ?? 0,
     bestSegment: rows[done]?.bestSegment ?? null,
     bestRunAct:
@@ -74,15 +76,20 @@ export function widgetState(
 ): SplitsWidgetState {
   const entries = listRuns(s);
   const live = entries.find((e) => e.live);
-  // As on the page: after a Hardcore death the run that died, until Get ready.
-  const died = s.held ? entries.find((e) => e.run.diedAt !== null) : undefined;
+  // As on the page: after a run ended, that run until Get ready.
+  const held = heldRun(s, entries);
   const at = s.lastAt ?? 0;
   const run = live
     ? widgetRun(s, runView(s, live, entries, game, at), zone, 'live')
-    : died
-      ? widgetRun(s, runView(s, died, entries, game, at), null, 'died')
-      : widgetRun(s, readyView(s, entries, game), START_ZONE[game], 'ready');
-  return { layout, pauseAfterMs: BREAK_AFTER_MS, run };
+    : held
+      ? widgetRun(
+          s,
+          runView(s, held, entries, game, at),
+          null,
+          held.run.diedAt !== null ? 'died' : 'finished',
+        )
+      : widgetRun(s, readyView(s, entries, game), START_ZONE[game], s.armed ? 'ready' : 'idle');
+  return { layout, run };
 }
 
 export interface WidgetSyncDeps {

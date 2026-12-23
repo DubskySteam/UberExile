@@ -50,6 +50,13 @@ export function listRuns(s: SplitsState): RunEntry[] {
     .reverse();
 }
 
+/** After a run ended (finished, or a Hardcore death): that run, shown until Get ready. */
+export function heldRun(s: SplitsState, entries: readonly RunEntry[]): RunEntry | null {
+  if (!s.held) return null;
+  const end = (e: RunEntry) => e.run.finishedAt ?? e.run.diedAt ?? -1;
+  return entries.reduce<RunEntry | null>((m, e) => (end(e) > (m ? end(m) : -1) ? e : m), null);
+}
+
 /** A finished run's final time; a Hardcore run's time when it died. */
 export function runTime(e: RunEntry): number {
   return e.run.finishedAt !== null ? (e.run.splits.at(-1) ?? 0) : e.run.activeMs;
@@ -66,6 +73,8 @@ export interface RunView {
   entry: RunEntry;
   /** The live clock, or the final time. */
   elapsed: number;
+  /** The live run's clock stands: the game is closed, or no zone has been entered since. */
+  paused: boolean;
   /** The act being played, or the one a Hardcore run died in; null once finished. */
   act: number | null;
   died: boolean;
@@ -115,6 +124,7 @@ export function runView(
   return {
     entry,
     elapsed,
+    paused: entry.live && s.paused,
     act: finished ? null : (running?.act ?? null),
     died,
     delta:
@@ -157,6 +167,7 @@ export function readyView(s: SplitsState, entries: readonly RunEntry[], game: Ga
   return {
     entry: { run, number: (entries[0]?.number ?? 0) + 1, live: false, best: false },
     elapsed: 0,
+    paused: false,
     act: null,
     died: false,
     delta: null,

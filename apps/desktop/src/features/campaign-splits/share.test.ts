@@ -33,7 +33,10 @@ describe('campaignProgress', () => {
       live,
       lastAt: 5_000,
       category: SOFTCORE_TRADE,
+      armed: true,
       held: false,
+      paused: false,
+      areaAt: null,
     };
     const w = widgetState(s, 'poe2', null, 'stacked');
     expect(campaignProgress(w, 'poe2')).toEqual({ game: 'poe2', act: 5, vsBestMs: -4 * MIN });
@@ -41,7 +44,16 @@ describe('campaignProgress', () => {
 
   it('has no gap on a first run, and nothing without a live run', () => {
     const first = widgetState(
-      { runs: [], live, lastAt: 5_000, category: SOFTCORE_TRADE, held: false },
+      {
+        runs: [],
+        live,
+        lastAt: 5_000,
+        category: SOFTCORE_TRADE,
+        armed: true,
+        held: false,
+        paused: false,
+        areaAt: null,
+      },
       'poe1',
       null,
       'stacked',
@@ -67,7 +79,16 @@ describe('activateCampaignShare', () => {
     const sent: (CampaignProgress | null)[] = [];
     const stop = activateCampaignShare({ getGame: () => 'poe1' }, store, (p) => sent.push(p));
     state = widgetState(
-      { runs: [best], live, lastAt: 5_000, category: SOFTCORE_TRADE, held: false },
+      {
+        runs: [best],
+        live,
+        lastAt: 5_000,
+        category: SOFTCORE_TRADE,
+        armed: true,
+        held: false,
+        paused: false,
+        areaAt: null,
+      },
       'poe1',
       null,
       'stacked',

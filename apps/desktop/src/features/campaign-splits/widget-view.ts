@@ -13,9 +13,10 @@ export interface WidgetClock {
 
 const clamp01 = (n: number) => Math.min(1, Math.max(0, n));
 
-export function widgetClock(run: WidgetRun, pauseAfterMs: number, now: number): WidgetClock {
-  const gap = run.lastAt === null ? 0 : now - run.lastAt;
-  const elapsed = run.activeMs + (gap > 0 && gap <= pauseAfterMs ? gap : 0);
+/** The clock runs on from the last log line while live, and stands while paused. */
+export function widgetClock(run: WidgetRun, now: number): WidgetClock {
+  const gap = run.lastAt === null || run.paused ? 0 : now - run.lastAt;
+  const elapsed = run.activeMs + Math.max(0, gap);
   const segment = Math.max(0, elapsed - run.actStart);
   const best = run.bestRunAct;
   return {

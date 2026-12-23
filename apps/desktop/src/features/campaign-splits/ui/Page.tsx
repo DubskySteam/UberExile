@@ -1,6 +1,6 @@
-// Campaign Splits: This run is the live run against the best run, the Hardcore run that just died,
-// or, between runs, the next one getting ready; Past runs picks an ended run from a rail. Fits the
-// window; the live clock ticks once a second while visible.
+// Campaign Splits: This run is the live run against the best run, the run that just ended (until
+// Get ready), or, between runs, the next one getting ready; Past runs picks an ended run from a
+// rail. Fits the window; the live clock ticks once a second while visible.
 import type { GameId } from '@uberexile/domain';
 import type { SplitsState } from '@uberexile/domain/splits';
 import { categoryLabel } from '@uberexile/domain/splits';
@@ -8,7 +8,7 @@ import { sessionStore } from '@/core/session/main';
 import { useNow } from '@/shared/lib/use-now';
 import { EmptyState, ListItem, ListRail, RailLayout } from '@/shared/ui';
 import { formatSplit } from '../format';
-import { getReadyFor } from '../runs-store';
+import { getReadyFor, pickCategoryFor, stopLiveRun } from '../runs-store';
 import type { SplitsSettings } from '../settings';
 import { campaignZone, END_ZONE, type RunEntry, readyView, runTime, runView } from '../view';
 import { ReadyCard } from './ReadyCard';
@@ -58,7 +58,12 @@ function ReadyRun({ entries, state, game, league, update }: ViewProps & { league
         category={state.category}
         next={view.entry.number}
         game={game}
-        onPick={(c) => getReadyFor(game, league, c)}
+        armed={state.armed}
+        onPick={(c) =>
+          state.armed ? getReadyFor(game, league, c) : pickCategoryFor(game, league, c)
+        }
+        onReady={() => getReadyFor(game, league, state.category)}
+        onCancel={() => stopLiveRun(game, league)}
       />
       <div className="grid min-h-0 flex-1 grid-cols-[1.7fr_1fr] grid-rows-[minmax(0,1fr)] gap-4">
         <SplitsTable rows={view.rows} />
@@ -80,15 +85,15 @@ function ThisRun({ entry, entries, state, game, update }: ViewProps & { entry: R
   const now = useNow(entry.live ? 1_000 : 60_000);
   const zone = sessionStore.useStore(campaignZone);
   const view = runView(state, entry, entries, game, now);
-  // Shown after a Hardcore death, until Get ready.
-  const held = view.died && state.held;
+  // An ended run is shown until Get ready.
+  const insight = view.paused
+    ? 'Paused while the game was closed: the clock goes on in the next zone.'
+    : !entry.live && state.held
+      ? "Your next character isn't timed until you press Get ready."
+      : undefined;
   return (
     <div className="flex min-h-0 flex-1 flex-col gap-4">
-      <RunAnswer
-        view={view}
-        zone={entry.live ? zone : null}
-        insight={held ? "Your next character isn't timed until you press Get ready." : undefined}
-      />
+      <RunAnswer view={view} zone={entry.live ? zone : null} insight={insight} />
       <div className="grid min-h-0 flex-1 grid-cols-[1.7fr_1fr] grid-rows-[minmax(0,1fr)] gap-4">
         <SplitsTable rows={view.rows} />
         <div className="flex min-h-0 flex-col gap-4">

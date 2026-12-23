@@ -1,7 +1,7 @@
 import { SOFTCORE_TRADE, type SplitRun, type SplitsState } from '@uberexile/domain/splits';
 import { describe, expect, it } from 'vitest';
 import { formatDelta, formatSplit } from './format';
-import { listRuns, readyView, runTime, runView } from './view';
+import { heldRun, listRuns, readyView, runTime, runView } from './view';
 
 /** `1:02:03` or `20:31` → ms. */
 const t = (clock: string) =>
@@ -48,7 +48,10 @@ const state: SplitsState = {
   }),
   lastAt: NOW,
   category: SOFTCORE_TRADE,
+  armed: true,
   held: false,
+  paused: false,
+  areaAt: null,
 };
 
 describe('listRuns', () => {
@@ -168,5 +171,31 @@ describe('between runs and after a Hardcore death', () => {
       'Act 5 cost you 6:39 over your best segment, with 2 deaths. Every other act before Act 7 is a new best.',
     );
     expect(entry && formatSplit(runTime(entry))).toBe('3:20:11');
+  });
+
+  it('holds the run that ended last until Get ready, a finished one too', () => {
+    const live = state.live as SplitRun;
+    const died = { ...live, category: HC, diedAt: NOW - 1, activeMs: t('3:20:11') };
+    const ended = { ...state, live: null, held: true, runs: [...state.runs, died] };
+    expect(heldRun(ended, listRuns(ended))?.run).toBe(died);
+    expect(heldRun({ ...ended, held: false }, listRuns(ended))).toBeNull();
+    // Without the death: run 2, which finished after run 1.
+    const finished = { ...ended, runs: state.runs };
+    expect(heldRun(finished, listRuns(finished))?.number).toBe(2);
+  });
+
+  it('stands the live clock while paused', () => {
+    const paused = { ...state, paused: true };
+    const entries = listRuns(paused);
+    const v = runView(paused, entries[0] as (typeof entries)[0], entries, 'poe1', NOW + 60_000);
+    expect([v.paused, formatSplit(v.elapsed)]).toEqual([true, '3:12:47']);
+    const running = runView(
+      state,
+      entries[0] as (typeof entries)[0],
+      entries,
+      'poe1',
+      NOW + 60_000,
+    );
+    expect([running.paused, formatSplit(running.elapsed)]).toEqual([false, '3:13:47']);
   });
 });

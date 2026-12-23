@@ -5,6 +5,8 @@ import type { LeagueSplits } from '@/features/campaign-splits/runs-store';
 import { SHOWCASE_MS } from './scenarios';
 
 const DAY = 24 * 60 * 60_000;
+/** When the replayed session enters its first zone (`showcaseLog`). */
+const FIRST_ZONE_MS = 60_500;
 
 /** `1:02:03` or `20:31` → ms. */
 const t = (clock: string) =>
@@ -49,8 +51,8 @@ function finished(
 }
 
 /**
- * The live run reads 3:12:47 when the site shot is taken: the replayed session (all of it
- * counted, no gap over ten minutes) and the settle time after it come on top of the seed.
+ * The live run reads 3:12:47 when the site shot is taken: the replayed session from its first zone
+ * (the clock stands from the load until then) and the settle time after it come on top of the seed.
  */
 export function campaignRuns(now: number): LeagueSplits[] {
   return [
@@ -70,14 +72,17 @@ export function campaignRuns(now: number): LeagueSplits[] {
           level: 54,
           splits: LIVE,
           deaths: [0, 0, 1, 0, 2, 0, 0, 0, 0, 0],
-          activeMs: t('3:12:47') - SHOWCASE_MS - 15_000,
+          activeMs: t('3:12:47') - (SHOWCASE_MS - FIRST_ZONE_MS) - 15_000,
           finishedAt: null,
           category: SOFTCORE_TRADE,
           diedAt: null,
         },
         lastAt: now,
         category: SOFTCORE_TRADE,
+        armed: true,
         held: false,
+        paused: false,
+        areaAt: null,
       },
     },
   ];

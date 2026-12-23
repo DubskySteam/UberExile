@@ -1,6 +1,6 @@
 // The Campaign Splits widget as drawn: stacked (clock, act, the last acts, best and sum of best)
-// or across (one line), for the run in progress, the next one getting ready or a Hardcore run that
-// died. Overlay-safe; the Overlays page uses it as the preview.
+// or across (one line), for the run in progress, a run that ended (until Get ready), the next one
+// getting ready, or nothing timed yet. Overlay-safe; the Overlays page uses it as the preview.
 import { Timer } from 'lucide-react';
 import { formatClock } from '@/shared/lib/time';
 import { cn } from '@/shared/ui';
@@ -16,7 +16,7 @@ const FRAME = 'border border-accent/45 bg-panel/95 shadow-lg';
 export function SplitsWidgetView({ state, now }: { state: SplitsWidgetState; now: number }) {
   const { run } = state;
   if (!run) return null;
-  const clock = widgetClock(run, state.pauseAfterMs, now);
+  const clock = widgetClock(run, now);
   return state.layout === 'across' ? (
     <Across run={run} clock={clock} />
   ) : (
@@ -38,18 +38,19 @@ function Stacked({ run, clock }: { run: WidgetRun; clock: WidgetClock }) {
       </div>
       <div className={cn('px-3.5 pt-3', run.status === 'live' ? 'pb-1' : 'pb-2.5')}>
         <div className="flex items-baseline gap-2.5">
-          <span
-            className={cn(
-              'font-mono font-bold text-[34px] leading-none',
-              run.status === 'ready' ? 'text-muted/55' : 'text-accent-strong',
-            )}
-          >
+          <span className={cn('font-mono font-bold text-[34px] leading-none', clockTone(run))}>
             {formatSplit(clock.elapsed)}
           </span>
           <Delta ms={run.delta} className="text-lg" />
         </div>
         <div className="mt-1.5 flex gap-2 text-soft">
-          <span className={cn('min-w-0 truncate', run.status === 'died' && 'text-danger')}>
+          <span
+            className={cn(
+              'min-w-0 truncate',
+              run.status === 'died' && 'text-danger',
+              run.status === 'finished' && 'text-success',
+            )}
+          >
             {statusLine(run)}
           </span>
           {run.status === 'live' && (
@@ -77,10 +78,19 @@ function Stacked({ run, clock }: { run: WidgetRun; clock: WidgetClock }) {
   );
 }
 
-/** What the run is doing: the act and zone, waiting for a new character, or where it died. */
+/** Muted while nothing runs, and while the clock stands. */
+function clockTone(run: WidgetRun): string {
+  if (run.status === 'ready' || run.status === 'idle') return 'text-muted/55';
+  return run.paused ? 'text-muted' : 'text-accent-strong';
+}
+
+/** What the run is doing: the act and zone, where it ended, or what starts the next one. */
 function statusLine(run: WidgetRun): string {
+  if (run.status === 'idle') return 'Get ready on the Splits page';
   if (run.status === 'ready') return `Ready · starts in ${run.zone ?? 'the first zone'}`;
   if (run.status === 'died') return `Died in Act ${run.act}`;
+  if (run.status === 'finished') return 'Finished';
+  if (run.paused) return `Act ${run.act} · paused until the next zone`;
   return [`Act ${run.act}`, run.zone].filter(Boolean).join(' · ');
 }
 
@@ -131,25 +141,31 @@ function Across({ run, clock }: { run: WidgetRun; clock: WidgetClock }) {
       )}
     >
       <Timer size={15} aria-hidden="true" className="text-accent" />
-      {run.status === 'live' ? (
-        <b className="font-semibold">Act {run.act}</b>
-      ) : run.status === 'died' ? (
-        <b className="font-semibold text-danger">Died in Act {run.act}</b>
-      ) : (
-        <b className="font-semibold">
-          Ready · Run {run.number} · {run.category}
-        </b>
-      )}
-      <span
-        className={cn(
-          'font-bold font-mono text-[15px]',
-          run.status === 'ready' ? 'text-muted/55' : 'text-accent-strong',
-        )}
-      >
+      <AcrossLabel run={run} />
+      <span className={cn('font-bold font-mono text-[15px]', clockTone(run))}>
         {formatSplit(clock.elapsed)}
       </span>
       <Delta ms={run.delta} />
       {run.best !== null && <span className="text-muted">best {formatSplit(run.best)}</span>}
     </div>
   );
+}
+
+function AcrossLabel({ run }: { run: WidgetRun }) {
+  switch (run.status) {
+    case 'live':
+      return (
+        <b className="font-semibold">{run.paused ? `Act ${run.act} · paused` : `Act ${run.act}`}</b>
+      );
+    case 'died':
+      return <b className="font-semibold text-danger">Died in Act {run.act}</b>;
+    case 'finished':
+      return <b className="font-semibold text-success">Finished</b>;
+    default:
+      return (
+        <b className="font-semibold">
+          {run.status === 'ready' ? 'Ready · ' : ''}Run {run.number} · {run.category}
+        </b>
+      );
+  }
 }

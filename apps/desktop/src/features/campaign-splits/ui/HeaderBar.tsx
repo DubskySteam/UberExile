@@ -1,15 +1,15 @@
-// Page header after the title: the shown run as the live chip, This run | Past runs, and the main
-// action: restarting the run in progress (a second click within a few seconds confirms it), or
-// Get ready after a Hardcore death.
+// Page header after the title: the shown run as the live chip, This run | Past runs, and the
+// actions: Restart run and Stop run for the run in progress (a second click within a few seconds
+// confirms each), or Get ready once a run ended.
 
 import { categoryLabel } from '@uberexile/domain/splits';
 import { useEffect, useState } from 'react';
 import { Button, HeaderTabs, PageActions, PageChip } from '@/shared/ui';
-import { getReadyFor, resetLiveRun } from '../runs-store';
+import { getReadyFor, restartLiveRun, stopLiveRun } from '../runs-store';
 import type { SplitsView } from '../settings';
 import { useLeagueRuns } from './use-runs';
 
-/** How long the button waits for the confirming click. */
+/** How long a button waits for the confirming click. */
 const CONFIRM_MS = 4_000;
 
 export function HeaderBar() {
@@ -35,10 +35,21 @@ export function HeaderBar() {
       )}
       {view === 'run' && current?.live && (
         <PageActions>
-          <RestartButton onRestart={() => resetLiveRun(game, league)} />
+          <ConfirmButton
+            label="Restart run"
+            confirm="Click again to restart"
+            title="Drops this run; the clock starts again with your next new character"
+            onConfirm={() => restartLiveRun(game, league)}
+          />
+          <ConfirmButton
+            label="Stop run"
+            confirm="Click again to stop"
+            title="Drops this run; nothing is timed until you press Get ready"
+            onConfirm={() => stopLiveRun(game, league)}
+          />
         </PageActions>
       )}
-      {view === 'run' && current?.run.diedAt != null && (
+      {view === 'run' && current && !current.live && (
         <PageActions>
           <Button
             variant="primary"
@@ -53,25 +64,36 @@ export function HeaderBar() {
   );
 }
 
-function RestartButton({ onRestart }: { onRestart(): void }) {
-  const [armed, setArmed] = useState(false);
+function ConfirmButton({
+  label,
+  confirm,
+  title,
+  onConfirm,
+}: {
+  label: string;
+  /** Shown after the first click, until the second or a few seconds later. */
+  confirm: string;
+  title: string;
+  onConfirm(): void;
+}) {
+  const [asking, setAsking] = useState(false);
   useEffect(() => {
-    if (!armed) return;
-    const t = setTimeout(() => setArmed(false), CONFIRM_MS);
+    if (!asking) return;
+    const t = setTimeout(() => setAsking(false), CONFIRM_MS);
     return () => clearTimeout(t);
-  }, [armed]);
+  }, [asking]);
   return (
     <Button
-      variant={armed ? 'danger' : 'ghost'}
+      variant={asking ? 'danger' : 'ghost'}
       className="h-[30px]"
-      title="Drops this run; the clock starts again with your next new character"
+      title={title}
       onClick={() => {
-        if (!armed) return setArmed(true);
-        setArmed(false);
-        onRestart();
+        if (!asking) return setAsking(true);
+        setAsking(false);
+        onConfirm();
       }}
     >
-      {armed ? 'Click again to restart' : 'Restart run'}
+      {asking ? confirm : label}
     </Button>
   );
 }
