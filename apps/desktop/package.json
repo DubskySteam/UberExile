@@ -22,7 +22,7 @@
     "@fontsource/eczar": "5.3.1",
     "@fontsource/grenze": "5.3.1",
     "@fontsource/grenze-gotisch": "5.3.1",
-    "@tanstack/react-query": "5.108.7",
+    "@tanstack/react-query": "5.108.9",
     "@tauri-apps/api": "2.13.0",
     "@tauri-apps/plugin-clipboard-manager": "2.5.0",
     "@tauri-apps/plugin-global-shortcut": "2.4.1",
@@ -31,7 +31,7 @@
     "@tauri-apps/plugin-store": "2.5.1",
     "@tauri-apps/plugin-updater": "2.14.1",
     "@uberexile/domain": "workspace:*",
-    "lucide-react": "1.89.0",
+    "lucide-react": "1.94.0",
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "recharts": "3.11.3",
@@ -39,16 +39,16 @@
     "zustand": "5.1.0"
   },
   "devDependencies": {
-    "@playwright/test": "1.65.2",
+    "@playwright/test": "1.66.1",
     "@tailwindcss/vite": "4.3.5",
-    "@tauri-apps/cli": "2.13.0",
-    "@types/node": "26.6.11",
-    "@types/react": "19.3.3",
+    "@tauri-apps/cli": "2.13.1",
+    "@types/node": "26.6.12",
+    "@types/react": "19.3.4",
     "@types/react-dom": "19.3.0",
     "@vitejs/plugin-react": "6.3.1",
     "tailwindcss": "4.3.5",
-    "typescript": "7.0.2",
-    "vite": "8.4.2",
+    "typescript": "7.1.2",
+    "vite": "8.4.4",
     "vitest": "5.1.2"
   }
 }
