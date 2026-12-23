@@ -1,1 +1,0 @@
-- Campaign Splits pauses the run while the game is closed and goes on when you enter the next zone. Quiet stretches while the game runs now count, away from the keyboard too, as in a real speedrun; before, ten minutes without a log line were left out.
