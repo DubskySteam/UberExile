@@ -48,6 +48,7 @@ const fieldsSchema: z.ZodType<PresenceFields> = z.object({
       url: z.string(),
     })
     .catch(D.ownButton),
+  campaignRun: z.boolean().catch(D.campaignRun),
 });
 
 /** Version 1 stored on/off flags; version 2 on the parts of each line. */

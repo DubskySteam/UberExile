@@ -4,11 +4,11 @@
     "characterClass": "Monk",
     "level": 25,
     "finished": false,
-    "activeMs": "15:21:10",
+    "activeMs": "28:34:32",
     "splits": [
-      "3:54:26",
-      "7:54:15",
-      "13:12:08"
+      "4:34:00",
+      "10:51:28",
+      "20:31:51"
     ],
     "deaths": [
       9,
@@ -27,25 +27,25 @@
     "rows": [
       {
         "act": 1,
-        "split": "3:54:26",
-        "segment": "3:54:26",
-        "bestSegment": "3:54:26",
+        "split": "4:34:00",
+        "segment": "4:34:00",
+        "bestSegment": "4:34:00",
         "mark": "best",
         "deaths": 9
       },
       {
         "act": 2,
-        "split": "7:54:15",
-        "segment": "3:59:49",
-        "bestSegment": "3:59:49",
+        "split": "10:51:28",
+        "segment": "6:17:28",
+        "bestSegment": "6:17:28",
         "mark": "best",
         "deaths": 30
       },
       {
         "act": 3,
-        "split": "13:12:08",
-        "segment": "5:17:53",
-        "bestSegment": "5:17:53",
+        "split": "20:31:51",
+        "segment": "9:40:23",
+        "bestSegment": "9:40:23",
         "mark": "best",
         "deaths": 26
       },

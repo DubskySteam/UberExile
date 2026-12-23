@@ -29,7 +29,10 @@ const state: SplitsState = {
   live,
   lastAt: 5_000,
   category: SOFTCORE_TRADE,
+  armed: true,
   held: false,
+  paused: false,
+  areaAt: 4_000,
 };
 
 describe('widgetState', () => {
@@ -44,6 +47,7 @@ describe('widgetState', () => {
       zone: 'The Crossroads',
       activeMs: 120 * MIN,
       lastAt: 5_000,
+      paused: false,
       actStart: 116 * MIN,
       bestSegment: 30 * MIN,
       bestRunAct: { start: 120 * MIN, segment: 30 * MIN },
@@ -60,6 +64,10 @@ describe('widgetState', () => {
         [4, 31, 'slower', -4],
       ],
     );
+  });
+
+  it('says when the live clock stands until the next zone', () => {
+    expect(widgetState({ ...state, paused: true }, 'poe1', null, 'stacked').run?.paused).toBe(true);
   });
 
   it('sends the next run getting ready between runs, with its category', () => {
@@ -81,6 +89,34 @@ describe('widgetState', () => {
       zone: 'The Riverbank',
       best: null,
     });
+    // Before Get ready nothing is timed.
+    const idle = widgetState({ ...between, armed: false }, 'poe1', null, 'stacked').run;
+    expect(idle).toMatchObject({ status: 'idle', number: 2, activeMs: 0 });
+  });
+
+  it('keeps a finished run, with its final time, until Get ready', () => {
+    const done = { ...run(2, [19, 31, 35, 31, 30, 30, 40, 40, 40, 40], true), finishedAt: 4_000 };
+    const held: SplitsState = {
+      ...state,
+      live: null,
+      armed: false,
+      held: true,
+      runs: [best, done],
+    };
+    const r = widgetState(held, 'poe1', 'Karui Shores', 'stacked').run;
+    expect(r).toMatchObject({
+      status: 'finished',
+      number: 2,
+      act: 10,
+      zone: null,
+      activeMs: 336 * MIN,
+      lastAt: null,
+      endedHere: true,
+      delta: -4 * MIN,
+    });
+    expect(widgetState({ ...held, areaAt: 9_000 }, 'poe1', null, 'stacked').run?.endedHere).toBe(
+      false,
+    );
   });
 
   it('keeps a Hardcore run that died, its clock standing, until Get ready', () => {
@@ -108,6 +144,8 @@ describe('widgetState', () => {
     expect(widgetState({ ...held, held: false }, 'poe1', null, 'stacked').run?.status).toBe(
       'ready',
     );
+    const after = { ...held, held: false, armed: false };
+    expect(widgetState(after, 'poe1', null, 'stacked').run?.status).toBe('idle');
   });
 });
 

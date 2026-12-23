@@ -12,22 +12,27 @@ export interface WidgetRow {
 }
 
 /**
- * The run the widget shows, as of its last log line: the one in progress (`live`), the next one
- * waiting for a new character (`ready`), or a Hardcore run that died, until Get ready (`died`).
+ * The run the widget shows, as of its last log line: the one in progress (`live`); a run that
+ * ended (`finished`, or `died` in Hardcore), until Get ready; the next one waiting for a new
+ * character (`ready`); or nothing timed until Get ready (`idle`).
  */
 export interface WidgetRun {
-  status: 'live' | 'ready' | 'died';
+  status: 'live' | 'finished' | 'died' | 'ready' | 'idle';
   number: number;
   /** `SC`, `HC SSF` and so on. */
   category: string;
-  /** The act being played, the first while ready, or the one a Hardcore run died in. */
+  /** The act being played, the first while ready, the last once finished, or where it died. */
   act: number;
   /** The campaign zone the character is in, when known; while ready, the zone that starts it. */
   zone: string | null;
   /** Play time at `lastAt`. */
   activeMs: number;
-  /** Null while the clock stands (ready, died). */
+  /** Null unless live. */
   lastAt: number | null;
+  /** Live, and the clock stands until the next zone: the game closed, or UberExile started. */
+  paused: boolean;
+  /** Finished, and the player is still in the zone it finished in. */
+  endedHere: boolean;
   /** This run's last split: where the act being played started. */
   actStart: number;
   /** The fastest this act has gone, for how full the act is. */
@@ -45,16 +50,10 @@ export interface WidgetRun {
 
 export interface SplitsWidgetState {
   layout: 'stacked' | 'across';
-  /** The clock stops after the log has been quiet this long. */
-  pauseAfterMs: number;
   run: WidgetRun | null;
 }
 
-export const INITIAL_WIDGET_STATE: SplitsWidgetState = {
-  layout: 'stacked',
-  pauseAfterMs: 10 * 60_000,
-  run: null,
-};
+export const INITIAL_WIDGET_STATE: SplitsWidgetState = { layout: 'stacked', run: null };
 
 export const widgetReducers = {
   set: (_s: SplitsWidgetState, next: SplitsWidgetState): SplitsWidgetState => next,

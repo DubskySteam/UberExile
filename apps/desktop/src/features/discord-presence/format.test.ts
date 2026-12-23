@@ -1,4 +1,4 @@
-import type { PresencePart } from '@uberexile/domain/presence';
+import type { PresenceCampaign, PresencePart } from '@uberexile/domain/presence';
 import { createSession } from '@uberexile/domain/session';
 import { describe, expect, it } from 'vitest';
 import {
@@ -53,10 +53,19 @@ describe('presenceTarget', () => {
 });
 
 describe('the campaign run', () => {
-  const run = { act: 7, vsBestMs: -246_000 };
+  const run: PresenceCampaign = {
+    status: 'live',
+    category: 'HC',
+    act: 7,
+    vsBestMs: -246_000,
+    clockStartMs: 1_000,
+    timeMs: null,
+    bestMs: null,
+  };
   const withRun = { ...input, campaign: run };
   const show = { ...defaults.show, details: ['zone', 'campaign'] satisfies PresencePart[] };
-  const s = { ...defaults, show };
+  // The Campaign part on a line, with the run not taking the whole presence.
+  const s = { ...defaults, show: { ...show, campaignRun: false } };
 
   it('comes from Campaign Splits only for the game the presence is for', () => {
     expect(presenceCampaign({ game: 'poe1', ...run }, 'poe1')).toEqual(run);
@@ -64,12 +73,25 @@ describe('the campaign run', () => {
     expect(presenceCampaign(null, 'poe1')).toBeNull();
   });
 
+  it('takes the whole presence by default, and the Splits page repeats its second line', () => {
+    const target = presenceTarget(defaults, true, withRun, 'poe1')?.activity;
+    expect([target?.details, target?.state, target?.startMs]).toEqual([
+      'Campaign speedrun · HC',
+      'Act 7 · −4:06 vs best',
+      1_000,
+    ]);
+    expect(campaignShown(defaults, true, withRun)).toBe('Act 7 · −4:06 vs best');
+    expect(campaignShown(defaults, true, input)).toBeNull();
+  });
+
   it('is what the line shows while a line holds the part and the game runs', () => {
     expect(campaignShown(s, true, withRun)).toBe('Act 7 · −4:06 vs best');
     expect(presenceTarget(s, true, withRun, 'poe1')?.activity.details).toBe(
       'Act 7 · −4:06 vs best',
     );
-    expect(campaignShown(defaults, true, withRun)).toBeNull();
+    expect(
+      campaignShown({ ...defaults, show: { ...defaults.show, campaignRun: false } }, true, withRun),
+    ).toBeNull();
     expect(campaignShown(s, false, withRun)).toBeNull();
     expect(campaignShown({ ...s, enabled: false }, true, withRun)).toBeNull();
     expect(campaignShown(s, true, input)).toBeNull();
@@ -117,7 +139,23 @@ describe('formatElapsed', () => {
 describe('presenceInsight', () => {
   const connected = { state: 'connected', message: null } as const;
   const view = (s: typeof defaults, running = true) =>
-    presenceInsight(statusView(s, running, connected, null, 'poe1'), s);
+    presenceInsight(statusView(s, running, connected, null, 'poe1'), s, input);
+
+  it('says why a campaign run fills the presence', () => {
+    const campaign: PresenceCampaign = {
+      status: 'live',
+      category: 'SC',
+      act: 2,
+      vsBestMs: null,
+      clockStartMs: null,
+      timeMs: null,
+      bestMs: null,
+    };
+    const status = statusView(defaults, true, connected, null, 'poe1');
+    expect(presenceInsight(status, defaults, { ...input, campaign })).toBe(
+      'A campaign run fills the presence, its clock the timer; your lines come back after it.',
+    );
+  });
 
   it('says what the status asks for first', () => {
     expect(view(defaults, false)).toBe('Your presence shows while Path of Exile is running.');

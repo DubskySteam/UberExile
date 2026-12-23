@@ -6,6 +6,7 @@ import {
   campaignPresenceText,
   formatLeague,
   orderParts,
+  type PresenceCampaign,
   type PresenceInput,
   presenceLine,
   uniqueParts,
@@ -108,9 +109,19 @@ describe('the campaign part', () => {
     campaign,
   });
 
+  const run = (act: number, vsBestMs: number | null): PresenceCampaign => ({
+    status: 'live',
+    category: 'SC',
+    act,
+    vsBestMs,
+    clockStartMs: null,
+    timeMs: null,
+    bestMs: null,
+  });
+
   it('reads the act and the gap to the best run, with a real minus sign', () => {
     const at = (act: number, vsBestMs: number | null) =>
-      presenceLine(['campaign'], input({ act, vsBestMs }), FULL);
+      presenceLine(['campaign'], input(run(act, vsBestMs)), FULL);
     expect(at(7, -246_000)).toBe('Act 7 · −4:06 vs best');
     expect(at(5, 66_900)).toBe('Act 5 · +1:06 vs best');
     expect(at(10, 3_723_000)).toBe('Act 10 · +1:02:03 vs best');
@@ -120,6 +131,8 @@ describe('the campaign part', () => {
 
   it('drops out of the line without a timed run', () => {
     expect(presenceLine(['zone', 'campaign'], input(null), FULL)).toBe('Strand');
+    const ended = { ...run(6, null), status: 'died' as const };
+    expect(presenceLine(['zone', 'campaign'], input(ended), FULL)).toBe('Strand');
     expect(presenceLine(['campaign'], { session: session(), league: null }, FULL)).toBe('');
     expect(campaignPresenceText(undefined)).toBe('');
   });

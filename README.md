@@ -100,7 +100,7 @@
   <h3>Campaign Splits</h3>
   <p>A speedrun timer for the campaign, run from the game log.</p>
   <img src="apps/site/assets/shots/splits.webp" alt="Campaign Splits: a run in act 7 against the best run, the splits with gold and red segments, the best run and every run of the league" width="100%">
-  <p><sub>Pick Softcore, Hardcore or SSF, and a new character starts the clock<br>Splits at each act's town; every act against your best run, with the sum of best and deaths<br>A Hardcore death ends the run, and Restart run drops one that went wrong<br>A widget over the game, a Campaign run image and a Discord Presence part<br>Path of Exile 1 and 2</sub></p>
+  <p><sub>Pick Softcore, Hardcore or SSF and press Get ready: your next new character starts the clock<br>Splits at each act's town; every act against your best run, with the sum of best and deaths<br>Pauses while the game is closed; a Hardcore death ends the run, Restart run and Stop run drop one<br>A widget over the game, a Campaign run image and your run on Discord<br>Path of Exile 1 and 2</sub></p>
 </div>
 
 <br>
@@ -109,8 +109,8 @@
   <img src=".github/assets/readme/presence.svg" alt="" width="48">
   <h3>Discord Presence</h3>
   <p>Show friends where you are, and only what you choose to share.</p>
-  <img src="apps/site/assets/shots/presence.webp" alt="Discord Presence: the profile card as friends see it, above the two lines built from parts you put in order" width="100%">
-  <p><sub>Zone, class, level, league (SSF too) and your campaign run, on the line and in the order you pick<br>A button to your build on pobb.in or poe.ninja<br>Live preview before anything goes out</sub></p>
+  <img src="apps/site/assets/shots/presence.webp" alt="Discord Presence: the profile card as friends see it during a campaign run, above the two lines built from parts you put in order" width="100%">
+  <p><sub>Zone, class, level, league (SSF too) and your campaign run, on the line and in the order you pick<br>A campaign run as a speedrun: act, gap to your best run and the run's clock<br>A button to your build on pobb.in or poe.ninja<br>Live preview before anything goes out</sub></p>
 </div>
 
 <br>

@@ -11,19 +11,21 @@ export {
   segments,
 } from './compare';
 export {
-  BREAK_AFTER_MS,
   categoryLabel,
   createSplits,
   getReady,
   liveElapsedMs,
   MAX_RUNS,
+  pauseSplits,
+  pickCategory,
   type RunCategory,
   readSplitsInput,
   reduceSplits,
-  resetRun,
+  restartRun,
   SOFTCORE_TRADE,
   type SplitRun,
   type SplitsInput,
   type SplitsState,
   sameCategory,
+  stopRun,
 } from './splits';

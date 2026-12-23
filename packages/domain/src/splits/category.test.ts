@@ -13,7 +13,10 @@ import {
   type SplitsState,
 } from './index';
 
-function feed(text: string, s: SplitsState = createSplits()): SplitsState {
+function feed(
+  text: string,
+  s: SplitsState = getReady(createSplits(), SOFTCORE_TRADE),
+): SplitsState {
   for (const raw of text.split('\n')) {
     const input = readSplitsInput(raw, 'poe1');
     if (input) s = reduceSplits(s, input, 'poe1');
@@ -30,8 +33,8 @@ describe('categories and Hardcore deaths', () => {
   const HC = { hardcore: true, ssf: false };
   const start = [area('18:00:00', '1_1_1'), L('18:01:00', ': Exile (Witch) is now level 2')];
 
-  it('starts a run on its own with the category picked last', () => {
-    const s = feed(start.join('\n'), createSplits(HC));
+  it('starts a run with the category it got ready in', () => {
+    const s = feed(start.join('\n'), getReady(createSplits(), HC));
     expect(s.live?.category).toEqual(HC);
     expect(feed(start.join('\n')).live?.category).toEqual(SOFTCORE_TRADE);
   });
@@ -46,10 +49,10 @@ describe('categories and Hardcore deaths', () => {
   it('ends a Hardcore run on a death and starts no run on its own after it', () => {
     const died = feed(
       [...start, L('18:02:00', ': Exile has been slain.')].join('\n'),
-      createSplits(HC),
+      getReady(createSplits(), HC),
     );
     expect(died.live).toBeNull();
-    expect(died.held).toBe(true);
+    expect([died.held, died.armed]).toEqual([true, false]);
     expect(died.runs).toEqual([
       expect.objectContaining({
         character: 'Exile',
@@ -73,11 +76,11 @@ describe('categories and Hardcore deaths', () => {
   it('gets ready: a new category, the run in progress dropped, the hold lifted', () => {
     const died = feed(
       [...start, L('18:02:00', ': Exile has been slain.')].join('\n'),
-      createSplits(HC),
+      getReady(createSplits(), HC),
     );
     const ssf = { hardcore: true, ssf: true };
     const ready = getReady(died, ssf);
-    expect([ready.held, ready.category, ready.live]).toEqual([false, ssf, null]);
+    expect([ready.held, ready.armed, ready.category, ready.live]).toEqual([false, true, ssf, null]);
     const next = feed(
       [area('18:10:00', '1_1_1'), L('18:11:00', ': Exile (Witch) is now level 2')].join('\n'),
       ready,
@@ -98,7 +101,7 @@ describe('categories and Hardcore deaths', () => {
     });
     const full = Array.from({ length: MAX_RUNS }, (_, i) => run(i + 10, i === 7 ? 'open' : 'died'));
     const s = feed(area('19:00:00', '1_1_1'), {
-      ...createSplits(),
+      ...getReady(createSplits(), SOFTCORE_TRADE),
       live: { ...run(1, 'open'), seed: 99 },
       runs: full,
     });

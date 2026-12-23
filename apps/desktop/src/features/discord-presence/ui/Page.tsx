@@ -32,7 +32,7 @@ export function DiscordPresencePage() {
         update={update}
         game={game}
         activity={activity}
-        insight={presenceInsight(status, settings)}
+        insight={presenceInsight(status, settings, input)}
       />
       <div className="grid min-h-0 flex-1 gap-3 @3xl:grid-cols-[1.55fr_1fr] @3xl:grid-rows-[minmax(0,1fr)]">
         <Card

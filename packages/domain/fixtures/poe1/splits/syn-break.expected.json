@@ -4,9 +4,9 @@
     "characterClass": "Shadow",
     "level": 2,
     "finished": false,
-    "activeMs": "0:32:00",
+    "activeMs": "1:30:00",
     "splits": [
-      "0:32:00"
+      "1:30:00"
     ],
     "deaths": [
       0,
@@ -29,9 +29,9 @@
     "rows": [
       {
         "act": 1,
-        "split": "0:32:00",
-        "segment": "0:32:00",
-        "bestSegment": "0:32:00",
+        "split": "1:30:00",
+        "segment": "1:30:00",
+        "bestSegment": "1:30:00",
         "mark": "best",
         "deaths": 0
       },

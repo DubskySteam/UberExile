@@ -3,6 +3,7 @@ import { GAME_LABEL, type GameId } from '@uberexile/domain';
 import {
   buildIdlePresence,
   buildPresence,
+  campaignPresence,
   campaignPresenceText,
   PRESENCE_IDLE_TEXT,
   type PresenceActivity,
@@ -59,24 +60,28 @@ export function presenceTarget(
   return { clientId, activity: presenceActivity(s, gameRunning, input, game) };
 }
 
-/** The campaign run Campaign Splits times, when it is in the game the presence is for. */
+/** The campaign run from Campaign Splits, when it is in the game the presence is for. */
 export function presenceCampaign(
   p: CampaignProgress | null,
   game: GameId,
 ): PresenceCampaign | null {
-  return p && p.game === game ? { act: p.act, vsBestMs: p.vsBestMs } : null;
+  if (!p || p.game !== game) return null;
+  const { game: _, ...run } = p;
+  return run;
 }
 
 /**
- * The run's text in the presence being sent, for the Splits page to repeat; null when no line
- * holds the part, no run is timed, or no presence (or only "Not in game") goes out.
+ * The run's text in the presence being sent, for the Splits page to repeat: the second line while
+ * the run takes the whole presence, else the Campaign part's text. Null when no run is shown, or no
+ * presence (or only "Not in game") goes out.
  */
 export function campaignShown(
   s: DiscordPresenceSettings,
   gameRunning: boolean,
   input: PresenceInput,
 ): string | null {
-  if (!s.enabled || !gameRunning) return null;
+  if (!s.enabled || !gameRunning || !input.campaign) return null;
+  if (s.show.campaignRun) return campaignPresence(input.campaign).state;
   if (![...s.show.details, ...s.show.state].includes('campaign')) return null;
   return campaignPresenceText(input.campaign) || null;
 }
@@ -134,10 +139,20 @@ export function formatElapsed(ms: number): string {
 export const ACTIVITY_SHARING_HINT =
   'Friends see it while the Discord desktop app shares your activity (Discord settings → Activity Privacy).';
 
-/** The one line beside the preview: what the status asks for first, else what the timer counts. */
-export function presenceInsight(status: StatusView, s: DiscordPresenceSettings): string | null {
+/**
+ * The one line beside the preview: what the status asks for first, then why a campaign run fills
+ * it, else what the timer counts.
+ */
+export function presenceInsight(
+  status: StatusView,
+  s: DiscordPresenceSettings,
+  input: PresenceInput,
+): string | null {
   if (status.detail) return status.detail;
   if (!s.enabled) return null;
+  if (s.show.campaignRun && input.campaign) {
+    return 'A campaign run fills the presence, its clock the timer; your lines come back after it.';
+  }
   switch (s.show.timer) {
     case 'zone':
       return 'The timer counts your time in this zone. Pick Session to count from when UberExile started.';

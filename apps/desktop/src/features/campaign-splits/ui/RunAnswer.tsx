@@ -30,7 +30,12 @@ export function RunAnswer({
     >
       <div className="min-w-0">
         <CardTitle as="div">{title}</CardTitle>
-        <div className="mt-1 font-mono text-[50px] leading-[1.05] font-bold text-accent-strong">
+        <div
+          className={cn(
+            'mt-1 font-mono text-[50px] leading-[1.05] font-bold',
+            view.paused ? 'text-muted' : 'text-accent-strong',
+          )}
+        >
           {formatSplit(view.elapsed)}
         </div>
         {delta && (

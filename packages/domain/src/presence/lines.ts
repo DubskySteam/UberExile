@@ -3,12 +3,25 @@ import { isHardcoreLeague, isRuthlessLeague, stripHardcorePrefix } from '../mark
 import type { SessionState } from '../session';
 import { type LeagueStyle, PRESENCE_PARTS, type PresenceFields, type PresencePart } from './fields';
 
-/** A campaign run being timed. */
+/** A campaign run from Campaign Splits. */
 export interface PresenceCampaign {
-  /** The act being played. */
+  /**
+   * `live` while timed; a Hardcore run that `died`, until Get ready; a run `finished` in the zone
+   * the player is still in.
+   */
+  status: 'live' | 'died' | 'finished';
+  /** `SC`, `HC SSF` and so on. */
+  category: string;
+  /** The act being played, the one the run died in, or the last. */
   act: number;
   /** Against the best run at the last split; null before the first split or without a best run. */
   vsBestMs: number | null;
+  /** Live: when the run's clock would have started had it never stood; null while it stands. */
+  clockStartMs: number | null;
+  /** Ended: the run's time. */
+  timeMs: number | null;
+  /** The best run's final time in the category; null without one. */
+  bestMs: number | null;
 }
 
 export interface PresenceInput {
@@ -19,7 +32,7 @@ export interface PresenceInput {
 }
 
 /** `4:06`, `1:02:03`. */
-function clock(ms: number): string {
+export function runClock(ms: number): string {
   const total = Math.floor(Math.abs(ms) / 1000);
   const h = Math.floor(total / 3600);
   const m = Math.floor((total % 3600) / 60);
@@ -27,12 +40,17 @@ function clock(ms: number): string {
   return h > 0 ? `${h}:${String(m).padStart(2, '0')}:${s}` : `${m}:${s}`;
 }
 
-/** `Act 7 · −4:06 vs best` (a real minus sign), or `Act 7` with nothing to race. */
+/** `−4:06 vs best` (a real minus sign); empty with nothing to race. */
+export function vsBestText(ms: number | null): string {
+  if (ms === null) return '';
+  const sign = ms <= -1000 ? '−' : ms >= 1000 ? '+' : '';
+  return `${sign}${runClock(ms)} vs best`;
+}
+
+/** The run being timed: `Act 7 · −4:06 vs best`, or `Act 7` with nothing to race. */
 export function campaignPresenceText(c: PresenceCampaign | null | undefined): string {
-  if (!c) return '';
-  if (c.vsBestMs === null) return `Act ${c.act}`;
-  const sign = c.vsBestMs <= -1000 ? '−' : c.vsBestMs >= 1000 ? '+' : '';
-  return `Act ${c.act} · ${sign}${clock(c.vsBestMs)} vs best`;
+  if (!c || c.status !== 'live') return '';
+  return [`Act ${c.act}`, vsBestText(c.vsBestMs)].filter(Boolean).join(' · ');
 }
 
 /** Trade league id (+ SSF flag) as shown in the presence. */

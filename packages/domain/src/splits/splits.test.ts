@@ -2,25 +2,40 @@ import { describe, expect, it } from 'vitest';
 import { GAME_IDS, type GameId } from '../game';
 import { listFixturePairs, readExpected, readFixture } from '../test-utils/fixtures';
 import {
-  BREAK_AFTER_MS,
   compareRun,
   createSplits,
+  getReady,
   liveElapsedMs,
   MAX_RUNS,
   numberedRuns,
   progressAt,
   readSplitsInput,
   reduceSplits,
-  resetRun,
+  restartRun,
   SOFTCORE_TRADE,
   type SplitRun,
   type SplitsState,
 } from './index';
 
-function feed(text: string, s: SplitsState = createSplits(), game: GameId = 'poe1'): SplitsState {
+/** After Get ready. */
+const READY = getReady(createSplits(), SOFTCORE_TRADE);
+
+function feed(text: string, s: SplitsState = READY, game: GameId = 'poe1'): SplitsState {
   for (const raw of text.split('\n')) {
     const input = readSplitsInput(raw, game);
     if (input) s = reduceSplits(s, input, game);
+  }
+  return s;
+}
+
+/** A log replayed as if the player pressed Get ready before every run. */
+function feedReady(text: string, game: GameId): SplitsState {
+  let s = READY;
+  for (const raw of text.split('\n')) {
+    const input = readSplitsInput(raw, game);
+    if (!input) continue;
+    if (!s.armed && !s.live) s = getReady(s, s.category);
+    s = reduceSplits(s, input, game);
   }
   return s;
 }
@@ -87,7 +102,7 @@ const fixtures = GAME_IDS.flatMap((game) =>
 
 describe.each(fixtures)('%s splits fixture %s', (game, name) => {
   it('matches the expected runs and comparison', () => {
-    const s = feed(readFixture(game, 'splits', `${name}.txt`), createSplits(), game);
+    const s = feedReady(readFixture(game, 'splits', `${name}.txt`), game);
     expect(summariseState(s, game)).toEqual(readExpected(game, 'splits', name));
   });
 });
@@ -187,17 +202,16 @@ describe('reduceSplits', () => {
     [area('18:00:00', '1_1_1'), L('18:01:00', ': Exile (Witch) is now level 2')].join('\n'),
   );
 
-  it('ticks the live clock until the log has been quiet too long', () => {
+  it('ticks the live clock in full while the game runs, an hour away too', () => {
     const at = start.lastAt as number;
     expect(liveElapsedMs(start, at + 60_000)).toBe(120_000);
-    expect(liveElapsedMs(start, at + BREAK_AFTER_MS + 1)).toBe(60_000);
+    expect(liveElapsedMs(start, at + 3_600_000)).toBe(3_660_000);
     expect(liveElapsedMs(createSplits(), at)).toBeNull();
   });
 
-  it('drops the live run on reset and starts again with the next new character', () => {
-    const reset = resetRun(start);
-    expect(reset.live).toBeNull();
-    expect(reset.runs).toEqual([]);
+  it('drops the live run on restart and starts again with the next new character', () => {
+    const reset = restartRun(start);
+    expect([reset.live, reset.runs, reset.armed]).toEqual([null, [], true]);
     const again = feed(area('18:30:00', '1_1_1'), reset);
     expect(again.live?.startedAt).toBe(new Date(2026, 0, 10, 18, 30).getTime());
   });
@@ -248,7 +262,7 @@ describe('reduceSplits', () => {
       finishedAt: finished ? startedAt + 1 : null,
     });
     const full = Array.from({ length: MAX_RUNS }, (_, i) => run(i + 10, i !== 5));
-    const resumed = { ...createSplits(), live: { ...run(1, false), seed: 99 }, runs: full };
+    const resumed = { ...READY, live: { ...run(1, false), seed: 99 }, runs: full };
     // A fresh start shelves the live run, the oldest of all: the unfinished run at index 5 goes.
     const next = feed(area('18:30:00', '1_1_1'), resumed);
     expect(next.runs).toHaveLength(MAX_RUNS);
@@ -257,7 +271,7 @@ describe('reduceSplits', () => {
   });
 
   it('starts a PoE2 run on The Riverbank, not on a PoE1 zone', () => {
-    expect(feed(area('18:00:00', 'G1_1'), createSplits(), 'poe2').live?.deaths).toHaveLength(6);
-    expect(feed(area('18:00:00', '1_1_1'), createSplits(), 'poe2').live).toBeNull();
+    expect(feed(area('18:00:00', 'G1_1'), READY, 'poe2').live?.deaths).toHaveLength(6);
+    expect(feed(area('18:00:00', '1_1_1'), READY, 'poe2').live).toBeNull();
   });
 });

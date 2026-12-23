@@ -4,13 +4,17 @@ import { type GameId, isGameId } from '@uberexile/domain';
 import {
   createSplits,
   getReady,
+  pauseSplits,
+  pickCategory,
   type RunCategory,
   readSplitsInput,
   reduceSplits,
-  resetRun,
+  restartRun,
   SOFTCORE_TRADE,
   type SplitRun,
+  type SplitsInput,
   type SplitsState,
+  stopRun,
 } from '@uberexile/domain/splits';
 import { z } from 'zod';
 import type { LeagueDataSource } from '@/core/data/main';
@@ -69,7 +73,11 @@ const entrySchema = z.object({
     runs,
     lastAt: z.number().nullable().catch(null),
     category: categorySchema,
+    // Runs saved before Get ready was needed load as not ready.
+    armed: z.boolean().catch(false),
     held: z.boolean().catch(false),
+    paused: z.boolean().catch(true),
+    areaAt: z.number().nullable().catch(null),
   }),
 });
 
@@ -154,11 +162,32 @@ function keepLast(batches: Batch[], max: number): Batch[] {
   return kept;
 }
 
-export interface SplitsDeps {
-  getLeague(game: GameId): string;
+/** Runs one input that isn't a log line (the game closing) through a league's timer. */
+export function applyInput(
+  all: LeagueSplits[],
+  game: GameId,
+  league: string,
+  input: SplitsInput,
+): LeagueSplits[] {
+  return withLeague(all, game, league, (s) => reduceSplits(s, input, game));
 }
 
-/** Loads the runs, then times every log line for the current game and league. */
+/** Every league's clock stands until the next zone: nobody saw what came after the file was saved. */
+export function pauseAll(all: LeagueSplits[]): LeagueSplits[] {
+  const paused = all.map((e) => ({ ...e, state: pauseSplits(e.state) }));
+  return paused.every((e, i) => e.state === all[i]?.state) ? all : paused;
+}
+
+export interface SplitsDeps {
+  getLeague(game: GameId): string;
+  /** Calls `listener` with the game and the time when its window goes away. */
+  onGameClosed(listener: (game: GameId, at: number) => void): () => void;
+}
+
+/**
+ * Loads the runs, then times every log line for the current game and league. The clock stands
+ * from the load and whenever the game closes, until the next zone.
+ */
 export function activateSplits(
   ctx: Pick<FeatureContext, 'getGame' | 'onLogLines'>,
   deps: SplitsDeps,
@@ -170,12 +199,16 @@ export function activateSplits(
   const feed = ({ game, league, lines }: Batch) =>
     store.update((all) => applyLines(all, game, league, lines));
   const offLoaded = store.useStore.subscribe((s, prev) => {
-    if (!s.loaded || prev.loaded || early.length === 0) return;
+    if (!s.loaded || prev.loaded) return;
     const batches = early;
     early = [];
     store.update((all) =>
-      batches.reduce((acc, b) => applyLines(acc, b.game, b.league, b.lines), all),
+      batches.reduce((acc, b) => applyLines(acc, b.game, b.league, b.lines), pauseAll(all)),
     );
+  });
+  const offClosed = deps.onGameClosed((game, at) => {
+    if (!store.useStore.getState().loaded) return;
+    store.update((all) => applyInput(all, game, deps.getLeague(game), { type: 'game-closed', at }));
   });
   const offLines = ctx.onLogLines((lines) => {
     const game = ctx.getGame();
@@ -184,15 +217,31 @@ export function activateSplits(
     else early = keepLast([...early, batch], MAX_EARLY_LINES);
   });
   return () => {
+    offClosed();
     offLines();
     offLoaded();
     stopStore();
   };
 }
 
-/** Drops the run in progress for the game and league. */
-export function resetLiveRun(game: GameId, league: string, store: SplitsStore = splitsStore) {
-  store.update((all) => withLeague(all, game, league, resetRun));
+/** Restart run: drops the run in progress; the next new character starts the clock again. */
+export function restartLiveRun(game: GameId, league: string, store: SplitsStore = splitsStore) {
+  store.update((all) => withLeague(all, game, league, restartRun));
+}
+
+/** Stop run: drops the run in progress, or calls Get ready off; nothing is timed until the next. */
+export function stopLiveRun(game: GameId, league: string, store: SplitsStore = splitsStore) {
+  store.update((all) => withLeague(all, game, league, stopRun));
+}
+
+/** The category the next run in a league counts in, without getting ready. */
+export function pickCategoryFor(
+  game: GameId,
+  league: string,
+  category: RunCategory,
+  store: SplitsStore = splitsStore,
+) {
+  store.update((all) => withLeague(all, game, league, (s) => pickCategory(s, category)));
 }
 
 /** Get ready in a league: the next new character starts a run of `category`. */

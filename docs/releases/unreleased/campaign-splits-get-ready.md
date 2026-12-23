@@ -1,0 +1,1 @@
+- Campaign Splits times nothing until you press Get ready, so an endgame character walking into the first zone no longer starts a run, and every run needs Get ready again once it ends. A finished run now stays on the page with its final time until then, and Stop run drops a run without timing the next character.
