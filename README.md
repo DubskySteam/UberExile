@@ -1,5 +1,5 @@
 <p align="center">
-  <img src=".github/assets/banner.svg" alt="UberExile: never alt-tab again" width="100%">
+  <img src=".github/assets/banner.svg" alt="UberExile: Path of Exile, minus the chores" width="100%">
 </p>
 
 <p align="center">
