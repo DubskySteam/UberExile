@@ -1,156 +1,263 @@
-/* Roadmap page: the head with the latest version, the tool chips, and the path (roadmap-rail.css)
-   beside the picked stop's card (roadmap-controls.css). Without JS the cards are one list, oldest
-   first. Every box takes the height of what is in it. */
+.ahead .lede,
+.ahead .go {
+  margin-top: 0.875rem;
+}
 
-.rm-page {
-  position: relative;
-  isolation: isolate;
+/* Roadmap: the releases as acts on a bar, the picked one below it, then what is still to come. */
+.roadmap-page .page-head .lede {
+  flex: 1 1 100%;
+  margin-bottom: 0;
+  font-size: 1.25rem;
+}
+
+.run {
   display: grid;
-  gap: 0.875rem;
-  padding-block: 1rem 2.5rem;
+  grid-template-columns: repeat(var(--releases), minmax(0, 1fr)) minmax(0, 1.15fr);
+  gap: 7px;
+  margin-top: 2.875rem;
+  text-align: center;
 }
 
-.rm-page::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background: radial-gradient(44rem 20rem at 70% 10%, #c7773a1f, transparent 70%);
-  pointer-events: none;
-}
-
-.rm-head {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: flex-end;
-  gap: 1rem 2.5rem;
-}
-
-.rm-head .kicker {
-  font-size: 1.125rem;
-}
-
-.rm-head h1 {
-  font-size: clamp(2.1rem, 3.4vw, 2.9rem);
-  font-weight: 700;
-  line-height: 1.08;
-}
-
-.latest {
-  display: flex;
-  align-items: center;
-  gap: 1rem;
-  padding: 0.625rem 0.875rem 0.625rem 1.125rem;
-  border: 1px solid #6b5636;
-  background: linear-gradient(160deg, #241d15, var(--panel-deep));
-}
-
-.latest p {
-  display: grid;
-  margin: 0;
-}
-
-.latest span {
+.run a {
   color: var(--muted);
-  font: 600 0.69rem var(--sans);
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  font-size: 1rem;
+  line-height: 1;
+  text-decoration: none;
 }
 
-.latest b {
-  color: var(--accent-strong);
-  font: 700 1.5rem / 1.1 var(--mono);
+.run a > span {
+  display: grid;
+  place-items: center;
+  height: 86px;
+  margin-bottom: 0.75rem;
+  border: 2px solid var(--accent-strong);
+  background: var(--accent-strong);
+  color: var(--on-accent);
+  font-size: clamp(1.125rem, 1.9vw, 1.6875rem);
+  font-weight: 700;
+  letter-spacing: -0.04em;
 }
 
-/* The version comes from the latest stop, so without JS only the button shows. */
-html:not(.js) .latest p {
-  display: none;
+.run a > small {
+  font-size: 1rem;
 }
 
-.latest .btn {
-  min-height: 2.625rem;
+.ahead li > span {
+  display: grid;
+  place-items: center;
+  height: 54px;
 }
 
-/* Tool chips */
-.rm-tools {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.5rem;
-}
-
-.chip {
-  display: inline-flex;
-  align-items: center;
-  min-height: 2.25rem;
-  padding: 0 0.75rem;
-  border: 1px solid var(--border);
-  border-radius: 99px;
-  background: var(--panel-deep);
-  color: #cfc4b2;
-  font: 0.84rem var(--sans);
-  cursor: pointer;
-}
-
-.chip:hover {
-  border-color: #6b5636;
-}
-
-.chip[aria-pressed="true"] {
-  border-color: var(--accent);
-  background: var(--accent);
-  color: #17120c;
+.ahead li > span,
+.run .run-next > span {
+  border: 2px dashed color-mix(in srgb, var(--accent-strong) 60%, var(--bg));
+  background: none;
+  color: var(--text);
   font-weight: 600;
 }
 
-.rm-count {
-  margin-left: 0.5rem;
-  color: var(--accent-strong);
-  font-size: 0.875rem;
+.run .run-next > span {
+  font-size: clamp(1.0625rem, 1.5vw, 1.3125rem);
+  letter-spacing: 0;
 }
 
-/* Without JS: every card, oldest first, as many to a row as fit. */
-.timeline {
+.run a:hover > span {
+  filter: brightness(1.1);
+}
+
+.run a[aria-current] {
+  color: var(--text);
+}
+
+.run a[aria-current] > span {
+  background: var(--bg);
+  color: var(--accent-strong);
+}
+
+.run .run-next:hover > span {
+  border-color: var(--accent-strong);
+  color: var(--accent-strong);
+  filter: none;
+}
+
+.release {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(22rem, 100%), 1fr));
-  gap: 1rem;
+  grid-template-columns: minmax(0, 24rem) minmax(0, 1fr);
+  gap: 1.5rem 3.75rem;
   align-items: start;
+  margin-top: 3.375rem;
+}
+
+.release-version {
+  margin: 0;
+  color: var(--accent-strong);
+  font-size: clamp(4.75rem, 9.4vw, 8.625rem);
+  font-weight: 700;
+  line-height: 0.9;
+  letter-spacing: -0.07em;
+}
+
+.release-date {
+  margin: 1.125rem 0 0;
+  color: var(--muted);
+  font-size: 1.1875rem;
+}
+
+.fixes {
+  margin-top: 1.625rem;
+  border-top: 1px solid var(--border);
+}
+
+.fixes > div {
+  padding: 0.8125rem 0 0.875rem;
+  border-bottom: 1px solid var(--border);
+  font-size: 1.0625rem;
+  line-height: 1.42;
+}
+
+.fixes b {
+  font-weight: 600;
+}
+
+.fixes p {
+  margin: 2px 0 0;
+  color: var(--muted);
+}
+
+.fixes .mono {
+  float: right;
+  margin-left: 0.75rem;
+  color: var(--muted);
+}
+
+.release-summary {
+  margin: 0.875rem 0 0;
+  font-size: 1.3125rem;
+  line-height: 1.4;
+}
+
+.release-more {
+  display: grid;
+  gap: 1.625rem 2.5rem;
+  align-items: start;
+  margin-top: 1.375rem;
+}
+
+.release-more.has-picture {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.release-more img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+.release ul {
+  margin: -0.25rem 0 0;
+  padding: 0 0 0 1.25rem;
+  color: var(--muted);
+}
+
+.release li {
+  padding: 0.25rem 0 0.3125rem;
+  line-height: 1.42;
+}
+
+.release .go {
+  margin-top: 0.75rem;
+}
+
+.ahead {
+  display: grid;
+  grid-template-columns: minmax(0, 24rem) minmax(0, 1fr);
+  gap: 2.25rem 3.75rem;
+  align-items: start;
+  padding: 4.875rem 0 6.5rem;
+}
+
+.ahead ol {
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-/* With JS: the path, and the picked card beside it. */
-.roadmap.is-live {
+.ahead li {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(20rem, 24rem);
-  gap: 1.5rem;
-  align-items: start;
+  grid-template-columns: 170px minmax(0, 1fr);
+  gap: 0.375rem 1.75rem;
+  padding: 1.25rem 0 1.375rem;
 }
 
-.is-live .timeline {
-  display: block;
-  scroll-margin-top: 1rem;
+.ahead li + li {
+  border-top: 1px solid var(--border);
 }
 
-/* A link to a stop (roadmap.html#v0100) picks it: the page stays at its head instead of
-   scrolling the card to the top of the window. */
-.js .stop {
-  scroll-margin-top: 100vh;
+.ahead h3 {
+  font-size: 1.4375rem;
 }
 
-.is-live .stop:not(.is-active) {
-  display: none;
+.ahead p {
+  margin: 0.1875rem 0 0;
 }
 
-/* One column: the card first, then the path to pick another stop. */
+.ahead li p + p {
+  margin-top: 0.375rem;
+  color: var(--muted);
+}
+
+/* Where there is room, all releases share one grid cell, so picking another one never moves the
+   page. */
+@media (min-width: 68.8125rem) {
+  .js .releases {
+    display: grid;
+  }
+
+  .js .release {
+    grid-area: 1 / 1;
+    visibility: hidden;
+  }
+
+  .js .release.is-shown {
+    visibility: visible;
+  }
+}
+
 @media (max-width: 68.75rem) {
-  .roadmap.is-live {
+  .run {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 1rem 7px;
+  }
+
+  .release,
+  .ahead {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .is-live .timeline {
-    order: -1;
+  .js .release:not(.is-shown) {
+    display: none;
+  }
+}
+
+@media (max-width: 47.5rem) {
+  .run {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .run a > span {
+    height: 60px;
+  }
+
+  .release-more.has-picture,
+  .ahead li {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .ahead li > span {
+    justify-self: start;
+    height: 42px;
+    padding: 0 1rem;
   }
 }

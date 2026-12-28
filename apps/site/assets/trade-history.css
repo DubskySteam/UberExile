@@ -1,0 +1,260 @@
+/* The Trade Manager's History tab, the game chat under it, and how it all folds on narrow widths. */
+.sales p {
+  display: grid;
+  grid-template-columns: 72px minmax(0, 1fr) auto;
+  gap: 0.5625rem;
+  align-items: center;
+  min-height: 37px;
+  padding: 0 0.375rem;
+  font-size: 0.96875rem;
+}
+
+.sales p > .mono {
+  color: var(--muted);
+  font-size: 0.84375rem;
+}
+
+.sales p > :nth-child(2) {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sales .sales-day {
+  display: flex;
+  justify-content: space-between;
+  min-height: 0;
+  padding: 0.5rem 0.375rem 0.3125rem;
+  color: var(--muted);
+  font-size: 0.8125rem;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+
+.sales .app-empty {
+  display: block;
+  padding-top: 0.75rem;
+  font-size: 0.90625rem;
+}
+
+.earned {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.375rem;
+  margin-top: 1rem;
+  font-size: 0.9375rem;
+}
+
+.per-day span {
+  margin-top: 5px;
+  font-size: 0.90625rem;
+  font-weight: 600;
+}
+
+.earned .mono > span {
+  display: inline-block;
+  margin-right: 1.375rem;
+}
+
+.earned-divine {
+  color: var(--divine);
+}
+
+.earned-chaos {
+  color: var(--chaos);
+}
+
+.app .earned-today {
+  margin-top: 0.875rem;
+  padding-top: 0.5625rem;
+  border-top: 1px solid var(--border);
+}
+
+.app-stack > .app-card:last-child:has(.per-day) {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
+
+.per-day {
+  display: grid;
+  flex: 1;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 0.75rem;
+  min-height: 190px;
+  text-align: center;
+}
+
+.per-day p {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 5px;
+  min-width: 0;
+  color: var(--muted);
+}
+
+.per-day b {
+  color: var(--text);
+}
+
+.per-day i {
+  width: 100%;
+  max-width: 54px;
+  height: var(--height);
+  border-radius: 5px 5px 2px 2px;
+  background: color-mix(in srgb, var(--accent) 60%, var(--panel));
+  transition: height 400ms;
+}
+
+.per-day [data-kind="none"] i {
+  background: var(--border);
+}
+
+.per-day [data-kind="best"] i {
+  background: var(--accent-strong);
+}
+
+.per-day [data-kind="best"] b,
+.per-day p:last-child span {
+  color: var(--accent-strong);
+}
+
+.per-day small {
+  max-width: 100%;
+  overflow: hidden;
+  font-size: 0.8125rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* What lands in the game chat */
+.app-chat {
+  padding: 1.125rem 1.625rem 0;
+}
+
+.app-chat p {
+  margin: 0;
+}
+
+.app-chat > p {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 30px;
+  color: var(--muted);
+  font-size: 1rem;
+}
+
+.app-chat > div {
+  min-height: 84px;
+  color: var(--muted);
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+
+.app-chat [data-by="you"] {
+  color: var(--accent-strong);
+}
+
+@container (max-width: 900px) {
+  .trade-fit .app {
+    padding: 1.125rem;
+  }
+
+  .app-split {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .stash-map {
+    width: 196px;
+  }
+
+  .deal-where {
+    gap: 1.25rem;
+  }
+
+  .deal-when {
+    display: none;
+  }
+
+  .app-close {
+    margin-left: auto;
+  }
+
+  .deal-replies {
+    margin-left: 0;
+  }
+
+  .app-answer {
+    padding: 1.0625rem 1.125rem 1.125rem;
+  }
+
+  .app-chat {
+    padding: 0.875rem 1.125rem 0;
+  }
+}
+
+@container (max-width: 470px) {
+  .trade-fit .app {
+    padding: 0.875rem;
+  }
+
+  .app-tabs {
+    margin-left: 0;
+  }
+
+  .app-segments button {
+    padding: 0.4375rem 0.5625rem;
+  }
+
+  .deal-item {
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .deal-buttons {
+    flex: 1 1 100%;
+  }
+
+  .deal-buttons .app-btn {
+    flex: 1 1 84px;
+    min-width: 0;
+    padding: 0 0.625rem;
+  }
+
+  .deal-where {
+    flex-direction: column;
+  }
+
+  .deal-where > div {
+    width: 100%;
+  }
+
+  .deal-where .app-btn {
+    width: 100%;
+  }
+
+  .stash-map {
+    width: 100%;
+    max-width: 290px;
+  }
+
+  .per-day {
+    gap: 0.375rem;
+  }
+
+  .per-day small {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stash-items,
+  .per-day i {
+    transition: none;
+  }
+}

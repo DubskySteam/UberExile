@@ -1,0 +1,223 @@
+/* The game picture with four live widgets on it. Everything inside is sized from the picture
+   (cqw, em), so it scales as one piece. The trades panel is
+   in-game-trades.css, the price check in-game-price.css. */
+.in-game {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 13.875rem;
+  gap: 1.75rem 2.125rem;
+  align-items: center;
+}
+
+.screen {
+  min-width: 0;
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+.screen-fit {
+  position: relative;
+  container-type: inline-size;
+  aspect-ratio: 1200 / 750;
+  min-width: 1010px;
+  overflow: hidden;
+}
+
+.screen-fit > img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.screen-hint {
+  display: none;
+}
+
+.screen-notes {
+  display: grid;
+  gap: 1.375rem;
+  color: var(--muted);
+  font-size: 1.03125rem;
+  line-height: 1.45;
+}
+
+.screen-notes h3 {
+  color: var(--text);
+  font-size: 1.1875rem;
+}
+
+.screen-notes p {
+  margin: 0.1875rem 0 0;
+}
+
+.screen-notes > p {
+  padding-top: 1.125rem;
+  border-top: 1px solid var(--border);
+  line-height: 1.8;
+}
+
+.widget {
+  position: absolute;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 0.7em;
+  background: var(--bg);
+  box-shadow: 0 0.8em 2em #0009;
+  font-size: 1.16cqw;
+  line-height: 1.42;
+}
+
+.widget p {
+  margin: 0;
+}
+
+.widget b {
+  font-weight: 600;
+}
+
+.widget button {
+  cursor: pointer;
+}
+
+.widget svg {
+  flex: none;
+  width: 1.1em;
+  height: 1.1em;
+}
+
+.widget-title {
+  display: flex;
+  align-items: center;
+  gap: 0.6em;
+  padding: 0.55em 0.85em;
+  border-bottom: 1px solid var(--border);
+  color: var(--accent);
+  font-size: 0.88em;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.widget-body {
+  padding: 0.7em 0.85em 0.6em;
+}
+
+/* Campaign run */
+.widget-run {
+  top: 2.6cqw;
+  left: 0.45cqw;
+  width: 19.2cqw;
+  border-color: color-mix(in srgb, var(--accent) 48%, transparent);
+  background: var(--panel);
+}
+
+.widget .widget-clock {
+  display: block;
+  color: var(--accent-strong);
+  font-size: 2.5em;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.widget .widget-line {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.6em;
+  margin-top: 0.45em;
+  color: color-mix(in srgb, var(--text) 45%, var(--muted));
+  white-space: nowrap;
+}
+
+.widget-line > span:first-child {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.widget-progress {
+  display: block;
+  height: 0.4em;
+  margin-top: 0.45em;
+  border-radius: 0.2em;
+  background: linear-gradient(90deg, var(--accent-strong) 4%, var(--bg) 4%);
+}
+
+.widget .widget-split {
+  margin-top: 0.6em;
+  padding-top: 0.45em;
+  border-top: 1px solid var(--border);
+  color: var(--text);
+}
+
+/* Zone and session */
+.widget-zone {
+  top: 46.9cqw;
+  left: 18.8cqw;
+  width: 21.3cqw;
+  border-radius: 0.5em;
+}
+
+.widget-zone p {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 0.6em;
+  padding: 0.5em 0.6em;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.widget-zone b {
+  color: var(--text);
+}
+
+.widget-zone p > b {
+  font-size: 1.06em;
+}
+
+.widget-zone p > .mono {
+  color: var(--accent);
+}
+
+.widget-zone p + p {
+  gap: 1.2em;
+  border-top: 1px solid var(--border);
+  background: var(--panel-2);
+}
+
+@media (max-width: 77.5rem) {
+  .in-game {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .screen-notes {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .screen-notes > p {
+    grid-column: 1 / -1;
+    padding-top: 0;
+    border: 0;
+  }
+}
+
+@media (max-width: 66rem) {
+  .screen-notes {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .screen-hint {
+    display: block;
+    margin: -0.875rem 0 0;
+    color: var(--muted);
+    font-size: 1rem;
+  }
+}
+
+@media (max-width: 32.5rem) {
+  .screen-notes {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+  }
+}

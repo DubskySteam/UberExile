@@ -6,7 +6,7 @@
   margin: 0;
   padding: 0.5rem;
   border: 1px solid var(--border);
-  background: linear-gradient(180deg, #15120e, var(--bg));
+  background: linear-gradient(180deg, var(--panel), var(--bg));
   list-style: none;
 }
 
@@ -28,7 +28,7 @@
 }
 
 .fq-qs a:hover {
-  background: #c8a45a0f;
+  background: color-mix(in srgb, var(--accent) 6%, transparent);
 }
 
 .fq-qs a:focus-visible {
@@ -36,8 +36,12 @@
 }
 
 .fq-qs a[aria-current="true"] {
-  border-color: #6b5636;
-  background: linear-gradient(90deg, #c8a45a29, transparent);
+  border-color: var(--accent-line);
+  background: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--accent) 16%, transparent),
+    transparent
+  );
 }
 
 /* A socket before each question, lit for the one being read; a chevron after it. */
@@ -51,14 +55,14 @@
 .fq-qs a::before {
   width: 8px;
   height: 8px;
-  background: #6b5636;
+  background: var(--accent-line);
 }
 
 .fq-qs a::after {
   width: 7px;
   height: 7px;
-  border-top: 2px solid #6b5636;
-  border-right: 2px solid #6b5636;
+  border-top: 2px solid var(--accent-line);
+  border-right: 2px solid var(--accent-line);
 }
 
 .fq-qs a[aria-current="true"]::before {
@@ -81,14 +85,14 @@
   overflow: hidden;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 2;
-  color: #8a7d6b;
+  color: var(--muted);
   font-size: 0.875rem;
   font-weight: 400;
   line-height: 1.45;
 }
 
 .fq-topic {
-  color: var(--unique);
+  color: var(--accent);
   font-size: 0.8rem;
   font-weight: 400;
 }
@@ -101,21 +105,21 @@
 }
 
 .answer {
-  border: 1px solid #6b5636;
-  background: #080605f2;
+  border: 1px solid var(--accent-line);
+  background: color-mix(in srgb, var(--bg) 60%, #000);
   box-shadow: 0 30px 70px #0000008c;
 }
 
 .answer-head {
   padding: 1.375rem 1.75rem 1.125rem;
-  border-bottom: 1px solid #6b5636;
-  background: linear-gradient(180deg, #3b2413, #1c120a);
+  border-bottom: 1px solid var(--accent-line);
+  background: linear-gradient(180deg, var(--panel-2), var(--panel));
   text-align: center;
 }
 
 .answer-head p {
   margin: 0;
-  color: var(--unique);
+  color: var(--accent);
   font-size: 1.06rem;
   font-variant: small-caps;
   letter-spacing: 0.04em;
@@ -124,14 +128,14 @@
 .answer-head h2 {
   outline: 0;
   margin-top: 0.125rem;
-  color: #e09a58;
+  color: var(--accent-strong);
   font-size: 1.625rem;
   line-height: 1.2;
 }
 
 .answer-body {
   padding: 1.375rem 1.875rem 1.5rem;
-  color: #cfc4b2;
+  color: color-mix(in srgb, var(--text) 75%, var(--muted));
   font-size: 1.06rem;
   line-height: 1.65;
 }
@@ -156,7 +160,7 @@
   gap: 0.5rem 1.125rem;
   margin-top: 1.25rem;
   padding-top: 1.125rem;
-  border-top: 1px solid #6b563666;
+  border-top: 1px solid var(--border);
   font-size: 0.94rem;
   line-height: 1.5;
 }
@@ -168,5 +172,5 @@
 }
 
 .answer-also a[href] {
-  text-decoration-color: #e2bf7059;
+  text-decoration-color: color-mix(in srgb, var(--accent-strong) 35%, transparent);
 }

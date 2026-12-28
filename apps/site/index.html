@@ -4,18 +4,18 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>UberExile: Path of Exile price check, trade and regex tools</title>
-    <meta name="description" content="Never alt-tab again: a free Windows app for Path of Exile with price checks on a hotkey, trade whispers as cards, map and stash regex, and chromatic odds." />
+    <meta name="description" content="A free Windows app for Path of Exile: price checks on a hotkey, trade whispers as cards, map and stash regex, chromatic odds and campaign splits." />
     <link rel="canonical" data-site-path="" href="https://uberexile.dubsky.dev/" />
-    <meta name="theme-color" content="#c8a45a" />
+    <meta name="theme-color" content="#0f0d0b" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="UberExile" />
     <meta property="og:title" content="UberExile: Path of Exile price check, trade and regex tools" />
-    <meta property="og:description" content="Never alt-tab again: a free Windows app for Path of Exile with price checks on a hotkey, trade whispers as cards, map and stash regex, and chromatic odds." />
+    <meta property="og:description" content="A free Windows app for Path of Exile: price checks on a hotkey, trade whispers as cards, map and stash regex, chromatic odds and campaign splits." />
     <meta property="og:url" data-site-path="" content="https://uberexile.dubsky.dev/" />
     <meta property="og:image" data-site-path="assets/og.jpg" content="https://uberexile.dubsky.dev/assets/og.jpg" />
     <meta property="og:image:width" content="1280" />
     <meta property="og:image:height" content="640" />
-    <meta property="og:image:alt" content="Never alt-tab again: a rare ring's tooltip in Path of Exile, Alt + F, and UberExile's price card showing 28 chaos" />
+    <meta property="og:image:alt" content="Path of Exile, minus the chores: UberExile's map search with its mods to avoid and want" />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" href="assets/icon-32.png" />
     <link rel="apple-touch-icon" href="assets/icon-128.png" />
@@ -40,462 +40,869 @@
       }
     }
     </script>
+    <link rel="stylesheet" href="assets/themes.css" />
     <link rel="stylesheet" href="assets/site.css" />
     <link rel="stylesheet" href="assets/chrome.css" />
-    <link rel="stylesheet" href="assets/tooltip.css" />
-    <link rel="stylesheet" href="assets/keys.css" />
+    <link rel="stylesheet" href="assets/motion.css" />
     <link rel="stylesheet" href="assets/home.css" />
-    <link rel="stylesheet" href="assets/hero.css" />
-    <link rel="stylesheet" href="assets/hero-stage.css" />
-    <link rel="stylesheet" href="assets/scroll-cue.css" />
-    <link rel="stylesheet" href="assets/showcase.css" />
-    <link rel="stylesheet" href="assets/sections.css" />
-    <link rel="stylesheet" href="assets/closing.css" />
-    <script>
-      document.documentElement.classList.add('js');
-    </script>
+    <link rel="stylesheet" href="assets/tools.css" />
+    <link rel="stylesheet" href="assets/tools-map.css" />
+    <link rel="stylesheet" href="assets/tools-panels.css" />
+    <link rel="stylesheet" href="assets/tools-stash.css" />
+    <link rel="stylesheet" href="assets/price.css" />
+    <link rel="stylesheet" href="assets/price-check.css" />
+    <link rel="stylesheet" href="assets/price-scale.css" />
+    <link rel="stylesheet" href="assets/app.css" />
+    <link rel="stylesheet" href="assets/trade.css" />
+    <link rel="stylesheet" href="assets/trade-where.css" />
+    <link rel="stylesheet" href="assets/trade-history.css" />
+    <link rel="stylesheet" href="assets/in-game.css" />
+    <link rel="stylesheet" href="assets/in-game-trades.css" />
+    <link rel="stylesheet" href="assets/in-game-price.css" />
+    <link rel="stylesheet" href="assets/splits.css" />
+    <link rel="stylesheet" href="assets/splits-table.css" />
+    <link rel="stylesheet" href="assets/hotkeys.css" />
+    <link rel="stylesheet" href="assets/presence.css" />
+    <link rel="stylesheet" href="assets/presence-profile.css" />
+    <script src="assets/boot.js"></script>
     <script src="assets/project.js" defer></script>
     <script src="assets/site.js" defer></script>
-    <script src="assets/ui.js" defer></script>
-    <script src="assets/hero.js" defer></script>
-    <script src="assets/embers.js" defer></script>
+    <script src="assets/titles.js" type="module"></script>
+    <script src="assets/theme.js" type="module"></script>
+    <script src="assets/tools.js" type="module"></script>
+    <script src="assets/price.js" type="module"></script>
+    <script src="assets/trade.js" type="module"></script>
+    <script src="assets/trade-stash.js" type="module"></script>
+    <script src="assets/in-game.js" type="module"></script>
+    <script src="assets/splits.js" type="module"></script>
+    <script src="assets/hotkeys.js" type="module"></script>
+    <script src="assets/presence.js" type="module"></script>
+    <script src="assets/loot-beam.js" type="module"></script>
+    <script src="assets/town-portal.js" type="module"></script>
+    <script src="assets/flicker-strike.js" type="module"></script>
   </head>
   <body>
-    <canvas class="embers" aria-hidden="true"></canvas>
     <a class="skip" href="#main">Skip to content</a>
     <header class="bar">
       <div class="wrap">
-        <a class="brand" href="./"><img src="assets/icon-128.png" alt="" />UberExile</a>
+        <a class="brand" href="./"><svg aria-hidden="true"><use href="assets/icons.svg#mark" /></svg>UberExile</a>
         <nav class="nav" aria-label="Main">
-          <a href="./#tools">Tools</a>
-          <a href="./#fair">Fair play</a>
+          <a href="compare.html">Compare</a>
+          <a href="fair-play.html">Fair play</a>
           <a href="roadmap.html">Roadmap</a>
-          <a href="faq.html">FAQ</a>
           <a data-discord href="https://discord.gg/sPABykE3js">Discord</a>
-          <a class="nav-dl" data-download href="https://github.com/DubskySteam/uberexile/releases/latest">Download<span data-download-version></span></a>
         </nav>
       </div>
     </header>
 
     <main id="main">
-      <section class="hero" data-hero>
-        <span class="trail" aria-hidden="true"></span>
-        <div class="wrap hero-grid">
+      <div class="wrap">
+        <h1 class="hero-title">Path of Exile, minus the <span class="cut">chores.</span></h1>
+        <div class="hero">
           <div class="hero-copy">
-            <ul class="chips">
-              <li>Path of Exile 1 and 2</li>
-              <li>Windows</li>
-              <li>Free and open source</li>
-            </ul>
-            <h1><span>Never alt-tab</span> <span>again.</span><small>Path of Exile tools for Windows</small></h1>
-            <p class="lede">
-              Price the item under your cursor, answer a buyer, write a map search. UberExile does the
-              small jobs around Path of Exile right beside it, so the map never leaves your screen.
+            <p class="hero-lede">
+              UberExile prices your items, answers your buyers and writes your map searches, on top
+              of the game. <b>You can try eight of its eleven tools on this page.</b>
             </p>
-            <div class="actions">
-              <a class="btn btn-primary" data-download href="https://github.com/DubskySteam/uberexile/releases/latest"
-                ><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#download" /></svg>Download for Windows</a
-              >
-              <a class="btn" href="#tools">See the eleven tools</a>
-            </div>
-            <p class="meta" data-download-meta>Windows 10 and 11 · No account needed</p>
+            <a class="btn btn-primary btn-big" data-download href="https://github.com/DubskySteam/uberexile/releases/latest"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#download" /></svg>Download for Windows</a>
+            <p class="hero-meta" data-download-meta>For Windows 10 and 11. No account needed.</p>
+            <p class="themes-title">The app has six themes. So does this page.</p>
+            <fieldset class="themes" aria-label="Theme">
+              <button type="button" data-theme="ember" aria-pressed="true">Ember<span class="bars" aria-hidden="true"></span></button>
+              <button type="button" data-theme="abyss" aria-pressed="false">Abyss<span class="bars" aria-hidden="true"></span></button>
+              <button type="button" data-theme="void" aria-pressed="false">Void<span class="bars" aria-hidden="true"></span></button>
+              <button type="button" data-theme="blossom" aria-pressed="false">Blossom<span class="bars" aria-hidden="true"></span></button>
+              <button type="button" data-theme="verdant" aria-pressed="false">Verdant<span class="bars" aria-hidden="true"></span></button>
+              <button type="button" data-theme="crimson" aria-pressed="false">Crimson<span class="bars" aria-hidden="true"></span></button>
+            </fieldset>
+            <button type="button" class="btn cast needs-js" id="cast"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#strike" /></svg>Cast Flicker Strike</button>
           </div>
-          <div class="hero-stage">
-            <img
-              class="stage-shot"
-              src="assets/shots/inspector.webp"
-              alt=""
-              width="1200"
-              height="750"
-              fetchpriority="high"
-              decoding="async"
-            />
-            <div class="item">
-              <div class="tip tip-rare" role="img" aria-label="A rare ring's item tooltip in the game">
-                <div class="tip-head"><p>Gale Loop</p><p>Two-Stone Ring</p></div>
-                <div class="tip-body">
-                  <p class="prop">Item Level: <b>84</b></p>
-                  <p class="mod">+14% to Fire and Cold Resistances</p>
-                  <hr />
-                  <p class="mod">+64 to maximum Life</p>
-                  <p class="mod">Adds 3 to 10 Physical Damage to Attacks</p>
-                  <p class="mod">+12% to all Elemental Resistances</p>
-                  <p class="mod crafted">+28% to Lightning Resistance</p>
+          <div class="window tools" id="tools">
+            <div class="tools-tabs" role="tablist" aria-label="Tools to try">
+              <button type="button" role="tab" id="tab-map" aria-controls="tool-map" aria-selected="true">Map search</button>
+              <button type="button" role="tab" id="tab-sockets" aria-controls="tool-sockets" aria-selected="false" tabindex="-1">Sockets</button>
+              <button type="button" role="tab" id="tab-stash" aria-controls="tool-stash" aria-selected="false" tabindex="-1">Stash names</button>
+            </div>
+            <div class="tools-panels">
+              <div class="tool is-active" id="tool-map" role="tabpanel" aria-labelledby="tab-map">
+                <div class="tool-top">
+                  <code class="search" data-each="segments"><template><span data-text="text" data-attr="data-kind:kind"></span></template><span data-text="text" data-attr="data-kind:kind" data-kind="mark">"!</span><span data-text="text" data-attr="data-kind:kind" data-kind="exclude">f b|hex|ve p|e e|t r|ss r|kn</span><span data-text="text" data-attr="data-kind:kind" data-kind="mark">" "</span><span data-text="text" data-attr="data-kind:kind" data-kind="include">r li|mov</span><span data-text="text" data-attr="data-kind:kind" data-kind="mark">" "</span><span data-text="text" data-attr="data-kind:kind" data-kind="include">tity: \+([1-9]..|[8-9].|7.)%</span><span data-text="text" data-attr="data-kind:kind" data-kind="mark">"</span></code>
+                  <div class="search-foot">
+                    <span class="meter"><span data-attr="--fill:fill"></span></span>
+                    <span class="mono tool-note"><b data-text="length">73</b> of 250</span>
+                    <button type="button" class="tool-btn tool-btn-go" data-text="copyLabel" data-do="click:copy">Copy</button>
+                  </div>
+                </div>
+                <div class="map">
+                  <div class="map-mods">
+                    <div class="map-presets" data-each="presets"><template><button type="button" class="tool-btn" data-text="label" data-do="click:pick"></button></template>
+                      <button type="button" class="tool-btn" data-text="label" data-do="click:pick">T16 juicy</button>
+                      <button type="button" class="tool-btn" data-text="label" data-do="click:pick">Speed farm</button>
+                      <button type="button" class="tool-btn" data-text="label" data-do="click:pick">Clear</button>
+                    </div>
+                    <div data-each="mods">
+                      <template>
+                        <div class="mod" data-attr="data-want:want">
+                          <span data-text="label"></span>
+                          <fieldset class="mod-pick" data-attr="aria-label:label">
+                            <button type="button" aria-label="Avoid" data-attr="aria-pressed:avoid" data-do="click:setAvoid"><svg aria-hidden="true"><use href="assets/icons.svg#cross" /></svg></button>
+                            <button type="button" aria-label="Don't care" data-attr="aria-pressed:either" data-do="click:setEither"><svg aria-hidden="true"><use href="assets/icons.svg#dot" /></svg></button>
+                            <button type="button" aria-label="Want" data-attr="aria-pressed:wanted" data-do="click:setWanted"><svg aria-hidden="true"><use href="assets/icons.svg#check" /></svg></button>
+                          </fieldset>
+                        </div>
+                      </template>
+                      <div class="mod" data-attr="data-want:want" data-want="avoid"><span data-text="label">Area has patches of Burning Ground</span><fieldset class="mod-pick" data-attr="aria-label:label" aria-label="Area has patches of Burning Ground"><button type="button" aria-label="Avoid" data-attr="aria-pressed:avoid" data-do="click:setAvoid" aria-pressed="true"><svg aria-hidden="true"><use href="assets/icons.svg#cross"></use></svg></button><button type="button" aria-label="Don't care" data-attr="aria-pressed:either" data-do="click:setEither" aria-pressed="false"><svg aria-hidden="true"><use href="assets/icons.svg#dot"></use></svg></button><button type="button" aria-label="Want" data-attr="aria-pressed:wanted" data-do="click:setWanted" aria-pressed="false"><svg aria-hidden="true"><use href="assets/icons.svg#check"></use></svg></button></fieldset></div>
+                      <div class="mod" data-attr="data-want:want" data-want="avoid"><span data-text="label">Monsters are Hexproof</span><fieldset class="mod-pick" data-attr="aria-label:label" aria-label="Monsters are Hexproof"><button type="button" aria-label="Avoid" data-attr="aria-pressed:avoid" data-do="click:setAvoid" aria-pressed="true"><svg aria-hidden="true"><use href="assets/icons.svg#cross"></use></svg></button><button type="button" aria-label="Don't care" data-attr="aria-pressed:either" data-do="click:setEither" aria-pressed="false"><svg aria-hidden="true"><use href="assets/icons.svg#dot"></use></svg></button><button type="button" aria-label="Want" data-attr="aria-pressed:wanted" data-do="click:setWanted" aria-pressed="false"><svg aria-hidden="true"><use href="assets/icons.svg#check"></use></svg></button></fieldset></div>
+                      <div class="mod" data-attr="data-want:want" data-want="avoid"><span data-text="label">Rare Monsters have Physical Thorns reflecting # Physical Damage</span><fieldset class="mod-pick" data-attr="aria-label:label" aria-label="Rare Monsters have Physical Thorns reflecting # Physical Damage"><button type="button" aria-label="Avoid" data-attr="aria-pressed:avoid" data-do="click:setAvoid" aria-pressed="true"><svg aria-hidden="true"><use href="assets/icons.svg#cross"></use></svg></button><button type="button" aria-label="Don't care" data-attr="aria-pressed:either" data-do="click:setEither" aria-pressed="false"><svg aria-hidden="true"><use href="assets/icons.svg#dot"></use></svg></button><button type="button" aria-label="Want" data-attr="aria-pressed:wanted" data-do="click:setWanted" aria-pressed="false"><svg aria-hidden="true"><use href="assets/icons.svg#check"></use></svg></button></fieldset></div>
+                      <div class="mod" data-attr="data-want:want" data-want="avoid"><span data-text="label">Rare Monsters have Elemental Thorns reflecting # Elemental Damage</span><fieldset class="mod-pick" data-attr="aria-label:label" aria-label="Rare Monsters have Elemental Thorns reflecting # Elemental Damage"><button type="button" aria-label="Avoid" data-attr="aria-pressed:avoid" data-do="click:setAvoid" aria-pressed="true"><svg aria-hidden="true"><use href="assets/icons.svg#cross"></use></svg></button><button type="button" aria-label="Don't care" data-attr="aria-pressed:either" data-do="click:setEither" aria-pressed="false"><svg aria-hidden="true"><use href="assets/icons.svg#dot"></use></svg></button><button type="button" aria-label="Want" data-attr="aria-pressed:wanted" data-do="click:setWanted" aria-pressed="false"><svg aria-hidden="true"><use href="assets/icons.svg#check"></use></svg></button></fieldset></div>
+                      <div class="mod" data-attr="data-want:want" data-want="avoid"><span data-text="label">Players cannot Regenerate Life, Mana or Energy Shield</span><fieldset class="mod-pick" data-attr="aria-label:label" aria-label="Players cannot Regenerate Life, Mana or Energy Shield"><button type="button" aria-label="Avoid" data-attr="aria-pressed:avoid" data-do="click:setAvoid" aria-pressed="true"><svg aria-hidden="true"><use href="assets/icons.svg#cross"></use></svg></button><button type="button" aria-label="Don't care" data-attr="aria-pressed:either" data-do="click:setEither" aria-pressed="false"><svg aria-hidden="true"><use href="assets/icons.svg#dot"></use></svg></button><button type="button" aria-label="Want" data-attr="aria-pressed:wanted" data-do="click:setWanted" aria-pressed="false"><svg aria-hidden="true"><use href="assets/icons.svg#check"></use></svg></button></fieldset></div>
+                      <div class="mod" data-attr="data-want:want" data-want="avoid"><span data-text="label">Players have #% less Recovery Rate of Life and Energy Shield</span><fieldset class="mod-pick" data-attr="aria-label:label" aria-label="Players have #% less Recovery Rate of Life and Energy Shield"><button type="button" aria-label="Avoid" data-attr="aria-pressed:avoid" data-do="click:setAvoid" aria-pressed="true"><svg aria-hidden="true"><use href="assets/icons.svg#cross"></use></svg></button><button type="button" aria-label="Don't care" data-attr="aria-pressed:either" data-do="click:setEither" aria-pressed="false"><svg aria-hidden="true"><use href="assets/icons.svg#dot"></use></svg></button><button type="button" aria-label="Want" data-attr="aria-pressed:wanted" data-do="click:setWanted" aria-pressed="false"><svg aria-hidden="true"><use href="assets/icons.svg#check"></use></svg></button></fieldset></div>
+                      <div class="mod" data-attr="data-want:want" data-want="avoid"><span data-text="label">Players are Cursed with Elemental Weakness</span><fieldset class="mod-pick" data-attr="aria-label:label" aria-label="Players are Cursed with Elemental Weakness"><button type="button" aria-label="Avoid" data-attr="aria-pressed:avoid" data-do="click:setAvoid" aria-pressed="true"><svg aria-hidden="true"><use href="assets/icons.svg#cross"></use></svg></button><button type="button" aria-label="Don't care" data-attr="aria-pressed:either" data-do="click:setEither" aria-pressed="false"><svg aria-hidden="true"><use href="assets/icons.svg#dot"></use></svg></button><button type="button" aria-label="Want" data-attr="aria-pressed:wanted" data-do="click:setWanted" aria-pressed="false"><svg aria-hidden="true"><use href="assets/icons.svg#check"></use></svg></button></fieldset></div>
+                      <div class="mod" data-attr="data-want:want" data-want="want"><span data-text="label">#% more Monster Life</span><fieldset class="mod-pick" data-attr="aria-label:label" aria-label="#% more Monster Life"><button type="button" aria-label="Avoid" data-attr="aria-pressed:avoid" data-do="click:setAvoid" aria-pressed="false"><svg aria-hidden="true"><use href="assets/icons.svg#cross"></use></svg></button><button type="button" aria-label="Don't care" data-attr="aria-pressed:either" data-do="click:setEither" aria-pressed="false"><svg aria-hidden="true"><use href="assets/icons.svg#dot"></use></svg></button><button type="button" aria-label="Want" data-attr="aria-pressed:wanted" data-do="click:setWanted" aria-pressed="true"><svg aria-hidden="true"><use href="assets/icons.svg#check"></use></svg></button></fieldset></div>
+                      <div class="mod" data-attr="data-want:want" data-want="want"><span data-text="label">#% increased Monster Movement Speed</span><fieldset class="mod-pick" data-attr="aria-label:label" aria-label="#% increased Monster Movement Speed"><button type="button" aria-label="Avoid" data-attr="aria-pressed:avoid" data-do="click:setAvoid" aria-pressed="false"><svg aria-hidden="true"><use href="assets/icons.svg#cross"></use></svg></button><button type="button" aria-label="Don't care" data-attr="aria-pressed:either" data-do="click:setEither" aria-pressed="false"><svg aria-hidden="true"><use href="assets/icons.svg#dot"></use></svg></button><button type="button" aria-label="Want" data-attr="aria-pressed:wanted" data-do="click:setWanted" aria-pressed="true"><svg aria-hidden="true"><use href="assets/icons.svg#check"></use></svg></button></fieldset></div>
+                    </div>
+                  </div>
+                  <div class="map-hits">
+                    <p aria-live="polite"><b class="mono" data-text="fits">5</b> of 12 sample maps light up</p>
+                    <div class="map-grid" data-each="maps">
+                      <template>
+                        <div class="map-item" data-attr="data-lit:lit">
+                          <b><span data-text="name"></span><span class="mono" data-text="quantity"></span></b>
+                          <span data-text="why"></span>
+                        </div>
+                      </template>
+                      <div class="map-item" data-attr="data-lit:lit" data-lit><b><span data-text="name">Dunes</span><span class="mono" data-text="quantity">84%</span></b><span data-text="why">fits</span></div>
+                      <div class="map-item" data-attr="data-lit:lit"><b><span data-text="name">Strand</span><span class="mono" data-text="quantity">72%</span></b><span data-text="why">burning ground</span></div>
+                      <div class="map-item" data-attr="data-lit:lit" data-lit><b><span data-text="name">Cemetery</span><span class="mono" data-text="quantity">91%</span></b><span data-text="why">fits</span></div>
+                      <div class="map-item" data-attr="data-lit:lit"><b><span data-text="name">Toxic Sewer</span><span class="mono" data-text="quantity">78%</span></b><span data-text="why">hexproof</span></div>
+                      <div class="map-item" data-attr="data-lit:lit" data-lit><b><span data-text="name">Waterways</span><span class="mono" data-text="quantity">88%</span></b><span data-text="why">fits</span></div>
+                      <div class="map-item" data-attr="data-lit:lit"><b><span data-text="name">Arcade</span><span class="mono" data-text="quantity">63%</span></b><span data-text="why">low quantity</span></div>
+                      <div class="map-item" data-attr="data-lit:lit"><b><span data-text="name">Mesa</span><span class="mono" data-text="quantity">81%</span></b><span data-text="why">no regen</span></div>
+                      <div class="map-item" data-attr="data-lit:lit"><b><span data-text="name">Canyon</span><span class="mono" data-text="quantity">76%</span></b><span data-text="why">nothing you want</span></div>
+                      <div class="map-item" data-attr="data-lit:lit"><b><span data-text="name">Plaza</span><span class="mono" data-text="quantity">95%</span></b><span data-text="why">ele thorns</span></div>
+                      <div class="map-item" data-attr="data-lit:lit" data-lit><b><span data-text="name">Tower</span><span class="mono" data-text="quantity">74%</span></b><span data-text="why">fits</span></div>
+                      <div class="map-item" data-attr="data-lit:lit"><b><span data-text="name">Atoll</span><span class="mono" data-text="quantity">86%</span></b><span data-text="why">ele weakness</span></div>
+                      <div class="map-item" data-attr="data-lit:lit" data-lit><b><span data-text="name">Promenade</span><span class="mono" data-text="quantity">70%</span></b><span data-text="why">fits</span></div>
+                    </div>
+                  </div>
+                </div>
+                <p class="tool-foot">A small version with nine map mods. The app has the whole list, saved searches and vendor searches.</p>
+              </div>
+              <div class="tool" id="tool-sockets" role="tabpanel" aria-labelledby="tab-sockets">
+                <div class="tool-top odds">
+                  <p class="odds-big"><b class="mono" data-text="average">7.1</b>chromatics, on average</p>
+                  <div>
+                    <p class="odds-best" data-text="best">Chromatic Orbs by hand are cheapest.</p>
+                    <div data-each="odds">
+                      <template>
+                        <p class="odds-row"><span data-text="label"></span><span class="odds-bar" data-attr="--fill:fill"></span><b class="mono" data-text="orbs"></b></p>
+                      </template>
+                      <p class="odds-row"><span data-text="label">half the time</span><span class="odds-bar" data-attr="--fill:fill" style="--fill: 16.129032258064516%;"></span><b class="mono" data-text="orbs">5</b></p>
+                      <p class="odds-row"><span data-text="label">9 in 10</span><span class="odds-bar" data-attr="--fill:fill" style="--fill: 51.61290322580645%;"></span><b class="mono" data-text="orbs">16</b></p>
+                      <p class="odds-row"><span data-text="label">99 in 100</span><span class="odds-bar" data-attr="--fill:fill" style="--fill: 100%;"></span><b class="mono" data-text="orbs">31</b></p>
+                    </div>
+                  </div>
+                </div>
+                <div class="sockets">
+                  <div class="sockets-item">
+                    <svg class="chest" role="img" aria-label="A body armour with five linked sockets" viewBox="0 0 132 202" data-attr="--s0:socket.0; --s1:socket.1; --s2:socket.2; --s3:socket.3; --s4:socket.4">
+                      <rect class="chest-frame" x="1" y="1" width="130" height="200" rx="4" />
+                      <path class="chest-body" d="M46 14c6 9 34 9 40 0l28 16-8 38-10-5v122H36V63l-10 5-8-38z" />
+                      <path class="chest-links" d="M43 44H89V101H43V158" />
+                      <circle class="chest-ring" cx="43" cy="44" r="17" />
+                      <circle class="chest-gem" cx="43" cy="44" r="11" style="fill: var(--s0)" />
+                      <circle class="chest-ring" cx="89" cy="44" r="17" />
+                      <circle class="chest-gem" cx="89" cy="44" r="11" style="fill: var(--s1)" />
+                      <circle class="chest-ring" cx="89" cy="101" r="17" />
+                      <circle class="chest-gem" cx="89" cy="101" r="11" style="fill: var(--s2)" />
+                      <circle class="chest-ring" cx="43" cy="101" r="17" />
+                      <circle class="chest-gem" cx="43" cy="101" r="11" style="fill: var(--s3)" />
+                      <circle class="chest-ring" cx="43" cy="158" r="17" />
+                      <circle class="chest-gem" cx="43" cy="158" r="11" style="fill: var(--s4)" />
+                    </svg>
+                    <div class="sockets-count">
+                      <div data-each="colours">
+                        <template>
+                          <div class="stepper" data-attr="data-colour:name">
+                            <button type="button" class="tool-btn" data-attr="aria-label:fewer" data-do="click:down">−</button>
+                            <b class="mono" data-text="count"></b>
+                            <button type="button" class="tool-btn" data-attr="aria-label:more" data-do="click:up">+</button>
+                          </div>
+                        </template>
+                        <div class="stepper" data-attr="data-colour:name" data-colour="red"><button type="button" class="tool-btn" data-attr="aria-label:fewer" data-do="click:down" aria-label="Fewer red sockets">−</button><b class="mono" data-text="count">1</b><button type="button" class="tool-btn" data-attr="aria-label:more" data-do="click:up" aria-label="More red sockets">+</button></div>
+                        <div class="stepper" data-attr="data-colour:name" data-colour="green"><button type="button" class="tool-btn" data-attr="aria-label:fewer" data-do="click:down" aria-label="Fewer green sockets">−</button><b class="mono" data-text="count">3</b><button type="button" class="tool-btn" data-attr="aria-label:more" data-do="click:up" aria-label="More green sockets">+</button></div>
+                        <div class="stepper" data-attr="data-colour:name" data-colour="blue"><button type="button" class="tool-btn" data-attr="aria-label:fewer" data-do="click:down" aria-label="Fewer blue sockets">−</button><b class="mono" data-text="count">1</b><button type="button" class="tool-btn" data-attr="aria-label:more" data-do="click:up" aria-label="More blue sockets">+</button></div>
+                      </div>
+                      <p class="tool-note">Varnished Coat<br />5 sockets, 155 Dex, 62 Int</p>
+                    </div>
+                  </div>
+                  <div class="methods">
+                    <p class="methods-head"><span>On average</span><span>Chromatic Orbs</span></p>
+                    <div class="methods-rows" data-each="methods">
+                      <template><p><span data-text="label"></span><b class="mono" data-text="orbs"></b></p></template>
+                      <p><span data-text="label">Chromatic Orb</span><b class="mono" data-text="orbs">7.1</b></p>
+                      <p><span data-text="label">At least one red</span><b class="mono" data-text="orbs">14.6</b></p>
+                      <p><span data-text="label">At least one green</span><b class="mono" data-text="orbs">31.4</b></p>
+                      <p><span data-text="label">At least one blue</span><b class="mono" data-text="orbs">37.6</b></p>
+                      <p><span data-text="label">At least one red and one green</span><b class="mono" data-text="orbs">47.1</b></p>
+                      <p><span data-text="label">At least one red and one blue</span><b class="mono" data-text="orbs">56.5</b></p>
+                      <p><span data-text="label">At least one green and one blue</span><b class="mono" data-text="orbs">121</b></p>
+                      <p><span data-text="label">At least two green</span><b class="mono" data-text="orbs">252</b></p>
+                    </div>
+                  </div>
                 </div>
               </div>
-              <svg class="pointer" aria-hidden="true" viewBox="0 0 26 30">
-                <path d="M2 2 L2 24 L8 18 L12 28 L16 26 L12 17 L21 17 Z" />
-              </svg>
-            </div>
-            <div class="price" role="img" aria-label="UberExile's price card for the ring: 28 chaos, the cheapest of 37 listings">
-              <p class="price-head"><span>Price check</span><kbd>Alt+F</kbd></p>
-              <p class="price-name">Gale Loop</p>
-              <div class="price-row">
-                <p class="price-big">28<small> c</small><span>0.16 div</span></p>
-                <svg class="price-strip" aria-hidden="true" viewBox="0 0 120 44">
-                  <path class="axis" d="M0 34.5h120" />
-                  <path class="median" d="M57 12v22" />
-                  <circle class="cheapest" cx="13.1" cy="27" r="5.5" />
-                  <g><circle cx="13.1" cy="27" r="3" /><circle cx="22.2" cy="27" r="3" /><circle cx="34.3" cy="27" r="3" /><circle cx="43.4" cy="27" r="3" /><circle cx="49.4" cy="27" r="3" /><circle cx="64.5" cy="27" r="3" /><circle cx="73.6" cy="27" r="3" /><circle cx="85.7" cy="27" r="3" /><circle cx="94.8" cy="27" r="3" /><circle cx="109.9" cy="27" r="3" /></g>
-                </svg>
+              <div class="tool" id="tool-stash" role="tabpanel" aria-labelledby="tab-stash">
+                <div class="tool-top">
+                  <p class="stash-name" data-text="name">♛ ᴄᴜʀʀᴇɴᴄʏ</p>
+                  <p class="mono tool-note"><b data-text="length">10</b> of 31</p>
+                </div>
+                <div class="stash">
+                  <label class="field">Name a tab<input type="text" maxlength="24" value="Currency" autocomplete="off" data-attr="value:typed" data-do="input:type" /></label>
+                  <div class="stash-themes" data-each="themes">
+                    <template>
+                      <button type="button" data-attr="aria-pressed:on" data-do="click:pick"><span data-text="sample"></span><small data-text="label"></small></button>
+                    </template>
+                    <button type="button" data-attr="aria-pressed:on" data-do="click:pick" aria-pressed="true"><span data-text="sample">♛ ᴄᴜʀʀᴇɴᴄʏ</span><small data-text="label">Royal</small></button>
+                    <button type="button" data-attr="aria-pressed:on" data-do="click:pick" aria-pressed="false"><span data-text="sample">【Ｃｕｒｒｅｎｃｙ】</span><small data-text="label">Crest</small></button>
+                    <button type="button" data-attr="aria-pressed:on" data-do="click:pick" aria-pressed="false"><span data-text="sample">🅲🆄🆁🆁🅴🅽🅲🆈</span><small data-text="label">Boxed</small></button>
+                    <button type="button" data-attr="aria-pressed:on" data-do="click:pick" aria-pressed="false"><span data-text="sample">┃ CURRENCY</span><small data-text="label">Line</small></button>
+                    <button type="button" data-attr="aria-pressed:on" data-do="click:pick" aria-pressed="false"><span data-text="sample">✦ ᴄᴜʀʀᴇɴᴄʏ ✦</span><small data-text="label">Arcane</small></button>
+                    <button type="button" data-attr="aria-pressed:on" data-do="click:pick" aria-pressed="false"><span data-text="sample">☠ CURRENCY ☠</span><small data-text="label">Skull</small></button>
+                  </div>
+                  <p class="tool-note">Your whole stash in <span data-text="theme">Royal</span></p>
+                  <div class="stash-box">
+                    <div class="stash-tabs" data-each="tabs"><template><span data-text="label"></span></template>
+                      <span data-text="label">♛ ᴄᴜʀʀᴇɴᴄʏ</span>
+                      <span data-text="label">♛ ᴍᴀᴘꜱ</span>
+                      <span data-text="label">♛ ꜱᴀʟᴇ</span>
+                      <span data-text="label">♛ ᴜɴɪǫᴜᴇꜱ</span>
+                      <span data-text="label">♛ ᴇꜱꜱᴇɴᴄᴇꜱ</span>
+                      <span data-text="label">♛ ɢᴇᴍꜱ</span>
+                      <span data-text="label">♛ ᴅᴜᴍᴘ</span>
+                    </div>
+                    <div class="stash-grid" aria-hidden="true"></div>
+                  </div>
+                </div>
               </div>
-              <p class="price-foot">median 43 c of the first 10 · 37 matches</p>
-            </div>
-            <div class="combo">
-              <span class="key key-alt" aria-hidden="true">Alt</span>
-              <span class="combo-plus" aria-hidden="true">+</span>
-              <span class="key key-f" aria-hidden="true">F</span>
-              <span class="combo-note">Price check, without leaving the game</span>
             </div>
           </div>
         </div>
-        <a class="cue" href="#tools"
-          >Eleven tools below<span class="key" aria-hidden="true"
-            ><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6" /></svg></span
-        ></a>
-      </section>
+      </div>
 
-      <section class="home-sec tools" id="tools" aria-labelledby="tools-title">
-        <span class="trail" aria-hidden="true"></span>
+      <section class="price" id="price" aria-labelledby="price-title">
         <div class="wrap">
-          <p class="kicker"><span class="wp is-on" aria-hidden="true"></span>Eleven tools, one window</p>
-          <h2 id="tools-title">Press a key to see the tool at work.</h2>
-          <div class="deck" data-switcher data-activate="click">
-            <div class="tool-keys" role="tablist" aria-label="Tools">
-              <button type="button" class="key tool-key" role="tab" id="t-ins" aria-controls="p-ins" aria-selected="true"><kbd aria-hidden="true">Alt F</kbd><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#inspector" /></svg>Inspector</button>
-              <button type="button" class="key tool-key" role="tab" id="t-rgx" aria-controls="p-rgx"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#regex" /></svg>Regex</button>
-              <button type="button" class="key tool-key" role="tab" id="t-sck" aria-controls="p-sck"><kbd aria-hidden="true">Ctrl Alt S</kbd><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#sockets" /></svg>Sockets</button>
-              <button type="button" class="key tool-key" role="tab" id="t-stn" aria-controls="p-stn"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#stash" /></svg>Stash names</button>
-              <button type="button" class="key tool-key" role="tab" id="t-trd" aria-controls="p-trd"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#trade" /></svg>Trades</button>
-              <button type="button" class="key tool-key" role="tab" id="t-dsh" aria-controls="p-dsh"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#dashboard" /></svg>Dashboard</button>
-              <button type="button" class="key tool-key" role="tab" id="t-spl" aria-controls="p-spl"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#splits" /></svg>Splits</button>
-              <button type="button" class="key tool-key" role="tab" id="t-hky" aria-controls="p-hky"><kbd aria-hidden="true">F6</kbd><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#hotkeys" /></svg>Hotkeys</button>
-              <button type="button" class="key tool-key" role="tab" id="t-ovl" aria-controls="p-ovl"><kbd aria-hidden="true">Ctrl ⇧ Spc</kbd><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#overlays" /></svg>Overlays</button>
-              <button type="button" class="key tool-key" role="tab" id="t-drp" aria-controls="p-drp"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#presence" /></svg>Presence</button>
-              <button type="button" class="key tool-key" role="tab" id="t-exp" aria-controls="p-exp"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#export" /></svg>Export</button>
+          <div class="section-head">
+            <h2 id="price-title">What would you sell it for?</h2>
+            <p class="lede" data-text="hint">Drag your price along the line, then check it. In the game you point at the ring and press Alt F.</p>
+          </div>
+          <div class="price-desk">
+            <div class="ring">
+              <p class="ring-name">Gale Loop<br />Two-Stone Ring</p>
+              <div class="ring-text" data-attr="hidden:checked">
+                <p class="ring-base">Requires Level 61<br />Item Level: 84</p>
+                <p>+14% to Fire and Cold Resistances</p>
+                <p>
+                  +64 to maximum Life<br />Adds 3 to 10 Physical Damage to Attacks<br />+12% to all
+                  Elemental Resistances<br /><span class="crafted">+28% to Lightning Resistance</span>
+                </p>
+                <svg class="ring-pointer" aria-hidden="true" viewBox="0 0 26 30"><path d="M2 2 L2 24 L8 18 L12 28 L16 26 L12 17 L21 17 Z" /></svg>
+              </div>
+              <fieldset class="ring-ticks" aria-label="Mods to search for" hidden data-attr="hidden:unchecked" data-each="ticks">
+                <template>
+                  <button type="button" data-attr="aria-pressed:on" data-do="click:toggle">
+                    <span class="tick"><svg aria-hidden="true"><use href="assets/icons.svg#check" /></svg></span>
+                    <span class="mod-text" data-text="text" data-attr="data-tag:tag"></span>
+                    <span class="mono tick-tag"><span data-text="tag"></span> <span data-text="min"></span></span>
+                  </button>
+                </template>
+                <button type="button" data-attr="aria-pressed:on" data-do="click:toggle" aria-pressed="false"><span class="tick"><svg aria-hidden="true"><use href="assets/icons.svg#check"></use></svg></span><span class="mod-text" data-text="text" data-attr="data-tag:tag" data-tag="implicit">+14% to Fire and Cold Resistances</span><span class="mono tick-tag"><span data-text="tag">implicit</span> <span data-text="min">≥11</span></span></button>
+                <button type="button" data-attr="aria-pressed:on" data-do="click:toggle" aria-pressed="true"><span class="tick"><svg aria-hidden="true"><use href="assets/icons.svg#check"></use></svg></span><span class="mod-text" data-text="text" data-attr="data-tag:tag" data-tag="T3">+64 to maximum Life</span><span class="mono tick-tag"><span data-text="tag">T3</span> <span data-text="min">≥51</span></span></button>
+                <button type="button" data-attr="aria-pressed:on" data-do="click:toggle" aria-pressed="true"><span class="tick"><svg aria-hidden="true"><use href="assets/icons.svg#check"></use></svg></span><span class="mod-text" data-text="text" data-attr="data-tag:tag" data-tag="T6">Adds 3 to 10 Physical Damage to Attacks</span><span class="mono tick-tag"><span data-text="tag">T6</span> <span data-text="min">≥5.2</span></span></button>
+                <button type="button" data-attr="aria-pressed:on" data-do="click:toggle" aria-pressed="true"><span class="tick"><svg aria-hidden="true"><use href="assets/icons.svg#check"></use></svg></span><span class="mod-text" data-text="text" data-attr="data-tag:tag" data-tag="T5">+12% to all Elemental Resistances</span><span class="mono tick-tag"><span data-text="tag">T5</span> <span data-text="min">≥9</span></span></button>
+                <button type="button" data-attr="aria-pressed:on" data-do="click:toggle" aria-pressed="true"><span class="tick"><svg aria-hidden="true"><use href="assets/icons.svg#check"></use></svg></span><span class="mod-text" data-text="text" data-attr="data-tag:tag" data-tag="crafted">+28% to Lightning Resistance</span><span class="mono tick-tag"><span data-text="tag">crafted</span> <span data-text="min">≥22</span></span></button>
+              </fieldset>
             </div>
-            <div class="plays">
-              <article class="play" id="p-ins" role="tabpanel" aria-labelledby="t-ins">
-                <figure class="shot"><a href="assets/shots/inspector.webp" target="_blank" rel="noopener" title="Open full size"><img src="assets/shots/inspector.webp" alt="Item Inspector page: a rare ring with its price on top, its mods as trade filters with minimum values next to the first listings, and two pinned items in the list" width="1200" height="750" loading="lazy" decoding="async" /></a></figure>
-                <div class="tip">
-                  <div class="tip-head"><h3>Item Inspector</h3><p>Price Check</p></div>
-                  <div class="tip-body">
-                    <p class="prop">Saves: <b>an alt-tab for every price check</b></p>
-                    <p class="prop">Hotkeys: <b>Ctrl+D inspect, Alt+Shift+F price</b></p>
-                    <hr />
-                    <p class="mod">Price first: chaos and divine, right next to the item</p>
-                    <p class="mod">Tick mods in the popup and search again, without leaving the game</p>
-                    <p class="mod">Full or minimal popup, dragged wherever it suits you</p>
-                    <p class="mod">7-day sparkline and a full price history chart</p>
-                    <p class="mod">Rares and magic items: trade listings by item class, filters you can tweak</p>
-                    <p class="mod">Clipboard watch: copy an item, see it priced</p>
-                    <p class="mod">Pin items to keep them and their price across restarts, and share your pins as text</p>
-                    <hr />
-                    <p class="flavour">Uniques, gems, currency, cards, scarabs, maps, rares and magic items.</p>
-                  </div>
+            <div class="quote">
+              <div class="quote-top">
+                <div>
+                  <p class="mono quote-big" data-attr="data-found:checked"><span data-text="big">10</span><small> c</small></p>
+                  <p class="quote-note" data-text="caption">Your price, before you look.</p>
                 </div>
-              </article>
-              <article class="play" id="p-rgx" role="tabpanel" aria-labelledby="t-rgx">
-                <figure class="shot"><a href="assets/shots/regex.webp" target="_blank" rel="noopener" title="Open full size"><img src="assets/shots/regex.webp" alt="Regex Generator map tab: saved searches, the search string coloured by what it avoids and wants, and a three-way switch on every map mod" width="1200" height="750" loading="lazy" decoding="async" /></a></figure>
-                <div class="tip">
-                  <div class="tip-head"><h3>Regex Generator</h3><p>Search Strings</p></div>
-                  <div class="tip-body">
-                    <p class="prop">Saves: <b>writing stash regex by hand</b></p>
-                    <p class="prop">Paste into: <b>stash, vendor, map device</b></p>
-                    <p class="prop">Game: <b>Path of Exile 1 and 2</b></p>
-                    <hr />
-                    <p class="mod">Map, waystone and tablet regex: switch each mod to avoid, either or want</p>
-                    <p class="mod">Vendor regex: links, colours, movement speed, gem levels</p>
-                    <p class="mod">Live length meter against the search box limit</p>
-                    <p class="mod">Saved searches, copied in one click</p>
-                    <hr />
-                    <p class="flavour">Short enough for the search box, readable enough to edit.</p>
-                  </div>
+                <button type="button" class="check needs-js" data-attr="hidden:checked" data-do="click:check; keydown:keys">Check the price<span class="check-keys" aria-hidden="true"><kbd>Alt</kbd><kbd>F</kbd></span></button>
+                <noscript><p class="verdict">Alt F answers with 28 c, the cheapest of 11 matches.</p></noscript>
+                <div aria-live="polite" hidden data-attr="hidden:unchecked">
+                  <p class="verdict" data-text="verdict"></p>
+                  <button type="button" class="tool-btn" data-attr="hidden:settled" data-text="fixLabel" data-do="click:fix"></button>
                 </div>
-              </article>
-              <article class="play" id="p-sck" role="tabpanel" aria-labelledby="t-sck">
-                <figure class="shot"><a href="assets/shots/sockets.webp" target="_blank" rel="noopener" title="Open full size"><img src="assets/shots/sockets.webp" alt="Socket Helper: the item with its wanted colours and recent items, the cheapest way with the chromatics it takes, and every bench recipe below" width="1200" height="750" loading="lazy" decoding="async" /></a></figure>
-                <div class="tip">
-                  <div class="tip-head"><h3>Socket Helper</h3><p>Chromatic Odds</p></div>
-                  <div class="tip-body">
-                    <p class="prop">Saves: <b>chromatics spent on the wrong method</b></p>
-                    <p class="prop">Game: <b>Path of Exile 1</b></p>
-                    <hr />
-                    <p class="mod">Chance per Chromatic Orb from the item's requirements</p>
-                    <p class="mod">A chromatic calculator: expected orbs against every bench recipe</p>
-                    <p class="mod">The cheapest way to your colours, and what is enough 9 times in 10</p>
-                    <p class="mod">Paste the item and keep it in recent items, or use the overlay quick view</p>
-                    <hr />
-                    <p class="flavour">Three blue on a strength base. Here is what it costs.</p>
-                  </div>
+              </div>
+              <div class="scale">
+                <p class="scale-note" data-attr="hidden:checked">11 rings like it are for sale somewhere on this line.</p>
+                <span class="scale-line"></span>
+                <span class="scale-break" aria-hidden="true"></span>
+                <span class="scale-line is-divine"></span>
+                <span class="mono scale-tick" style="--at: 0">0</span>
+                <span class="mono scale-tick" style="--at: 0.1667">10</span>
+                <span class="mono scale-tick" style="--at: 0.3333">20</span>
+                <span class="mono scale-tick" style="--at: 0.5">30</span>
+                <span class="mono scale-tick" style="--at: 0.6667">40</span>
+                <span class="mono scale-tick" style="--at: 0.8333">50</span>
+                <span class="mono scale-tick" style="--at: 1">60</span>
+                <span class="mono scale-tick is-divine">1 div</span>
+                <p class="scale-median" style="--at: 0.7167" data-attr="--at:medianAt; data-shown:medianShown"><span class="mono">median <span data-text="median">43</span> c</span></p>
+                <div data-each="dots">
+                  <template><span class="dot" data-attr="data-kind:kind; data-shown:shown; --at:at; --row:row; --nth:nth"></span></template>
+                  <span class="dot" data-attr="data-kind:kind; data-shown:shown; --at:at; --row:row; --nth:nth" data-kind="chaos" style="--at: 0.4666666666666667; --row: 0; --nth: 0;"></span>
+                  <span class="dot" data-attr="data-kind:kind; data-shown:shown; --at:at; --row:row; --nth:nth" data-kind="chaos" style="--at: 0.5; --row: 0; --nth: 1;"></span>
+                  <span class="dot" data-attr="data-kind:kind; data-shown:shown; --at:at; --row:row; --nth:nth" data-kind="chaos" style="--at: 0.5833333333333334; --row: 0; --nth: 2;"></span>
+                  <span class="dot" data-attr="data-kind:kind; data-shown:shown; --at:at; --row:row; --nth:nth" data-kind="chaos" style="--at: 0.5833333333333334; --row: 1; --nth: 3;"></span>
+                  <span class="dot" data-attr="data-kind:kind; data-shown:shown; --at:at; --row:row; --nth:nth" data-kind="chaos" style="--at: 0.6666666666666666; --row: 0; --nth: 4;"></span>
+                  <span class="dot" data-attr="data-kind:kind; data-shown:shown; --at:at; --row:row; --nth:nth" data-kind="chaos" style="--at: 0.75; --row: 0; --nth: 5;"></span>
+                  <span class="dot" data-attr="data-kind:kind; data-shown:shown; --at:at; --row:row; --nth:nth" data-kind="chaos" style="--at: 0.8333333333333334; --row: 0; --nth: 6;"></span>
+                  <span class="dot" data-attr="data-kind:kind; data-shown:shown; --at:at; --row:row; --nth:nth" data-kind="chaos" style="--at: 1; --row: 0; --nth: 7;"></span>
+                  <span class="dot" data-attr="data-kind:kind; data-shown:shown; --at:at; --row:row; --nth:nth" data-kind="divine" style="--row: 0; --nth: 8;"></span>
+                  <span class="dot" data-attr="data-kind:kind; data-shown:shown; --at:at; --row:row; --nth:nth" data-kind="divine" style="--row: 1; --nth: 9;"></span>
                 </div>
-              </article>
-              <article class="play" id="p-stn" role="tabpanel" aria-labelledby="t-stn">
-                <figure class="shot"><a href="assets/shots/stash-names.webp" target="_blank" rel="noopener" title="Open full size"><img src="assets/shots/stash-names.webp" alt="Stash Names: eight stash tabs named in one theme, a crown and small caps, with Copy next and the theme panel of marks and letter styles" width="1200" height="750" loading="lazy" decoding="async" /></a></figure>
-                <div class="tip">
-                  <div class="tip-head"><h3>Stash Names</h3><p>Themed Tabs</p></div>
-                  <div class="tip-body">
-                    <p class="prop">Saves: <b>hunting for symbols that show in game</b></p>
-                    <p class="prop">Game: <b>Path of Exile 1 and 2</b></p>
-                    <hr />
-                    <p class="mod">One theme for every tab: marks, letter styles, or your own symbol</p>
-                    <p class="mod">Small caps, fullwidth, circled and boxed letters</p>
-                    <p class="mod">Copy next walks through your tabs, one paste each</p>
-                    <p class="mod">Only symbols checked in game, and a length meter against the limit</p>
-                    <hr />
-                    <p class="flavour">Your dump tab deserves a crown too.</p>
-                  </div>
-                </div>
-              </article>
-              <article class="play" id="p-trd" role="tabpanel" aria-labelledby="t-trd">
-                <figure class="shot"><a href="assets/shots/trade.webp" target="_blank" rel="noopener" title="Open full size"><img src="assets/shots/trade.webp" alt="Trade Manager: the queue of open trades, and the picked trade with its whisper, Invite, Trade and Kick, quick replies, how often the buyer traded with you and the item's cell in your stash tab" width="1200" height="750" loading="lazy" decoding="async" /></a></figure>
-                <div class="tip">
-                  <div class="tip-head"><h3>Trade Manager</h3><p>Whisper Cards</p></div>
-                  <div class="tip-body">
-                    <p class="prop">Saves: <b>typing /invite and /tradewith</b></p>
-                    <p class="prop">Shows in: <b>overlay panel, main window</b></p>
-                    <hr />
-                    <p class="mod">Buyer, item, price and stash position on one card</p>
-                    <p class="mod">Invite, trade, kick and reply with one click each</p>
-                    <p class="mod">Highlights the stash cell the buyer asked for</p>
-                    <p class="mod">Shows how often a player traded with you before</p>
-                    <p class="mod">Open trades by selling or buying, finished ones in History</p>
-                    <p class="mod">Track the trades you whisper for too, if you turn it on</p>
-                    <p class="mod">Search past trades, see what you earned per day and your best day</p>
-                    <hr />
-                    <p class="flavour">One click, one command. You stay in control of every trade.</p>
-                  </div>
-                </div>
-              </article>
-              <article class="play" id="p-dsh" role="tabpanel" aria-labelledby="t-dsh">
-                <figure class="shot"><a href="assets/shots/dashboard.webp" target="_blank" rel="noopener" title="Open full size"><img src="assets/shots/dashboard.webp" alt="Dashboard: the current map with its timer against your best and average, the session numbers, maps per day over the last week, the most run maps and a list of map runs against their average" width="1200" height="750" loading="lazy" decoding="async" /></a></figure>
-                <div class="tip">
-                  <div class="tip-head"><h3>Dashboard</h3><p>Session Tracker</p></div>
-                  <div class="tip-body">
-                    <p class="prop">Saves: <b>timing your maps yourself</b></p>
-                    <p class="prop">Needs: <b>Client.txt only, no account</b></p>
-                    <hr />
-                    <p class="mod">Character, level, zone and area level at a glance</p>
-                    <p class="mod">Session time, deaths and recent zones</p>
-                    <p class="mod">Run log with times and deaths, by session, week or league</p>
-                    <p class="mod">The map you are in against your best and average, and the time left to beat them</p>
-                    <p class="mod">Maps per hour, fastest and slowest run and your most run maps</p>
-                    <p class="mod">Overlay widget with the zone and your session, across or stacked</p>
-                    <hr />
-                    <p class="flavour">How long was that map? Now you know.</p>
-                  </div>
-                </div>
-              </article>
-              <article class="play" id="p-spl" role="tabpanel" aria-labelledby="t-spl">
-                <figure class="shot"><a href="assets/shots/splits.webp" target="_blank" rel="noopener" title="Open full size"><img src="assets/shots/splits.webp" alt="Campaign Splits: a run in act 7 against the best run, the splits with gold and red segments, the best run with its sum of best segments and every run of the league" width="1200" height="750" loading="lazy" decoding="async" /></a></figure>
-                <div class="tip">
-                  <div class="tip-head"><h3>Campaign Splits</h3><p>Speedrun Timer</p></div>
-                  <div class="tip-body">
-                    <p class="prop">Saves: <b>a stopwatch and a spreadsheet at league start</b></p>
-                    <p class="prop">Needs: <b>Client.txt only, no account</b></p>
-                    <hr />
-                    <p class="mod">Pick Softcore, Hardcore or SSF, press Get ready, start a character</p>
-                    <p class="mod">Splits at each act's town, in Path of Exile 1 and 2</p>
-                    <p class="mod">Every act against your best run, gold for a new best segment</p>
-                    <p class="mod">Sum of best segments, and what a run of them would save</p>
-                    <p class="mod">Deaths per act; pauses if the game closes</p>
-                    <p class="mod">An overlay widget, a Campaign run image and your run on Discord</p>
-                    <hr />
-                    <p class="flavour">Race the ghost of your last league start.</p>
-                  </div>
-                </div>
-              </article>
-              <article class="play" id="p-hky" role="tabpanel" aria-labelledby="t-hky">
-                <figure class="shot"><a href="assets/shots/hotkeys.webp" target="_blank" rel="noopener" title="Open full size"><img src="assets/shots/hotkeys.webp" alt="Hotkeys page: chat commands for /hideout, /kingsmarch and /exit on F5, F6 and F9, lit on a keyboard next to the keys other tools use" width="1200" height="750" loading="lazy" decoding="async" /></a></figure>
-                <div class="tip">
-                  <div class="tip-head"><h3>Hotkeys</h3><p>Key Bindings</p></div>
-                  <div class="tip-body">
-                    <p class="prop">Saves: <b>typing /hideout a hundred times a day</b></p>
-                    <p class="prop">Active: <b>only while the game has focus</b></p>
-                    <hr />
-                    <p class="mod">Bind any app action to a key</p>
-                    <p class="mod">Custom chat commands like /hideout or @last thanks</p>
-                    <p class="mod">Messages to global, party, trade or guild chat</p>
-                    <p class="mod">Your keys on a keyboard; conflicts, import and export</p>
-                    <hr />
-                    <p class="flavour">One key, one command. Never a macro.</p>
-                  </div>
-                </div>
-              </article>
-              <article class="play" id="p-ovl" role="tabpanel" aria-labelledby="t-ovl">
-                <figure class="shot"><a href="assets/shots/overlays.webp" target="_blank" rel="noopener" title="Open full size"><img src="assets/shots/overlays.webp" alt="Overlays over Path of Exile 2: the Campaign run widget in the top left, a price check in the top right and the session bar at the bottom" width="1200" height="750" loading="lazy" decoding="async" /></a></figure>
-                <div class="tip">
-                  <div class="tip-head"><h3>Overlays</h3><p>Widget Layout</p></div>
-                  <div class="tip-body">
-                    <p class="prop">Saves: <b>alt-tabbing out of the game</b></p>
-                    <p class="prop">Needs: <b>windowed or windowed fullscreen</b></p>
-                    <hr />
-                    <p class="mod">Choose which widgets appear over the game</p>
-                    <p class="mod">Drag and resize them in edit mode</p>
-                    <p class="mod">Every widget's settings on one page, next to its place on screen</p>
-                    <p class="mod">Spots widgets that cover each other and moves one aside</p>
-                    <p class="mod">Positions saved per game resolution</p>
-                    <hr />
-                    <p class="flavour">Ctrl+Shift+Space shows and hides it all.</p>
-                  </div>
-                </div>
-              </article>
-              <article class="play" id="p-drp" role="tabpanel" aria-labelledby="t-drp">
-                <figure class="shot"><a href="assets/shots/presence.webp" target="_blank" rel="noopener" title="Open full size"><img src="assets/shots/presence.webp" alt="Discord Presence: the activity card as friends see it during a campaign run, above the two lines built from parts you drag into order" width="1200" height="750" loading="lazy" decoding="async" /></a></figure>
-                <div class="tip">
-                  <div class="tip-head"><h3>Discord Presence</h3><p>Rich Presence</p></div>
-                  <div class="tip-body">
-                    <p class="prop">Shows: <b>what you choose, nothing more</b></p>
-                    <hr />
-                    <p class="mod">Zone, class, level, league and your campaign run, on the line and in the order you pick</p>
-                    <p class="mod">A campaign run as a speedrun: act, gap to your best, its clock</p>
-                    <p class="mod">A button to your build on pobb.in or poe.ninja</p>
-                    <p class="mod">Zone or session timer, with a live preview</p>
-                    <hr />
-                    <p class="flavour">Your friends will know you're in a T16. Again.</p>
-                  </div>
-                </div>
-              </article>
-              <article class="play" id="p-exp" role="tabpanel" aria-labelledby="t-exp">
-                <figure class="shot"><a href="assets/shots/export.webp" target="_blank" rel="noopener" title="Open full size"><img src="assets/shots/export.webp" alt="Export page: the trade history of the last seven days at Discord size with sales per day and the top sales, the best day named under it, the list and the time range on the left, and size, theme and which names to show below" width="1200" height="750" loading="lazy" decoding="async" /></a></figure>
-                <div class="tip">
-                  <div class="tip-head"><h3>Export</h3><p>Share Images</p></div>
-                  <div class="tip-body">
-                    <p class="prop">Saves: <b>screenshotting and cropping by hand</b></p>
-                    <p class="prop">Paste into: <b>Discord, or save a PNG</b></p>
-                    <hr />
-                    <p class="mod">Trade history for today, a session, a week, the league or any dates</p>
-                    <p class="mod">A session summary, your map runs, a campaign run and a whole league recap</p>
-                    <p class="mod">A cheat sheet of your hotkeys</p>
-                    <p class="mod">Discord, square or tall, in any of the app's themes</p>
-                    <p class="mod">Other players' names hidden unless you show them</p>
-                    <hr />
-                    <p class="flavour">Forty maps and a mirror sale. Pics, or it didn't happen.</p>
-                  </div>
-                </div>
-              </article>
+                <input class="needs-js" type="range" min="1" max="60" step="1" value="10" aria-label="Your price for the ring, in chaos" data-attr="value:mine" data-do="input:drag; keydown:keys" />
+                <p class="mine" style="--at: 0.1667" data-attr="--at:mineAt"><span>Your price <b class="mono"><span data-text="mine">10</span> c</b></span></p>
+              </div>
+            </div>
+          </div>
+          <div class="ninja">
+            <p>Uniques, gems and currency come with their last seven days. All prices on this page are samples.</p>
+            <div class="is-up">
+              <p><b class="unique">Tabula Rasa</b><br /><span class="mono">12 c</span> <span class="mono change">+9%</span></p>
+              <svg aria-hidden="true" viewBox="0 0 104 34"><polyline points="2,31.0 18.6,21.7 35.2,26.3 51.8,5.3 68.4,12.3 85,3.0 101.6,7.7" /></svg>
+            </div>
+            <div class="is-up">
+              <p><b class="currency">Divine Orb</b><br /><span class="mono">180 c</span> <span class="mono change">+7%</span></p>
+              <svg aria-hidden="true" viewBox="0 0 104 34"><polyline points="2,31.0 18.6,24.0 35.2,26.3 51.8,14.7 68.4,5.3 85,10.0 101.6,3.0" /></svg>
+            </div>
+            <div class="is-down">
+              <p><b class="unique">Goldrim</b><br /><span class="mono">3 c</span> <span class="mono change">−25%</span></p>
+              <svg aria-hidden="true" viewBox="0 0 104 34"><polyline points="2,3.0 18.6,5.8 35.2,14.2 51.8,11.4 68.4,22.6 85,28.2 101.6,31.0" /></svg>
             </div>
           </div>
         </div>
       </section>
 
-      <section class="home-sec overlays" aria-labelledby="overlays-title">
-        <span class="trail" aria-hidden="true"></span>
-        <div class="wrap">
-          <p class="kicker"><span class="wp" aria-hidden="true"></span>Overlays</p>
-          <h2 id="overlays-title">Over the game, never inside it.</h2>
-          <p class="sec-intro">
-            Widgets sit on top of the game window and stay out of your clicks. Ctrl+Shift+Space shows and
-            hides them all.
-          </p>
-          <figure class="over-shot">
-            <img
-              src="assets/shots/overlays.webp"
-              alt="Overlays over Path of Exile 2: a campaign run top left, an item check top right and the session bar at the bottom"
-              width="1200"
-              height="750"
-              loading="lazy"
-              decoding="async"
-            />
-            <span class="spot" style="left: 19.7%; top: 4.5%" aria-hidden="true">1</span>
-            <span class="spot" style="left: 91%; top: 2%" aria-hidden="true">2</span>
-            <span class="spot" style="left: 41%; top: 75.5%" aria-hidden="true">3</span>
-          </figure>
-          <ol class="over-key">
-            <li><p><b>Campaign run.</b> The run's clock, the act you're in and each act's split against your best run.</p></li>
-            <li><p><b>Item check.</b> Mods with their tiers and the cheapest listings, dragged wherever it suits you.</p></li>
-            <li><p><b>Session bar.</b> Zone, level, zone time, deaths and maps run, across the bottom or stacked.</p></li>
+      <div class="wrap">
+        <section class="home-section" id="trade" aria-labelledby="trade-title">
+          <div class="section-head">
+            <h2 id="trade-title">Then sell it without typing.</h2>
+            <p class="lede">This is the Trade Manager as it looks in the app. Your ring already has a buyer, and two more are waiting.</p>
+          </div>
+          <div class="trade-fit" data-trade-manager>
+            <div class="app">
+              <div class="app-head">
+                <svg class="app-icon" aria-hidden="true"><use href="assets/icons.svg#handshake" /></svg>
+                <h3>Trade Manager</h3>
+                <span class="app-chip" hidden data-attr="hidden:nobodyHere">1 buyer in your hideout</span>
+                <fieldset class="app-tabs" aria-label="Trade Manager view">
+                  <button type="button" aria-pressed="true" data-text="open.label" data-attr="aria-pressed:open.on" data-do="click:open.pick">Open · 3</button>
+                  <button type="button" aria-pressed="false" data-text="history.label" data-attr="aria-pressed:history.on" data-do="click:history.pick">History</button>
+                </fieldset>
+              </div>
+              <div class="app-split" data-attr="hidden:open.off">
+                <div class="app-card">
+                  <div class="app-card-head">
+                    <h4>Queue</h4>
+                    <fieldset class="app-segments" aria-label="Show trades" data-each="filters">
+                      <template><button type="button" data-text="label" data-attr="aria-pressed:on" data-do="click:pick"></button></template><button type="button" data-text="label" data-attr="aria-pressed:on" data-do="click:pick" aria-pressed="true">All 3</button><button type="button" data-text="label" data-attr="aria-pressed:on" data-do="click:pick" aria-pressed="false">Selling 3</button><button type="button" data-text="label" data-attr="aria-pressed:on" data-do="click:pick" aria-pressed="false">Buying 0</button></fieldset>
+                  </div>
+                  <div class="queue" data-each="queue">
+                    <template>
+                      <button type="button" data-attr="aria-current:on" data-do="click:pick">
+                        <span class="queue-line"><b data-text="item"></b><span class="money" data-attr="data-currency:currency" data-text="short"></span></span>
+                        <span class="queue-line"><span class="queue-who"><svg aria-hidden="true"><use href="assets/icons.svg#arrive" /></svg>Selling to <b data-text="who"></b></span><span class="mono" data-text="clock"></span></span>
+                        <span class="queue-status" data-attr="data-present:present" data-text="status"></span>
+                      </button>
+                    </template>
+                    <button type="button" data-attr="aria-current:on" data-do="click:pick" aria-current="true"><span class="queue-line"><b data-text="item">Gale Loop Two-Stone Ring</b><span class="money" data-attr="data-currency:currency" data-text="short" data-currency="chaos">10 c</span></span><span class="queue-line"><span class="queue-who"><svg aria-hidden="true"><use href="assets/icons.svg#arrive"></use></svg>Selling to <b data-text="who">MapRunner</b></span><span class="mono" data-text="clock">0:12</span></span><span class="queue-status" data-attr="data-present:present" data-text="status">waiting for your invite</span></button>
+                    <button type="button" data-attr="aria-current:on" data-do="click:pick" aria-current="false"><span class="queue-line"><b data-text="item">Kaom's Heart Glorious Plate</b><span class="money" data-attr="data-currency:currency" data-text="short" data-currency="divine">1 div</span></span><span class="queue-line"><span class="queue-who"><svg aria-hidden="true"><use href="assets/icons.svg#arrive"></use></svg>Selling to <b data-text="who">GuildBuyer</b></span><span class="mono" data-text="clock">1:35</span></span><span class="queue-status" data-attr="data-present:present" data-text="status">waiting for your invite</span></button>
+                    <button type="button" data-attr="aria-current:on" data-do="click:pick" aria-current="false"><span class="queue-line"><b data-text="item">Goldrim Leather Cap</b><span class="money" data-attr="data-currency:currency" data-text="short" data-currency="chaos">3 c</span></span><span class="queue-line"><span class="queue-who"><svg aria-hidden="true"><use href="assets/icons.svg#arrive"></use></svg>Selling to <b data-text="who">QuietBuyer</b></span><span class="mono" data-text="clock">4:02</span></span><span class="queue-status" data-attr="data-present:present" data-text="status">waiting for your invite</span></button>
+                  </div>
+                  <p class="app-empty" hidden data-attr="hidden:hasQueue" data-text="emptyText"></p>
+                </div>
+                <div class="app-stack">
+                  <div class="app-stack" data-attr="hidden:nothing">
+                    <div class="app-answer">
+                      <p class="deal-head">
+                        <span class="app-caps">Selling to</span><b class="deal-who" data-text="picked.who">MapRunner</b>
+                        <span class="deal-status" aria-live="polite" data-attr="data-present:picked.present" data-text="picked.status">waiting for your invite</span>
+                        <span class="deal-when" data-text="picked.whispered">whispered 0:12 ago · Standard</span>
+                        <button type="button" class="app-close" aria-label="Dismiss" title="Dismiss" data-do="click:picked.dismiss"><svg aria-hidden="true"><use href="assets/icons.svg#close" /></svg></button>
+                      </p>
+                      <div class="deal-item">
+                        <p><b data-text="picked.item">Gale Loop Two-Stone Ring</b><small data-text="picked.where">tab "Sale", left 5, top 4</small></p>
+                        <p class="mono deal-price" data-currency="chaos" data-attr="data-currency:picked.currency"><b data-text="picked.amount">10</b> <small data-text="picked.unit">c</small></p>
+                      </div>
+                      <p class="mono deal-text" data-text="picked.text">Hi, I would like to buy your Gale Loop Two-Stone Ring listed for 10 chaos in Standard (stash tab "Sale"; position: left 5, top 4)</p>
+                      <div class="deal-actions">
+                        <span class="deal-buttons" data-each="picked.buttons"><template><button type="button" class="app-btn" data-text="label" data-attr="disabled:off; data-next:next" data-do="click:go"></button></template><button type="button" class="app-btn" data-text="label" data-attr="disabled:off; data-next:next" data-do="click:go" data-next>Invite</button><button type="button" class="app-btn" data-text="label" data-attr="disabled:off; data-next:next" data-do="click:go" disabled>Trade</button><button type="button" class="app-btn" data-text="label" data-attr="disabled:off; data-next:next" data-do="click:go">Kick</button></span>
+                        <span class="deal-replies" data-each="picked.replies"><template><button type="button" class="app-btn is-small" data-text="label" data-do="click:send"></button></template><button type="button" class="app-btn is-small" data-text="label" data-do="click:send">Sold</button><button type="button" class="app-btn is-small" data-text="label" data-do="click:send">Still interested?</button><button type="button" class="app-btn is-small" data-text="label" data-do="click:send">1 min</button></span>
+                      </div>
+                      <p class="app-insight" data-text="picked.known">Bought from you 5 times before, last on Dec 20.</p>
+                    </div>
+                    <div class="app-card deal-where">
+                      <svg class="stash-map" role="img" aria-label="Stash tab with the cell lit at left 5, top 4" viewBox="0 0 480 480" data-attr="aria-label:picked.gridLabel; data-over:overStash">
+                        <pattern id="stash-cell" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M2 2h36v36H2z" /></pattern>
+                        <rect width="480" height="480" fill="url(#stash-cell)" />
+                        <g class="stash-items"></g>
+                        <rect class="stash-lit" x="162" y="122" width="36" height="36" rx="3" data-attr="x:picked.x; y:picked.y" />
+                      </svg>
+                      <div>
+                        <h4>Where it is</h4>
+                        <p class="app-fact"><span>Stash tab</span><b>Sale</b></p>
+                        <p class="app-fact"><span>Cell</span><b class="mono" data-text="picked.cell">left 5, top 4</b></p>
+                        <p class="app-fact"><span>Item</span><b data-text="picked.item">Gale Loop Two-Stone Ring</b></p>
+                        <button type="button" class="app-btn needs-js" aria-pressed="false" data-text="overStashLabel" data-attr="aria-pressed:overStash" data-do="click:toggleStash">Show the cell over my stash</button>
+                      </div>
+                    </div>
+                  </div>
+                  <p class="app-card deal-none" hidden data-attr="hidden:something">The trade you pick shows here: buttons, quick replies and the stash cell.</p>
+                </div>
+              </div>
+              <div class="app-split" hidden data-attr="hidden:history.off">
+                <div class="app-card sales">
+                  <p class="sales-day"><span>Today</span><span class="mono" data-text="earned.today">–</span></p>
+                  <div data-each="earned.sold"><template><p><span class="mono" data-text="at"></span><span data-text="item"></span><span class="money" data-attr="data-currency:currency" data-text="short"></span></p></template>
+
+                  </div>
+                  <p class="app-empty" data-attr="hidden:earned.hasSold">Nothing sold yet today.</p>
+                  <p class="sales-day"><span>Saturday</span><span class="mono">1 div 14 c</span></p>
+                  <p><span class="mono">7:14 PM</span><span>100 Chaos Orb</span><span class="money" data-currency="divine">1 div</span></p>
+                  <p><span class="mono">6:49 PM</span><span>Tabula Rasa Simple Robe</span><span class="money" data-currency="chaos">12 c</span></p>
+                  <p><span class="mono">6:09 PM</span><span>Divine Vessel</span><span class="money" data-currency="chaos">2 c</span></p>
+                  <p class="app-empty">9 more on Friday and earlier</p>
+                </div>
+                <div class="app-stack">
+                  <div class="app-answer">
+                    <p class="deal-head"><span class="app-caps">Earned · last 7 days</span><span class="deal-when">sold only</span></p>
+                    <div class="earned">
+                      <p class="mono"><span class="earned-divine"><b data-text="earned.divine">4</b> <small>div</small></span> <span class="earned-chaos"><b data-text="earned.chaos">54</b> <small>c</small></span></p>
+                      <p><b class="mono" data-text="earned.items">12</b> items sold</p>
+                    </div>
+                    <p class="app-fact earned-today"><span data-text="earned.todayTitle">Today · 0 trades</span><b class="mono" data-text="earned.today">–</b></p>
+                    <p class="app-insight">Tuesday was your best day: 5 sales, 2 divine and 20 chaos.</p>
+                  </div>
+                  <div class="app-card">
+                    <div class="app-card-head"><h4>Per day</h4><span>sales, and what they earned</span></div>
+                    <div class="per-day" data-each="earned.days">
+                      <template>
+                        <p data-attr="data-kind:kind"><b class="mono" data-text="sales"></b><i data-attr="--height:height"></i><span data-text="day"></span><small class="mono" data-text="earned"></small></p>
+                      </template>
+                      <p data-attr="data-kind:kind" data-kind="some"><b class="mono" data-text="sales">1</b><i data-attr="--height:height" style="--height: 23.200000000000003px;"></i><span data-text="day">Mon</span><small class="mono" data-text="earned">10 c</small></p>
+                      <p data-attr="data-kind:kind" data-kind="best"><b class="mono" data-text="sales">5</b><i data-attr="--height:height" style="--height: 116px;"></i><span data-text="day">Tue</span><small class="mono" data-text="earned">2 div 20 c</small></p>
+                      <p data-attr="data-kind:kind" data-kind="some"><b class="mono" data-text="sales">2</b><i data-attr="--height:height" style="--height: 46.400000000000006px;"></i><span data-text="day">Wed</span><small class="mono" data-text="earned">1 div 6 c</small></p>
+                      <p data-attr="data-kind:kind" data-kind="none"><b class="mono" data-text="sales">0</b><i data-attr="--height:height" style="--height: 3px;"></i><span data-text="day">Thu</span><small class="mono" data-text="earned">–</small></p>
+                      <p data-attr="data-kind:kind" data-kind="some"><b class="mono" data-text="sales">1</b><i data-attr="--height:height" style="--height: 23.200000000000003px;"></i><span data-text="day">Fri</span><small class="mono" data-text="earned">4 c</small></p>
+                      <p data-attr="data-kind:kind" data-kind="some"><b class="mono" data-text="sales">3</b><i data-attr="--height:height" style="--height: 69.6px;"></i><span data-text="day">Sat</span><small class="mono" data-text="earned">1 div 14 c</small></p>
+                      <p data-attr="data-kind:kind" data-kind="none"><b class="mono" data-text="sales">0</b><i data-attr="--height:height" style="--height: 3px;"></i><span data-text="day">Today</span><small class="mono" data-text="earned">–</small></p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="app-chat">
+              <p><span>In your game chat</span><button type="button" class="tool-btn" hidden data-attr="hidden:running" data-do="click:restart">Start over</button></p>
+              <div class="mono" aria-live="polite" data-each="chat"><template><p data-text="text" data-attr="data-by:by"></p></template>
+                <p data-text="text" data-attr="data-by:by" data-by="game">Click Invite. The line it sends to the game shows up here.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+        <section class="home-section" id="in-game" aria-labelledby="in-game-title">
+          <div class="section-head">
+            <h2 id="in-game-title">In the game it looks like this.</h2>
+            <p class="lede">Small windows on top of the game. Each one can be moved, resized or switched off.</p>
+          </div>
+          <div class="in-game">
+            <fieldset class="screen" aria-label="A town in Path of Exile 2 with four UberExile widgets on top">
+              <div class="screen-fit">
+                <img src="assets/shots/overlays.webp" alt="" width="1200" height="750" loading="lazy" decoding="async" />
+                <div class="widget widget-run">
+                  <p class="widget-title"><svg aria-hidden="true"><use href="assets/icons.svg#timer" /></svg>Campaign · Run 1 · SC</p>
+                  <div class="widget-body">
+                    <b class="mono widget-clock">1:04:20</b>
+                    <p class="widget-line"><span>Act 2 · The Ardura Caravan</span><span class="mono">2:06</span></p>
+                    <span class="widget-progress"></span>
+                    <p class="widget-line widget-split"><span>Act 1</span><b class="mono">1:02:14</b></p>
+                  </div>
+                </div>
+                <div class="widget widget-trades" id="widget-trades" data-attr="hidden:empty">
+                  <button type="button" class="trades-title" aria-expanded="true" data-attr="aria-expanded:unfolded" data-do="click:fold"><svg aria-hidden="true"><use href="assets/icons.svg#chevron" /></svg><svg aria-hidden="true"><use href="assets/icons.svg#handshake" /></svg>Trades<span class="mono" data-text="count">3</span></button>
+                  <div class="trades-list" data-attr="hidden:folded" data-each="cards">
+                    <template>
+                      <div class="trade-card">
+                        <p class="trade-from"><svg aria-hidden="true"><use href="assets/icons.svg#arrive" /></svg><b data-text="who"></b><span>· <span data-text="ago"></span></span><span class="trade-badge" data-attr="data-calm:calm" data-text="badge"></span></p>
+                        <p class="trade-item" data-text="item"></p>
+                        <p class="trade-price"><span class="mono" data-attr="data-currency:currency" data-text="long"></span><span>Standard</span></p>
+                        <p class="trade-cell"><svg aria-hidden="true"><use href="assets/icons.svg#archive" /></svg><span data-text="where"></span></p>
+                        <div class="trade-buttons">
+                          <span data-each="buttons"><template><button type="button" data-text="label" data-attr="disabled:off" data-do="click:go"></button></template></span>
+                          <button type="button" data-attr="aria-expanded:replying" data-do="click:toggleReplies">Reply<svg aria-hidden="true"><use href="assets/icons.svg#chevron" /></svg></button>
+                          <button type="button" class="trade-dismiss" aria-label="Dismiss" data-do="click:dismiss"><svg aria-hidden="true"><use href="assets/icons.svg#close" /></svg></button>
+                        </div>
+                        <div class="trade-buttons" data-attr="hidden:quiet"><span data-each="replies"><template><button type="button" data-text="label" data-do="click:send"></button></template></span></div>
+                      </div>
+                    </template>
+                    <div class="trade-card"><p class="trade-from"><svg aria-hidden="true"><use href="assets/icons.svg#arrive"></use></svg><b data-text="who">MapRunner</b><span>· <span data-text="ago">now</span></span><span class="trade-badge" data-attr="data-calm:calm" data-text="badge">new</span></p><p class="trade-item" data-text="item">Gale Loop Two-Stone Ring</p><p class="trade-price"><span class="mono" data-attr="data-currency:currency" data-text="long" data-currency="chaos">10 chaos</span><span>Standard</span></p><p class="trade-cell"><svg aria-hidden="true"><use href="assets/icons.svg#archive"></use></svg><span data-text="where">tab "Sale", left 5, top 4</span></p><div class="trade-buttons"><span data-each="buttons"><template><button type="button" data-text="label" data-attr="disabled:off" data-do="click:go"></button></template><button type="button" data-text="label" data-attr="disabled:off" data-do="click:go">Invite</button><button type="button" data-text="label" data-attr="disabled:off" data-do="click:go" disabled>Trade</button><button type="button" data-text="label" data-attr="disabled:off" data-do="click:go">Kick</button></span><button type="button" data-attr="aria-expanded:replying" data-do="click:toggleReplies" aria-expanded="false">Reply<svg aria-hidden="true"><use href="assets/icons.svg#chevron"></use></svg></button><button type="button" class="trade-dismiss" aria-label="Dismiss" data-do="click:dismiss"><svg aria-hidden="true"><use href="assets/icons.svg#close"></use></svg></button></div><div class="trade-buttons" data-attr="hidden:quiet" hidden><span data-each="replies"><template><button type="button" data-text="label" data-do="click:send"></button></template><button type="button" data-text="label" data-do="click:send">Sold</button><button type="button" data-text="label" data-do="click:send">Still interested?</button><button type="button" data-text="label" data-do="click:send">1 min</button></span></div></div>
+                    <div class="trade-card"><p class="trade-from"><svg aria-hidden="true"><use href="assets/icons.svg#arrive"></use></svg><b data-text="who">GuildBuyer</b><span>· <span data-text="ago">1m ago</span></span><span class="trade-badge" data-attr="data-calm:calm" data-text="badge">new</span></p><p class="trade-item" data-text="item">Kaom's Heart Glorious Plate</p><p class="trade-price"><span class="mono" data-attr="data-currency:currency" data-text="long" data-currency="divine">1 divine</span><span>Standard</span></p><p class="trade-cell"><svg aria-hidden="true"><use href="assets/icons.svg#archive"></use></svg><span data-text="where">tab "Sale", left 8, top 2</span></p><div class="trade-buttons"><span data-each="buttons"><template><button type="button" data-text="label" data-attr="disabled:off" data-do="click:go"></button></template><button type="button" data-text="label" data-attr="disabled:off" data-do="click:go">Invite</button><button type="button" data-text="label" data-attr="disabled:off" data-do="click:go" disabled>Trade</button><button type="button" data-text="label" data-attr="disabled:off" data-do="click:go">Kick</button></span><button type="button" data-attr="aria-expanded:replying" data-do="click:toggleReplies" aria-expanded="false">Reply<svg aria-hidden="true"><use href="assets/icons.svg#chevron"></use></svg></button><button type="button" class="trade-dismiss" aria-label="Dismiss" data-do="click:dismiss"><svg aria-hidden="true"><use href="assets/icons.svg#close"></use></svg></button></div><div class="trade-buttons" data-attr="hidden:quiet" hidden><span data-each="replies"><template><button type="button" data-text="label" data-do="click:send"></button></template><button type="button" data-text="label" data-do="click:send">Sold</button><button type="button" data-text="label" data-do="click:send">Still interested?</button><button type="button" data-text="label" data-do="click:send">1 min</button></span></div></div>
+                    <div class="trade-card"><p class="trade-from"><svg aria-hidden="true"><use href="assets/icons.svg#arrive"></use></svg><b data-text="who">QuietBuyer</b><span>· <span data-text="ago">4m ago</span></span><span class="trade-badge" data-attr="data-calm:calm" data-text="badge">new</span></p><p class="trade-item" data-text="item">Goldrim Leather Cap</p><p class="trade-price"><span class="mono" data-attr="data-currency:currency" data-text="long" data-currency="chaos">3 chaos</span><span>Standard</span></p><p class="trade-cell"><svg aria-hidden="true"><use href="assets/icons.svg#archive"></use></svg><span data-text="where">tab "Sale", left 2, top 9</span></p><div class="trade-buttons"><span data-each="buttons"><template><button type="button" data-text="label" data-attr="disabled:off" data-do="click:go"></button></template><button type="button" data-text="label" data-attr="disabled:off" data-do="click:go">Invite</button><button type="button" data-text="label" data-attr="disabled:off" data-do="click:go" disabled>Trade</button><button type="button" data-text="label" data-attr="disabled:off" data-do="click:go">Kick</button></span><button type="button" data-attr="aria-expanded:replying" data-do="click:toggleReplies" aria-expanded="false">Reply<svg aria-hidden="true"><use href="assets/icons.svg#chevron"></use></svg></button><button type="button" class="trade-dismiss" aria-label="Dismiss" data-do="click:dismiss"><svg aria-hidden="true"><use href="assets/icons.svg#close"></use></svg></button></div><div class="trade-buttons" data-attr="hidden:quiet" hidden><span data-each="replies"><template><button type="button" data-text="label" data-do="click:send"></button></template><button type="button" data-text="label" data-do="click:send">Sold</button><button type="button" data-text="label" data-do="click:send">Still interested?</button><button type="button" data-text="label" data-do="click:send">1 min</button></span></div></div>
+                  </div>
+                </div>
+                <div class="widget widget-price" id="widget-price">
+                  <p class="widget-title"><svg aria-hidden="true"><use href="assets/icons.svg#grip" /></svg>Rings · Rare · Standard<svg aria-hidden="true"><use href="assets/icons.svg#close" /></svg></p>
+                  <div class="widget-body">
+                    <p class="popup-note">Cheapest of <span data-text="matches">11 matches</span> on trade</p>
+                    <p class="popup-price"><b class="mono"><span data-text="min">28</span> c</b><span class="mono popup-divine"><span data-text="divine">0.16</span> div</span><span>median <span class="mono"><span data-text="median">43</span> c</span></span></p>
+                    <p class="popup-caps" data-text="listed">First 10 listings by asking price</p>
+                    <div class="popup-scale">
+                      <div class="popup-chaos">
+                        <div data-each="ticksOnScale"><template><span class="mono" data-attr="--at:at" data-text="label"></span></template>
+                          <span class="mono" data-attr="--at:at" data-text="label" style="--at: 0%;">20 c</span>
+                          <span class="mono" data-attr="--at:at" data-text="label" style="--at: 25%;">30 c</span>
+                          <span class="mono" data-attr="--at:at" data-text="label" style="--at: 50%;">40 c</span>
+                          <span class="mono" data-attr="--at:at" data-text="label" style="--at: 75%;">50 c</span>
+                          <span class="mono" data-attr="--at:at" data-text="label" style="--at: 100%;">60 c</span>
+                        </div>
+                        <p style="--at: 57.5%" data-attr="--at:medianAt; data-shown:medianShown"><span class="mono">med <span data-text="median">43</span></span></p>
+                        <div data-each="chaosDots"><template><i data-attr="--at:at; --row:row"></i></template>
+                          <i data-attr="--at:at; --row:row" style="--at: 20%; --row: 0;"></i>
+                          <i data-attr="--at:at; --row:row" style="--at: 25%; --row: 0;"></i>
+                          <i data-attr="--at:at; --row:row" style="--at: 37.5%; --row: 0;"></i>
+                          <i data-attr="--at:at; --row:row" style="--at: 37.5%; --row: 1;"></i>
+                          <i data-attr="--at:at; --row:row" style="--at: 50%; --row: 0;"></i>
+                          <i data-attr="--at:at; --row:row" style="--at: 62.5%; --row: 0;"></i>
+                          <i data-attr="--at:at; --row:row" style="--at: 75%; --row: 0;"></i>
+                          <i data-attr="--at:at; --row:row" style="--at: 100%; --row: 0;"></i>
+                        </div>
+                      </div>
+                      <div class="popup-divines">
+                        <span class="mono">1 div</span>
+                        <div data-each="divineDots"><template><i data-attr="--at:at; --row:row"></i></template>
+                          <i data-attr="--at:at; --row:row" style="--at: 50%; --row: 0;"></i>
+                          <i data-attr="--at:at; --row:row" style="--at: 50%; --row: 1;"></i>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="widget-body popup-mods">
+                    <p class="popup-item"><b>Gale Loop</b><span>Two-Stone Ring · ilvl 84</span></p>
+                    <p class="popup-caps">Search with <span data-text="picked">4</span> of 5 mods</p>
+                    <div data-each="mods">
+                      <template>
+                        <button type="button" data-attr="aria-pressed:on" data-do="click:toggle"><span class="tick"><svg aria-hidden="true"><use href="assets/icons.svg#check" /></svg></span><span class="mod-text" data-attr="data-tag:tag" data-text="text"></span><span class="popup-tag"><span data-text="tag"></span> · <span class="mono" data-text="min"></span></span></button>
+                      </template>
+                      <button type="button" data-attr="aria-pressed:on" data-do="click:toggle" aria-pressed="false"><span class="tick"><svg aria-hidden="true"><use href="assets/icons.svg#check"></use></svg></span><span class="mod-text" data-attr="data-tag:tag" data-text="text" data-tag="implicit">+14% to Fire and Cold Resistances</span><span class="popup-tag"><span data-text="tag">implicit</span> · <span class="mono" data-text="min">≥11</span></span></button>
+                      <button type="button" data-attr="aria-pressed:on" data-do="click:toggle" aria-pressed="true"><span class="tick"><svg aria-hidden="true"><use href="assets/icons.svg#check"></use></svg></span><span class="mod-text" data-attr="data-tag:tag" data-text="text" data-tag="T3">+64 to maximum Life</span><span class="popup-tag"><span data-text="tag">T3</span> · <span class="mono" data-text="min">≥51</span></span></button>
+                      <button type="button" data-attr="aria-pressed:on" data-do="click:toggle" aria-pressed="true"><span class="tick"><svg aria-hidden="true"><use href="assets/icons.svg#check"></use></svg></span><span class="mod-text" data-attr="data-tag:tag" data-text="text" data-tag="T6">Adds 3 to 10 Physical Damage to Attacks</span><span class="popup-tag"><span data-text="tag">T6</span> · <span class="mono" data-text="min">≥5.2</span></span></button>
+                      <button type="button" data-attr="aria-pressed:on" data-do="click:toggle" aria-pressed="true"><span class="tick"><svg aria-hidden="true"><use href="assets/icons.svg#check"></use></svg></span><span class="mod-text" data-attr="data-tag:tag" data-text="text" data-tag="T5">+12% to all Elemental Resistances</span><span class="popup-tag"><span data-text="tag">T5</span> · <span class="mono" data-text="min">≥9</span></span></button>
+                      <button type="button" data-attr="aria-pressed:on" data-do="click:toggle" aria-pressed="true"><span class="tick"><svg aria-hidden="true"><use href="assets/icons.svg#check"></use></svg></span><span class="mod-text" data-attr="data-tag:tag" data-text="text" data-tag="crafted">+28% to Lightning Resistance</span><span class="popup-tag"><span data-text="tag">crafted</span> · <span class="mono" data-text="min">≥22</span></span></button>
+                    </div>
+                  </div>
+                  <p class="popup-links"><a href="#price"><svg aria-hidden="true"><use href="assets/icons.svg#layout" /></svg>Open on page</a><a href="https://www.pathofexile.com/trade">Trade<svg aria-hidden="true"><use href="assets/icons.svg#external" /></svg></a></p>
+                </div>
+                <div class="widget widget-zone">
+                  <p><b>The Ardura Caravan</b><span>lvl 32</span><span class="mono">2m 6s</span></p>
+                  <p><span>Lv <b class="mono">18</b></span><span>deaths <b class="mono">1</b></span></p>
+                </div>
+              </div>
+            </fieldset>
+            <p class="screen-hint">Swipe the picture to see the whole screen.</p>
+            <div class="screen-notes">
+              <div><h3>Campaign run</h3><p>Press Get ready and start a character. Every town is a split.</p></div>
+              <div><h3>Trades</h3><p>The same list as in the Trade Manager. Answer a buyer in either one.</p></div>
+              <div><h3>Price check</h3><p><kbd class="kbd">Alt</kbd> <kbd class="kbd">F</kbd> over an item opens it, <kbd class="kbd">Esc</kbd> closes it.</p></div>
+              <div><h3>Zone and session</h3><p>Where you are, for how long, your level and your deaths.</p></div>
+              <p><kbd class="kbd">Ctrl</kbd> <kbd class="kbd">Shift</kbd> <kbd class="kbd">Space</kbd> hides them all.</p>
+            </div>
+          </div>
+        </section>
+        <section class="home-section" id="splits" aria-labelledby="splits-title">
+          <div class="section-head">
+            <h2 id="splits-title">Race your best run.</h2>
+            <p class="lede">Every act splits itself when you reach the next town. This one is a sample run.</p>
+          </div>
+          <div id="splits-app">
+            <div class="run-controls needs-js">
+              <button type="button" class="tool-btn tool-btn-go" data-text="playLabel" data-do="click:play">Play the run</button>
+              <label><span>Drag through the run</span><input type="range" min="0" max="701" step="1" value="386" data-attr="value:step; aria-valuetext:spoken; --done:done" data-do="input:drag" /></label>
+            </div>
+            <div class="splits-fit">
+              <div class="app">
+                <div class="app-head">
+                  <svg class="app-icon" aria-hidden="true"><use href="assets/icons.svg#timer" /></svg>
+                  <h3>Campaign Splits</h3>
+                  <span class="app-chip is-plain">Run 3 · Deadeye · SC · Standard</span>
+                </div>
+                <div class="app-answer run-answer">
+                  <div>
+                    <p class="app-caps" data-text="title">Act 7</p>
+                    <p class="mono run-clock" data-text="clock">3:12:48</p>
+                    <p class="run-delta"><b class="mono" data-side="ahead" data-attr="data-side:side" data-text="delta">−4:06</b> <span data-text="deltaNote">vs your best run, after Act 6</span></p>
+                  </div>
+                  <div>
+                    <div class="acts" aria-hidden="true">
+                      <div data-each="acts"><template><span class="mono" data-attr="data-state:state; --fill:fill" data-text="act"></span></template>
+                        <span class="mono" data-attr="data-state:state; --fill:fill" data-text="act" data-state="done">1</span>
+                        <span class="mono" data-attr="data-state:state; --fill:fill" data-text="act" data-state="done">2</span>
+                        <span class="mono" data-attr="data-state:state; --fill:fill" data-text="act" data-state="done">3</span>
+                        <span class="mono" data-attr="data-state:state; --fill:fill" data-text="act" data-state="done">4</span>
+                        <span class="mono" data-attr="data-state:state; --fill:fill" data-text="act" data-state="done">5</span>
+                        <span class="mono" data-attr="data-state:state; --fill:fill" data-text="act" data-state="done">6</span>
+                        <span class="mono" data-attr="data-state:state; --fill:fill" data-text="act" data-state="running" style="--fill: 19.913232104121477%;">7</span>
+                        <span class="mono" data-attr="data-state:state; --fill:fill" data-text="act" data-state="todo">8</span>
+                        <span class="mono" data-attr="data-state:state; --fill:fill" data-text="act" data-state="todo">9</span>
+                        <span class="mono" data-attr="data-state:state; --fill:fill" data-text="act" data-state="todo">10</span>
+                      </div>
+                      <p style="--at: 0.6092" data-attr="--at:bestAt; hidden:finished"><span>best run was here</span></p>
+                    </div>
+                    <p class="app-insight" data-text="insight">Act 5 cost you 6:39 over your best segment, with 2 deaths. Every other act so far is a new best.</p>
+                  </div>
+                </div>
+                <div class="splits-grid">
+                  <div class="app-card">
+                    <div class="app-card-head"><h4>Splits</h4><span class="splits-key"><i></i>new best segment <i class="is-slower"></i>slower than your best</span></div>
+                    <table class="splits">
+                      <thead><tr><th scope="col">Act</th><th scope="col">Split</th><th scope="col">Segment</th><th scope="col">vs best run</th><th scope="col">Best segment</th><th scope="col">Deaths</th></tr></thead>
+                      <tbody data-each="rows">
+                        <template>
+                          <tr data-attr="data-state:state"><th scope="row">Act <span data-text="act"></span></th><td data-text="split"></td><td data-attr="data-mark:mark" data-text="segment"></td><td data-attr="data-side:side" data-text="vsBest"></td><td data-text="bestSegment"></td><td data-text="deaths"></td></tr>
+                        </template>
+                        <tr data-attr="data-state:state" data-state="done"><th scope="row">Act <span data-text="act">1</span></th><td data-text="split">0:20:31</td><td data-attr="data-mark:mark" data-text="segment" data-mark="best">20:31</td><td data-attr="data-side:side" data-text="vsBest" data-side="ahead">−1:39</td><td data-text="bestSegment">20:31</td><td data-text="deaths">0</td></tr>
+                        <tr data-attr="data-state:state" data-state="done"><th scope="row">Act <span data-text="act">2</span></th><td data-text="split">0:48:02</td><td data-attr="data-mark:mark" data-text="segment" data-mark="best">27:31</td><td data-attr="data-side:side" data-text="vsBest" data-side="ahead">−3:38</td><td data-text="bestSegment">27:31</td><td data-text="deaths">0</td></tr>
+                        <tr data-attr="data-state:state" data-state="done"><th scope="row">Act <span data-text="act">3</span></th><td data-text="split">1:23:47</td><td data-attr="data-mark:mark" data-text="segment" data-mark="best">35:45</td><td data-attr="data-side:side" data-text="vsBest" data-side="ahead">−5:33</td><td data-text="bestSegment">35:45</td><td data-text="deaths">1</td></tr>
+                        <tr data-attr="data-state:state" data-state="done"><th scope="row">Act <span data-text="act">4</span></th><td data-text="split">1:54:10</td><td data-attr="data-mark:mark" data-text="segment" data-mark="best">30:23</td><td data-attr="data-side:side" data-text="vsBest" data-side="ahead">−7:45</td><td data-text="bestSegment">30:23</td><td data-text="deaths">0</td></tr>
+                        <tr data-attr="data-state:state" data-state="done"><th scope="row">Act <span data-text="act">5</span></th><td data-text="split">2:35:24</td><td data-attr="data-mark:mark" data-text="segment" data-mark="slower">41:14</td><td data-attr="data-side:side" data-text="vsBest" data-side="ahead">−1:06</td><td data-text="bestSegment">34:35</td><td data-text="deaths">2</td></tr>
+                        <tr data-attr="data-state:state" data-state="done"><th scope="row">Act <span data-text="act">6</span></th><td data-text="split">3:05:09</td><td data-attr="data-mark:mark" data-text="segment" data-mark="best">29:45</td><td data-attr="data-side:side" data-text="vsBest" data-side="ahead">−4:06</td><td data-text="bestSegment">29:45</td><td data-text="deaths">0</td></tr>
+                        <tr data-attr="data-state:state" data-state="running"><th scope="row">Act <span data-text="act">7</span></th><td data-text="split">running</td><td data-attr="data-mark:mark" data-text="segment">7:39</td><td data-attr="data-side:side" data-text="vsBest"></td><td data-text="bestSegment">38:25</td><td data-text="deaths">0</td></tr>
+                        <tr data-attr="data-state:state" data-state="todo"><th scope="row">Act <span data-text="act">8</span></th><td data-text="split">4:31:05</td><td data-attr="data-mark:mark" data-text="segment"></td><td data-attr="data-side:side" data-text="vsBest"></td><td data-text="bestSegment">43:25</td><td data-text="deaths"></td></tr>
+                        <tr data-attr="data-state:state" data-state="todo"><th scope="row">Act <span data-text="act">9</span></th><td data-text="split">5:16:50</td><td data-attr="data-mark:mark" data-text="segment"></td><td data-attr="data-side:side" data-text="vsBest"></td><td data-text="bestSegment">45:45</td><td data-text="deaths"></td></tr>
+                        <tr data-attr="data-state:state" data-state="todo"><th scope="row">Act <span data-text="act">10</span></th><td data-text="split">5:58:30</td><td data-attr="data-mark:mark" data-text="segment"></td><td data-attr="data-side:side" data-text="vsBest"></td><td data-text="bestSegment">41:40</td><td data-text="deaths"></td></tr>
+                      </tbody>
+                    </table>
+                  </div>
+                  <div class="app-stack">
+                    <div class="app-card">
+                      <h4 data-text="bestTitle">Best run · Run 2</h4>
+                      <p class="mono best-time">5:58:30</p>
+                      <p class="app-fact"><span>Sum of best segments</span><b class="mono best-sum" data-text="sum">5:47:45</b></p>
+                      <p class="app-fact"><span>Time left on the table</span><b class="mono" data-text="left">10:45</b></p>
+                    </div>
+                    <div class="app-card runs">
+                      <h4>Runs</h4>
+                      <div data-each="runs"><template><p><span data-text="name"></span><small data-attr="data-tag:tag" data-text="tag"></small><span class="mono" data-text="time"></span></p></template>
+                        <p><span data-text="name">Run 3</span><small data-attr="data-tag:tag" data-text="tag" data-tag="live">live</small><span class="mono" data-text="time">Act 7</span></p>
+                        <p><span data-text="name">Run 2</span><small data-attr="data-tag:tag" data-text="tag" data-tag="best">best</small><span class="mono" data-text="time">5:58:30</span></p>
+                        <p><span data-text="name">Run 1</span><small data-attr="data-tag:tag" data-text="tag" data-tag></small><span class="mono" data-text="time">6:41:12</span></p>
+                      </div>
+                      <p>Discord shows <b data-text="discord">Act 7 · −4:06 vs best</b></p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+        <section class="home-section" aria-labelledby="hotkeys-title">
+          <div class="section-head">
+            <h2 id="hotkeys-title">Put it on a key.</h2>
+            <p class="lede">A command, or a line you type all evening. One press sends it once.</p>
+          </div>
+          <div class="window" id="hotkeys">
+            <div class="tools-tabs" role="tablist" aria-label="What you are doing">
+              <button type="button" role="tab" aria-controls="hotkeys-panel" aria-selected="true">Carrying a 5-way</button>
+              <button type="button" role="tab" aria-controls="hotkeys-panel" aria-selected="false" tabindex="-1">Mapping with friends</button>
+              <button type="button" role="tab" aria-controls="hotkeys-panel" aria-selected="false" tabindex="-1">Selling a service</button>
+              <button type="button" role="tab" aria-controls="hotkeys-panel" aria-selected="false" tabindex="-1">Getting around</button>
+            </div>
+            <div class="hotkeys" id="hotkeys-panel">
+              <div class="hotkeys-keys">
+                <div data-each="keys">
+                  <template>
+                    <button type="button" class="hotkey" data-attr="data-state:state" data-do="click:press"><span class="hotkey-cap" data-text="key"></span><span><small data-attr="data-channel:channel" data-text="channelName"></small><span class="mono" data-text="line"></span></span></button>
+                  </template>
+                  <button type="button" class="hotkey" data-attr="data-state:state" data-do="click:press" data-state="next"><span class="hotkey-cap" data-text="key">F8</span><span><small data-attr="data-channel:channel" data-text="channelName" data-channel="party">Party</small><span class="mono" data-text="line">%TP ready. Pls stay in my AoE</span></span></button>
+                  <button type="button" class="hotkey" data-attr="data-state:state" data-do="click:press"><span class="hotkey-cap" data-text="key">F9</span><span><small data-attr="data-channel:channel" data-text="channelName" data-channel="party">Party</small><span class="mono" data-text="line">%Next one in 1 min. Stay in party pls</span></span></button>
+                  <button type="button" class="hotkey" data-attr="data-state:state" data-do="click:press"><span class="hotkey-cap" data-text="key">F10</span><span><small data-attr="data-channel:channel" data-text="channelName" data-channel="party">Party</small><span class="mono" data-text="line">%That was the last one. Thanks all!</span></span></button>
+                </div>
+                <form class="hotkey-own needs-js" data-do="submit:pressOwn">
+                  <label for="own-line">Write your own for F11</label>
+                  <div>
+                    <input id="own-line" class="mono" type="text" maxlength="120" autocomplete="off" value="%brb 2 min" aria-describedby="own-line-check" data-attr="value:own; aria-invalid:refused" data-do="input:write" />
+                    <button type="submit" class="tool-btn tool-btn-go" data-attr="disabled:refused">Press F11</button>
+                  </div>
+                  <p id="own-line-check" aria-live="polite" data-attr="data-refused:refused" data-text="verdict">Fine. One press sends exactly this, once.</p>
+                </form>
+              </div>
+              <div class="hotkeys-chat">
+                <p>Your game chat</p>
+                <div data-each="chat" aria-live="polite">
+                  <template><p data-attr="data-channel:channel"><b data-text="who"></b> <span data-text="text"></span></p></template>
+                  <p data-attr="data-channel:channel" data-channel="party"><b data-text="who">%GuildBuyer:</b> <span data-text="text">ready</span></p>
+                  <p data-attr="data-channel:channel" data-channel="party"><b data-text="who">%LateNightExile:</b> <span data-text="text">here, one sec</span></p>
+                  <p data-attr="data-channel:channel" data-channel="party"><b data-text="who">%QuietBuyer:</b> <span data-text="text">r</span></p>
+                  <p data-attr="data-channel:channel" data-channel="hint"><b data-text="who"></b> <span data-text="text">Press F8 to answer.</span></p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+        <section class="home-section" aria-labelledby="presence-title">
+          <div class="section-head">
+            <h2 id="presence-title">Choose what friends see.</h2>
+            <p class="lede">Your Discord profile follows the game. You pick the words, their order and the buttons.</p>
+          </div>
+          <div class="window" id="presence">
+            <div class="tools-tabs" role="tablist" aria-label="What you are doing">
+              <button type="button" role="tab" aria-controls="presence-panel" aria-selected="true">Mapping</button>
+              <button type="button" role="tab" aria-controls="presence-panel" aria-selected="false" tabindex="-1">In your hideout</button>
+              <button type="button" role="tab" aria-controls="presence-panel" aria-selected="false" tabindex="-1">Racing the campaign</button>
+              <button type="button" role="tab" aria-controls="presence-panel" aria-selected="false" tabindex="-1">Game closed</button>
+            </div>
+            <div class="presence" id="presence-panel">
+              <div class="profile-side">
+                <p>What your friends see</p>
+                <div class="profile">
+                  <span class="avatar" aria-hidden="true">E</span>
+                  <p class="profile-name">Exile</p>
+                  <div class="activity" data-attr="hidden:blank">
+                    <p>Playing a game</p>
+                    <div class="activity-body">
+                      <span class="activity-art" aria-hidden="true" data-big="game" data-corner data-attr="data-big:big; data-corner:corner"><b>PoE</b><svg aria-hidden="true"><use href="assets/icons.svg#mark" /></svg><i><b>PoE</b><svg aria-hidden="true"><use href="assets/icons.svg#mark" /></svg></i></span>
+                      <div aria-live="polite">
+                        <b data-text="app">UberExile</b>
+                        <div data-each="shown"><template><p data-text="text" data-attr="data-timer:timer"></p></template>
+                          <p data-text="text" data-attr="data-timer:timer">Cemetery · Area level 83</p>
+                          <p data-text="text" data-attr="data-timer:timer">Witch · Level 94 · Standard</p>
+                          <p data-text="text" data-attr="data-timer:timer" data-timer>9:13 elapsed</p>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="activity-buttons" data-each="buttons"><template><span data-text="label"></span></template>
+                      <span data-text="label">Visit website</span>
+                      <span data-text="label">My build</span>
+                    </div>
+                  </div>
+                  <p class="profile-blank" hidden data-attr="hidden:active">No activity. The game is closed, so nothing is shown.</p>
+                </div>
+                <div class="member">
+                  <span class="avatar" aria-hidden="true">E</span>
+                  <p><b>Exile</b><br /><span data-text="listed">Playing UberExile</span></p>
+                </div>
+              </div>
+              <div class="presence-side">
+                <div class="presence-head"><h3 class="app-caps">Lines</h3><p class="needs-js">drag a part, or use the arrows, to change its place</p></div>
+                  <div class="line">
+                    <p><span class="line-name">Line 1</span> <span aria-live="polite" data-text="lines.0.reads">Reads as: Cemetery · Area level 83</span></p>
+                    <div class="line-parts" data-line="0" data-attr="data-target:dragging" data-do="dragover:over; drop:lines.0.drop">
+                      <div data-each="lines.0.parts"><template><span class="part" draggable="true" data-do="dragstart:start; dragend:end; drop:drop"><svg class="part-grip" aria-hidden="true"><use href="assets/icons.svg#grip" /></svg><b class="mono" data-text="nth"></b><span data-text="name"></span><button type="button" data-attr="disabled:first; aria-label:leftLabel" data-do="click:left"><svg aria-hidden="true"><use href="assets/icons.svg#chevron" /></svg></button><button type="button" data-attr="disabled:last; aria-label:rightLabel" data-do="click:right"><svg aria-hidden="true"><use href="assets/icons.svg#chevron" /></svg></button><button type="button" data-attr="aria-label:offLabel" data-do="click:off"><svg aria-hidden="true"><use href="assets/icons.svg#close" /></svg></button></span></template>
+                        <span class="part" draggable="true" data-do="dragstart:start; dragend:end; drop:drop"><svg class="part-grip" aria-hidden="true"><use href="assets/icons.svg#grip"></use></svg><b class="mono" data-text="nth">1</b><span data-text="name">Zone</span><button type="button" data-attr="disabled:first; aria-label:leftLabel" data-do="click:left" disabled aria-label="Move Zone left"><svg aria-hidden="true"><use href="assets/icons.svg#chevron"></use></svg></button><button type="button" data-attr="disabled:last; aria-label:rightLabel" data-do="click:right" aria-label="Move Zone right"><svg aria-hidden="true"><use href="assets/icons.svg#chevron"></use></svg></button><button type="button" data-attr="aria-label:offLabel" data-do="click:off" aria-label="Take Zone off"><svg aria-hidden="true"><use href="assets/icons.svg#close"></use></svg></button></span>
+                        <span class="part" draggable="true" data-do="dragstart:start; dragend:end; drop:drop"><svg class="part-grip" aria-hidden="true"><use href="assets/icons.svg#grip"></use></svg><b class="mono" data-text="nth">2</b><span data-text="name">Area level</span><button type="button" data-attr="disabled:first; aria-label:leftLabel" data-do="click:left" aria-label="Move Area level left"><svg aria-hidden="true"><use href="assets/icons.svg#chevron"></use></svg></button><button type="button" data-attr="disabled:last; aria-label:rightLabel" data-do="click:right" disabled aria-label="Move Area level right"><svg aria-hidden="true"><use href="assets/icons.svg#chevron"></use></svg></button><button type="button" data-attr="aria-label:offLabel" data-do="click:off" aria-label="Take Area level off"><svg aria-hidden="true"><use href="assets/icons.svg#close"></use></svg></button></span>
+                      </div>
+                      <select class="needs-js" aria-label="Add to line 1" data-each="lines.0.options" data-do="change:lines.0.add"><template><option data-attr="value:value; disabled:used" data-text="label"></option></template>
+                        <option data-attr="value:value; disabled:used" data-text="label" value>+ Add</option>
+                        <option data-attr="value:value; disabled:used" data-text="label" value="zone" disabled>Zone</option>
+                        <option data-attr="value:value; disabled:used" data-text="label" value="areaLevel" disabled>Area level</option>
+                        <option data-attr="value:value; disabled:used" data-text="label" value="characterName">Character name</option>
+                        <option data-attr="value:value; disabled:used" data-text="label" value="class" disabled>Class</option>
+                        <option data-attr="value:value; disabled:used" data-text="label" value="level" disabled>Level</option>
+                        <option data-attr="value:value; disabled:used" data-text="label" value="league" disabled>League</option>
+                        <option data-attr="value:value; disabled:used" data-text="label" value="deaths">Deaths</option>
+                        <option data-attr="value:value; disabled:used" data-text="label" value="campaign">Campaign run</option>
+                      </select>
+                    </div>
+                  </div>
+                  <div class="line">
+                    <p><span class="line-name">Line 2</span> <span aria-live="polite" data-text="lines.1.reads">Reads as: Witch · Level 94 · Standard</span></p>
+                    <div class="line-parts" data-line="1" data-attr="data-target:dragging" data-do="dragover:over; drop:lines.1.drop">
+                      <div data-each="lines.1.parts"><template><span class="part" draggable="true" data-do="dragstart:start; dragend:end; drop:drop"><svg class="part-grip" aria-hidden="true"><use href="assets/icons.svg#grip" /></svg><b class="mono" data-text="nth"></b><span data-text="name"></span><button type="button" data-attr="disabled:first; aria-label:leftLabel" data-do="click:left"><svg aria-hidden="true"><use href="assets/icons.svg#chevron" /></svg></button><button type="button" data-attr="disabled:last; aria-label:rightLabel" data-do="click:right"><svg aria-hidden="true"><use href="assets/icons.svg#chevron" /></svg></button><button type="button" data-attr="aria-label:offLabel" data-do="click:off"><svg aria-hidden="true"><use href="assets/icons.svg#close" /></svg></button></span></template>
+                        <span class="part" draggable="true" data-do="dragstart:start; dragend:end; drop:drop"><svg class="part-grip" aria-hidden="true"><use href="assets/icons.svg#grip"></use></svg><b class="mono" data-text="nth">1</b><span data-text="name">Class</span><button type="button" data-attr="disabled:first; aria-label:leftLabel" data-do="click:left" disabled aria-label="Move Class left"><svg aria-hidden="true"><use href="assets/icons.svg#chevron"></use></svg></button><button type="button" data-attr="disabled:last; aria-label:rightLabel" data-do="click:right" aria-label="Move Class right"><svg aria-hidden="true"><use href="assets/icons.svg#chevron"></use></svg></button><button type="button" data-attr="aria-label:offLabel" data-do="click:off" aria-label="Take Class off"><svg aria-hidden="true"><use href="assets/icons.svg#close"></use></svg></button></span>
+                        <span class="part" draggable="true" data-do="dragstart:start; dragend:end; drop:drop"><svg class="part-grip" aria-hidden="true"><use href="assets/icons.svg#grip"></use></svg><b class="mono" data-text="nth">2</b><span data-text="name">Level</span><button type="button" data-attr="disabled:first; aria-label:leftLabel" data-do="click:left" aria-label="Move Level left"><svg aria-hidden="true"><use href="assets/icons.svg#chevron"></use></svg></button><button type="button" data-attr="disabled:last; aria-label:rightLabel" data-do="click:right" aria-label="Move Level right"><svg aria-hidden="true"><use href="assets/icons.svg#chevron"></use></svg></button><button type="button" data-attr="aria-label:offLabel" data-do="click:off" aria-label="Take Level off"><svg aria-hidden="true"><use href="assets/icons.svg#close"></use></svg></button></span>
+                        <span class="part" draggable="true" data-do="dragstart:start; dragend:end; drop:drop"><svg class="part-grip" aria-hidden="true"><use href="assets/icons.svg#grip"></use></svg><b class="mono" data-text="nth">3</b><span data-text="name">League</span><button type="button" data-attr="disabled:first; aria-label:leftLabel" data-do="click:left" aria-label="Move League left"><svg aria-hidden="true"><use href="assets/icons.svg#chevron"></use></svg></button><button type="button" data-attr="disabled:last; aria-label:rightLabel" data-do="click:right" disabled aria-label="Move League right"><svg aria-hidden="true"><use href="assets/icons.svg#chevron"></use></svg></button><button type="button" data-attr="aria-label:offLabel" data-do="click:off" aria-label="Take League off"><svg aria-hidden="true"><use href="assets/icons.svg#close"></use></svg></button></span>
+                      </div>
+                      <select class="needs-js" aria-label="Add to line 2" data-each="lines.1.options" data-do="change:lines.1.add"><template><option data-attr="value:value; disabled:used" data-text="label"></option></template>
+                        <option data-attr="value:value; disabled:used" data-text="label" value>+ Add</option>
+                        <option data-attr="value:value; disabled:used" data-text="label" value="zone" disabled>Zone</option>
+                        <option data-attr="value:value; disabled:used" data-text="label" value="areaLevel" disabled>Area level</option>
+                        <option data-attr="value:value; disabled:used" data-text="label" value="characterName">Character name</option>
+                        <option data-attr="value:value; disabled:used" data-text="label" value="class" disabled>Class</option>
+                        <option data-attr="value:value; disabled:used" data-text="label" value="level" disabled>Level</option>
+                        <option data-attr="value:value; disabled:used" data-text="label" value="league" disabled>League</option>
+                        <option data-attr="value:value; disabled:used" data-text="label" value="deaths">Deaths</option>
+                        <option data-attr="value:value; disabled:used" data-text="label" value="campaign">Campaign run</option>
+                      </select>
+                    </div>
+                  </div>
+                <div class="unused" data-do="dragover:over; drop:dropOff">
+                  <span class="line-name">Not shown</span>
+                  <div data-each="unused"><template><button type="button" draggable="true" data-attr="aria-label:addLabel" data-do="click:add; dragstart:start; dragend:end"><svg aria-hidden="true"><use href="assets/icons.svg#grip" /></svg><span data-text="name"></span></button></template>
+                    <button type="button" draggable="true" data-attr="aria-label:addLabel" data-do="click:add; dragstart:start; dragend:end" aria-label="Add Character name to line 2"><svg aria-hidden="true"><use href="assets/icons.svg#grip"></use></svg><span data-text="name">Character name</span></button>
+                    <button type="button" draggable="true" data-attr="aria-label:addLabel" data-do="click:add; dragstart:start; dragend:end" aria-label="Add Deaths to line 2"><svg aria-hidden="true"><use href="assets/icons.svg#grip"></use></svg><span data-text="name">Deaths</span></button>
+                    <button type="button" draggable="true" data-attr="aria-label:addLabel" data-do="click:add; dragstart:start; dragend:end" aria-label="Add Campaign run to line 2"><svg aria-hidden="true"><use href="assets/icons.svg#grip"></use></svg><span data-text="name">Campaign run</span></button>
+                  </div>
+                </div>
+                <div class="presence-picks">
+                    <div><span>Show as</span><fieldset class="app-segments" aria-label="Show as"><button type="button" aria-pressed="true" data-attr="aria-pressed:names.0.on" data-do="click:names.0.pick">UberExile</button><button type="button" aria-pressed="false" data-attr="aria-pressed:names.1.on" data-do="click:names.1.pick">CuteExile</button></fieldset></div>
+                    <div><span>Timer</span><fieldset class="app-segments" aria-label="Timer"><button type="button" aria-pressed="true" data-attr="aria-pressed:timers.0.on" data-do="click:timers.0.pick">Zone</button><button type="button" aria-pressed="false" data-attr="aria-pressed:timers.1.on" data-do="click:timers.1.pick">Session</button><button type="button" aria-pressed="false" data-attr="aria-pressed:timers.2.on" data-do="click:timers.2.pick">Off</button></fieldset></div>
+                    <div><span>League as</span><fieldset class="app-segments" aria-label="League as"><button type="button" aria-pressed="true" data-attr="aria-pressed:leagues.0.on" data-do="click:leagues.0.pick">Full</button><button type="button" aria-pressed="false" data-attr="aria-pressed:leagues.1.on" data-do="click:leagues.1.pick">Short</button><button type="button" aria-pressed="false" data-attr="aria-pressed:leagues.2.on" data-do="click:leagues.2.pick">Mode</button></fieldset></div>
+                    <div><span>Big picture</span><fieldset class="app-segments" aria-label="Big picture"><button type="button" aria-pressed="true" data-attr="aria-pressed:pictures.0.on" data-do="click:pictures.0.pick">Game logo</button><button type="button" aria-pressed="false" data-attr="aria-pressed:pictures.1.on" data-do="click:pictures.1.pick">UberExile mark</button></fieldset></div>
+                </div>
+                <div class="presence-checks">
+                    <button type="button" aria-pressed="true" data-attr="aria-pressed:website.on" data-do="click:website.toggle"><span class="tick"><svg aria-hidden="true"><use href="assets/icons.svg#check" /></svg></span>Visit website</button>
+                    <button type="button" aria-pressed="true" data-attr="aria-pressed:build.on" data-do="click:build.toggle"><span class="tick"><svg aria-hidden="true"><use href="assets/icons.svg#check" /></svg></span>A button to your build</button>
+                    <button type="button" aria-pressed="true" data-attr="aria-pressed:campaign.on" data-do="click:campaign.toggle"><span class="tick"><svg aria-hidden="true"><use href="assets/icons.svg#check" /></svg></span>A campaign run takes the whole presence</button>
+                    <button type="button" aria-pressed="false" data-attr="aria-pressed:closed.on" data-do="click:closed.toggle"><span class="tick"><svg aria-hidden="true"><use href="assets/icons.svg#check" /></svg></span>Also while Path of Exile is closed</button>
+                </div>
+                <p class="app-insight" data-text="note">It changes by itself with every zone. Nothing you leave out is shown.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+        <a class="compare-link" href="compare.html"><span>How long does it take without all this?</span><span>Three jobs, by hand and with UberExile, step by step.</span><span>See the comparison</span></a>
+        <section class="home-pair" id="fair" aria-labelledby="fair-title">
+          <div>
+            <h2 id="fair-title">What it touches, exactly.</h2>
+            <a class="go" href="fair-play.html">Ask it what it would do</a>
+          </div>
+          <dl class="touches">
+            <div><dt>Reads</dt><dd>Client.txt, the log the game writes, and items you copy</dd></div>
+            <div><dt>Sends</dt><dd>One chat command when you press one key</dd></div>
+            <div data-never><dt>Never</dt><dd>Reads the game's memory or your connection</dd></div>
+            <div data-never><dt>Never</dt><dd>Runs macros, timers or loops</dd></div>
+          </dl>
+        </section>
+        <section class="home-pair" aria-labelledby="next-title">
+          <div>
+            <h2 id="next-title">Where it goes next.</h2>
+            <a class="go" href="roadmap.html">Open the roadmap</a>
+          </div>
+          <ol class="coming">
+            <li><span>Soon</span><div><h3>Merchant tab sales</h3><p>What the merchant sold for you, in the trade history.</p></div></li>
+            <li><span>Next</span><div><h3>More Path of Exile&nbsp;2</h3><p>The tools that don't know the second game yet learn it too.</p></div></li>
+            <li><span>Waiting on GGG</span><div><h3>Account data</h3><p>Characters and stash, once GGG allows it.</p></div></li>
           </ol>
-        </div>
-      </section>
-
-      <section class="home-sec fair" id="fair" aria-labelledby="fair-title">
-        <span class="trail" aria-hidden="true"></span>
-        <div class="wrap">
-          <p class="kicker"><span class="wp" aria-hidden="true"></span>Fair play</p>
-          <h2 id="fair-title">Built to keep your account safe.</h2>
-          <ul class="vows">
-            <li>
-              <span class="seal" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#log" /></svg></span>
-              <h3>Reads the log, not the game</h3>
-              <p>Client.txt and the items you copy. Never the game's memory.</p>
-            </li>
-            <li>
-              <span class="seal" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#shield" /></svg></span>
-              <h3>Leaves your connection alone</h3>
-              <p>No packet capture, nothing injected into the game client.</p>
-            </li>
-            <li>
-              <span class="seal" aria-hidden="true">1:1</span>
-              <h3>One key, one action</h3>
-              <p>A key press sends at most one command. No macros, no timers, no loops.</p>
-            </li>
-          </ul>
-          <p class="fair-foot">
-            Free and open source under GPL-3.0.
-            <a data-repo href="https://github.com/DubskySteam/uberexile">Read every line on GitHub</a>.
-          </p>
-        </div>
-      </section>
-
-      <section class="home-sec next" aria-labelledby="next-title">
-        <span class="trail" aria-hidden="true"></span>
-        <div class="wrap">
-          <div class="next-head">
-            <div>
-              <p class="kicker"><span class="wp" aria-hidden="true"></span>Roadmap</p>
-              <h2 id="next-title">Where it goes next.</h2>
-            </div>
-            <a href="roadmap.html">The full roadmap</a>
-          </div>
-          <ol class="path">
-            <li class="is-shipped">
-              <p class="path-when">0.16 · Shipped in December</p>
-              <h3>UI 2.0 and Campaign Splits</h3>
-              <p>A new look for every page, and a timer that races your best campaign run.</p>
-            </li>
-            <li>
-              <p class="path-when">0.16.1 · Soon</p>
-              <h3>Campaign runs on your word</h3>
-              <p>Only the runs you get ready for are timed, and Discord shows them as a speedrun.</p>
-            </li>
-            <li>
-              <p class="path-when">Soon</p>
-              <h3>Merchant tab sales</h3>
-              <p>What the merchant sold for you, in the trade history.</p>
-            </li>
-            <li class="is-later">
-              <p class="path-when">Next</p>
-              <h3>More Path of Exile 2</h3>
-              <p>The tools that don't know the second game yet learn it too.</p>
-            </li>
-            <li class="is-blocked">
-              <p class="path-when">Waiting on GGG</p>
-              <h3>Account data</h3>
-              <p>Characters and stash, once GGG allows it.</p>
-            </li>
-          </ol>
-        </div>
-      </section>
-
-      <section class="home-sec download" id="download" aria-labelledby="download-title">
-        <span class="trail" aria-hidden="true"></span>
-        <div class="wrap">
-          <h2 id="download-title">Ready when you are.</h2>
-          <p class="sec-intro">
-            One installer, about a minute to set up. Point it at your Client.txt and press your first key.
-          </p>
-          <a class="key enter" data-download href="https://github.com/DubskySteam/uberexile/releases/latest"
-            ><kbd aria-hidden="true">Enter</kbd><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#download" /></svg>Download for Windows</a
-          >
-          <p class="meta" data-download-meta>Windows 10 and 11 · Path of Exile 1 and 2</p>
-          <p class="dl-help">
-            Stuck, or found a bug? <a data-discord href="https://discord.gg/sPABykE3js">Ask on Discord</a>.
-          </p>
-        </div>
-      </section>
+        </section>
+      </div>
     </main>
 
+    <section class="closing" id="download" aria-labelledby="download-title">
+      <div class="wrap">
+        <div class="closing-text">
+          <h2 id="download-title">Get UberExile.</h2>
+          <p class="lede">
+            Free and open source, for Windows 10 and 11. Point it at your Client.txt and press your
+            first key. Stuck, or found a bug?
+            <a data-discord href="https://discord.gg/sPABykE3js">Ask on Discord</a>
+          </p>
+        </div>
+        <div class="closing-actions">
+          <a class="btn btn-primary btn-big" data-download href="https://github.com/DubskySteam/uberexile/releases/latest"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#download" /></svg>Download for Windows</a>
+        </div>
+      </div>
+    </section>
     <footer class="foot">
       <div class="wrap foot-row">
         <p>

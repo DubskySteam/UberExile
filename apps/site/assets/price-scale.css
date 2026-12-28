@@ -1,0 +1,295 @@
+/* The line of listings under the price check. Everything on it is placed by `--at`, 0 to 1 along
+   the chaos part; the last 96px are for prices in divine. */
+.scale {
+  --line: calc(100% - 96px);
+  position: relative;
+  height: 246px;
+  margin-top: 1.375rem;
+}
+
+.scale-note {
+  position: absolute;
+  bottom: 124px;
+  left: 0;
+  margin: 0;
+  color: var(--muted);
+  font-size: 1.1875rem;
+}
+
+.scale-line {
+  position: absolute;
+  right: 96px;
+  bottom: 98px;
+  left: 0;
+  height: 2px;
+  background: var(--muted);
+  opacity: 0.55;
+}
+
+.scale-line.is-divine {
+  right: 0;
+  left: auto;
+  width: 78px;
+  background: var(--divine);
+}
+
+.scale-break {
+  position: absolute;
+  right: 81px;
+  bottom: 90px;
+  width: 7px;
+  height: 16px;
+  border: solid var(--muted);
+  border-width: 0 2px;
+  transform: skewX(-22deg);
+}
+
+.scale-tick {
+  position: absolute;
+  bottom: 66px;
+  left: calc(var(--line) * var(--at));
+  z-index: 1;
+  padding: 0 3px;
+  background: var(--panel);
+  color: var(--muted);
+  font-size: 0.9375rem;
+  white-space: nowrap;
+  transform: translateX(-50%);
+}
+
+.scale-tick.is-divine {
+  left: calc(100% - 42px);
+  color: var(--divine);
+}
+
+/* The first ten listings drop onto the line one after another. */
+.dot {
+  position: absolute;
+  bottom: calc(107px + var(--row) * 19px);
+  left: calc(var(--line) * var(--at));
+  width: 16px;
+  height: 16px;
+  margin-left: -8px;
+  border-radius: 50%;
+  background: var(--accent);
+  opacity: 0;
+  transform: translateY(-70px);
+  transition:
+    left 420ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    bottom 420ms,
+    opacity 250ms,
+    transform 400ms cubic-bezier(0.3, 1.3, 0.5, 1);
+  transition-delay: calc(var(--nth) * 28ms);
+}
+
+.dot[data-shown] {
+  opacity: 1;
+  transform: none;
+}
+
+/* The cheapest one, the price the app shows. */
+.dot:first-of-type {
+  background: var(--accent-strong);
+  box-shadow:
+    0 0 0 3px var(--panel),
+    0 0 0 5px var(--accent-strong);
+}
+
+.dot[data-kind="divine"] {
+  left: calc(100% - 42px);
+  background: var(--divine);
+}
+
+.dot[data-kind="more"] {
+  left: calc(100% - 14px);
+  background: var(--divine);
+}
+
+.scale-median {
+  position: absolute;
+  bottom: 98px;
+  left: calc(var(--line) * var(--at));
+  height: 112px;
+  margin: 0;
+  border-left: 2px dashed var(--text);
+  opacity: 0;
+  transition:
+    left 420ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    opacity 300ms;
+}
+
+.scale-median[data-shown] {
+  opacity: 1;
+}
+
+.scale-median > span {
+  position: absolute;
+  bottom: 100%;
+  left: 0;
+  padding-bottom: 3px;
+  font-size: 0.9375rem;
+  white-space: nowrap;
+  transform: translateX(-50%);
+}
+
+/* Your price: the slider lies invisibly over the label it moves. */
+.scale input {
+  position: absolute;
+  bottom: 0;
+  left: -22px;
+  z-index: 2;
+  width: calc(100% - 52px);
+  height: 62px;
+  margin: 0;
+  opacity: 0;
+  cursor: grab;
+}
+
+.scale input:active {
+  cursor: grabbing;
+}
+
+.mine {
+  position: absolute;
+  bottom: 0;
+  left: calc(var(--line) * var(--at));
+  height: 98px;
+  margin: 0;
+  pointer-events: none;
+}
+
+.mine::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 44px;
+  left: -1.5px;
+  width: 3px;
+  background: var(--text);
+}
+
+.mine > span {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  padding: 0.5625rem 0.9375rem 0.625rem;
+  border-radius: 5px;
+  background: var(--text);
+  color: var(--on-accent);
+  line-height: 1.4;
+  white-space: nowrap;
+  transform: translateX(calc(var(--at) * -100%));
+}
+
+input:hover + .mine > span {
+  background: #fff;
+}
+
+input:focus-visible + .mine > span {
+  outline: 3px solid #fff;
+  outline-offset: 3px;
+}
+
+/* Prices with a history */
+.ninja {
+  display: grid;
+  grid-template-columns: minmax(0, 372px) repeat(3, minmax(0, 1fr));
+  gap: 1.25rem 2.75rem;
+  align-items: center;
+  margin-top: 2.875rem;
+  padding: 1.5rem 0 1.75rem;
+  border-top: 1px solid var(--border);
+  font-size: 1.0625rem;
+  line-height: 1.4;
+}
+
+.ninja p {
+  margin: 0;
+}
+
+.ninja > p {
+  max-width: 21rem;
+  color: var(--muted);
+}
+
+.ninja > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.875rem;
+}
+
+.ninja b {
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+
+.ninja .unique {
+  color: #e08a4b;
+}
+
+.ninja .currency {
+  color: #cfc3a4;
+}
+
+.is-up .change {
+  color: var(--good);
+}
+
+.is-down .change {
+  color: var(--bad);
+}
+
+.ninja svg {
+  flex: none;
+  width: 104px;
+  height: 34px;
+  fill: none;
+  stroke: var(--good);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.is-down svg {
+  stroke: var(--bad);
+}
+
+@media (max-width: 73.75rem) {
+  .ninja {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .ninja > p {
+    grid-column: 1 / -1;
+    max-width: none;
+  }
+}
+
+@media (max-width: 47.5rem) {
+  .scale-note {
+    font-size: 1.0625rem;
+  }
+
+  .dot {
+    width: 12px;
+    height: 12px;
+    margin-left: -6px;
+  }
+
+  .ninja {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.875rem;
+  }
+
+  .ninja > div {
+    padding: 0.25rem 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dot,
+  .scale-median {
+    transition: none;
+  }
+}

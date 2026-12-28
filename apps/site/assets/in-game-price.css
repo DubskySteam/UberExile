@@ -1,0 +1,253 @@
+/* The price check popup on the game picture (in-game.css). */
+.widget-price {
+  top: 0.7cqw;
+  left: 65.1cqw;
+  width: 27.8cqw;
+}
+
+.widget-price .widget-title {
+  color: var(--muted);
+  font-weight: 400;
+}
+
+.popup-mods .tick svg {
+  width: 0.95em;
+  height: 0.95em;
+}
+
+.widget-price .widget-title svg:last-child {
+  margin-left: auto;
+}
+
+.widget-price .widget-body {
+  padding: 0.9em 1.1em 0.8em;
+}
+
+.popup-note {
+  color: var(--muted);
+}
+
+.popup-price {
+  display: flex;
+  align-items: baseline;
+  gap: 0.8em;
+}
+
+.popup-price b {
+  color: var(--chaos);
+  font-size: 2.3em;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.popup-divine {
+  color: var(--divine);
+}
+
+.popup-price > :last-child {
+  margin-left: auto;
+  color: var(--muted);
+}
+
+.popup-price > :last-child .mono {
+  color: var(--text);
+}
+
+.widget .popup-caps {
+  margin: 0.5em 0 0.3em;
+  color: var(--muted);
+  font-size: 0.86em;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+
+/* The listings: chaos prices on a line, divine ones behind the break. */
+.popup-scale {
+  display: flex;
+  height: 4.6em;
+  color: var(--muted);
+  font-size: 0.86em;
+}
+
+.popup-scale div > div {
+  display: contents;
+}
+
+.popup-chaos,
+.popup-divines {
+  position: relative;
+}
+
+.popup-chaos {
+  flex: 1;
+  margin: 0 1.3em 0 1em;
+}
+
+.popup-divines {
+  width: 5.2em;
+  margin-left: calc(0.8em + 8px);
+  color: var(--divine);
+}
+
+.popup-chaos::before,
+.popup-divines::before {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 1.75em;
+  left: 0;
+  height: 2px;
+  background: currentColor;
+  opacity: 0.5;
+}
+
+.popup-chaos::before {
+  right: -0.8em;
+  left: -0.8em;
+}
+
+/* The break between the two lines. */
+.popup-divines::after {
+  content: "";
+  position: absolute;
+  bottom: 1.3em;
+  left: calc(-0.4em - 8px);
+  width: 8px;
+  height: 1em;
+  border: solid var(--muted);
+  border-width: 0 2px;
+  transform: skewX(-25deg);
+}
+
+.popup-scale div > span {
+  position: absolute;
+  bottom: 0;
+  left: var(--at, 50%);
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+
+.popup-chaos p {
+  position: absolute;
+  bottom: 1.2em;
+  left: var(--at);
+  height: 2.4em;
+  border-left: 1px dashed var(--muted);
+}
+
+.popup-chaos p span.mono {
+  position: absolute;
+  bottom: 100%;
+  left: 0;
+  color: var(--text);
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+
+.popup-chaos p span.mono span {
+  position: static;
+}
+
+.js .popup-chaos p:not([data-shown]) {
+  visibility: hidden;
+}
+
+.popup-scale i {
+  position: absolute;
+  bottom: calc(1.44em + var(--row) * 0.8em);
+  left: var(--at);
+  width: 0.72em;
+  height: 0.72em;
+  margin-left: -0.36em;
+  border-radius: 50%;
+  background: var(--divine);
+  box-shadow: 0 0 0 0.17em var(--bg);
+}
+
+.popup-chaos i {
+  background: var(--chaos);
+}
+
+.popup-chaos template + i {
+  box-shadow: 0 0 0 0.17em var(--text);
+}
+
+.widget-price .popup-mods {
+  border-top: 1px solid var(--border);
+  background: var(--panel);
+}
+
+.popup-item {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.6em;
+  color: var(--muted);
+}
+
+.popup-item b {
+  color: #f5ec6e;
+  font-size: 1.14em;
+}
+
+.popup-mods button {
+  display: grid;
+  grid-template-columns: 1.2em minmax(0, 1fr) auto;
+  gap: 0.6em;
+  align-items: start;
+  width: 100%;
+  padding: 0.16em 0;
+  border: 0;
+  background: none;
+  color: #9d9dff;
+  line-height: 1.35;
+  text-align: left;
+}
+
+.popup-mods [aria-pressed="false"] > :not(.tick) {
+  opacity: 0.8;
+}
+
+.popup-mods .tick {
+  width: 1.15em;
+  height: 1.15em;
+  margin-top: 0.1em;
+  border-width: 1px;
+  border-radius: 0.2em;
+}
+
+.popup-tag {
+  color: #a99d8c;
+  font-size: 0.88em;
+  white-space: nowrap;
+}
+
+.popup-links {
+  display: flex;
+  gap: 0.6em;
+  padding: 0.7em 0.8em;
+  border-top: 1px solid var(--border);
+}
+
+.popup-links a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5em;
+  min-height: 2.4em;
+  padding: 0 1em;
+  border: 1px solid var(--border);
+  border-radius: 0.5em;
+  background: var(--panel);
+  color: var(--text);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.popup-links a:first-child {
+  flex: 1;
+}
+
+.popup-links a:hover {
+  border-color: var(--accent);
+}

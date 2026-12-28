@@ -10,15 +10,6 @@
   padding-block: 1.875rem 2.5rem;
 }
 
-.cr-page::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background: radial-gradient(36rem 18rem at 30% 50%, #c7773a24, transparent 70%);
-  pointer-events: none;
-}
-
 .cr-head {
   display: flex;
   flex-wrap: wrap;
@@ -37,7 +28,7 @@
 .cr-head > p {
   max-width: 36rem;
   margin: 0;
-  color: #a89c89;
+  color: var(--muted);
   font-size: 1.125rem;
 }
 

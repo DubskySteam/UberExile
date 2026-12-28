@@ -1,0 +1,298 @@
+/* What UberExile shows beside the three jobs: the priced ring, the small Trade Manager and the map
+   search. */
+.found {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.625rem 2.125rem;
+}
+
+.found .ring {
+  flex: 0 1 300px;
+  min-height: 0;
+  font-size: 0.9375rem;
+}
+
+.found .ring-name {
+  font-size: 1.0625rem;
+}
+
+.found .ring-pointer {
+  top: 12px;
+}
+
+.versus .big {
+  margin: 0;
+  color: var(--accent-strong);
+  font-size: clamp(4.5rem, 8.6vw, 7.75rem);
+  font-weight: 700;
+  line-height: 0.9;
+  letter-spacing: -0.05em;
+  white-space: nowrap;
+}
+
+.ring + .big {
+  font-size: clamp(6rem, 10.4vw, 9.375rem);
+}
+
+.big small {
+  margin-left: 0.22em;
+  font-size: 0.42em;
+  letter-spacing: 0;
+}
+
+.versus .is-ahead.big {
+  color: var(--good);
+}
+
+/* The first ten listings on their price line, the divine ones behind the break. */
+.listings {
+  display: flex;
+  max-width: 38.75rem;
+  height: 5.5rem;
+  margin-top: 1.875rem;
+  padding: 0 0.75rem;
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+
+.listings div {
+  position: relative;
+  border-bottom: 2px solid var(--border);
+  height: 3.75rem;
+}
+
+.total > div {
+  padding-top: 3.375rem;
+  padding-bottom: 5.25rem;
+}
+
+.listings div:first-child {
+  flex: 1;
+}
+
+.listings div:last-child {
+  width: 3.875rem;
+  margin-left: 2.75rem;
+}
+
+/* The break */
+.listings div:last-child::before {
+  content: "";
+  position: absolute;
+  bottom: -8px;
+  left: -1.625rem;
+  width: 9px;
+  height: 14px;
+  border: solid var(--muted);
+  border-width: 0 1.6px;
+  transform: skewX(-20deg);
+}
+
+.listings :is(span, b, i) {
+  position: absolute;
+  left: calc(var(--at, 0.5) * 100%);
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+
+.listings span {
+  top: calc(100% + 0.625rem);
+}
+
+.listings b {
+  bottom: 0;
+  height: 2.75rem;
+  color: var(--text);
+  font-weight: 400;
+  line-height: 0;
+}
+
+.listings b::after {
+  content: "";
+  position: absolute;
+  top: 0.75rem;
+  bottom: 0;
+  left: 50%;
+  border-left: 2px dashed currentColor;
+}
+
+.listings i {
+  bottom: calc(3px + var(--row, 0) * 14px);
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.listings b + i {
+  background: var(--accent-strong);
+  outline: 2px solid var(--accent-strong);
+  outline-offset: 3px;
+}
+
+.listings div:last-child i {
+  background: var(--divine);
+}
+
+/* The Trade Manager without its frame: the buyer, the cell and the chat. */
+.trade-small .app {
+  padding: 5px 0 0;
+  border: 0;
+  background: none;
+}
+
+.trade-small .app-answer {
+  box-shadow: none;
+}
+
+.trade-small .app-chat {
+  padding-inline: 1.125rem;
+}
+
+.trade-small .deal-none {
+  min-height: 15rem;
+}
+
+/* The map search without its list of mods. */
+.map-small-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5625rem;
+  margin-bottom: 1.125rem;
+}
+
+.map-small .map-presets {
+  margin: 0;
+}
+
+.map-small .tool-btn-go {
+  min-width: 96px;
+}
+
+.map-small .search {
+  min-height: 78px;
+  font-size: clamp(1.125rem, 1.65vw, 1.4375rem);
+  line-height: 1.5;
+}
+
+.map-small > p {
+  margin: 1rem 0 0.75rem;
+  font-size: 1.0625rem;
+}
+
+.map-small > p b {
+  color: var(--accent-strong);
+  font-size: 1.375rem;
+}
+
+.map-small .map-grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-auto-rows: 58px;
+}
+
+/* The end of the page: the three jobs together. */
+.total > :last-child {
+  background: var(--accent-strong);
+  color: var(--on-accent);
+}
+
+.total {
+  border-top: 1px solid var(--hand-line);
+}
+
+.total p {
+  max-width: var(--half);
+  margin: 0;
+  padding: 0.5rem 1.5rem 0 3.5rem;
+  font-size: 1.5rem;
+  line-height: 1.35;
+}
+
+.total > :first-child p {
+  margin-left: auto;
+  padding-right: 3.5rem;
+  padding-left: 1.5rem;
+  color: var(--hand-strong);
+}
+
+.total .total-count {
+  padding: 0 1.875rem;
+  font-size: clamp(8.125rem, 21vw, 19.375rem);
+  font-weight: 700;
+  line-height: 0.8;
+  letter-spacing: -0.07em;
+}
+
+.total > :first-child .total-count {
+  padding: 0 1.875rem;
+  text-align: right;
+}
+
+.total .total-count + p {
+  margin-top: 0.875rem;
+}
+
+.total .btn,
+.total .go {
+  margin-left: 3.5rem;
+}
+
+.total .btn {
+  margin-top: 1.625rem;
+  height: 4.5rem;
+  border-color: var(--on-accent);
+  background: var(--on-accent);
+  color: #f6e6bd;
+  font-weight: 700;
+}
+
+.total .go {
+  display: block;
+  width: fit-content;
+  margin-top: 0.625rem;
+  color: var(--on-accent);
+}
+
+@media (max-width: 51.25rem) {
+  .map-small .map-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-auto-rows: 44px;
+  }
+
+  .total {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .total > :first-child {
+    background: var(--hand);
+  }
+
+  .total > div {
+    padding-top: 2.125rem;
+    padding-bottom: 2.25rem;
+  }
+
+  .total p,
+  .total > :first-child p {
+    margin-left: 0;
+    padding-inline: 1.5rem;
+    font-size: 1.25rem;
+  }
+
+  .total .total-count,
+  .total > :first-child .total-count {
+    padding-inline: 1.25rem;
+    font-size: clamp(8.125rem, 40vw, 13rem);
+    text-align: left;
+  }
+
+  .total .btn,
+  .total .go {
+    margin-left: 1.5rem;
+  }
+
+  .total .btn {
+    width: calc(100% - 3rem);
+  }
+}

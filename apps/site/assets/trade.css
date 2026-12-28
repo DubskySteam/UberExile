@@ -1,0 +1,206 @@
+/* The Trade Manager on the site: queue, picked trade, stash cell, history and the game chat under
+   it. The app's page look is app.css. It sizes itself to its own width, not the window's. */
+.trade-fit {
+  container-type: inline-size;
+}
+
+/* Queue */
+.queue {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.queue button {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  width: 100%;
+  padding: 0.75rem 0.875rem 0.75rem 1.25rem;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--text);
+  line-height: 1.4;
+  text-align: left;
+}
+
+.queue button::before {
+  content: "";
+  position: absolute;
+  top: 12px;
+  bottom: 12px;
+  left: 6px;
+  width: 3px;
+  border-radius: 2px;
+  background: var(--accent-strong);
+}
+
+.queue button:hover,
+.queue button[aria-current="true"] {
+  background: var(--panel-2);
+}
+
+.queue button[aria-current="true"] {
+  border-color: color-mix(in srgb, var(--accent) 48%, transparent);
+}
+
+.queue-line {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.625rem;
+  min-width: 0;
+}
+
+.queue-line > b {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.queue-line + .queue-line,
+.queue-status {
+  color: var(--muted);
+  font-size: 0.90625rem;
+}
+
+.queue-who {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.queue-who b {
+  color: color-mix(in srgb, var(--text) 88%, var(--panel));
+}
+
+.queue-who svg {
+  width: 14px;
+  height: 14px;
+  color: var(--accent-strong);
+}
+
+/* The picked trade */
+.deal-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0.625rem;
+}
+
+.deal-who {
+  font-size: 1.1875rem;
+}
+
+.deal-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4375rem;
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+
+.deal-status::before {
+  content: "";
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+:is(.deal-status, .queue-status)[data-present] {
+  color: var(--good);
+}
+
+.deal-when {
+  margin-left: auto;
+  color: var(--muted);
+  font-size: 0.90625rem;
+}
+
+.deal-item {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.375rem;
+  margin-top: 0.625rem;
+}
+
+.deal-price small,
+.earned small {
+  font: 600 1.1875rem var(--sans);
+}
+
+.app .deal-price b {
+  font-size: clamp(2.75rem, 4.6cqw, 3.75rem);
+  font-weight: 700;
+  line-height: 0.95;
+}
+
+.deal-item p:first-child b {
+  display: block;
+  font-size: clamp(1.5625rem, 2.75cqw, 2.25rem);
+  line-height: 1.15;
+  letter-spacing: -0.012em;
+}
+
+.app .earned .mono > span b {
+  font-size: clamp(2.75rem, 4.6cqw, 3.75rem);
+  font-weight: 700;
+  line-height: 0.95;
+}
+
+.deal-item p:first-child small {
+  color: var(--muted);
+  font-size: 0.96875rem;
+}
+
+.deal-price {
+  flex: none;
+  color: var(--chaos);
+  white-space: nowrap;
+}
+
+.deal-price[data-currency="divine"] {
+  color: var(--divine);
+}
+
+.app .deal-text {
+  min-height: 45px;
+  margin-top: 0.9375rem;
+  padding: 0.6875rem 0.875rem;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: var(--bg);
+  font-size: 0.90625rem;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+
+.deal-actions,
+.deal-buttons,
+.deal-replies {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5625rem;
+}
+
+.deal-actions {
+  margin-top: 0.9375rem;
+}
+
+.deal-replies {
+  margin-left: auto;
+}
+
+.deal-none {
+  display: grid;
+  flex: 1;
+  place-items: center;
+  min-height: 240px;
+  color: var(--muted);
+  text-align: center;
+}

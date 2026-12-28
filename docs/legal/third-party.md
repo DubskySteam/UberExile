@@ -29,5 +29,8 @@ The optional UI fonts (Settings → General → Font) ship inside the app, from 
 | Barlow, Barlow Condensed | The Barlow Project Authors (Jeremy Tribby) |
 | Eczar | The Eczar Project Authors (Rosetta Type) |
 
+## Icons
+Nine of the line icons on the website (`apps/site/assets/icons.svg`) come from [Lucide](https://lucide.dev) (ISC License, Lucide Icons and Contributors), some of them by way of Feather (MIT, Cole Bemis). The notice stands in the file. The other icons there are our own.
+
 ## Software
 npm and cargo dependencies keep their own licences, and all of them are GPL-compatible. Runtime dependencies are MIT, Apache-2.0, ISC or BSD, and the font packages OFL-1.1 (see Fonts). Two build tools differ, and neither ships in the app: `lightningcss` (MPL-2.0, used by Tailwind) and `graceful-fs` (BlueOak-1.0.0). Checked 2026-12-15; run `pnpm licenses list` and `cargo tree` for the full list.

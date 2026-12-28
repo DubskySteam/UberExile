@@ -1,0 +1,118 @@
+/* Trade Manager, where the item is: the tab as a grid with the buyer's cell lit; the button lays it
+   over the stash. */
+.deal-where {
+  display: flex;
+  align-items: flex-start;
+  gap: 2rem;
+}
+
+.deal-where > div {
+  flex: 1;
+  min-width: 0;
+  padding-top: 0.25rem;
+}
+
+.deal-where h4 {
+  margin-bottom: 0.5rem;
+}
+
+.deal-where .app-btn {
+  margin-top: 1rem;
+}
+
+.stash-map {
+  flex: none;
+  width: 252px;
+  padding: 7px;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  background: var(--bg);
+}
+
+.stash-map pattern path {
+  fill: var(--panel-2);
+  opacity: 0.75;
+}
+
+.stash-lit {
+  fill: var(--accent-strong);
+  stroke: var(--accent-strong);
+  stroke-opacity: 0.35;
+  stroke-width: 5;
+}
+
+.stash-map[data-over] .stash-lit {
+  fill-opacity: 0.22;
+  stroke-opacity: 1;
+}
+
+.stash-items {
+  opacity: 0;
+  transition: opacity 300ms;
+}
+
+.stash-map[data-over] .stash-items {
+  opacity: 1;
+}
+
+.stash-items g {
+  --back: color-mix(in srgb, var(--rarity) 9%, var(--bg));
+  --shape: color-mix(in srgb, var(--rarity) 48%, var(--bg));
+}
+
+.stash-items [data-sale] {
+  --back: color-mix(in srgb, var(--rarity) 20%, var(--bg));
+  --shape: var(--rarity);
+}
+
+.stash-items .is-sold {
+  display: none;
+}
+
+.stash-items g > rect:first-child {
+  fill: var(--back);
+}
+
+.stash-items .fill {
+  fill: var(--shape);
+}
+
+.stash-items .line {
+  fill: none;
+  stroke: var(--shape);
+}
+
+.stash-items .mark {
+  fill: none;
+  stroke: var(--back);
+  stroke-linecap: round;
+}
+
+.stash-items .hole {
+  fill: var(--back);
+  stroke: var(--shape);
+}
+
+[data-rarity="unique"] {
+  --rarity: #d5793c;
+}
+
+[data-rarity="rare"] {
+  --rarity: #e9dd57;
+}
+
+[data-rarity="magic"] {
+  --rarity: #8b8bff;
+}
+
+[data-rarity="normal"] {
+  --rarity: #c9c0b0;
+}
+
+[data-rarity="currency"] {
+  --rarity: #c2b48c;
+}
+
+[data-rarity="gem"] {
+  --rarity: #2fb5a6;
+}

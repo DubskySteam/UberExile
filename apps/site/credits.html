@@ -6,7 +6,7 @@
     <title>UberExile credits: the PoE community work it builds on</title>
     <meta name="description" content="poe.ninja, RePoE, Siveran's chromatic calculator and the other Path of Exile community tools and data UberExile builds on." />
     <link rel="canonical" data-site-path="credits.html" href="https://uberexile.dubsky.dev/credits.html" />
-    <meta name="theme-color" content="#c8a45a" />
+    <meta name="theme-color" content="#0f0d0b" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="UberExile" />
     <meta property="og:title" content="UberExile credits: the PoE community work it builds on" />
@@ -15,20 +15,21 @@
     <meta property="og:image" data-site-path="assets/og.jpg" content="https://uberexile.dubsky.dev/assets/og.jpg" />
     <meta property="og:image:width" content="1280" />
     <meta property="og:image:height" content="640" />
-    <meta property="og:image:alt" content="The UberExile window beside Path of Exile, pricing a rare ring with its mods as trade filters" />
+    <meta property="og:image:alt" content="Path of Exile, minus the chores: UberExile's map search with its mods to avoid and want" />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" href="assets/icon-32.png" />
     <link rel="apple-touch-icon" href="assets/icon-128.png" />
+    <link rel="stylesheet" href="assets/themes.css" />
     <link rel="stylesheet" href="assets/site.css" />
     <link rel="stylesheet" href="assets/chrome.css" />
+    <link rel="stylesheet" href="assets/motion.css" />
     <link rel="stylesheet" href="assets/credits.css" />
     <link rel="stylesheet" href="assets/credits-scene.css" />
     <link rel="stylesheet" href="assets/credits-roster.css" />
-    <script>
-      document.documentElement.classList.add('js');
-    </script>
+    <script src="assets/boot.js"></script>
     <script src="assets/project.js" defer></script>
     <script src="assets/site.js" defer></script>
+    <script src="assets/titles.js" type="module"></script>
     <script src="assets/embers.js" defer></script>
     <script src="assets/credits.js" defer></script>
   </head>
@@ -37,14 +38,13 @@
     <a class="skip" href="#main">Skip to content</a>
     <header class="bar">
       <div class="wrap">
-        <a class="brand" href="./"><img src="assets/icon-128.png" alt="" />UberExile</a>
+        <a class="brand" href="./"><svg aria-hidden="true"><use href="assets/icons.svg#mark" /></svg>UberExile</a>
         <nav class="nav" aria-label="Main">
-          <a href="./#tools">Tools</a>
-          <a href="./#fair">Fair play</a>
+          <a href="./">Home</a>
+          <a href="compare.html">Compare</a>
+          <a href="fair-play.html">Fair play</a>
           <a href="roadmap.html">Roadmap</a>
-          <a href="faq.html">FAQ</a>
           <a data-discord href="https://discord.gg/sPABykE3js">Discord</a>
-          <a class="nav-dl" data-download href="https://github.com/DubskySteam/uberexile/releases/latest">Download<span data-download-version></span></a>
         </nav>
       </div>
     </header>
@@ -52,7 +52,6 @@
     <main id="main" class="wrap cr-page">
       <div class="cr-head">
         <div>
-          <p class="kicker">Credits</p>
           <h1>Credits and inspirations</h1>
         </div>
         <p>UberExile stands on years of work by the Path of Exile community. Pick a character to see exactly what we use from that project.</p>

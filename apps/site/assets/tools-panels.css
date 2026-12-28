@@ -1,0 +1,218 @@
+/* The sockets in the tool frame of the home page. */
+
+.odds {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.375rem 2.125rem;
+}
+
+.odds > div {
+  flex: 1 1 15.625rem;
+  min-width: 0;
+}
+
+.odds-big {
+  margin: 0;
+  color: var(--muted);
+  font-size: 1.0625rem;
+}
+
+.odds-big b {
+  display: block;
+  margin-bottom: 0.75rem;
+  color: var(--accent-strong);
+  font-size: clamp(4.25rem, 7.4vw, 6.5rem);
+  line-height: 0.9;
+  letter-spacing: -0.05em;
+  white-space: nowrap;
+}
+
+.odds-best {
+  min-height: 1.75rem;
+  margin: 0 0 0.5rem;
+  font-size: 1.1875rem;
+  font-weight: 600;
+}
+
+.odds-row {
+  display: grid;
+  grid-template-columns: 6.25rem 1fr 3.625rem;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 1.875rem;
+  margin: 0;
+  color: var(--muted);
+  font-size: 1rem;
+}
+
+.odds-row b {
+  color: var(--text);
+  font-size: 1.125rem;
+  text-align: right;
+}
+
+.odds-bar {
+  height: 10px;
+  background:
+    linear-gradient(var(--accent-strong) 0 0) left / var(--fill, 0%) 100% no-repeat var(--panel-2);
+}
+
+.odds-row:nth-of-type(2) .odds-bar {
+  background-image: linear-gradient(
+    color-mix(in srgb, var(--accent-strong) 70%, var(--panel-2)) 0 0
+  );
+}
+
+.odds-row:nth-of-type(3) .odds-bar {
+  background-image: linear-gradient(
+    color-mix(in srgb, var(--accent-strong) 40%, var(--panel-2)) 0 0
+  );
+}
+
+.sockets {
+  display: grid;
+  flex: 1;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 1.375rem 2.75rem;
+  padding: 1.625rem;
+}
+
+.sockets-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 1.625rem;
+}
+
+.chest {
+  --s0: var(--socket-r);
+  --s1: var(--socket-g);
+  --s2: var(--socket-g);
+  --s3: var(--socket-g);
+  --s4: var(--socket-b);
+  flex: none;
+  width: 172px;
+  height: auto;
+}
+
+.chest-frame {
+  fill: var(--bg);
+  stroke: var(--border);
+  stroke-width: 2;
+}
+
+.chest-body {
+  fill: var(--panel-2);
+}
+
+.chest-links {
+  fill: none;
+  stroke: #c9c0b0;
+  stroke-width: 7;
+  opacity: 0.75;
+}
+
+.chest-ring {
+  fill: var(--bg);
+  stroke: #c9c0b0;
+  stroke-width: 4;
+}
+
+.sockets-count > div {
+  display: grid;
+  gap: 1.5rem;
+  margin-bottom: 1.875rem;
+}
+
+.stepper {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.stepper::before {
+  content: "";
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--socket-r);
+}
+
+.stepper[data-colour="green"]::before {
+  background: var(--socket-g);
+}
+
+.stepper[data-colour="blue"]::before {
+  background: var(--socket-b);
+}
+
+.stepper .tool-btn {
+  width: 2.75rem;
+  padding: 0;
+  font-size: 1.375rem;
+}
+
+.stepper b {
+  min-width: 1.5rem;
+  font-size: 1.625rem;
+  text-align: center;
+}
+
+.methods,
+.methods-rows {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
+
+.methods p {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 2.5rem;
+  margin: 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 1.03125rem;
+  line-height: 1.25;
+}
+
+.methods .methods-head {
+  flex: 0 0 auto;
+  min-height: 3.25rem;
+  color: var(--muted);
+}
+
+.methods-rows p:first-of-type {
+  color: var(--accent-strong);
+}
+
+@media (max-width: 47.5rem) {
+  .sockets {
+    grid-template-rows: auto 1fr;
+    grid-template-columns: minmax(0, 1fr);
+    padding: 1.125rem 1rem 1rem;
+  }
+
+  .sockets-item {
+    gap: 1.125rem;
+  }
+
+  .chest {
+    width: 112px;
+  }
+
+  .sockets-count > div {
+    gap: 0.625rem;
+    margin-bottom: 1rem;
+  }
+
+  .stepper {
+    gap: 0.5625rem;
+  }
+
+  .methods p {
+    min-height: 2.25rem;
+  }
+}
