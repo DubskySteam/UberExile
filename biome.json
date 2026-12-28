@@ -13,6 +13,7 @@
       "!**/fixtures",
       "!**/dist",
       "!**/core/ipc/bindings.ts",
+      "!apps/site/assets/logic.js",
       "!**/*.md"
     ]
   },

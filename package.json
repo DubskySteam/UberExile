@@ -42,7 +42,8 @@
     "gen:bindings": "cargo test --manifest-path apps/desktop/src-tauri/Cargo.toml --lib -q export_bindings",
     "gen:project": "node scripts/gen-project.mjs",
     "gen:map-mods": "node scripts/gen-map-mods.mjs",
-    "gen:check": "node scripts/gen-project.mjs --check",
+    "gen:site": "node scripts/gen-site-logic.mjs",
+    "gen:check": "node scripts/gen-project.mjs --check && node scripts/gen-site-logic.mjs --check",
     "release": "node scripts/release.mjs",
     "version:set": "node scripts/version.mjs"
   },
