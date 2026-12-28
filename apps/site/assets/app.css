@@ -1,0 +1,294 @@
+/* The look of the app's own pages (UI 2.0), for the copies of them on the site: page header with
+   tabs, cards, the answer card with its studs, small caps titles, buttons and money. */
+.app {
+  padding: 1.5rem 1.625rem 1.625rem;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--bg);
+  font-size: 1rem;
+  line-height: 1.45;
+}
+
+.app p {
+  margin: 0;
+}
+
+.app b {
+  font-weight: 600;
+}
+
+.app button {
+  cursor: pointer;
+}
+
+.app button[disabled] {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.app-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.375rem 0.875rem;
+  margin-bottom: 1.25rem;
+}
+
+.app-head h3 {
+  font-size: 1.625rem;
+  line-height: 1.45;
+  letter-spacing: -0.01em;
+}
+
+.app-icon {
+  width: 27px;
+  height: 27px;
+  color: var(--accent);
+}
+
+.app-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.25rem 0.8125rem;
+  border: 1px solid var(--border);
+  border-radius: 99px;
+  font-size: 0.9375rem;
+}
+
+.app-chip::before {
+  content: "";
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--good);
+}
+
+.app-tabs {
+  display: flex;
+  gap: 1.625rem;
+  margin-left: 0.75rem;
+}
+
+.app-tabs button {
+  padding: 0.5625rem 2px 0.625rem;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: none;
+  color: var(--muted);
+  font-size: 1.0625rem;
+}
+
+.app-tabs button[aria-pressed="true"] {
+  border-color: var(--accent);
+  color: var(--accent-strong);
+  font-weight: 600;
+}
+
+/* A list on the left, what is picked on the right. */
+.app-split {
+  display: grid;
+  grid-template-columns: minmax(0, 31%) minmax(0, 1fr);
+  gap: 1.125rem;
+}
+
+.app-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 1.125rem;
+  min-width: 0;
+}
+
+.app-card {
+  min-width: 0;
+  padding: 1.125rem;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--panel);
+}
+
+.app-card-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+/* The app titles its cards in small capitals. */
+.app h4,
+.app-caps {
+  flex: none;
+  margin: 0;
+  color: var(--accent);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+/* The answer card: the one thing the page is about. */
+.app-answer {
+  position: relative;
+  min-width: 0;
+  padding: 1.1875rem 1.625rem 1.25rem;
+  border: 1px solid color-mix(in srgb, var(--accent) 48%, transparent);
+  border-radius: 14px;
+  background: linear-gradient(var(--panel-2), var(--panel));
+  box-shadow: 0 18px 40px #0005;
+}
+
+.app-answer::before,
+.app-answer::after {
+  content: "";
+  position: absolute;
+  top: -5px;
+  left: 18px;
+  width: 8px;
+  height: 8px;
+  background: var(--accent);
+  transform: rotate(45deg);
+}
+
+.app-answer::after {
+  right: 18px;
+  left: auto;
+}
+
+.app .app-insight {
+  margin-top: 0.875rem;
+  color: color-mix(in srgb, var(--text) 40%, var(--muted));
+  font-size: 0.96875rem;
+}
+
+.app-insight::before {
+  content: "";
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  margin: 0 0.75rem 2px 3px;
+  background: var(--accent);
+  transform: rotate(45deg);
+}
+
+.app-fact {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-block: 0.3125rem;
+}
+
+.app-fact span {
+  color: var(--muted);
+}
+
+.app-fact b {
+  text-align: right;
+}
+
+.app .app-empty {
+  padding: 0.375rem;
+  color: var(--muted);
+}
+
+.app-segments {
+  display: inline-flex;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+.app-segments button {
+  padding: 0.4375rem 0.75rem;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.app-segments button[aria-pressed="true"] {
+  background: var(--accent);
+  color: var(--on-accent);
+  font-weight: 600;
+}
+
+.app-btn {
+  min-width: 6.5rem;
+  min-height: 2.75rem;
+  padding: 0 1.125rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text);
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.app-btn:not([disabled]):hover {
+  border-color: var(--accent);
+}
+
+.app-btn[data-next] {
+  min-width: 8.25rem;
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.app-btn[aria-pressed="true"] {
+  border-color: var(--accent);
+  color: var(--accent-strong);
+}
+
+.app-btn.is-small {
+  min-width: 0;
+  min-height: 2.25rem;
+  padding: 0 0.8125rem;
+  font-size: 0.90625rem;
+}
+
+.app-close {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  margin-right: -0.5rem;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  color: var(--muted);
+}
+
+.app-close:hover {
+  background: var(--panel-2);
+  color: var(--text);
+}
+
+.app-close svg {
+  width: 18px;
+  height: 18px;
+}
+
+/* An amount with its currency's dot. */
+.money {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4375rem;
+  font: 600 0.96875rem var(--mono);
+  white-space: nowrap;
+}
+
+.money::before {
+  content: "";
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--chaos);
+}
+
+.money[data-currency="divine"]::before {
+  background: var(--divine);
+}

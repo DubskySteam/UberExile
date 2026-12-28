@@ -1,0 +1,274 @@
+/* Fair play: the sentence with two choices, its answer, the table of all answers, and what leaves
+   the PC. */
+.ask {
+  margin: 2.75rem 0 0;
+  color: var(--muted);
+  font-size: clamp(1.8125rem, 4vw, 3.5625rem);
+  font-weight: 600;
+  line-height: 1.36;
+  letter-spacing: -0.034em;
+}
+
+/* A choice in the sentence: the real select lies on top of the words, unseen. */
+.slot {
+  position: relative;
+  display: inline-block;
+  max-width: 100%;
+  padding: 0 0.08em 0.02em 0;
+  border-bottom: 3px solid var(--accent-strong);
+  color: var(--text);
+  line-height: 1.14;
+}
+
+.slot:hover {
+  border-color: var(--text);
+}
+
+.slot:focus-within {
+  border-radius: 3px;
+  outline: 3px solid #fff;
+  outline-offset: 5px;
+}
+
+.slot svg {
+  display: inline-block;
+  width: 0.5em;
+  height: 0.5em;
+  margin-left: 0.2em;
+  color: var(--accent-strong);
+  vertical-align: 0.06em;
+}
+
+.slot select {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  font-size: 1.125rem;
+  cursor: pointer;
+}
+
+.answers svg {
+  width: 24px;
+  height: 24px;
+}
+
+html:not(.js) .slot svg {
+  display: none;
+}
+
+.verdict {
+  display: grid;
+  grid-template-columns: minmax(0, auto) minmax(0, 1fr);
+  gap: 1.25rem 3.75rem;
+  align-items: center;
+  min-height: 168px;
+  margin-top: 1.5rem;
+}
+
+.verdict span {
+  min-width: 1.95em;
+  font-size: clamp(6.25rem, 13.4vw, 12rem);
+  font-weight: 600;
+  line-height: 0.8;
+  letter-spacing: -0.065em;
+}
+
+.verdict p {
+  max-width: 34rem;
+  margin: 0;
+  font-size: clamp(1.375rem, 2.1vw, 1.875rem);
+  line-height: 1.32;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+[data-yes] {
+  --answer: var(--bad);
+  --tint: 9%;
+}
+
+[data-yes="yes"] {
+  --answer: var(--good);
+  --tint: 24%;
+}
+
+.verdict [data-yes] {
+  color: var(--answer);
+}
+
+.answers-scroll {
+  margin-top: 2.125rem;
+  overflow-x: auto;
+}
+
+.answers {
+  width: 100%;
+  min-width: 760px;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+.answers th {
+  padding: 0 0.5rem 0.75rem;
+  color: var(--muted);
+  font-size: 1.0625rem;
+  font-weight: 600;
+  line-height: 1.25;
+  text-align: center;
+  vertical-align: bottom;
+}
+
+.answers th[data-on] {
+  color: var(--accent-strong);
+}
+
+.answers th[scope="row"] {
+  padding: 0 1rem 0 0;
+  font-size: 1.125rem;
+  text-align: left;
+  vertical-align: middle;
+}
+
+.answers thead td {
+  width: 20%;
+}
+
+.answers tbody td {
+  padding: 3px;
+}
+
+.answers button {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 52px;
+  border: 0;
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--answer) var(--tint), var(--bg));
+  color: var(--answer);
+  cursor: pointer;
+}
+
+.answers button:hover {
+  outline: 2px solid var(--text);
+  outline-offset: -2px;
+}
+
+.answers button[aria-pressed="true"] {
+  background: var(--answer);
+  color: var(--on-accent);
+}
+
+/* The answer in words: read out, and shown when no script can show it above. */
+.js .answers button span {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+html:not(.js) .answers button {
+  height: auto;
+  padding: 0.5rem;
+  background: color-mix(in srgb, var(--answer) var(--tint), var(--bg));
+  color: var(--text);
+  font-size: 0.875rem;
+  line-height: 1.35;
+  text-align: left;
+  pointer-events: none;
+}
+
+html:not(.js) .answers tbody td {
+  height: 1px;
+  vertical-align: top;
+}
+
+.leaves {
+  display: grid;
+  grid-template-columns: minmax(0, 24rem) minmax(0, 1fr);
+  gap: 2.25rem 3.75rem;
+  align-items: start;
+  padding: 5.75rem 0 6.25rem;
+}
+
+.leaves .lede {
+  margin-top: 0.875rem;
+}
+
+.leaves .go {
+  margin-top: 0.875rem;
+}
+
+.leaves dl {
+  margin: 0;
+}
+
+.leaves dl div {
+  display: grid;
+  grid-template-columns: minmax(0, 300px) minmax(0, 1fr);
+  gap: 0.25rem 2rem;
+  padding: 1rem 0 1.125rem;
+}
+
+.leaves dl div + div {
+  border-top: 1px solid var(--border);
+}
+
+.leaves dt {
+  font-size: 1.3125rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.leaves dd {
+  margin: 0;
+  color: var(--muted);
+}
+
+@media (max-width: 68.75rem) {
+  .leaves {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 47.5rem) {
+  /* Room for the longest question and answer, so nothing below moves. */
+  .ask {
+    min-height: 5.6em;
+  }
+
+  .ask br {
+    display: none;
+  }
+
+  .verdict {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .verdict p {
+    min-height: 5.3em;
+  }
+
+  .answers {
+    min-width: 700px;
+  }
+
+  .answers thead td {
+    width: 128px;
+  }
+
+  .answers th[scope="row"] {
+    position: sticky;
+    left: 0;
+    background: var(--bg);
+    font-size: 1rem;
+  }
+
+  .leaves dl div {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

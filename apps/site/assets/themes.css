@@ -1,0 +1,68 @@
+/* The app's six themes (apps/desktop/src/styles.css), with muted text a little lighter for reading.
+   `data-theme` on <html> colours the page, on any other element a preview inside it. */
+:root,
+[data-theme="ember"] {
+  --bg: #0f0d0b;
+  --panel: #1a1714;
+  --panel-2: #241f1a;
+  --border: #382f26;
+  --text: #ebe3d5;
+  --muted: #a99d8c;
+  --accent: #c8a45a;
+  --accent-strong: #e2bf70;
+}
+
+[data-theme="abyss"] {
+  --bg: #0a0e15;
+  --panel: #111722;
+  --panel-2: #18202e;
+  --border: #253246;
+  --text: #dfe6f1;
+  --muted: #8f9db3;
+  --accent: #5eb0d8;
+  --accent-strong: #8ccdee;
+}
+
+[data-theme="void"] {
+  --bg: #0d0b13;
+  --panel: #15121e;
+  --panel-2: #1e1929;
+  --border: #322a44;
+  --text: #e7e1f2;
+  --muted: #a198b3;
+  --accent: #a98ae0;
+  --accent-strong: #c6adf5;
+}
+
+[data-theme="blossom"] {
+  --bg: #170d14;
+  --panel: #23131e;
+  --panel-2: #2f1a29;
+  --border: #4d2b42;
+  --text: #fbe9f3;
+  --muted: #c497b0;
+  --accent: #ff8cc6;
+  --accent-strong: #ffb8de;
+}
+
+[data-theme="verdant"] {
+  --bg: #0b100d;
+  --panel: #121a15;
+  --panel-2: #19241d;
+  --border: #283b2f;
+  --text: #e1ede4;
+  --muted: #8ba394;
+  --accent: #5fc990;
+  --accent-strong: #8fe0b3;
+}
+
+[data-theme="crimson"] {
+  --bg: #110a0a;
+  --panel: #1b1010;
+  --panel-2: #261616;
+  --border: #402323;
+  --text: #f2e3e1;
+  --muted: #b39694;
+  --accent: #e5606a;
+  --accent-strong: #f28c93;
+}

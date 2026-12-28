@@ -1,24 +1,26 @@
-/* UberExile website: tokens, base, type, buttons, reveal. The header and footer are chrome.css.
-   Colours mirror apps/desktop/src/styles.css (ember theme). */
+/* UberExile website: type, base, buttons and small pieces every page uses. Colours are themes.css,
+   the header, footer and closing band chrome.css. */
 :root {
-  --bg: #0f0d0b;
-  --panel: #1a1714;
-  --panel-deep: #13110e;
-  --border: #382f26;
-  --frame: #5a3a20;
-  --text: #ebe3d5;
-  --muted: #9b8f7f;
-  --accent: #c8a45a;
-  --accent-strong: #e2bf70;
+  --good: #86c96f;
+  --bad: #ef7d68;
+  --chaos: #d9b24c;
+  --divine: #bcd3ea;
+  /* Text on an accent-coloured surface; readable in every theme. */
+  --on-accent: #14100a;
+  --mod: #8f8fff;
   --unique: #c7773a;
   --unique-band: #2a1c11;
-  --mod: #8f8fff;
-  --corrupted: #d23a2a;
-  --socket-r: #c9493c;
-  --socket-g: #6aad48;
-  --socket-b: #4f82d6;
+  --corrupted: #ee6a58;
+  --frame: #5a3a20;
+  --accent-line: color-mix(in srgb, var(--accent) 48%, var(--bg));
+  --panel-deep: color-mix(in srgb, var(--panel) 50%, var(--bg));
+  --socket-r: #d9584a;
+  --socket-g: #6fb84a;
+  --socket-b: #5f93ea;
+  --sans: "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif;
+  /* Item names and tooltips, as in the game. */
   --serif: "Palatino Linotype", "Book Antiqua", Palatino, "URW Palladio L", Georgia, serif;
-  --sans: "Segoe UI", system-ui, -apple-system, sans-serif;
+  --symbols: "Segoe UI", "Segoe UI Symbol", sans-serif;
   --mono: "Cascadia Mono", Consolas, monospace;
   --measure: 68ch;
   --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
@@ -31,7 +33,26 @@
   box-sizing: border-box;
 }
 
+[hidden] {
+  /* biome-ignore lint/complexity/noImportantStyles: hidden wins over any display a class sets. */
+  display: none !important;
+}
+
+/* Groups of buttons. */
+fieldset {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+/* Controls that do nothing without a script. */
+html:not(.js) .needs-js {
+  display: none;
+}
+
 html {
+  background: var(--bg);
   scroll-behavior: smooth;
 }
 
@@ -39,13 +60,13 @@ body {
   margin: 0;
   background: var(--bg);
   color: var(--text);
-  font: 400 1rem / 1.6 var(--sans);
+  font: 400 1.125rem / 1.5 var(--sans);
   -webkit-font-smoothing: antialiased;
 }
 
 a {
   color: var(--accent-strong);
-  text-underline-offset: 0.18em;
+  text-underline-offset: 0.22em;
 }
 
 a:hover {
@@ -53,9 +74,14 @@ a:hover {
 }
 
 :focus-visible {
-  outline: 2px solid var(--accent-strong);
+  outline: 3px solid #fff;
   outline-offset: 3px;
-  border-radius: 2px;
+}
+
+button,
+input,
+select {
+  font: inherit;
 }
 
 code {
@@ -73,19 +99,13 @@ code {
 }
 
 .wrap {
-  width: min(72rem, 100% - 2.5rem);
+  width: min(82rem, 100% - 3rem);
   margin-inline: auto;
 }
 
-/* The FAQ, roadmap and credits use the width of a large screen. */
+/* The FAQ and credits use the width of a large screen. */
 .wide .wrap {
-  width: min(96rem, 100% - 2.5rem);
-}
-
-@media (min-width: 48rem) {
-  .wide .wrap {
-    width: min(96rem, 100% - 4rem);
-  }
+  width: min(96rem, 100% - 3rem);
 }
 
 /* Read out by screen readers, not shown. */
@@ -115,106 +135,149 @@ code {
 h1,
 h2,
 h3 {
-  font-family: var(--serif);
-  font-weight: 600;
-  line-height: 1.15;
   margin: 0;
+  font-weight: 600;
   text-wrap: balance;
 }
 
 h1 {
-  font-size: clamp(2.6rem, 5.6vw, 4.4rem);
-  letter-spacing: -0.01em;
+  font-size: clamp(2.875rem, 6.3vw, 5.75rem);
+  line-height: 1;
+  letter-spacing: -0.045em;
 }
 
 h2 {
-  font-size: clamp(1.7rem, 3vw, 2.3rem);
+  font-size: clamp(2.125rem, 3.6vw, 3.25rem);
+  line-height: 1.04;
+  letter-spacing: -0.032em;
 }
 
 h3 {
-  font-size: 1.2rem;
+  font-size: 1.3rem;
+  line-height: 1.3;
 }
 
-/* A small-caps line over a page or section heading, in the unique colour. */
-.kicker {
-  position: relative;
+.mono {
+  font-family: var(--mono);
+}
+
+/* The sentence next to or under a heading. */
+.lede {
   margin: 0;
-  color: var(--unique);
-  font-size: 1.2rem;
-  font-variant: small-caps;
-  letter-spacing: 0.04em;
+  color: var(--muted);
+  font-size: 1.1875rem;
+  line-height: 1.45;
 }
 
-/* Buttons */
+/* A text link that stands on its own. */
+.go {
+  display: inline-block;
+  padding-block: 0.55rem;
+  font-weight: 600;
+}
+
+/* A key as printed in a sentence. */
+.kbd {
+  display: inline-block;
+  padding: 0 0.5rem 1px;
+  border: 1px solid var(--border);
+  border-bottom-width: 3px;
+  border-radius: 5px;
+  background: var(--panel);
+  color: var(--text);
+  font: 600 1rem / 1.4 var(--sans);
+}
+
+/* A framed surface: the working tools and copies of the app's pages. */
+.window {
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--panel);
+}
+
+/* Links that look like buttons */
 .btn {
   display: inline-flex;
   align-items: center;
-  gap: 0.55rem;
-  padding: 0.8rem 1.3rem;
+  gap: 0.65rem;
+  padding: 0.8rem 1.4rem;
   border: 1px solid var(--border);
-  border-radius: 4px;
-  color: var(--text);
+  border-radius: 6px;
   background: var(--panel);
-  font: 600 1rem var(--sans);
+  color: var(--text);
+  font: 600 1.0625rem var(--sans);
   text-decoration: none;
-  transition:
-    border-color 160ms,
-    background-color 160ms,
-    transform 160ms var(--ease-out);
 }
 
 .btn:hover {
   border-color: var(--accent);
   color: var(--text);
-  transform: translateY(-1px);
 }
 
 .btn-primary {
-  background: var(--accent);
-  border-color: var(--accent);
-  color: #1a1308;
-  box-shadow: 0 0 0 0 #e2bf7055;
+  border-color: var(--accent-strong);
+  background: var(--accent-strong);
+  color: var(--on-accent);
 }
 
 .btn-primary:hover {
-  background: var(--accent-strong);
-  border-color: var(--accent-strong);
-  color: #1a1308;
-  box-shadow: 0 0.5rem 1.75rem -0.5rem #e2bf7088;
+  background: color-mix(in srgb, var(--accent-strong) 86%, #fff);
+  color: var(--on-accent);
 }
 
-/* Reveal on scroll: only hidden when JS is running (html.js), see ui.js. */
-.js [data-reveal] {
-  opacity: 0;
-  transform: translateY(14px);
-  transition:
-    opacity 600ms var(--ease-out),
-    transform 600ms var(--ease-out);
-}
-
-.js [data-reveal].is-in {
-  opacity: 1;
-  transform: none;
-}
-
-/* Visually hidden, still read by screen readers. */
-.sr {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
+.btn-big {
+  height: 4rem;
+  padding: 0 1.75rem;
+  font-size: 1.25rem;
   white-space: nowrap;
+}
+
+/* The buttons inside the working tools */
+.tool-btn {
+  height: 2.75rem;
+  padding: 0 1.0625rem;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text);
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.tool-btn:hover {
+  border-color: var(--accent);
+}
+
+.tool-btn[disabled] {
+  border-color: var(--border);
+  color: var(--muted);
+  cursor: default;
+}
+
+.tool-btn-go {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+/* Without scripts the tools show their first state, so nothing pretends to be pressable. */
+html:not(.js) .tool-btn {
+  pointer-events: none;
+}
+
+@media (max-width: 32.5rem) {
+  .btn-big {
+    width: 100%;
+    justify-content: center;
+    padding: 0 0.625rem;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
-  }
-
-  .js [data-reveal] {
-    opacity: 1;
-    transform: none;
-    transition: none;
   }
 }

@@ -1,20 +1,26 @@
-// Embers drifting up behind the whole page. Scrolling stirs them (the bigger, nearer ones move
-// more), and the 'embers:burst' event throws a ring of sparks around a rectangle (hero.js sends it
-// when the item tooltip lands). Each ember is a pre-rendered glow sprite: canvas shadowBlur per
-// dot was the slowest part of the page. Off for reduced motion; paused while the tab is hidden.
+// Embers drifting up behind the credits, in the colours of the picked theme. Scrolling stirs them
+// (the bigger, nearer ones move more). Each ember is a pre-rendered glow sprite: canvas shadowBlur
+// per dot was the slowest part of the page. Off for reduced motion; paused while the tab is hidden.
 const canvas = document.querySelector('canvas.embers');
 const ctx = canvas?.getContext('2d');
 
 if (ctx && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-  const COLORS = ['226,191,112', '199,119,58', '232,150,80'];
+  // The theme's two accents, as the page shows them now.
+  const theme = getComputedStyle(document.documentElement);
+  const COLORS = ['--accent-strong', '--accent'].map((name) =>
+    theme
+      .getPropertyValue(name)
+      .match(/[0-9a-f]{2}/gi)
+      .map((c) => Number.parseInt(c, 16))
+      .join(','),
+  );
   let w = 0;
   let h = 0;
   let embers = [];
-  let sparks = [];
   let running = false;
   let lastScroll = scrollY;
 
-  // One soft glow per colour, drawn once and stamped for every ember and spark.
+  // One soft glow per colour, drawn once and stamped for every ember.
   const SPRITE = 64;
   const sprites = Object.fromEntries(
     COLORS.map((c) => {
@@ -87,40 +93,7 @@ if (ctx && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
       const flicker = 0.75 + Math.sin(e.sway * 3) * 0.25;
       dot(e.x + Math.sin(e.sway) * 14, e.y, e.r, e.color, e.life * fade * flicker);
     }
-    for (const s of sparks) {
-      s.x += s.vx;
-      s.y += s.vy;
-      s.vx *= 0.95;
-      s.vy = s.vy * 0.95 - 0.04; // they slow down and start to rise
-      s.life -= s.decay;
-      if (s.life > 0) dot(s.x, s.y, s.r, s.color, s.life);
-    }
-    sparks = sparks.filter((s) => s.life > 0);
     requestAnimationFrame(frame);
-  };
-
-  const burst = ({ left, top, width, height }) => {
-    const cx = left + width / 2;
-    const cy = top + height / 2;
-    for (let i = 0; i < 40; i++) {
-      // A random point on the rectangle's edge, thrown outwards from the centre.
-      const t = Math.random();
-      const side = Math.floor(Math.random() * 4);
-      const x = side === 1 ? left + width : side === 3 ? left : left + t * width;
-      const y = side === 0 ? top : side === 2 ? top + height : top + t * height;
-      const len = Math.hypot(x - cx, y - cy) || 1;
-      const speed = 1.5 + Math.random() * 3.5;
-      sparks.push({
-        x,
-        y,
-        vx: ((x - cx) / len) * speed,
-        vy: ((y - cy) / len) * speed - 0.5,
-        r: 0.7 + Math.random() * 1.4,
-        life: 0.8 + Math.random() * 0.2,
-        decay: 0.012 + Math.random() * 0.02,
-        color: COLORS[Math.floor(Math.random() * COLORS.length)],
-      });
-    }
   };
 
   const update = () => {
@@ -138,5 +111,4 @@ if (ctx && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
   update();
   addEventListener('resize', resize);
   document.addEventListener('visibilitychange', update);
-  document.addEventListener('embers:burst', (e) => burst(e.detail));
 }

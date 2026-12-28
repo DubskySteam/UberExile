@@ -6,7 +6,7 @@
     <title>UberExile FAQ: game rules, install and privacy</title>
     <meta name="description" content="Is UberExile allowed by Path of Exile's rules? Why Windows warns about the installer, how updates work, and what data leaves your PC." />
     <link rel="canonical" data-site-path="faq.html" href="https://uberexile.dubsky.dev/faq.html" />
-    <meta name="theme-color" content="#c8a45a" />
+    <meta name="theme-color" content="#0f0d0b" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="UberExile" />
     <meta property="og:title" content="UberExile FAQ: game rules, install and privacy" />
@@ -15,35 +15,35 @@
     <meta property="og:image" data-site-path="assets/og.jpg" content="https://uberexile.dubsky.dev/assets/og.jpg" />
     <meta property="og:image:width" content="1280" />
     <meta property="og:image:height" content="640" />
-    <meta property="og:image:alt" content="The UberExile window beside Path of Exile, pricing a rare ring with its mods as trade filters" />
+    <meta property="og:image:alt" content="Path of Exile, minus the chores: UberExile's map search with its mods to avoid and want" />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" href="assets/icon-32.png" />
     <link rel="apple-touch-icon" href="assets/icon-128.png" />
+    <link rel="stylesheet" href="assets/themes.css" />
     <link rel="stylesheet" href="assets/site.css" />
     <link rel="stylesheet" href="assets/chrome.css" />
+    <link rel="stylesheet" href="assets/motion.css" />
     <link rel="stylesheet" href="assets/faq.css" />
     <link rel="stylesheet" href="assets/faq-panels.css" />
     <link rel="stylesheet" href="assets/faq-answer.css" />
     <link rel="stylesheet" href="assets/faq-callouts.css" />
-    <script>
-      document.documentElement.classList.add('js');
-    </script>
+    <script src="assets/boot.js"></script>
     <script src="assets/project.js" defer></script>
     <script src="assets/site.js" defer></script>
+    <script src="assets/titles.js" type="module"></script>
     <script src="assets/faq.js" defer></script>
   </head>
   <body class="wide">
     <a class="skip" href="#main">Skip to content</a>
     <header class="bar">
       <div class="wrap">
-        <a class="brand" href="./"><img src="assets/icon-128.png" alt="" />UberExile</a>
+        <a class="brand" href="./"><svg aria-hidden="true"><use href="assets/icons.svg#mark" /></svg>UberExile</a>
         <nav class="nav" aria-label="Main">
-          <a href="./#tools">Tools</a>
-          <a href="./#fair">Fair play</a>
+          <a href="./">Home</a>
+          <a href="compare.html">Compare</a>
+          <a href="fair-play.html">Fair play</a>
           <a href="roadmap.html">Roadmap</a>
-          <a href="faq.html" aria-current="page">FAQ</a>
           <a data-discord href="https://discord.gg/sPABykE3js">Discord</a>
-          <a class="nav-dl" data-download href="https://github.com/DubskySteam/uberexile/releases/latest">Download<span data-download-version></span></a>
         </nav>
       </div>
     </header>
@@ -51,7 +51,6 @@
     <main id="main" class="wrap faq-page">
       <div class="faq-head">
         <div>
-          <p class="kicker">FAQ</p>
           <h1>Questions and answers</h1>
           <p class="faq-sub">Installing, staying within the game's rules, and where your data goes.</p>
         </div>
@@ -118,7 +117,7 @@
                     </ul>
                   </div>
                 </div>
-                <p>The optional ping test in Settings → Network sends its own pings to the game server while you run it; it never reads the game's traffic.</p>
+                <p>The optional ping test in Settings, Network sends its own pings to the game server while you run it; it never reads the game's traffic.</p>
               </div>
             </details>
             <details class="q" id="account">
@@ -171,8 +170,8 @@
             <details class="q" id="data">
               <summary>What data leaves my PC?</summary>
               <div class="a">
-                <p>Price lookups go to poe.ninja, and league lists come from pathofexile.com. At start and every 6 hours the app looks for a new version on GitHub, unless you turn that off in Settings → Updates. If you turn on Discord Presence, your chosen activity goes to the Discord app on your PC. There is no tracking or analytics.</p>
-                <p>Crash reports are off unless you turn them on in Settings → Help. Then a crash sends the error, the app and Windows version and the last log lines to Sentry (EU servers), without your Windows user name, PC name or character names. The <a href="https://github.com/DubskySteam/uberexile/blob/master/docs/legal/privacy.md">privacy page</a> lists everything that leaves your PC.</p>
+                <p>Price lookups go to poe.ninja, and league lists come from pathofexile.com. At start and every 6 hours the app looks for a new version on GitHub, unless you turn that off in Settings, Updates. If you turn on Discord Presence, your chosen activity goes to the Discord app on your PC. There is no tracking or analytics.</p>
+                <p>Crash reports are off unless you turn them on in Settings, Help. Then a crash sends the error, the app and Windows version and the last log lines to Sentry (EU servers), without your Windows user name, PC name or character names. The <a href="https://github.com/DubskySteam/uberexile/blob/master/docs/legal/privacy.md">privacy page</a> lists everything that leaves your PC.</p>
               </div>
             </details>
             <details class="q" id="source">
@@ -205,7 +204,7 @@
             <details class="q" id="report">
               <summary>Where do I report a bug or suggest a feature?</summary>
               <div class="a">
-                <p>In the app, Settings → Help → <b>Report a bug</b> opens a GitHub issue with your app version, Windows version, game and the latest errors already filled in, without your Windows user name or character names. No GitHub account? <b>Copy diagnostics</b> there and paste them on <a data-discord href="https://discord.gg/sPABykE3js">Discord</a>.</p>
+                <p>In the app, Settings, Help, <b>Report a bug</b> opens a GitHub issue with your app version, Windows version, game and the latest errors already filled in, without your Windows user name or character names. No GitHub account? <b>Copy diagnostics</b> there and paste them on <a data-discord href="https://discord.gg/sPABykE3js">Discord</a>.</p>
                 <p>Copied items (Ctrl+C and Ctrl+Alt+C in game) and a few lines of your Client.txt help us fix things fast. Ideas are welcome on Discord too.</p>
               </div>
             </details>

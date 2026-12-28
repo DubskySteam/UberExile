@@ -30,7 +30,7 @@
 .topic h2 .icon {
   width: 1.35rem;
   height: 1.35rem;
-  color: var(--unique);
+  color: var(--accent);
 }
 
 .q {
@@ -43,7 +43,7 @@
 
 .q:hover,
 .q[open] {
-  border-color: var(--frame);
+  border-color: var(--accent-line);
 }
 
 .q[open] {
@@ -55,7 +55,7 @@
   align-items: center;
   gap: 0.85rem;
   padding: 0.95rem 1.1rem;
-  font: 600 1.1rem var(--serif);
+  font: 600 1.1rem var(--sans);
   list-style: none;
   cursor: pointer;
 }
@@ -71,7 +71,7 @@
   width: 0.7rem;
   height: 0.7rem;
   rotate: 45deg;
-  border: 1.5px solid #8a6d44;
+  border: 1.5px solid var(--accent-line);
   background: var(--panel-deep);
   transition:
     background-color 220ms,
@@ -100,7 +100,7 @@
 .q[open] summary::before {
   border-color: var(--accent-strong);
   background: var(--accent-strong);
-  box-shadow: 0 0 10px #e2bf7099;
+  box-shadow: 0 0 10px color-mix(in srgb, var(--accent-strong) 60%, transparent);
 }
 
 .q[open] summary::after {

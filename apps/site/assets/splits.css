@@ -1,0 +1,187 @@
+/* Campaign Splits on the site: the app's page (app.css) with a slider above it that moves the
+   clock through one sample run. */
+.run-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.875rem 1.75rem;
+  margin-bottom: 1.25rem;
+}
+
+.run-controls .tool-btn {
+  min-width: 10.75rem;
+  height: 3.375rem;
+  font-size: 1.125rem;
+}
+
+.run-controls label {
+  display: flex;
+  flex: 1 1 20rem;
+  align-items: center;
+  gap: 1.25rem;
+  color: var(--muted);
+  font-size: 1.0625rem;
+}
+
+.run-controls label span {
+  white-space: nowrap;
+}
+
+.run-controls input {
+  --track: linear-gradient(90deg, var(--accent) var(--done, 55%), var(--border) var(--done, 55%));
+  flex: 1;
+  min-width: 0;
+  height: 44px;
+  margin: 0;
+  background: none;
+  cursor: grab;
+  appearance: none;
+}
+
+.run-controls input:active {
+  cursor: grabbing;
+}
+
+.run-controls input::-webkit-slider-runnable-track {
+  height: 8px;
+  border-radius: 4px;
+  background: var(--track);
+}
+
+.run-controls input::-moz-range-track {
+  height: 8px;
+  border-radius: 4px;
+  background: var(--track);
+}
+
+.run-controls input::-webkit-slider-thumb {
+  width: 28px;
+  height: 28px;
+  margin-top: -10px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--accent-strong);
+  box-shadow: 0 0 0 5px var(--bg);
+  appearance: none;
+}
+
+.run-controls input::-moz-range-thumb {
+  width: 28px;
+  height: 28px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--accent-strong);
+}
+
+.splits-fit {
+  container-type: inline-size;
+}
+
+.app-chip.is-plain::before {
+  content: none;
+}
+
+.run-answer {
+  display: grid;
+  grid-template-columns: 0.9fr 1.6fr;
+  gap: 1.25rem 2rem;
+  align-items: center;
+  min-height: 10.5rem;
+}
+
+.run-answer > div {
+  min-width: 0;
+}
+
+.app .run-clock {
+  margin-top: 2px;
+  color: var(--accent-strong);
+  font-size: clamp(2.875rem, 5.4cqw, 4.125rem);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+}
+
+.app .run-delta {
+  min-height: 2rem;
+  margin-top: 0.25rem;
+  color: var(--muted);
+  font-size: 0.96875rem;
+}
+
+.app .run-delta b {
+  margin-right: 0.5rem;
+  color: var(--text);
+  font-size: 1.5rem;
+}
+
+.splits [data-side="ahead"],
+.app .run-delta [data-side="ahead"] {
+  color: var(--good);
+}
+
+.splits [data-side="behind"],
+.app .run-delta [data-side="behind"] {
+  color: var(--bad);
+}
+
+/* The ten acts, with a line where the best run was at this time. */
+.acts {
+  position: relative;
+  margin-bottom: 2.875rem;
+}
+
+.acts > div {
+  display: grid;
+  grid-template-columns: repeat(10, minmax(0, 1fr));
+  gap: 5px;
+}
+
+.acts div > span {
+  display: grid;
+  place-items: center;
+  height: 36px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--muted);
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+.acts [data-state="done"] {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.acts [data-state="running"] {
+  --lit: color-mix(in srgb, var(--accent-strong) 35%, var(--bg));
+  border-color: var(--accent-strong);
+  background: linear-gradient(90deg, var(--lit) var(--fill, 0%), var(--bg) var(--fill, 0%));
+  color: var(--accent-strong);
+}
+
+.app .acts p {
+  position: absolute;
+  top: -9px;
+  left: calc(var(--at) * 100%);
+  width: 2px;
+  height: 52px;
+  background: var(--text);
+}
+
+.acts p span {
+  position: absolute;
+  top: 53px;
+  color: color-mix(in srgb, var(--text) 40%, var(--muted));
+  font-size: 0.84375rem;
+  line-height: 1.3;
+  white-space: nowrap;
+  transform: translateX(calc(-100% * clamp(0.08, var(--at), 0.92)));
+}
+
+.app .run-answer .app-insight {
+  min-height: 2.875rem;
+  margin: 0;
+}

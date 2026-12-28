@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Fair play: what UberExile does and never does</title>
+    <meta name="description" content="What UberExile does when you press a key, get a whisper or enter a map, what it never does in Path of Exile, and which data leaves your PC." />
+    <link rel="canonical" data-site-path="fair-play.html" href="https://uberexile.dubsky.dev/fair-play.html" />
+    <meta name="theme-color" content="#0f0d0b" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="UberExile" />
+    <meta property="og:title" content="Fair play: what UberExile does and never does" />
+    <meta property="og:description" content="What UberExile does when you press a key, get a whisper or enter a map, what it never does in Path of Exile, and which data leaves your PC." />
+    <meta property="og:url" data-site-path="fair-play.html" content="https://uberexile.dubsky.dev/fair-play.html" />
+    <meta property="og:image" data-site-path="assets/og.jpg" content="https://uberexile.dubsky.dev/assets/og.jpg" />
+    <meta property="og:image:width" content="1280" />
+    <meta property="og:image:height" content="640" />
+    <meta property="og:image:alt" content="Path of Exile, minus the chores: UberExile's map search with its mods to avoid and want" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="assets/icon-32.png" />
+    <link rel="apple-touch-icon" href="assets/icon-128.png" />
+    <link rel="stylesheet" href="assets/themes.css" />
+    <link rel="stylesheet" href="assets/site.css" />
+    <link rel="stylesheet" href="assets/chrome.css" />
+    <link rel="stylesheet" href="assets/motion.css" />
+    <link rel="stylesheet" href="assets/fair-play.css" />
+    <script src="assets/boot.js"></script>
+    <script src="assets/project.js" defer></script>
+    <script src="assets/site.js" defer></script>
+    <script src="assets/titles.js" type="module"></script>
+    <script src="assets/fair-play.js" type="module"></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="bar">
+      <div class="wrap">
+        <a class="brand" href="./"><svg aria-hidden="true"><use href="assets/icons.svg#mark" /></svg>UberExile</a>
+        <nav class="nav" aria-label="Main">
+          <a href="./">Home</a>
+          <a href="compare.html">Compare</a>
+          <a href="fair-play.html" aria-current="page">Fair play</a>
+          <a href="roadmap.html">Roadmap</a>
+          <a data-discord href="https://discord.gg/sPABykE3js">Discord</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main" class="wrap">
+      <div class="page-head">
+        <h1>Would it do that?</h1>
+        <p class="lede">UberExile is built to stay inside the rules Grinding Gear Games sets for third-party tools. Ask it what it does.</p>
+      </div>
+      <p class="ask">When <span class="slot"><span data-slot="when">my life drops</span><svg aria-hidden="true"><use href="assets/icons.svg#chevron" /></svg><select class="needs-js" aria-label="When what happens" id="when"><option value="0">I press a key</option><option value="1">a buyer whispers me</option><option value="2">I enter a map</option><option value="3" selected>my life drops</option><option value="4">I walk away</option></select></span>, <br />would it <span class="slot"><span data-slot="what">send a chat command</span><svg aria-hidden="true"><use href="assets/icons.svg#chevron" /></svg><select class="needs-js" aria-label="What would it do" id="what"><option value="0">show me something</option><option value="1">write it down</option><option value="2">look up a price</option><option value="3" selected>send a chat command</option><option value="4">send three at once</option><option value="5">play for me</option></select></span>?</p>
+      <div class="verdict" id="verdict" aria-live="polite">
+        <span data-yes="no">No.</span>
+        <p>There is no panic logout. It can't see your life. F7 sends /exit, if you press it in time.</p>
+      </div>
+      <fieldset class="answers-scroll" aria-label="All thirty answers">
+        <table class="answers">
+          <thead>
+            <tr>
+              <td></td>
+              <th scope="col">Show me something</th>
+              <th scope="col">Write it down</th>
+              <th scope="col">Look up a price</th>
+              <th scope="col" data-on>Send a command</th>
+              <th scope="col">Send three</th>
+              <th scope="col">Play for me</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">I press a key</th>
+              <td><button type="button" data-yes="yes" aria-pressed="false"><svg aria-hidden="true"><use href="assets/icons.svg#check" /></svg><span>Yes. Ctrl D shows the item under your cursor. You can change the key.</span></button></td>
+              <td><button type="button" data-yes="no" aria-pressed="false"><svg aria-hidden="true"><use href="assets/icons.svg#cross" /></svg><span>No. The installed app keeps no record of your keys. It only reacts to the hotkeys you set.</span></button></td>
+              <td><button type="button" data-yes="yes" aria-pressed="false"><svg aria-hidden="true"><use href="assets/icons.svg#check" /></svg><span>Yes. Alt F reads the item you point at and asks poe.ninja or the trade site what it goes for.</span></button></td>
+              <td><button type="button" data-yes="yes" aria-pressed="false"><svg aria-hidden="true"><use href="assets/icons.svg#check" /></svg><span>Yes. F6 sends /hideout and F7 sends /exit. One press, one command.</span></button></td>
+              <td><button type="button" data-yes="no" aria-pressed="false"><svg aria-hidden="true"><use href="assets/icons.svg#cross" /></svg><span>No. One press, one command. If you try to put two on a key, it refuses.</span></button></td>
+              <td><button type="button" data-yes="no" aria-pressed="false"><svg aria-hidden="true"><use href="assets/icons.svg#cross" /></svg><span>No. It never moves you, attacks or uses a flask. There are no macros in it.</span></button></td>
+            </tr>
+            <tr>
+              <th scope="row">A buyer whispers me</th>
+              <td><button type="button" data-yes="yes" aria-pressed="false"><svg aria-hidden="true"><use href="assets/icons.svg#check" /></svg><span>Yes. You get a card with the item, the price and the stash cell. It comes from Client.txt, the log the game writes.</span></button></td>
+              <td><button type="button" data-yes="yes" aria-pressed="false"><svg aria-hidden="true"><use href="assets/icons.svg#check" /></svg><span>Yes. When the trade is done, it goes into your trade history. That stays on your PC.</span></button></td>
+              <td><button type="button" data-yes="no" aria-pressed="false"><svg aria-hidden="true"><use href="assets/icons.svg#cross" /></svg><span>No. The card shows the price from the whisper. A lookup waits for your key.</span></button></td>
+              <td><button type="button" data-yes="no" aria-pressed="false"><svg aria-hidden="true"><use href="assets/icons.svg#cross" /></svg><span>No. There are no automatic replies. The invite goes out when you click Invite.</span></button></td>
+              <td><button type="button" data-yes="no" aria-pressed="false"><svg aria-hidden="true"><use href="assets/icons.svg#cross" /></svg><span>No. No automatic replies, and never more than one command for one click.</span></button></td>
+              <td><button type="button" data-yes="no" aria-pressed="false"><svg aria-hidden="true"><use href="assets/icons.svg#cross" /></svg><span>No. It shows you which stash cell the item is in. You take it out and trade it yourself.</span></button></td>
+            </tr>
+            <tr>
+              <th scope="row">I enter a map</th>
+              <td><button type="button" data-yes="yes" aria-pressed="false"><svg aria-hidden="true"><use href="assets/icons.svg#check" /></svg><span>Yes. The zone, its level and a clock, as soon as the log names the new area.</span></button></td>
+              <td><button type="button" data-yes="yes" aria-pressed="false"><svg aria-hidden="true"><use href="assets/icons.svg#check" /></svg><span>Yes. The run goes into your log with its time, so the next one has something to beat.</span></button></td>
+              <td><button type="button" data-yes="no" aria-pressed="false"><svg aria-hidden="true"><use href="assets/icons.svg#cross" /></svg><span>No. Lookups wait for your key.</span></button></td>
+              <td><button type="button" data-yes="no" aria-pressed="false"><svg aria-hidden="true"><use href="assets/icons.svg#cross" /></svg><span>No. Commands only go out when you press or click.</span></button></td>
+              <td><button type="button" data-yes="no" aria-pressed="false"><svg aria-hidden="true"><use href="assets/icons.svg#cross" /></svg><span>No. Commands only go out when you press or click, and then only one.</span></button></td>
+              <td><button type="button" data-yes="no" aria-pressed="false"><svg aria-hidden="true"><use href="assets/icons.svg#cross" /></svg><span>No. It times the map. Clearing it is up to you.</span></button></td>
+            </tr>
+            <tr>
+              <th scope="row" data-on>My life drops</th>
+              <td><button type="button" data-yes="no" aria-pressed="false"><svg aria-hidden="true"><use href="assets/icons.svg#cross" /></svg><span>No. It can't know. Your life is in the game's memory, and UberExile never reads that.</span></button></td>
+              <td><button type="button" data-yes="no" aria-pressed="false"><svg aria-hidden="true"><use href="assets/icons.svg#cross" /></svg><span>No. It can't see your life. The log does say when you die, so deaths are counted.</span></button></td>
+              <td><button type="button" data-yes="no" aria-pressed="false"><svg aria-hidden="true"><use href="assets/icons.svg#cross" /></svg><span>No. It can't see your life, and lookups wait for your key.</span></button></td>
+              <td><button type="button" data-yes="no" aria-pressed="true"><svg aria-hidden="true"><use href="assets/icons.svg#cross" /></svg><span>No. There is no panic logout. It can't see your life. F7 sends /exit, if you press it in time.</span></button></td>
+              <td><button type="button" data-yes="no" aria-pressed="false"><svg aria-hidden="true"><use href="assets/icons.svg#cross" /></svg><span>No. It can't see your life, and it never sends more than one command for one press.</span></button></td>
+              <td><button type="button" data-yes="no" aria-pressed="false"><svg aria-hidden="true"><use href="assets/icons.svg#cross" /></svg><span>No. There is no auto flask. It can't see your life, and it doesn't use flasks.</span></button></td>
+            </tr>
+            <tr>
+              <th scope="row">I walk away</th>
+              <td><button type="button" data-yes="yes" aria-pressed="false"><svg aria-hidden="true"><use href="assets/icons.svg#check" /></svg><span>Yes. A whisper still puts up a card and plays a sound, so you may hear it from the kitchen.</span></button></td>
+              <td><button type="button" data-yes="yes" aria-pressed="false"><svg aria-hidden="true"><use href="assets/icons.svg#check" /></svg><span>Yes. It keeps reading the log, so the whisper you missed is there when you come back.</span></button></td>
+              <td><button type="button" data-yes="no" aria-pressed="false"><svg aria-hidden="true"><use href="assets/icons.svg#cross" /></svg><span>No. Nobody pressed the key, so nothing is looked up.</span></button></td>
+              <td><button type="button" data-yes="no" aria-pressed="false"><svg aria-hidden="true"><use href="assets/icons.svg#cross" /></svg><span>No. Nobody pressed anything, so nothing is sent.</span></button></td>
+              <td><button type="button" data-yes="no" aria-pressed="false"><svg aria-hidden="true"><use href="assets/icons.svg#cross" /></svg><span>No. Nobody pressed anything, so nothing is sent.</span></button></td>
+              <td><button type="button" data-yes="no" aria-pressed="false"><svg aria-hidden="true"><use href="assets/icons.svg#cross" /></svg><span>No. Your character stands where you left it.</span></button></td>
+            </tr>
+          </tbody>
+        </table>
+      </fieldset>
+      <section class="leaves" aria-labelledby="leaves-title">
+        <div>
+          <h2 id="leaves-title">What leaves your PC.</h2>
+          <p class="lede">No account, no password, no POESESSID, and no tracking.</p>
+          <a class="go" data-repo href="https://github.com/DubskySteam/uberexile">Read every line on GitHub</a>
+        </div>
+        <dl>
+          <div><dt>pathofexile.com and poe.ninja</dt><dd>Price lookups and league lists.</dd></div>
+          <div><dt>GitHub</dt><dd>A check for a new version, at start and every 6 hours. You can turn it off.</dd></div>
+          <div><dt>Discord on your own PC</dt><dd>The activity you chose, if you turn on Discord Presence.</dd></div>
+          <div><dt>Sentry, on EU servers</dt><dd>The error and the last log lines after a crash, if you turn on crash reports. Your Windows and character names are taken out first.</dd></div>
+        </dl>
+      </section>
+    </main>
+
+    <section class="closing" id="download" aria-labelledby="download-title">
+      <div class="wrap">
+        <div class="closing-text">
+          <h2 id="download-title">It does the small jobs. You play.</h2>
+          <p class="lede">Eleven tools for Path of Exile 1 and 2, free and open source.</p>
+        </div>
+        <div class="closing-actions">
+          <a class="btn btn-primary btn-big" data-download href="https://github.com/DubskySteam/uberexile/releases/latest"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#download" /></svg>Download for Windows</a>
+          <a class="go" href="./">Back to the main page</a>
+        </div>
+      </div>
+    </section>
+    <footer class="foot">
+      <div class="wrap foot-row">
+        <p>
+          UberExile is a fan-made tool. It is not affiliated with or endorsed by Grinding Gear
+          Games. Path of Exile is a trademark of Grinding Gear Games.
+        </p>
+        <p class="foot-links"><a href="faq.html">FAQ</a><a href="roadmap.html">Roadmap</a><a href="credits.html">Credits and inspirations</a></p>
+      </div>
+    </footer>
+  </body>
+</html>

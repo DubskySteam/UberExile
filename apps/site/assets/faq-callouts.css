@@ -4,7 +4,7 @@
   position: relative;
   margin: 1rem 0 0;
   padding: 1rem 1.1rem;
-  border: 1px solid var(--frame);
+  border: 1px solid var(--accent-line);
   background: var(--panel-deep);
 }
 
@@ -17,7 +17,7 @@
   width: 7px;
   height: 7px;
   rotate: 45deg;
-  background: var(--unique);
+  background: var(--accent);
 }
 
 .callout::before {
@@ -37,7 +37,7 @@
 
 .rules-callout h3 {
   margin: 0 0 0.45rem;
-  font: 600 1rem var(--serif);
+  font: 600 1rem var(--sans);
 }
 
 .does h3 {

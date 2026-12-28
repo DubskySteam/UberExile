@@ -1,0 +1,136 @@
+/* The stash names in the tool frame of the home page. */
+
+.stash-name {
+  min-height: 4.0625rem;
+  margin: 0 0 0.5rem;
+  color: var(--accent-strong);
+  font: 600 clamp(1.75rem, 4vw, 3.25rem) / 1.24 var(--symbols);
+  overflow-wrap: anywhere;
+}
+
+.stash {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 1.25rem 1.625rem 0;
+}
+
+.field {
+  display: block;
+  color: var(--muted);
+  font-size: 1rem;
+}
+
+.field input {
+  display: block;
+  width: 100%;
+  max-width: 25rem;
+  height: 3.125rem;
+  margin-top: 0.4375rem;
+  padding: 0 0.9375rem;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--text);
+  font: 500 1.1875rem var(--mono);
+}
+
+.stash-themes {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.5625rem;
+  margin: 1rem 0 1.25rem;
+}
+
+.stash-themes button {
+  min-width: 0;
+  min-height: 4.625rem;
+  padding: 0.625rem 0.875rem;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text);
+  font: 600 1.125rem / 1.3 var(--symbols);
+  text-align: left;
+  cursor: pointer;
+}
+
+.stash-themes button[aria-pressed="true"] {
+  border-color: var(--accent-strong);
+  background: var(--panel-2);
+}
+
+.stash-themes span {
+  display: block;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.stash-themes small {
+  display: block;
+  margin-top: 0.25rem;
+  color: var(--muted);
+  font-size: 0.9375rem;
+  font-weight: 400;
+}
+
+/* The open stash: its tabs in the picked theme over the cells of a quad tab. */
+.stash-box {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 96px;
+  margin-top: 0.625rem;
+  container-type: inline-size;
+}
+
+.stash-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  height: 40px;
+  overflow: hidden;
+  border-bottom: 2px solid var(--accent);
+}
+
+.stash-tabs span {
+  display: flex;
+  align-items: center;
+  height: 40px;
+  padding: 0 0.8125rem;
+  border-radius: 4px 4px 0 0;
+  background: var(--panel-2);
+  font: 600 0.96875rem var(--symbols);
+  white-space: nowrap;
+}
+
+.stash-tabs span:first-of-type {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.stash-grid {
+  flex: 1;
+  min-height: 50px;
+  background:
+    linear-gradient(var(--bg) 2px, transparent 2px) 0 0 / calc(100cqw / 20) calc(100cqw / 20),
+    linear-gradient(90deg, var(--bg) 2px, transparent 2px) 0 0 / calc(100cqw / 20) calc(100cqw / 20),
+    color-mix(in srgb, var(--panel-2) 72%, var(--bg));
+}
+
+@media (max-width: 47.5rem) {
+  .stash {
+    padding: 1rem 1rem 0;
+  }
+
+  .stash-themes {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .stash-grid {
+    background-size:
+      10cqw 10cqw,
+      10cqw 10cqw,
+      auto;
+  }
+}

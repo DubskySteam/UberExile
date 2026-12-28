@@ -6,7 +6,7 @@
   min-width: 0;
   padding: 0.875rem;
   border: 1px solid var(--border);
-  background: linear-gradient(180deg, #15120e, var(--bg));
+  background: linear-gradient(180deg, var(--panel), var(--bg));
 }
 
 .roster-group > p {
@@ -42,7 +42,7 @@
 }
 
 .roster a:hover {
-  background: #c8a45a0f;
+  background: color-mix(in srgb, var(--accent) 6%, transparent);
 }
 
 .roster a:focus-visible {
@@ -50,8 +50,12 @@
 }
 
 .roster a[aria-current="true"] {
-  border-color: #6b5636;
-  background: linear-gradient(90deg, #c8a45a29, transparent);
+  border-color: var(--accent-line);
+  background: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--accent) 16%, transparent),
+    transparent
+  );
 }
 
 .roster .emblem {
@@ -61,8 +65,8 @@
   justify-content: center;
   width: 30px;
   height: 30px;
-  border: 1px solid #6b5636;
-  background: #120c07;
+  border: 1px solid var(--accent-line);
+  background: var(--bg);
   rotate: 45deg;
 }
 
@@ -72,7 +76,7 @@
 
 .roster .emblem span {
   color: var(--accent-strong);
-  font: 700 0.875rem var(--serif);
+  font: 700 0.875rem var(--sans);
   rotate: -45deg;
 }
 
@@ -84,11 +88,11 @@
 }
 
 .who b {
-  font: 600 1.06rem var(--serif);
+  font: 600 1.06rem var(--sans);
 }
 
 .roster .who span {
-  color: var(--unique);
+  color: color-mix(in srgb, var(--unique) 90%, #fff);
   font-size: 0.94rem;
   font-variant: small-caps;
 }

@@ -1,0 +1,107 @@
+/* The working tools at the top of the home page: the frame, its tabs and the map search. The
+   sockets and stash names are tools-panels.css. */
+.tools-tabs {
+  display: flex;
+  border-bottom: 1px solid var(--border);
+}
+
+.tools-tabs button {
+  flex: 1 1 auto;
+  min-height: 3.5rem;
+  padding: 0 1.125rem;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font-size: 1.125rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.tools-tabs button[aria-selected="true"] {
+  background: var(--bg);
+  box-shadow: inset 0 3px 0 var(--accent-strong);
+  color: var(--text);
+}
+
+.tools-tabs button:focus-visible {
+  outline-offset: -4px;
+}
+
+.tool {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+/* All three share one grid cell, so the frame is always as tall as the tallest tool and switching
+   never moves the page. Without scripts they follow each other. */
+.js .tools-panels {
+  display: grid;
+}
+
+.js .tools-panels > * {
+  grid-area: 1 / 1;
+  visibility: hidden;
+}
+
+.js .tools-panels > .is-active {
+  visibility: visible;
+}
+
+html:not(.js) .tools-tabs {
+  display: none;
+}
+
+.tool-top {
+  padding: 1.25rem 1.625rem 1.0625rem;
+  border-bottom: 1px solid var(--border);
+  background: var(--bg);
+}
+
+.tool-note {
+  margin: 0;
+  color: var(--muted);
+  font-size: 1rem;
+  line-height: 1.45;
+}
+
+.tool-note b {
+  color: var(--text);
+}
+
+.tool-foot {
+  margin: 0;
+  padding: 0.8125rem 1.625rem 0.875rem;
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 1rem;
+}
+
+.search-foot .tool-btn {
+  min-width: 6.25rem;
+}
+
+@media (max-width: 47.5rem) {
+  .tools-tabs button {
+    padding: 0 0.5rem;
+    font-size: 1rem;
+  }
+
+  /* Four tabs stand two by two. */
+  .tools-tabs:has(:nth-child(4)) {
+    flex-wrap: wrap;
+  }
+
+  .tools-tabs:has(:nth-child(4)) button {
+    flex-basis: 45%;
+    min-height: 3.125rem;
+  }
+
+  .tool-top {
+    padding: 1.0625rem 1rem 0.9375rem;
+  }
+
+  .tool-foot {
+    padding: 0.75rem 1rem 0.875rem;
+  }
+}

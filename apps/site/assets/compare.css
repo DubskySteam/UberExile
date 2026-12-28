@@ -1,0 +1,282 @@
+/* The comparison page: by hand on the grey left half, with UberExile on the right. The two halves
+   run through the whole page. */
+.compare {
+  --hand: #3b3733;
+  --hand-line: #5a544e;
+  --hand-text: #b5ada3;
+  --hand-strong: #ddd5ca;
+  --half: 42.5rem;
+  background: linear-gradient(90deg, var(--hand) 50%, var(--bg) 50%);
+}
+
+.steps svg {
+  width: 22px;
+  height: 22px;
+}
+
+.compare .brand,
+.compare .brand svg {
+  color: #f3ecdf;
+}
+
+.compare .foot {
+  background: var(--bg);
+}
+
+.versus,
+.sides,
+.score,
+.total {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+/* Each half keeps its text on the page's column. */
+.versus > div,
+.sides > span {
+  width: 100%;
+  max-width: var(--half);
+  padding: 3.25rem 1.5rem 3.625rem 3.5rem;
+}
+
+.versus > :first-child,
+.sides > :first-child {
+  justify-self: end;
+  padding-right: 3.5rem;
+  padding-left: 1.5rem;
+  color: var(--hand-text);
+}
+
+/* The line between two rows spans both halves, in their own colours. */
+.versus,
+.score {
+  border-top: 1px solid;
+  border-image: linear-gradient(90deg, var(--hand-line) 50%, var(--border) 50%) 1;
+}
+
+.versus h2 {
+  margin-bottom: 1.375rem;
+  font-size: clamp(1.5625rem, 2.3vw, 2.0625rem);
+  font-weight: 700;
+  line-height: 1.14;
+  letter-spacing: -0.015em;
+}
+
+.versus > :first-child h2 {
+  color: var(--hand-strong);
+}
+
+.score p {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  max-width: var(--half);
+  min-height: clamp(150px, 15vw, 212px);
+  margin: 0;
+  padding: 0.625rem 1.5rem 1.625rem 1.875rem;
+}
+
+.versus > div > p {
+  margin: 1.125rem 0 0;
+  line-height: 1.45;
+}
+
+.versus > :last-child > p {
+  color: var(--muted);
+}
+
+.sides {
+  font-size: clamp(2rem, 6.1vw, 5.5rem);
+}
+
+.sides > span {
+  padding-block: 2.75rem 3.25rem;
+}
+
+.sides > :first-child {
+  color: #cfc7bc;
+}
+
+/* The score of a job, with the race button on the line between the halves. */
+.score {
+  position: relative;
+}
+
+.score > div {
+  border-bottom: 1px solid var(--border);
+}
+
+.score > div:first-child {
+  border-color: var(--hand-line);
+}
+
+.job .steps + p {
+  color: #cfc7bc;
+}
+
+.score > div:first-child p {
+  margin-left: auto;
+  padding-right: 1.875rem;
+  padding-left: 1.5rem;
+}
+
+.count {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+  color: var(--accent-strong);
+  font-size: 1.25rem;
+}
+
+.score > div:first-child .count {
+  flex-direction: row-reverse;
+  color: var(--hand-strong);
+}
+
+.count b {
+  font-size: clamp(6.5rem, 13vw, 11.625rem);
+  font-variant-numeric: tabular-nums;
+  line-height: 0.86;
+  letter-spacing: -0.06em;
+}
+
+.caps {
+  display: flex;
+  gap: 0.5625rem;
+}
+
+.caps kbd {
+  display: grid;
+  place-items: center;
+  min-width: 66px;
+  height: 64px;
+  padding: 0 1rem;
+  border: 1px solid var(--accent-strong);
+  border-bottom-width: 7px;
+  border-radius: 11px;
+  background: var(--accent);
+  color: var(--on-accent);
+  font: 700 1.375rem var(--sans);
+}
+
+.score > div:first-child kbd {
+  border-color: #6b645c;
+  background: #46413c;
+  color: #cfc7bc;
+}
+
+.race {
+  position: absolute;
+  bottom: -26px;
+  left: 50%;
+  z-index: 2;
+  min-width: 116px;
+  height: 52px;
+  padding: 0 1.5rem;
+  border: 0;
+  border-radius: 28px;
+  background: #f3ecdf;
+  color: var(--on-accent);
+  font-size: 1.125rem;
+  font-weight: 700;
+  transform: translateX(-50%);
+  cursor: pointer;
+}
+
+.race:hover {
+  background: #fff;
+}
+
+/* A job's two halves follow its score without another line. */
+.job .versus {
+  border: 0;
+}
+
+.job .versus > div {
+  padding-top: 2.75rem;
+}
+
+.steps {
+  margin: 0;
+  padding: 0;
+  color: var(--hand-strong);
+  font-size: clamp(1.1875rem, 1.6vw, 1.4375rem);
+  line-height: 1.3;
+  list-style: none;
+  counter-reset: step;
+}
+
+.steps li {
+  display: grid;
+  grid-template-columns: 42px minmax(0, 1fr) 24px;
+  align-items: center;
+  min-height: 58px;
+  border-bottom: 1px solid var(--hand-line);
+  counter-increment: step;
+}
+
+.steps li::before {
+  content: counter(step);
+  font: 700 1.1875rem var(--mono);
+}
+
+.steps .is-ahead {
+  color: #a89f94;
+}
+
+.steps .is-ahead svg {
+  visibility: hidden;
+}
+
+@media (max-width: 51.25rem) {
+  .compare {
+    background: var(--bg);
+  }
+
+  .versus {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .versus > div,
+  .versus > :first-child {
+    justify-self: stretch;
+    max-width: none;
+    padding: 2.125rem 1.5rem 2.375rem;
+  }
+
+  .versus > :first-child,
+  .sides > :first-child,
+  .score > div:first-child {
+    background: var(--hand);
+  }
+
+  .job .versus > :first-child {
+    padding-top: 2.875rem;
+  }
+
+  .sides > span,
+  .sides > :first-child {
+    justify-self: stretch;
+    padding: 1.625rem 0.875rem 1.875rem 1.5rem;
+  }
+
+  .score p,
+  .score > div:first-child p {
+    min-height: 128px;
+    padding: 0.5rem 0.875rem 1.25rem;
+  }
+
+  .caps {
+    display: none;
+  }
+
+  .count {
+    gap: 0.4375rem;
+    font-size: 1.0625rem;
+  }
+
+  .score > div:first-child .count {
+    margin-left: auto;
+  }
+}
