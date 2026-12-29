@@ -82,19 +82,21 @@ function ActBar({
           <div
             key={r.act}
             className={cn(
-              'relative flex h-[26px] items-center justify-center overflow-hidden rounded-[5px] border',
+              'relative flex h-[26px] items-center justify-center rounded-[5px] border',
               r.state === 'done' && 'border-accent bg-accent text-bg',
               r.state === 'running' &&
-                'border-accent-strong bg-bg text-accent-strong motion-safe:animate-glow',
+                'border-accent-strong bg-bg text-accent-strong before:absolute before:-inset-px before:rounded-[5px] before:opacity-0 before:shadow-glow motion-safe:before:animate-glow',
               r.state === 'died' && 'border-danger bg-bg text-danger',
               r.state === 'todo' && 'border-border bg-bg text-muted/70',
             )}
           >
             {r.state === 'running' && (
-              <i
-                className="absolute inset-y-0 left-0 bg-accent-strong/35"
-                style={{ width: `${fill * 100}%` }}
-              />
+              <span className="absolute inset-0 overflow-hidden rounded-[4px]">
+                <i
+                  className="absolute inset-y-0 left-0 bg-accent-strong/35"
+                  style={{ width: `${fill * 100}%` }}
+                />
+              </span>
             )}
             <span className="relative font-mono text-xs font-semibold">{r.act}</span>
           </div>

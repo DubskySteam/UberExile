@@ -19,6 +19,7 @@ import { startUpdateCheck } from '../update/updater';
 import { loadAppInfo } from './app-info';
 import { startCrashReportSync } from './crash-reports';
 import type { BootService } from './registry';
+import { startWindowHiddenSync } from './window-hidden';
 import { startWindowLockSync } from './window-lock';
 
 const S = ['settings'];
@@ -31,6 +32,8 @@ export const MAIN_SERVICES: readonly BootService[] = [
   // Applies the theme setting and mirrors it to the overlay window.
   { id: 'theme', after: S, start: startThemeSync },
   { id: 'window-lock', after: S, start: () => startWindowLockSync() },
+  // Endless animations pause in the tray.
+  { id: 'window-hidden', start: () => startWindowHiddenSync() },
   { id: 'crash-reports', after: S, start: () => startCrashReportSync() },
 
   // Synced stores the overlay mirrors; the host starts once they hold their first state.

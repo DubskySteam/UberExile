@@ -4,6 +4,9 @@
 //! data. Once both windows report that they booted, it waits a moment (late panics still count),
 //! logs `smoke: ready` and exits 0. Anything else exits non-zero: a panic on any thread, a window
 //! crash, a failed boot service, or no ready signal in time. Off unless the variable is set.
+//!
+//! `UBEREXILE_SMOKE_SETTLE=<seconds>` keeps the started app open longer, to look at it from
+//! outside (memory, CPU, WebView2's developer tools).
 
 use std::collections::HashSet;
 use std::sync::atomic::{AtomicBool, Ordering};
@@ -22,10 +25,21 @@ const EXIT_NO_READY: i32 = 104;
 const READY_TIMEOUT: Duration = Duration::from_secs(75);
 /// After both windows are ready: services started at boot get to run (and panic) for a while.
 const SETTLE: Duration = Duration::from_secs(3);
+const SETTLE_ENV: &str = "UBEREXILE_SMOKE_SETTLE";
+
+/// Both windows are ready, and the run is about to end well.
+static SETTLING: AtomicBool = AtomicBool::new(false);
 
 pub fn enabled() -> bool {
     static ON: OnceLock<bool> = OnceLock::new();
     *ON.get_or_init(|| std::env::var("UBEREXILE_SMOKE").is_ok_and(|v| v == "1"))
+}
+
+/// How long the app stays open once it is ready. Anything but whole seconds means the default.
+fn settle_time(asked: Option<&str>) -> Duration {
+    asked
+        .and_then(|s| s.trim().parse().ok())
+        .map_or(SETTLE, Duration::from_secs)
 }
 
 /// Smoke runs get their own app data, log and webview folders and their own single-instance
@@ -41,7 +55,9 @@ pub fn start_watchdog() {
         .name("smoke-watchdog".into())
         .spawn(|| {
             std::thread::sleep(READY_TIMEOUT);
-            fail(EXIT_NO_READY, "no ready signal from both windows in time");
+            if !SETTLING.load(Ordering::SeqCst) {
+                fail(EXIT_NO_READY, "no ready signal from both windows in time");
+            }
         })
         .expect("smoke watchdog thread");
 }
@@ -72,7 +88,6 @@ pub fn window_ready(window: &str, failed: &[String]) {
         );
     }
     static READY: Mutex<Option<HashSet<String>>> = Mutex::new(None);
-    static SETTLING: AtomicBool = AtomicBool::new(false);
     log::info!(target: "smoke", "{window} window ready");
     let all_ready = {
         let mut guard = READY.lock().unwrap_or_else(|e| e.into_inner());
@@ -83,7 +98,7 @@ pub fn window_ready(window: &str, failed: &[String]) {
     // Once: a window that reloads reports again.
     if all_ready && !SETTLING.swap(true, Ordering::SeqCst) {
         std::thread::spawn(|| {
-            std::thread::sleep(SETTLE);
+            std::thread::sleep(settle_time(std::env::var(SETTLE_ENV).ok().as_deref()));
             log::info!(target: "smoke", "smoke: ready");
             log::logger().flush();
             std::process::exit(0);
@@ -95,4 +110,19 @@ fn fail(code: i32, why: &str) {
     log::error!(target: "smoke", "smoke: failed: {why}");
     log::logger().flush();
     std::process::exit(code);
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn settle_time_takes_whole_seconds_only() {
+        assert_eq!(settle_time(None), SETTLE);
+        assert_eq!(settle_time(Some("60")), Duration::from_secs(60));
+        assert_eq!(settle_time(Some(" 5 ")), Duration::from_secs(5));
+        for bad in ["", "abc", "-1", "1.5"] {
+            assert_eq!(settle_time(Some(bad)), SETTLE, "{bad:?}");
+        }
+    }
 }
