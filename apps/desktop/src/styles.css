@@ -41,10 +41,11 @@
   /* Attention (update prompt): slide in from the right, then a slow accent glow pulse. */
   --animate-slide-in: slide-in 320ms cubic-bezier(0.2, 0.9, 0.3, 1.15) both;
   --animate-slide-in-attention:
-    slide-in 320ms cubic-bezier(0.2, 0.9, 0.3, 1.15) both, attention 1.6s ease-in-out 400ms infinite;
+    slide-in 320ms cubic-bezier(0.2, 0.9, 0.3, 1.15) both, attention 1.6s ease-in-out 400ms infinite var(--loops);
   --animate-nudge: nudge 900ms ease-in-out 400ms 3;
+  --animate-ping: ping 1s cubic-bezier(0, 0, 0.2, 1) infinite var(--loops);
   /* Something running right now (the act being played): a slow gold glow. */
-  --animate-glow: glow 1.6s ease-in-out infinite;
+  --animate-glow: glow 1.6s ease-in-out infinite var(--loops);
   @keyframes slide-in {
     from {
       opacity: 0;
@@ -110,6 +111,15 @@
   /* Page and card titles and item names (`font-title`); the font setting swaps it. */
   --font-title: "Segoe UI", system-ui, sans-serif;
   --font-mono: "Cascadia Mono", Consolas, monospace;
+}
+
+/* Endless animations pause while nobody can see the main window (shells/main window-hidden.ts).
+   Only the endless ones: something that fades in starts invisible and has to finish. */
+:root {
+  --loops: running;
+}
+:root[data-window-hidden] {
+  --loops: paused;
 }
 
 /* Tokens mixed from the theme colours. `inline` puts the mix into each utility, so it follows the

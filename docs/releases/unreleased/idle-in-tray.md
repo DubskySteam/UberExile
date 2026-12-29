@@ -1,0 +1,1 @@
+- UberExile no longer keeps your processor busy from the tray. With Campaign Splits left open during a run, the glow around the current act took more than half a processor core, and an update waiting for your answer nearly half of one. Both now rest while the window is closed to the tray or minimized, and the glow needs far less while you look at it.
